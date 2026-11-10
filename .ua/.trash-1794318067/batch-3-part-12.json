@@ -1,0 +1,254 @@
+{
+ "nodes": [
+  {
+   "id": "file:src/components/inventory/BarcodePreview.tsx",
+   "type": "file",
+   "name": "BarcodePreview.tsx",
+   "filePath": "src/components/inventory/BarcodePreview.tsx",
+   "summary": "Renders a CODE128 barcode as a scalable SVG via react-barcode, validating the upper-cased value against BARCODE_PATTERN and showing a hint when invalid.",
+   "tags": [
+    "component",
+    "inventory",
+    "barcode",
+    "accessibility"
+   ],
+   "complexity": "simple",
+   "languageNotes": "Uses forwardRef; meant to be lazy-loaded (LazyBarcodePreview) because JsBarcode is heavy."
+  },
+  {
+   "id": "function:src/components/inventory/BarcodePreview.tsx:BarcodePreview",
+   "type": "function",
+   "name": "BarcodePreview",
+   "filePath": "src/components/inventory/BarcodePreview.tsx",
+   "lineRange": [
+    27,
+    40
+   ],
+   "summary": "forwardRef component rendering a validated CODE128 SVG barcode.",
+   "tags": [
+    "component",
+    "barcode"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/components/inventory/ImageUploader.tsx",
+   "type": "file",
+   "name": "ImageUploader.tsx",
+   "filePath": "src/components/inventory/ImageUploader.tsx",
+   "summary": "Product photo uploader (AD-03) supporting multi-file pick/drop with per-upload progress, drag or keyboard reordering, primary-photo semantics and required alt text, cancelling in-flight uploads on unmount.",
+   "tags": [
+    "component",
+    "inventory",
+    "upload",
+    "accessibility",
+    "drag-and-drop"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:src/components/inventory/ImageUploader.tsx:ImageUploader",
+   "type": "function",
+   "name": "ImageUploader",
+   "filePath": "src/components/inventory/ImageUploader.tsx",
+   "lineRange": [
+    54,
+    302
+   ],
+   "summary": "Manages product photo uploads, progress, reorder, removal and alt text.",
+   "tags": [
+    "component",
+    "upload",
+    "drag-and-drop"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:src/components/inventory/ImageUploader.tsx:PhotoRow",
+   "type": "function",
+   "name": "PhotoRow",
+   "filePath": "src/components/inventory/ImageUploader.tsx",
+   "lineRange": [
+    304,
+    371
+   ],
+   "summary": "One photo row with drag handle, move buttons, alt-text input and remove action.",
+   "tags": [
+    "component",
+    "list-item",
+    "accessibility"
+   ],
+   "complexity": "moderate"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:src/components/inventory/BarcodePreview.tsx",
+   "target": "file:src/lib/cn.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/BarcodePreview.tsx",
+   "target": "file:src/validators/product.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/BarcodePreview.tsx",
+   "target": "function:src/components/inventory/BarcodePreview.tsx:BarcodePreview",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/inventory/BarcodePreview.tsx",
+   "target": "function:src/components/inventory/BarcodePreview.tsx:BarcodePreview",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/inventory/ImageUploader.tsx",
+   "target": "file:src/components/ui/Alert.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ImageUploader.tsx",
+   "target": "file:src/components/ui/Badge.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ImageUploader.tsx",
+   "target": "file:src/components/ui/Button.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ImageUploader.tsx",
+   "target": "file:src/components/ui/FormField.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ImageUploader.tsx",
+   "target": "file:src/components/ui/IconButton.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ImageUploader.tsx",
+   "target": "file:src/components/ui/Input.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ImageUploader.tsx",
+   "target": "file:src/components/ui/ProductImage.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ImageUploader.tsx",
+   "target": "file:src/components/ui/styles.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ImageUploader.tsx",
+   "target": "file:src/lib/cn.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ImageUploader.tsx",
+   "target": "file:src/lib/motion.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ImageUploader.tsx",
+   "target": "file:src/services/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ImageUploader.tsx",
+   "target": "file:src/validators/product.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ImageUploader.tsx",
+   "target": "function:src/components/inventory/ImageUploader.tsx:ImageUploader",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/inventory/ImageUploader.tsx",
+   "target": "function:src/components/inventory/ImageUploader.tsx:ImageUploader",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/inventory/ImageUploader.tsx",
+   "target": "function:src/components/inventory/ImageUploader.tsx:PhotoRow",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "function:src/components/inventory/BarcodePreview.tsx:BarcodePreview",
+   "target": "function:src/lib/cn.ts:cn",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/inventory/ImageUploader.tsx:ImageUploader",
+   "target": "function:src/lib/cn.ts:cn",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/inventory/ImageUploader.tsx:ImageUploader",
+   "target": "function:src/services/index.ts:errorMessage",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/inventory/ImageUploader.tsx:ImageUploader",
+   "target": "function:src/services/index.ts:isApiError",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/inventory/ImageUploader.tsx:PhotoRow",
+   "target": "function:src/lib/cn.ts:cn",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  }
+ ]
+}

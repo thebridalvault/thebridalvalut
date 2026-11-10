@@ -1,0 +1,489 @@
+{
+ "nodes": [
+  {
+   "id": "file:src/app/(admin)/admin/inventory/labels/Labels.tsx",
+   "type": "file",
+   "name": "Labels.tsx",
+   "filePath": "src/app/(admin)/admin/inventory/labels/Labels.tsx",
+   "summary": "Admin barcode label printing screen (AD-05): pick products and copy counts, choose a label layout, preview paginated sheets and print, with the selection persisted in the URL.",
+   "tags": [
+    "component",
+    "admin",
+    "inventory",
+    "barcode",
+    "printing"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:src/app/(admin)/admin/inventory/labels/Labels.tsx:Labels",
+   "type": "function",
+   "name": "Labels",
+   "filePath": "src/app/(admin)/admin/inventory/labels/Labels.tsx",
+   "lineRange": [
+    46,
+    233
+   ],
+   "summary": "Label printing screen: product search/selection, copy counts, layout choice, sheet preview and print.",
+   "tags": [
+    "component",
+    "printing",
+    "screen"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:src/app/(admin)/admin/inventory/labels/Labels.tsx:Sheet",
+   "type": "function",
+   "name": "Sheet",
+   "filePath": "src/app/(admin)/admin/inventory/labels/Labels.tsx",
+   "lineRange": [
+    235,
+    259
+   ],
+   "summary": "Renders one printable label sheet grid for the chosen layout.",
+   "tags": [
+    "component",
+    "printing",
+    "layout"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/app/(admin)/admin/inventory/labels/Labels.tsx:LabelContent",
+   "type": "function",
+   "name": "LabelContent",
+   "filePath": "src/app/(admin)/admin/inventory/labels/Labels.tsx",
+   "lineRange": [
+    261,
+    273
+   ],
+   "summary": "Renders a single label's barcode and product text.",
+   "tags": [
+    "component",
+    "barcode",
+    "printing"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/app/(admin)/admin/settings/EmailTemplatesTab.tsx",
+   "type": "file",
+   "name": "EmailTemplatesTab.tsx",
+   "filePath": "src/app/(admin)/admin/settings/EmailTemplatesTab.tsx",
+   "summary": "Settings tab for configuring transactional email templates, listing the known templates in a table with enable state and editable fields, saved through the shared settings PATCH flow.",
+   "tags": [
+    "component",
+    "settings",
+    "admin",
+    "email",
+    "form"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/app/(admin)/admin/settings/EmailTemplatesTab.tsx:EmailTemplatesTab",
+   "type": "function",
+   "name": "EmailTemplatesTab",
+   "filePath": "src/app/(admin)/admin/settings/EmailTemplatesTab.tsx",
+   "lineRange": [
+    19,
+    73
+   ],
+   "summary": "Form tab editing email template settings.",
+   "tags": [
+    "component",
+    "settings",
+    "form"
+   ],
+   "complexity": "moderate"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:src/app/(admin)/admin/inventory/labels/Labels.tsx",
+   "target": "file:src/components/admin/Breadcrumbs.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/labels/Labels.tsx",
+   "target": "file:src/components/admin/PageHeader.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/labels/Labels.tsx",
+   "target": "file:src/components/inventory/BarcodePreview.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/labels/Labels.tsx",
+   "target": "file:src/components/inventory/product-status.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/labels/Labels.tsx",
+   "target": "file:src/components/settings/StoreProvider.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/labels/Labels.tsx",
+   "target": "file:src/components/ui/Alert.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/labels/Labels.tsx",
+   "target": "file:src/components/ui/Button.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/labels/Labels.tsx",
+   "target": "file:src/components/ui/Card.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/labels/Labels.tsx",
+   "target": "file:src/components/ui/Checkbox.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/labels/Labels.tsx",
+   "target": "file:src/components/ui/Combobox.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/labels/Labels.tsx",
+   "target": "file:src/components/ui/EmptyState.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/labels/Labels.tsx",
+   "target": "file:src/components/ui/FormField.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/labels/Labels.tsx",
+   "target": "file:src/components/ui/IconButton.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/labels/Labels.tsx",
+   "target": "file:src/components/ui/RadioGroup.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/labels/Labels.tsx",
+   "target": "file:src/components/ui/SegmentedControl.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/labels/Labels.tsx",
+   "target": "file:src/components/ui/Skeleton.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/labels/Labels.tsx",
+   "target": "file:src/components/ui/Stepper.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/labels/Labels.tsx",
+   "target": "file:src/components/ui/styles.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/labels/Labels.tsx",
+   "target": "file:src/hooks/useDebouncedValue.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/labels/Labels.tsx",
+   "target": "file:src/hooks/useQuery.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/labels/Labels.tsx",
+   "target": "file:src/lib/cn.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/labels/Labels.tsx",
+   "target": "file:src/lib/labels.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/labels/Labels.tsx",
+   "target": "file:src/services/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/labels/Labels.tsx",
+   "target": "function:src/app/(admin)/admin/inventory/labels/Labels.tsx:Labels",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/labels/Labels.tsx",
+   "target": "function:src/app/(admin)/admin/inventory/labels/Labels.tsx:Labels",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/labels/Labels.tsx",
+   "target": "function:src/app/(admin)/admin/inventory/labels/Labels.tsx:Sheet",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/labels/Labels.tsx",
+   "target": "function:src/app/(admin)/admin/inventory/labels/Labels.tsx:LabelContent",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/EmailTemplatesTab.tsx",
+   "target": "file:src/app/(admin)/admin/settings/shared.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/EmailTemplatesTab.tsx",
+   "target": "file:src/components/ui/Badge.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/EmailTemplatesTab.tsx",
+   "target": "file:src/components/ui/DataTable.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/EmailTemplatesTab.tsx",
+   "target": "file:src/components/ui/FormField.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/EmailTemplatesTab.tsx",
+   "target": "file:src/components/ui/Input.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/EmailTemplatesTab.tsx",
+   "target": "file:src/components/ui/styles.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/EmailTemplatesTab.tsx",
+   "target": "file:src/lib/cn.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/EmailTemplatesTab.tsx",
+   "target": "file:src/lib/email-templates.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/EmailTemplatesTab.tsx",
+   "target": "file:src/validators/settings.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/EmailTemplatesTab.tsx",
+   "target": "function:src/app/(admin)/admin/settings/EmailTemplatesTab.tsx:EmailTemplatesTab",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/EmailTemplatesTab.tsx",
+   "target": "function:src/app/(admin)/admin/settings/EmailTemplatesTab.tsx:EmailTemplatesTab",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/inventory/labels/Labels.tsx:Labels",
+   "target": "function:src/components/admin/Breadcrumbs.tsx:Breadcrumbs",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/inventory/labels/Labels.tsx:Labels",
+   "target": "function:src/components/admin/PageHeader.tsx:PageHeader",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/inventory/labels/Labels.tsx:Labels",
+   "target": "function:src/components/inventory/product-status.tsx:ProductStatusBadge",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/inventory/labels/Labels.tsx:Labels",
+   "target": "function:src/components/settings/StoreProvider.tsx:useStore",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/inventory/labels/Labels.tsx:Labels",
+   "target": "function:src/hooks/useDebouncedValue.ts:useDebouncedValue",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/inventory/labels/Labels.tsx:Labels",
+   "target": "function:src/hooks/useQuery.ts:useQuery",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/inventory/labels/Labels.tsx:Labels",
+   "target": "function:src/lib/cn.ts:cn",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/inventory/labels/Labels.tsx:Labels",
+   "target": "function:src/lib/labels.ts:paginateLabels",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/inventory/labels/Labels.tsx:Labels",
+   "target": "function:src/lib/labels.ts:perPage",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/inventory/labels/Labels.tsx:Labels",
+   "target": "function:src/services/index.ts:errorMessage",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/inventory/labels/Labels.tsx:Sheet",
+   "target": "function:src/lib/cn.ts:cn",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/inventory/labels/Labels.tsx:LabelContent",
+   "target": "function:src/components/inventory/BarcodePreview.tsx:BarcodePreview",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/inventory/labels/Labels.tsx:LabelContent",
+   "target": "function:src/lib/cn.ts:cn",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/settings/EmailTemplatesTab.tsx:EmailTemplatesTab",
+   "target": "function:src/lib/cn.ts:cn",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/settings/EmailTemplatesTab.tsx:EmailTemplatesTab",
+   "target": "function:src/app/(admin)/admin/settings/shared.tsx:FieldGroup",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/settings/EmailTemplatesTab.tsx:EmailTemplatesTab",
+   "target": "function:src/app/(admin)/admin/settings/shared.tsx:SaveBar",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/settings/EmailTemplatesTab.tsx:EmailTemplatesTab",
+   "target": "function:src/app/(admin)/admin/settings/shared.tsx:useReportDirty",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  }
+ ]
+}

@@ -1,0 +1,841 @@
+{
+ "batchIndex": 13,
+ "files": [
+  {
+   "path": "src/components/auth/SessionProvider.tsx",
+   "language": "typescript",
+   "sizeLines": 86,
+   "fileCategory": "code"
+  },
+  {
+   "path": "src/components/auth/TokenStatus.tsx",
+   "language": "typescript",
+   "sizeLines": 71,
+   "fileCategory": "code"
+  },
+  {
+   "path": "src/components/auth/useFormAlert.ts",
+   "language": "typescript",
+   "sizeLines": 35,
+   "fileCategory": "code"
+  },
+  {
+   "path": "src/components/dev/DevStateSwitcher.tsx",
+   "language": "typescript",
+   "sizeLines": 179,
+   "fileCategory": "code"
+  },
+  {
+   "path": "src/components/dev/DevTools.tsx",
+   "language": "typescript",
+   "sizeLines": 10,
+   "fileCategory": "code"
+  },
+  {
+   "path": "src/components/kiosk/IdleWarning.tsx",
+   "language": "typescript",
+   "sizeLines": 84,
+   "fileCategory": "code"
+  },
+  {
+   "path": "src/components/ui/PasswordInput.tsx",
+   "language": "typescript",
+   "sizeLines": 33,
+   "fileCategory": "code"
+  },
+  {
+   "path": "src/hooks/useCountdown.ts",
+   "language": "typescript",
+   "sizeLines": 27,
+   "fileCategory": "code"
+  },
+  {
+   "path": "src/hooks/useDevLocationState.ts",
+   "language": "typescript",
+   "sizeLines": 15,
+   "fileCategory": "code"
+  },
+  {
+   "path": "src/lib/auth/index.ts",
+   "language": "typescript",
+   "sizeLines": 12,
+   "fileCategory": "code"
+  },
+  {
+   "path": "src/lib/auth/live.ts",
+   "language": "typescript",
+   "sizeLines": 19,
+   "fileCategory": "code"
+  },
+  {
+   "path": "src/lib/auth/mock-cookie.ts",
+   "language": "typescript",
+   "sizeLines": 26,
+   "fileCategory": "code"
+  },
+  {
+   "path": "src/lib/auth/mock.ts",
+   "language": "typescript",
+   "sizeLines": 283,
+   "fileCategory": "code"
+  },
+  {
+   "path": "src/lib/auth/redirect.ts",
+   "language": "typescript",
+   "sizeLines": 29,
+   "fileCategory": "code"
+  },
+  {
+   "path": "src/lib/auth/types.ts",
+   "language": "typescript",
+   "sizeLines": 70,
+   "fileCategory": "code"
+  },
+  {
+   "path": "src/lib/dev-state.ts",
+   "language": "typescript",
+   "sizeLines": 16,
+   "fileCategory": "code"
+  },
+  {
+   "path": "src/proxy.ts",
+   "language": "typescript",
+   "sizeLines": 68,
+   "fileCategory": "code"
+  },
+  {
+   "path": "src/validators/auth.ts",
+   "language": "typescript",
+   "sizeLines": 61,
+   "fileCategory": "code"
+  },
+  {
+   "path": "src/validators/password.ts",
+   "language": "typescript",
+   "sizeLines": 68,
+   "fileCategory": "code"
+  }
+ ],
+ "batchImportData": {
+  "src/components/auth/SessionProvider.tsx": [
+   "src/hooks/useDevLocationState.ts",
+   "src/lib/auth/index.ts"
+  ],
+  "src/components/auth/TokenStatus.tsx": [
+   "src/components/auth/AuthCard.tsx",
+   "src/components/ui/Button.tsx",
+   "src/components/ui/Skeleton.tsx",
+   "src/lib/auth/index.ts"
+  ],
+  "src/components/auth/useFormAlert.ts": [
+   "src/components/ui/Alert.tsx",
+   "src/lib/motion.ts"
+  ],
+  "src/components/dev/DevStateSwitcher.tsx": [
+   "src/components/auth/AuthCard.tsx",
+   "src/components/auth/SessionProvider.tsx",
+   "src/components/ui/Button.tsx",
+   "src/components/ui/Checkbox.tsx",
+   "src/components/ui/Drawer.tsx",
+   "src/lib/auth/mock.ts"
+  ],
+  "src/components/dev/DevTools.tsx": [],
+  "src/components/kiosk/IdleWarning.tsx": [
+   "src/components/ui/Button.tsx",
+   "src/components/ui/Modal.tsx",
+   "src/hooks/useCountdown.ts"
+  ],
+  "src/components/ui/PasswordInput.tsx": [
+   "src/components/ui/IconButton.tsx",
+   "src/components/ui/Input.tsx"
+  ],
+  "src/hooks/useCountdown.ts": [],
+  "src/hooks/useDevLocationState.ts": [
+   "src/lib/dev-state.ts"
+  ],
+  "src/lib/auth/index.ts": [
+   "src/lib/auth/live.ts",
+   "src/lib/auth/types.ts",
+   "src/services/lazy.ts"
+  ],
+  "src/lib/auth/live.ts": [
+   "src/lib/auth/types.ts"
+  ],
+  "src/lib/auth/mock-cookie.ts": [
+   "src/lib/auth/types.ts"
+  ],
+  "src/lib/auth/mock.ts": [
+   "src/lib/auth/mock-cookie.ts",
+   "src/lib/auth/types.ts",
+   "src/validators/auth.ts"
+  ],
+  "src/lib/auth/redirect.ts": [
+   "src/lib/auth/types.ts"
+  ],
+  "src/lib/auth/types.ts": [
+   "src/validators/auth.ts"
+  ],
+  "src/lib/dev-state.ts": [],
+  "src/proxy.ts": [
+   "src/lib/auth/mock-cookie.ts",
+   "src/lib/auth/redirect.ts",
+   "src/lib/auth/types.ts"
+  ],
+  "src/validators/auth.ts": [
+   "src/validators/password.ts"
+  ],
+  "src/validators/password.ts": []
+ },
+ "neighborMap": {
+  "src/components/auth/SessionProvider.tsx": [
+   {
+    "path": "src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+    "batchIndex": 3,
+    "symbols": [
+     "BookingDetail"
+    ]
+   },
+   {
+    "path": "src/app/(admin)/admin/staff/StaffManagement.tsx",
+    "batchIndex": 7,
+    "symbols": [
+     "StaffManagement"
+    ]
+   },
+   {
+    "path": "src/app/(auth)/unauthorized/Unauthorized.tsx",
+    "batchIndex": 12,
+    "symbols": [
+     "Unauthorized"
+    ]
+   },
+   {
+    "path": "src/app/layout.tsx",
+    "batchIndex": 12,
+    "symbols": [
+     "metadata",
+     "viewport",
+     "RootLayout"
+    ]
+   },
+   {
+    "path": "src/components/DataProvider.tsx",
+    "batchIndex": 12,
+    "symbols": [
+     "DataProvider"
+    ]
+   },
+   {
+    "path": "src/components/auth/RequireRole.tsx",
+    "batchIndex": 1,
+    "symbols": [
+     "RequireRole"
+    ]
+   },
+   {
+    "path": "src/components/auth/RoleGate.tsx",
+    "batchIndex": 9,
+    "symbols": [
+     "RoleGate"
+    ]
+   },
+   {
+    "path": "src/components/auth/SessionExpiredModal.tsx",
+    "batchIndex": 9,
+    "symbols": [
+     "SessionExpiredModal"
+    ]
+   },
+   {
+    "path": "src/components/auth/UserMenu.tsx",
+    "batchIndex": 9,
+    "symbols": [
+     "UserMenu"
+    ]
+   },
+   {
+    "path": "src/components/bookings/PickupDialog.tsx",
+    "batchIndex": 3,
+    "symbols": [
+     "PickupDialog"
+    ]
+   },
+   {
+    "path": "src/components/bookings/ReturnDialog.tsx",
+    "batchIndex": 3,
+    "symbols": [
+     "ReturnDialog"
+    ]
+   },
+   {
+    "path": "src/components/customers/DuplicatesCard.tsx",
+    "batchIndex": 1,
+    "symbols": [
+     "DuplicatesCard"
+    ]
+   },
+   {
+    "path": "src/components/customers/ProfileCards.tsx",
+    "batchIndex": 3,
+    "symbols": [
+     "ContactCard",
+     "MeasurementsCard",
+     "IdProofsCard",
+     "CustomerNotesCard"
+    ]
+   },
+   {
+    "path": "src/components/pos/HeldCartsDrawer.tsx",
+    "batchIndex": 2,
+    "symbols": [
+     "HeldCartsDrawer"
+    ]
+   },
+   {
+    "path": "src/components/pos/PosContext.tsx",
+    "batchIndex": 2,
+    "symbols": [
+     "PosProvider",
+     "usePos"
+    ]
+   },
+   {
+    "path": "src/components/pos/useOpenWishlist.tsx",
+    "batchIndex": 2,
+    "symbols": [
+     "useOpenWishlist"
+    ]
+   },
+   {
+    "path": "src/components/shells/AdminShell.tsx",
+    "batchIndex": 9,
+    "symbols": [
+     "AdminShell"
+    ]
+   }
+  ],
+  "src/components/auth/TokenStatus.tsx": [
+   {
+    "path": "src/components/auth/AuthCard.tsx",
+    "batchIndex": 12,
+    "symbols": [
+     "AuthCard",
+     "linkClass"
+    ]
+   },
+   {
+    "path": "src/components/ui/Button.tsx",
+    "batchIndex": 2,
+    "symbols": [
+     "Button",
+     "ButtonLink"
+    ]
+   },
+   {
+    "path": "src/components/ui/Skeleton.tsx",
+    "batchIndex": 2,
+    "symbols": [
+     "Skeleton"
+    ]
+   },
+   {
+    "path": "src/app/(auth)/accept-invite/[token]/AcceptInviteForm.tsx",
+    "batchIndex": 12,
+    "symbols": [
+     "AcceptInviteForm"
+    ]
+   },
+   {
+    "path": "src/app/(auth)/reset-password/[token]/ResetPasswordForm.tsx",
+    "batchIndex": 12,
+    "symbols": [
+     "ResetPasswordForm"
+    ]
+   },
+   {
+    "path": "src/app/(auth)/setup/SetupForm.tsx",
+    "batchIndex": 12,
+    "symbols": [
+     "SetupForm"
+    ]
+   }
+  ],
+  "src/components/auth/useFormAlert.ts": [
+   {
+    "path": "src/components/ui/Alert.tsx",
+    "batchIndex": 5,
+    "symbols": [
+     "Alert"
+    ]
+   },
+   {
+    "path": "src/lib/motion.ts",
+    "batchIndex": 10,
+    "symbols": [
+     "duration",
+     "ease",
+     "spring",
+     "shadow",
+     "fadeUp",
+     "stagger",
+     "pageTransition",
+     "overlay",
+     "modal",
+     "drawerRight",
+     "toast",
+     "cardHover",
+     "imageZoom",
+     "cartLine",
+     "heartPop",
+     "shake",
+     "drawerLeft"
+    ]
+   },
+   {
+    "path": "src/app/(auth)/accept-invite/[token]/AcceptInviteForm.tsx",
+    "batchIndex": 12,
+    "symbols": [
+     "AcceptInviteForm"
+    ]
+   },
+   {
+    "path": "src/app/(auth)/forgot-password/ForgotPasswordForm.tsx",
+    "batchIndex": 12,
+    "symbols": [
+     "ForgotPasswordForm"
+    ]
+   },
+   {
+    "path": "src/app/(auth)/login/LoginForm.tsx",
+    "batchIndex": 12,
+    "symbols": [
+     "LoginForm"
+    ]
+   },
+   {
+    "path": "src/app/(auth)/reset-password/[token]/ResetPasswordForm.tsx",
+    "batchIndex": 12,
+    "symbols": [
+     "ResetPasswordForm"
+    ]
+   },
+   {
+    "path": "src/app/(auth)/setup/SetupForm.tsx",
+    "batchIndex": 12,
+    "symbols": [
+     "SetupForm"
+    ]
+   }
+  ],
+  "src/components/dev/DevStateSwitcher.tsx": [
+   {
+    "path": "src/components/auth/AuthCard.tsx",
+    "batchIndex": 12,
+    "symbols": [
+     "AuthCard",
+     "linkClass"
+    ]
+   },
+   {
+    "path": "src/components/ui/Button.tsx",
+    "batchIndex": 2,
+    "symbols": [
+     "Button",
+     "ButtonLink"
+    ]
+   },
+   {
+    "path": "src/components/ui/Checkbox.tsx",
+    "batchIndex": 5,
+    "symbols": [
+     "Checkbox"
+    ]
+   },
+   {
+    "path": "src/components/ui/Drawer.tsx",
+    "batchIndex": 9,
+    "symbols": [
+     "Drawer"
+    ]
+   }
+  ],
+  "src/components/dev/DevTools.tsx": [
+   {
+    "path": "src/app/layout.tsx",
+    "batchIndex": 12,
+    "symbols": [
+     "metadata",
+     "viewport",
+     "RootLayout"
+    ]
+   }
+  ],
+  "src/components/kiosk/IdleWarning.tsx": [
+   {
+    "path": "src/components/ui/Button.tsx",
+    "batchIndex": 2,
+    "symbols": [
+     "Button",
+     "ButtonLink"
+    ]
+   },
+   {
+    "path": "src/components/ui/Modal.tsx",
+    "batchIndex": 9,
+    "symbols": [
+     "Scrim",
+     "Modal"
+    ]
+   },
+   {
+    "path": "src/components/kiosk/KioskSession.tsx",
+    "batchIndex": 8,
+    "symbols": [
+     "useKiosk",
+     "KioskSession"
+    ]
+   }
+  ],
+  "src/components/ui/PasswordInput.tsx": [
+   {
+    "path": "src/components/ui/IconButton.tsx",
+    "batchIndex": 9,
+    "symbols": [
+     "IconButton"
+    ]
+   },
+   {
+    "path": "src/components/ui/Input.tsx",
+    "batchIndex": 5,
+    "symbols": [
+     "Input"
+    ]
+   },
+   {
+    "path": "src/app/(admin)/admin/settings/KioskTab.tsx",
+    "batchIndex": 3,
+    "symbols": [
+     "KioskTab"
+    ]
+   },
+   {
+    "path": "src/app/(auth)/accept-invite/[token]/AcceptInviteForm.tsx",
+    "batchIndex": 12,
+    "symbols": [
+     "AcceptInviteForm"
+    ]
+   },
+   {
+    "path": "src/app/(auth)/login/LoginForm.tsx",
+    "batchIndex": 12,
+    "symbols": [
+     "LoginForm"
+    ]
+   },
+   {
+    "path": "src/app/(auth)/reset-password/[token]/ResetPasswordForm.tsx",
+    "batchIndex": 12,
+    "symbols": [
+     "ResetPasswordForm"
+    ]
+   },
+   {
+    "path": "src/app/(auth)/setup/SetupForm.tsx",
+    "batchIndex": 12,
+    "symbols": [
+     "SetupForm"
+    ]
+   },
+   {
+    "path": "src/app/dev/design-system/Forms.tsx",
+    "batchIndex": 3,
+    "symbols": [
+     "Forms"
+    ]
+   }
+  ],
+  "src/hooks/useCountdown.ts": [
+   {
+    "path": "src/app/(auth)/forgot-password/ForgotPasswordForm.tsx",
+    "batchIndex": 12,
+    "symbols": [
+     "ForgotPasswordForm"
+    ]
+   },
+   {
+    "path": "src/app/(auth)/login/LoginForm.tsx",
+    "batchIndex": 12,
+    "symbols": [
+     "LoginForm"
+    ]
+   },
+   {
+    "path": "src/components/kiosk/StaffDialogs.tsx",
+    "batchIndex": 10,
+    "symbols": [
+     "StaffDialogs"
+    ]
+   }
+  ],
+  "src/hooks/useDevLocationState.ts": [
+   {
+    "path": "src/components/auth/UserMenu.tsx",
+    "batchIndex": 9,
+    "symbols": [
+     "UserMenu"
+    ]
+   }
+  ],
+  "src/lib/auth/index.ts": [
+   {
+    "path": "src/services/lazy.ts",
+    "batchIndex": 4,
+    "symbols": [
+     "lazyService"
+    ]
+   },
+   {
+    "path": "src/app/(auth)/accept-invite/[token]/AcceptInviteForm.tsx",
+    "batchIndex": 12,
+    "symbols": [
+     "AcceptInviteForm"
+    ]
+   },
+   {
+    "path": "src/app/(auth)/forgot-password/ForgotPasswordForm.tsx",
+    "batchIndex": 12,
+    "symbols": [
+     "ForgotPasswordForm"
+    ]
+   },
+   {
+    "path": "src/app/(auth)/login/LoginForm.tsx",
+    "batchIndex": 12,
+    "symbols": [
+     "LoginForm"
+    ]
+   },
+   {
+    "path": "src/app/(auth)/reset-password/[token]/ResetPasswordForm.tsx",
+    "batchIndex": 12,
+    "symbols": [
+     "ResetPasswordForm"
+    ]
+   },
+   {
+    "path": "src/app/(auth)/setup/SetupForm.tsx",
+    "batchIndex": 12,
+    "symbols": [
+     "SetupForm"
+    ]
+   },
+   {
+    "path": "src/app/(auth)/unauthorized/Unauthorized.tsx",
+    "batchIndex": 12,
+    "symbols": [
+     "Unauthorized"
+    ]
+   },
+   {
+    "path": "src/app/layout.tsx",
+    "batchIndex": 12,
+    "symbols": [
+     "metadata",
+     "viewport",
+     "RootLayout"
+    ]
+   },
+   {
+    "path": "src/components/auth/RequireRole.tsx",
+    "batchIndex": 1,
+    "symbols": [
+     "RequireRole"
+    ]
+   },
+   {
+    "path": "src/components/auth/RoleGate.tsx",
+    "batchIndex": 9,
+    "symbols": [
+     "RoleGate"
+    ]
+   },
+   {
+    "path": "src/services/mock/db.ts",
+    "batchIndex": 6,
+    "symbols": [
+     "mockDb",
+     "resetMockDb",
+     "nextId",
+     "issueNumber",
+     "issueReceipt",
+     "receiptDTO",
+     "currentActor",
+     "requireAdmin",
+     "parseInput",
+     "notFound",
+     "bookingMoney",
+     "openEnd",
+     "summarizeBooking",
+     "userRef",
+     "customerDTO",
+     "bookingDetail",
+     "auditDTO",
+     "audit",
+     "collisionsFor",
+     "returnDTO",
+     "bookingResponse",
+     "autoComplete",
+     "paymentDTO",
+     "summarizeOrder",
+     "orderDetail",
+     "checkProducts",
+     "weekStart",
+     "matches"
+    ]
+   },
+   {
+    "path": "src/services/mock/kiosk.ts",
+    "batchIndex": 6,
+    "symbols": [
+     "mockKiosk"
+    ]
+   }
+  ],
+  "src/lib/auth/mock-cookie.ts": [
+   {
+    "path": "scripts/check-bookings.ts",
+    "batchIndex": 4,
+    "symbols": []
+   },
+   {
+    "path": "scripts/check-checkout.ts",
+    "batchIndex": 4,
+    "symbols": []
+   }
+  ],
+  "src/lib/auth/mock.ts": [
+   {
+    "path": "src/app/(auth)/forgot-password/ForgotPasswordForm.tsx",
+    "batchIndex": 12,
+    "symbols": [
+     "ForgotPasswordForm"
+    ]
+   },
+   {
+    "path": "src/app/(auth)/login/LoginForm.tsx",
+    "batchIndex": 12,
+    "symbols": [
+     "LoginForm"
+    ]
+   }
+  ],
+  "src/lib/auth/redirect.ts": [
+   {
+    "path": "src/components/shells/AdminShell.tsx",
+    "batchIndex": 9,
+    "symbols": [
+     "AdminShell"
+    ]
+   }
+  ],
+  "src/lib/auth/types.ts": [
+   {
+    "path": "src/components/shells/nav.ts",
+    "batchIndex": 9,
+    "symbols": [
+     "ADMIN_NAV",
+     "POS_NAV",
+     "activeHref"
+    ]
+   }
+  ],
+  "src/lib/dev-state.ts": [
+   {
+    "path": "src/app/(auth)/accept-invite/[token]/page.tsx",
+    "batchIndex": 12,
+    "symbols": [
+     "metadata",
+     "AcceptInvitePage"
+    ]
+   },
+   {
+    "path": "src/app/(auth)/forgot-password/page.tsx",
+    "batchIndex": 12,
+    "symbols": [
+     "metadata",
+     "ForgotPasswordPage"
+    ]
+   },
+   {
+    "path": "src/app/(auth)/login/page.tsx",
+    "batchIndex": 12,
+    "symbols": [
+     "metadata",
+     "LoginPage"
+    ]
+   },
+   {
+    "path": "src/app/(auth)/reset-password/[token]/page.tsx",
+    "batchIndex": 12,
+    "symbols": [
+     "metadata",
+     "ResetPasswordPage"
+    ]
+   },
+   {
+    "path": "src/app/(auth)/setup/page.tsx",
+    "batchIndex": 12,
+    "symbols": [
+     "metadata",
+     "SetupPage"
+    ]
+   }
+  ],
+  "src/validators/auth.ts": [
+   {
+    "path": "src/app/(auth)/accept-invite/[token]/AcceptInviteForm.tsx",
+    "batchIndex": 12,
+    "symbols": [
+     "AcceptInviteForm"
+    ]
+   },
+   {
+    "path": "src/app/(auth)/forgot-password/ForgotPasswordForm.tsx",
+    "batchIndex": 12,
+    "symbols": [
+     "ForgotPasswordForm"
+    ]
+   },
+   {
+    "path": "src/app/(auth)/login/LoginForm.tsx",
+    "batchIndex": 12,
+    "symbols": [
+     "LoginForm"
+    ]
+   },
+   {
+    "path": "src/app/(auth)/reset-password/[token]/ResetPasswordForm.tsx",
+    "batchIndex": 12,
+    "symbols": [
+     "ResetPasswordForm"
+    ]
+   },
+   {
+    "path": "src/app/(auth)/setup/SetupForm.tsx",
+    "batchIndex": 12,
+    "symbols": [
+     "SetupForm"
+    ]
+   }
+  ],
+  "src/validators/password.ts": [
+   {
+    "path": "src/components/auth/PasswordStrength.tsx",
+    "batchIndex": 12,
+    "symbols": [
+     "PasswordStrength"
+    ]
+   }
+  ]
+ }
+}

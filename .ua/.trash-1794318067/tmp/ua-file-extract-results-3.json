@@ -1,0 +1,7767 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 27,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 27,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 27,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 390,
+      "nonEmptyLines": 369,
+      "functions": [
+        {
+          "name": "BookingDetail",
+          "startLine": 48,
+          "endLine": 289,
+          "params": [
+            "{ id }"
+          ]
+        },
+        {
+          "name": "ItemRow",
+          "startLine": 291,
+          "endLine": 335,
+          "params": [
+            "{ line: l, status, today }"
+          ]
+        },
+        {
+          "name": "NotesCard",
+          "startLine": 337,
+          "endLine": 390,
+          "params": [
+            "{ data, online }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "BookingDetail",
+          "line": 48,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "BookingDetail",
+          "callee": "useSession",
+          "lineNumber": 49
+        },
+        {
+          "caller": "BookingDetail",
+          "callee": "useOnline",
+          "lineNumber": 51
+        },
+        {
+          "caller": "BookingDetail",
+          "callee": "useStore",
+          "lineNumber": 52
+        },
+        {
+          "caller": "BookingDetail",
+          "callee": "useStoreToday",
+          "lineNumber": 54
+        },
+        {
+          "caller": "BookingDetail",
+          "callee": "useQuery",
+          "lineNumber": 55
+        },
+        {
+          "caller": "BookingDetail",
+          "callee": "bookingKey",
+          "lineNumber": 55
+        },
+        {
+          "caller": "BookingDetail",
+          "callee": "api.bookings.get",
+          "lineNumber": 55
+        },
+        {
+          "caller": "BookingDetail",
+          "callee": "usePosSettings",
+          "lineNumber": 56
+        },
+        {
+          "caller": "BookingDetail",
+          "callee": "useState",
+          "lineNumber": 57
+        },
+        {
+          "caller": "BookingDetail",
+          "callee": "isApiError",
+          "lineNumber": 62
+        },
+        {
+          "caller": "BookingDetail",
+          "callee": "errorMessage",
+          "lineNumber": 71
+        },
+        {
+          "caller": "BookingDetail",
+          "callee": "actionContext",
+          "lineNumber": 81
+        },
+        {
+          "caller": "state",
+          "callee": "bookingActionState",
+          "lineNumber": 82
+        },
+        {
+          "caller": "state",
+          "callee": "day",
+          "lineNumber": 82
+        },
+        {
+          "caller": "BookingDetail",
+          "callee": "bookingDates",
+          "lineNumber": 83
+        },
+        {
+          "caller": "BookingDetail",
+          "callee": "diffDays",
+          "lineNumber": 84
+        },
+        {
+          "caller": "action",
+          "callee": "state",
+          "lineNumber": 89
+        },
+        {
+          "caller": "action",
+          "callee": "setDialog",
+          "lineNumber": 100
+        },
+        {
+          "caller": "action",
+          "callee": "DIALOGS[a].preload",
+          "lineNumber": 101
+        },
+        {
+          "caller": "action",
+          "callee": "DIALOGS[a].preload",
+          "lineNumber": 102
+        },
+        {
+          "caller": "BookingDetail",
+          "callee": "cn",
+          "lineNumber": 131
+        },
+        {
+          "caller": "BookingDetail",
+          "callee": "b.customer.phone.replace",
+          "lineNumber": 135
+        },
+        {
+          "caller": "BookingDetail",
+          "callee": "cn",
+          "lineNumber": 135
+        },
+        {
+          "caller": "BookingDetail",
+          "callee": "bookingDates",
+          "lineNumber": 141
+        },
+        {
+          "caller": "BookingDetail",
+          "callee": "instant",
+          "lineNumber": 143
+        },
+        {
+          "caller": "BookingDetail",
+          "callee": "data.collisions.map",
+          "lineNumber": 150
+        },
+        {
+          "caller": "BookingDetail",
+          "callee": "day",
+          "lineNumber": 156
+        },
+        {
+          "caller": "BookingDetail",
+          "callee": "instant",
+          "lineNumber": 165
+        },
+        {
+          "caller": "BookingDetail",
+          "callee": "b.lines.map",
+          "lineNumber": 174
+        },
+        {
+          "caller": "BookingDetail",
+          "callee": "instant",
+          "lineNumber": 186
+        },
+        {
+          "caller": "BookingDetail",
+          "callee": "data.returns.map",
+          "lineNumber": 200
+        },
+        {
+          "caller": "BookingDetail",
+          "callee": "day",
+          "lineNumber": 209
+        },
+        {
+          "caller": "BookingDetail",
+          "callee": "action",
+          "lineNumber": 238
+        },
+        {
+          "caller": "BookingDetail",
+          "callee": "action",
+          "lineNumber": 239
+        },
+        {
+          "caller": "BookingDetail",
+          "callee": "action",
+          "lineNumber": 240
+        },
+        {
+          "caller": "BookingDetail",
+          "callee": "Boolean",
+          "lineNumber": 243
+        },
+        {
+          "caller": "BookingDetail",
+          "callee": "errorMessage",
+          "lineNumber": 243
+        },
+        {
+          "caller": "BookingDetail",
+          "callee": "action",
+          "lineNumber": 268
+        },
+        {
+          "caller": "BookingDetail",
+          "callee": "action",
+          "lineNumber": 269
+        },
+        {
+          "caller": "BookingDetail",
+          "callee": "setDialog",
+          "lineNumber": 286
+        },
+        {
+          "caller": "ItemRow",
+          "callee": "useStore",
+          "lineNumber": 292
+        },
+        {
+          "caller": "ItemRow",
+          "callee": "splitWindow",
+          "lineNumber": 293
+        },
+        {
+          "caller": "ItemRow",
+          "callee": "day",
+          "lineNumber": 314
+        },
+        {
+          "caller": "ItemRow",
+          "callee": "day",
+          "lineNumber": 314
+        },
+        {
+          "caller": "ItemRow",
+          "callee": "day",
+          "lineNumber": 314
+        },
+        {
+          "caller": "NotesCard",
+          "callee": "useToast",
+          "lineNumber": 339
+        },
+        {
+          "caller": "NotesCard",
+          "callee": "useState",
+          "lineNumber": 340
+        },
+        {
+          "caller": "NotesCard",
+          "callee": "useState",
+          "lineNumber": 341
+        },
+        {
+          "caller": "NotesCard",
+          "callee": "useState",
+          "lineNumber": 342
+        },
+        {
+          "caller": "NotesCard",
+          "callee": "useState",
+          "lineNumber": 343
+        },
+        {
+          "caller": "save",
+          "callee": "setSaving",
+          "lineNumber": 346
+        },
+        {
+          "caller": "save",
+          "callee": "setError",
+          "lineNumber": 347
+        },
+        {
+          "caller": "save",
+          "callee": "api.bookings.update",
+          "lineNumber": 349
+        },
+        {
+          "caller": "save",
+          "callee": "text.trim",
+          "lineNumber": 349
+        },
+        {
+          "caller": "save",
+          "callee": "afterBookingChange",
+          "lineNumber": 350
+        },
+        {
+          "caller": "save",
+          "callee": "setEditing",
+          "lineNumber": 351
+        },
+        {
+          "caller": "save",
+          "callee": "toast",
+          "lineNumber": 352
+        },
+        {
+          "caller": "save",
+          "callee": "setError",
+          "lineNumber": 354
+        },
+        {
+          "caller": "save",
+          "callee": "errorMessage",
+          "lineNumber": 354
+        },
+        {
+          "caller": "save",
+          "callee": "setSaving",
+          "lineNumber": 356
+        },
+        {
+          "caller": "NotesCard",
+          "callee": "setText",
+          "lineNumber": 365
+        },
+        {
+          "caller": "NotesCard",
+          "callee": "setEditing",
+          "lineNumber": 365
+        },
+        {
+          "caller": "NotesCard",
+          "callee": "setText",
+          "lineNumber": 373
+        },
+        {
+          "caller": "NotesCard",
+          "callee": "setEditing",
+          "lineNumber": 377
+        },
+        {
+          "caller": "NotesCard",
+          "callee": "save",
+          "lineNumber": 380
+        },
+        {
+          "caller": "NotesCard",
+          "callee": "cn",
+          "lineNumber": 386
+        }
+      ],
+      "metrics": {
+        "importCount": 29,
+        "exportCount": 1,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/(admin)/admin/bookings/[id]/page.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 9,
+      "nonEmptyLines": 7,
+      "functions": [
+        {
+          "name": "BookingPage",
+          "startLine": 6,
+          "endLine": 9,
+          "params": [
+            "{ params }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "metadata",
+          "line": 4,
+          "isDefault": false
+        },
+        {
+          "name": "BookingPage",
+          "line": 6,
+          "isDefault": true
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 2,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/(admin)/admin/inventory/labels/Labels.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 273,
+      "nonEmptyLines": 257,
+      "functions": [
+        {
+          "name": "noSubscribe",
+          "startLine": 32,
+          "endLine": 32,
+          "params": []
+        },
+        {
+          "name": "fetchByIds",
+          "startLine": 35,
+          "endLine": 43,
+          "params": [
+            "ids"
+          ]
+        },
+        {
+          "name": "Labels",
+          "startLine": 46,
+          "endLine": 233,
+          "params": [
+            "{ initialIds }"
+          ]
+        },
+        {
+          "name": "Sheet",
+          "startLine": 235,
+          "endLine": 259,
+          "params": [
+            "{ page, layout, preview, showPrice, price, label }"
+          ]
+        },
+        {
+          "name": "LabelContent",
+          "startLine": 261,
+          "endLine": 273,
+          "params": [
+            "{ product: p, layout, showPrice, price }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "Labels",
+          "line": 46,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "fetchByIds",
+          "callee": "ids.slice",
+          "lineNumber": 38
+        },
+        {
+          "caller": "fetchByIds",
+          "callee": "api.products.list",
+          "lineNumber": 39
+        },
+        {
+          "caller": "fetchByIds",
+          "callee": "chunk.join",
+          "lineNumber": 39
+        },
+        {
+          "caller": "fetchByIds",
+          "callee": "out.push",
+          "lineNumber": 40
+        },
+        {
+          "caller": "Labels",
+          "callee": "useStore",
+          "lineNumber": 47
+        },
+        {
+          "caller": "Labels",
+          "callee": "useState",
+          "lineNumber": 48
+        },
+        {
+          "caller": "Labels",
+          "callee": "LABEL_LAYOUTS.find",
+          "lineNumber": 49
+        },
+        {
+          "caller": "Labels",
+          "callee": "useState",
+          "lineNumber": 50
+        },
+        {
+          "caller": "Labels",
+          "callee": "useState",
+          "lineNumber": 51
+        },
+        {
+          "caller": "Labels",
+          "callee": "useState",
+          "lineNumber": 52
+        },
+        {
+          "caller": "Labels",
+          "callee": "useState",
+          "lineNumber": 53
+        },
+        {
+          "caller": "Labels",
+          "callee": "useState",
+          "lineNumber": 54
+        },
+        {
+          "caller": "Labels",
+          "callee": "useState",
+          "lineNumber": 55
+        },
+        {
+          "caller": "Labels",
+          "callee": "useState",
+          "lineNumber": 56
+        },
+        {
+          "caller": "Labels",
+          "callee": "useDebouncedValue",
+          "lineNumber": 57
+        },
+        {
+          "caller": "Labels",
+          "callee": "search.trim",
+          "lineNumber": 57
+        },
+        {
+          "caller": "Labels",
+          "callee": "useSyncExternalStore",
+          "lineNumber": 58
+        },
+        {
+          "caller": "Labels",
+          "callee": "useQuery",
+          "lineNumber": 60
+        },
+        {
+          "caller": "Labels",
+          "callee": "initialIds.join",
+          "lineNumber": 60
+        },
+        {
+          "caller": "Labels",
+          "callee": "fetchByIds",
+          "lineNumber": 60
+        },
+        {
+          "caller": "Labels",
+          "callee": "useQuery",
+          "lineNumber": 61
+        },
+        {
+          "caller": "Labels",
+          "callee": "api.products.list",
+          "lineNumber": 61
+        },
+        {
+          "caller": "Labels",
+          "callee": "[...(initial.data ?? []), ...added].filter",
+          "lineNumber": 63
+        },
+        {
+          "caller": "Labels",
+          "callee": "removed.has",
+          "lineNumber": 63
+        },
+        {
+          "caller": "Labels",
+          "callee": "all.findIndex",
+          "lineNumber": 63
+        },
+        {
+          "caller": "Labels",
+          "callee": "items.flatMap((p) => Array.from({ length: count(p.id) }, () => p)).slice",
+          "lineNumber": 66
+        },
+        {
+          "caller": "Labels",
+          "callee": "items.flatMap",
+          "lineNumber": 66
+        },
+        {
+          "caller": "Labels",
+          "callee": "Array.from",
+          "lineNumber": 66
+        },
+        {
+          "caller": "Labels",
+          "callee": "count",
+          "lineNumber": 66
+        },
+        {
+          "caller": "Labels",
+          "callee": "items.reduce",
+          "lineNumber": 67
+        },
+        {
+          "caller": "Labels",
+          "callee": "count",
+          "lineNumber": 67
+        },
+        {
+          "caller": "Labels",
+          "callee": "paginateLabels",
+          "lineNumber": 68
+        },
+        {
+          "caller": "Labels",
+          "callee": "items.map((p) => p.id).join",
+          "lineNumber": 71
+        },
+        {
+          "caller": "Labels",
+          "callee": "items.map",
+          "lineNumber": 71
+        },
+        {
+          "caller": "Labels",
+          "callee": "useEffect",
+          "lineNumber": 72
+        },
+        {
+          "caller": "Labels",
+          "callee": "sp.set",
+          "lineNumber": 74
+        },
+        {
+          "caller": "Labels",
+          "callee": "sp.delete",
+          "lineNumber": 75
+        },
+        {
+          "caller": "Labels",
+          "callee": "sp.toString().replaceAll",
+          "lineNumber": 76
+        },
+        {
+          "caller": "Labels",
+          "callee": "sp.toString",
+          "lineNumber": 76
+        },
+        {
+          "caller": "Labels",
+          "callee": "window.location.search.slice",
+          "lineNumber": 77
+        },
+        {
+          "caller": "Labels",
+          "callee": "window.history.replaceState",
+          "lineNumber": 77
+        },
+        {
+          "caller": "add",
+          "callee": "found.data?.items.find",
+          "lineNumber": 81
+        },
+        {
+          "caller": "add",
+          "callee": "setRemoved",
+          "lineNumber": 83
+        },
+        {
+          "caller": "add",
+          "callee": "next.delete",
+          "lineNumber": 85
+        },
+        {
+          "caller": "add",
+          "callee": "items.some",
+          "lineNumber": 88
+        },
+        {
+          "caller": "add",
+          "callee": "setAdded",
+          "lineNumber": 88
+        },
+        {
+          "caller": "add",
+          "callee": "setSearch",
+          "lineNumber": 89
+        },
+        {
+          "caller": "price",
+          "callee": "[p.rentalPrice !== undefined && `Rent ${store.money(p.rentalPrice)}${p.rentalPriceUnit === 'per_day' ? '/day' : ''}`, p.salePrice !== undefined && `Buy ${store.money(p.salePrice)}`].filter(Boolean).join",
+          "lineNumber": 93
+        },
+        {
+          "caller": "price",
+          "callee": "[p.rentalPrice !== undefined && `Rent ${store.money(p.rentalPrice)}${p.rentalPriceUnit === 'per_day' ? '/day' : ''}`, p.salePrice !== undefined && `Buy ${store.money(p.salePrice)}`].filter",
+          "lineNumber": 93
+        },
+        {
+          "caller": "price",
+          "callee": "store.money",
+          "lineNumber": 93
+        },
+        {
+          "caller": "price",
+          "callee": "store.money",
+          "lineNumber": 93
+        },
+        {
+          "caller": "Labels",
+          "callee": "window.print",
+          "lineNumber": 102
+        },
+        {
+          "caller": "Labels",
+          "callee": "setLayoutId",
+          "lineNumber": 116
+        },
+        {
+          "caller": "Labels",
+          "callee": "setSkip",
+          "lineNumber": 117
+        },
+        {
+          "caller": "Labels",
+          "callee": "LABEL_LAYOUTS.map",
+          "lineNumber": 119
+        },
+        {
+          "caller": "Labels",
+          "callee": "perPage",
+          "lineNumber": 121
+        },
+        {
+          "caller": "Labels",
+          "callee": "perPage",
+          "lineNumber": 127
+        },
+        {
+          "caller": "Labels",
+          "callee": "setShowPrice",
+          "lineNumber": 131
+        },
+        {
+          "caller": "Labels",
+          "callee": "(found.data?.items ?? []).map",
+          "lineNumber": 144
+        },
+        {
+          "caller": "Labels",
+          "callee": "items.some",
+          "lineNumber": 144
+        },
+        {
+          "caller": "Labels",
+          "callee": "errorMessage",
+          "lineNumber": 155
+        },
+        {
+          "caller": "Labels",
+          "callee": "items.map",
+          "lineNumber": 161
+        },
+        {
+          "caller": "Labels",
+          "callee": "count",
+          "lineNumber": 170
+        },
+        {
+          "caller": "Labels",
+          "callee": "setCopies",
+          "lineNumber": 170
+        },
+        {
+          "caller": "Labels",
+          "callee": "setRemoved",
+          "lineNumber": 171
+        },
+        {
+          "caller": "Labels",
+          "callee": "new Set(r).add",
+          "lineNumber": 171
+        },
+        {
+          "caller": "Labels",
+          "callee": "perPage",
+          "lineNumber": 179
+        },
+        {
+          "caller": "Labels",
+          "callee": "cn",
+          "lineNumber": 203
+        },
+        {
+          "caller": "Labels",
+          "callee": "Number",
+          "lineNumber": 204
+        },
+        {
+          "caller": "Labels",
+          "callee": "pages.map",
+          "lineNumber": 205
+        },
+        {
+          "caller": "Labels",
+          "callee": "createPortal",
+          "lineNumber": 222
+        },
+        {
+          "caller": "Labels",
+          "callee": "pages.map",
+          "lineNumber": 225
+        },
+        {
+          "caller": "Sheet",
+          "callee": "page.filter",
+          "lineNumber": 240
+        },
+        {
+          "caller": "Sheet",
+          "callee": "cn",
+          "lineNumber": 241
+        },
+        {
+          "caller": "Sheet",
+          "callee": "mm",
+          "lineNumber": 243
+        },
+        {
+          "caller": "Sheet",
+          "callee": "mm",
+          "lineNumber": 244
+        },
+        {
+          "caller": "Sheet",
+          "callee": "mm",
+          "lineNumber": 245
+        },
+        {
+          "caller": "Sheet",
+          "callee": "mm",
+          "lineNumber": 246
+        },
+        {
+          "caller": "Sheet",
+          "callee": "mm",
+          "lineNumber": 248
+        },
+        {
+          "caller": "Sheet",
+          "callee": "mm",
+          "lineNumber": 249
+        },
+        {
+          "caller": "Sheet",
+          "callee": "page.map",
+          "lineNumber": 252
+        },
+        {
+          "caller": "Sheet",
+          "callee": "cn",
+          "lineNumber": 253
+        },
+        {
+          "caller": "Sheet",
+          "callee": "mm",
+          "lineNumber": 253
+        },
+        {
+          "caller": "LabelContent",
+          "callee": "cn",
+          "lineNumber": 265
+        },
+        {
+          "caller": "LabelContent",
+          "callee": "cn",
+          "lineNumber": 266
+        },
+        {
+          "caller": "LabelContent",
+          "callee": "price",
+          "lineNumber": 268
+        },
+        {
+          "caller": "LabelContent",
+          "callee": "price",
+          "lineNumber": 268
+        }
+      ],
+      "metrics": {
+        "importCount": 23,
+        "exportCount": 1,
+        "functionCount": 5,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/(admin)/admin/settings/EmailTemplatesTab.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 73,
+      "nonEmptyLines": 66,
+      "functions": [
+        {
+          "name": "EmailTemplatesTab",
+          "startLine": 19,
+          "endLine": 73,
+          "params": [
+            "{ settings, save, onDirtyChange, online }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "EmailTemplatesTab",
+          "line": 19,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "EmailTemplatesTab",
+          "callee": "useForm",
+          "lineNumber": 20
+        },
+        {
+          "caller": "EmailTemplatesTab",
+          "callee": "zodResolver",
+          "lineNumber": 20
+        },
+        {
+          "caller": "EmailTemplatesTab",
+          "callee": "useReportDirty",
+          "lineNumber": 22
+        },
+        {
+          "caller": "EmailTemplatesTab",
+          "callee": "handleSubmit",
+          "lineNumber": 24
+        },
+        {
+          "caller": "EmailTemplatesTab",
+          "callee": "save",
+          "lineNumber": 25
+        },
+        {
+          "caller": "EmailTemplatesTab",
+          "callee": "reset",
+          "lineNumber": 25
+        },
+        {
+          "caller": "EmailTemplatesTab",
+          "callee": "cn",
+          "lineNumber": 45
+        },
+        {
+          "caller": "EmailTemplatesTab",
+          "callee": "register",
+          "lineNumber": 58
+        },
+        {
+          "caller": "EmailTemplatesTab",
+          "callee": "register",
+          "lineNumber": 61
+        },
+        {
+          "caller": "EmailTemplatesTab",
+          "callee": "reset",
+          "lineNumber": 65
+        }
+      ],
+      "metrics": {
+        "importCount": 9,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/(admin)/admin/settings/InvoiceTab.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 89,
+      "nonEmptyLines": 82,
+      "functions": [
+        {
+          "name": "valuesOf",
+          "startLine": 15,
+          "endLine": 17,
+          "params": [
+            "s"
+          ]
+        },
+        {
+          "name": "InvoiceTab",
+          "startLine": 19,
+          "endLine": 89,
+          "params": [
+            "{ settings, save, onDirtyChange, online }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "InvoiceTab",
+          "line": 19,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "InvoiceTab",
+          "callee": "useMemo",
+          "lineNumber": 22
+        },
+        {
+          "caller": "InvoiceTab",
+          "callee": "invoiceSettingsSchema.superRefine",
+          "lineNumber": 24
+        },
+        {
+          "caller": "InvoiceTab",
+          "callee": "ctx.addIssue",
+          "lineNumber": 25
+        },
+        {
+          "caller": "InvoiceTab",
+          "callee": "useForm",
+          "lineNumber": 29
+        },
+        {
+          "caller": "InvoiceTab",
+          "callee": "zodResolver",
+          "lineNumber": 29
+        },
+        {
+          "caller": "InvoiceTab",
+          "callee": "valuesOf",
+          "lineNumber": 29
+        },
+        {
+          "caller": "InvoiceTab",
+          "callee": "useReportDirty",
+          "lineNumber": 31
+        },
+        {
+          "caller": "InvoiceTab",
+          "callee": "useWatch",
+          "lineNumber": 32
+        },
+        {
+          "caller": "InvoiceTab",
+          "callee": "useStoreToday(settings.timezone)?.slice",
+          "lineNumber": 33
+        },
+        {
+          "caller": "InvoiceTab",
+          "callee": "useStoreToday",
+          "lineNumber": 33
+        },
+        {
+          "caller": "InvoiceTab",
+          "callee": "docNumber",
+          "lineNumber": 35
+        },
+        {
+          "caller": "InvoiceTab",
+          "callee": "Boolean",
+          "lineNumber": 36
+        },
+        {
+          "caller": "InvoiceTab",
+          "callee": "handleSubmit",
+          "lineNumber": 38
+        },
+        {
+          "caller": "InvoiceTab",
+          "callee": "save",
+          "lineNumber": 39
+        },
+        {
+          "caller": "InvoiceTab",
+          "callee": "reset",
+          "lineNumber": 39
+        },
+        {
+          "caller": "InvoiceTab",
+          "callee": "register",
+          "lineNumber": 47
+        },
+        {
+          "caller": "InvoiceTab",
+          "callee": "register",
+          "lineNumber": 50
+        },
+        {
+          "caller": "InvoiceTab",
+          "callee": "register",
+          "lineNumber": 62
+        },
+        {
+          "caller": "InvoiceTab",
+          "callee": "register",
+          "lineNumber": 65
+        },
+        {
+          "caller": "InvoiceTab",
+          "callee": "docNumber",
+          "lineNumber": 70
+        },
+        {
+          "caller": "InvoiceTab",
+          "callee": "docNumber",
+          "lineNumber": 71
+        },
+        {
+          "caller": "InvoiceTab",
+          "callee": "register",
+          "lineNumber": 82
+        },
+        {
+          "caller": "InvoiceTab",
+          "callee": "reset",
+          "lineNumber": 86
+        },
+        {
+          "caller": "InvoiceTab",
+          "callee": "valuesOf",
+          "lineNumber": 86
+        }
+      ],
+      "metrics": {
+        "importCount": 8,
+        "exportCount": 1,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/(admin)/admin/settings/KioskTab.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 66,
+      "nonEmptyLines": 58,
+      "functions": [
+        {
+          "name": "valuesOf",
+          "startLine": 12,
+          "endLine": 14,
+          "params": [
+            "s"
+          ]
+        },
+        {
+          "name": "KioskTab",
+          "startLine": 17,
+          "endLine": 66,
+          "params": [
+            "{ settings, save, onDirtyChange, online }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "KioskTab",
+          "line": 17,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "KioskTab",
+          "callee": "useForm",
+          "lineNumber": 18
+        },
+        {
+          "caller": "KioskTab",
+          "callee": "zodResolver",
+          "lineNumber": 18
+        },
+        {
+          "caller": "KioskTab",
+          "callee": "valuesOf",
+          "lineNumber": 18
+        },
+        {
+          "caller": "KioskTab",
+          "callee": "useReportDirty",
+          "lineNumber": 20
+        },
+        {
+          "caller": "KioskTab",
+          "callee": "handleSubmit",
+          "lineNumber": 22
+        },
+        {
+          "caller": "KioskTab",
+          "callee": "save",
+          "lineNumber": 24
+        },
+        {
+          "caller": "KioskTab",
+          "callee": "reset",
+          "lineNumber": 24
+        },
+        {
+          "caller": "KioskTab",
+          "callee": "register",
+          "lineNumber": 48
+        },
+        {
+          "caller": "KioskTab",
+          "callee": "register",
+          "lineNumber": 59
+        },
+        {
+          "caller": "KioskTab",
+          "callee": "reset",
+          "lineNumber": 63
+        },
+        {
+          "caller": "KioskTab",
+          "callee": "valuesOf",
+          "lineNumber": 63
+        }
+      ],
+      "metrics": {
+        "importCount": 6,
+        "exportCount": 1,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/(admin)/admin/settings/RentalRulesTab.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 174,
+      "nonEmptyLines": 164,
+      "functions": [
+        {
+          "name": "RentalRulesTab",
+          "startLine": 20,
+          "endLine": 174,
+          "params": [
+            "{ settings, save, onDirtyChange, online }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "RentalRulesTab",
+          "line": 20,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "RentalRulesTab",
+          "callee": "useForm",
+          "lineNumber": 21
+        },
+        {
+          "caller": "RentalRulesTab",
+          "callee": "zodResolver",
+          "lineNumber": 21
+        },
+        {
+          "caller": "RentalRulesTab",
+          "callee": "useReportDirty",
+          "lineNumber": 23
+        },
+        {
+          "caller": "RentalRulesTab",
+          "callee": "useWatch",
+          "lineNumber": 24
+        },
+        {
+          "caller": "money",
+          "callee": "formatMoney",
+          "lineNumber": 26
+        },
+        {
+          "caller": "RentalRulesTab",
+          "callee": "Math.max",
+          "lineNumber": 28
+        },
+        {
+          "caller": "RentalRulesTab",
+          "callee": "handleSubmit",
+          "lineNumber": 31
+        },
+        {
+          "caller": "RentalRulesTab",
+          "callee": "save",
+          "lineNumber": 32
+        },
+        {
+          "caller": "RentalRulesTab",
+          "callee": "reset",
+          "lineNumber": 32
+        },
+        {
+          "caller": "RentalRulesTab",
+          "callee": "field.onChange",
+          "lineNumber": 61
+        },
+        {
+          "caller": "RentalRulesTab",
+          "callee": "setValue",
+          "lineNumber": 62
+        },
+        {
+          "caller": "RentalRulesTab",
+          "callee": "field.onChange",
+          "lineNumber": 79
+        },
+        {
+          "caller": "RentalRulesTab",
+          "callee": "field.onChange",
+          "lineNumber": 81
+        },
+        {
+          "caller": "RentalRulesTab",
+          "callee": "field.onChange",
+          "lineNumber": 100
+        },
+        {
+          "caller": "RentalRulesTab",
+          "callee": "setValue",
+          "lineNumber": 101
+        },
+        {
+          "caller": "RentalRulesTab",
+          "callee": "field.onChange",
+          "lineNumber": 117
+        },
+        {
+          "caller": "RentalRulesTab",
+          "callee": "field.onChange",
+          "lineNumber": 119
+        },
+        {
+          "caller": "RentalRulesTab",
+          "callee": "money",
+          "lineNumber": 136
+        },
+        {
+          "caller": "RentalRulesTab",
+          "callee": "money",
+          "lineNumber": 136
+        },
+        {
+          "caller": "RentalRulesTab",
+          "callee": "pct",
+          "lineNumber": 137
+        },
+        {
+          "caller": "RentalRulesTab",
+          "callee": "pct",
+          "lineNumber": 137
+        },
+        {
+          "caller": "RentalRulesTab",
+          "callee": "field.onChange",
+          "lineNumber": 149
+        },
+        {
+          "caller": "RentalRulesTab",
+          "callee": "money",
+          "lineNumber": 154
+        },
+        {
+          "caller": "RentalRulesTab",
+          "callee": "money",
+          "lineNumber": 155
+        },
+        {
+          "caller": "RentalRulesTab",
+          "callee": "Math.ceil",
+          "lineNumber": 155
+        },
+        {
+          "caller": "RentalRulesTab",
+          "callee": "reset",
+          "lineNumber": 171
+        }
+      ],
+      "metrics": {
+        "importCount": 9,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/(admin)/admin/settings/StoreProfileTab.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 73,
+      "nonEmptyLines": 64,
+      "functions": [
+        {
+          "name": "profileOf",
+          "startLine": 16,
+          "endLine": 18,
+          "params": [
+            "s"
+          ]
+        },
+        {
+          "name": "StoreProfileTab",
+          "startLine": 20,
+          "endLine": 73,
+          "params": [
+            "{ settings, save, onDirtyChange, online }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "StoreProfileTab",
+          "line": 20,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "StoreProfileTab",
+          "callee": "useForm",
+          "lineNumber": 21
+        },
+        {
+          "caller": "StoreProfileTab",
+          "callee": "zodResolver",
+          "lineNumber": 21
+        },
+        {
+          "caller": "StoreProfileTab",
+          "callee": "profileOf",
+          "lineNumber": 21
+        },
+        {
+          "caller": "StoreProfileTab",
+          "callee": "useReportDirty",
+          "lineNumber": 23
+        },
+        {
+          "caller": "StoreProfileTab",
+          "callee": "useMemo",
+          "lineNumber": 25
+        },
+        {
+          "caller": "StoreProfileTab",
+          "callee": "Intl.supportedValuesOf",
+          "lineNumber": 26
+        },
+        {
+          "caller": "StoreProfileTab",
+          "callee": "(all.includes(settings.timezone) ? all : [settings.timezone, ...all]).map",
+          "lineNumber": 27
+        },
+        {
+          "caller": "StoreProfileTab",
+          "callee": "all.includes",
+          "lineNumber": 27
+        },
+        {
+          "caller": "StoreProfileTab",
+          "callee": "z.replace",
+          "lineNumber": 27
+        },
+        {
+          "caller": "StoreProfileTab",
+          "callee": "useMemo",
+          "lineNumber": 29
+        },
+        {
+          "caller": "StoreProfileTab",
+          "callee": "useWatch",
+          "lineNumber": 30
+        },
+        {
+          "caller": "StoreProfileTab",
+          "callee": "new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format",
+          "lineNumber": 31
+        },
+        {
+          "caller": "StoreProfileTab",
+          "callee": "Date.UTC",
+          "lineNumber": 31
+        },
+        {
+          "caller": "StoreProfileTab",
+          "callee": "formatMoney",
+          "lineNumber": 31
+        },
+        {
+          "caller": "StoreProfileTab",
+          "callee": "handleSubmit",
+          "lineNumber": 33
+        },
+        {
+          "caller": "StoreProfileTab",
+          "callee": "save",
+          "lineNumber": 34
+        },
+        {
+          "caller": "StoreProfileTab",
+          "callee": "reset",
+          "lineNumber": 34
+        },
+        {
+          "caller": "StoreProfileTab",
+          "callee": "register",
+          "lineNumber": 41
+        },
+        {
+          "caller": "StoreProfileTab",
+          "callee": "register",
+          "lineNumber": 44
+        },
+        {
+          "caller": "StoreProfileTab",
+          "callee": "register",
+          "lineNumber": 48
+        },
+        {
+          "caller": "StoreProfileTab",
+          "callee": "register",
+          "lineNumber": 51
+        },
+        {
+          "caller": "StoreProfileTab",
+          "callee": "register",
+          "lineNumber": 55
+        },
+        {
+          "caller": "StoreProfileTab",
+          "callee": "register",
+          "lineNumber": 62
+        },
+        {
+          "caller": "StoreProfileTab",
+          "callee": "LOCALES.map",
+          "lineNumber": 65
+        },
+        {
+          "caller": "StoreProfileTab",
+          "callee": "names.of",
+          "lineNumber": 65
+        },
+        {
+          "caller": "StoreProfileTab",
+          "callee": "register",
+          "lineNumber": 65
+        },
+        {
+          "caller": "StoreProfileTab",
+          "callee": "reset",
+          "lineNumber": 70
+        },
+        {
+          "caller": "StoreProfileTab",
+          "callee": "profileOf",
+          "lineNumber": 70
+        }
+      ],
+      "metrics": {
+        "importCount": 7,
+        "exportCount": 1,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/(admin)/admin/settings/TaxCurrencyTab.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 187,
+      "nonEmptyLines": 172,
+      "functions": [
+        {
+          "name": "minorDigitsOf",
+          "startLine": 22,
+          "endLine": 22,
+          "params": [
+            "currency"
+          ]
+        },
+        {
+          "name": "valuesOf",
+          "startLine": 24,
+          "endLine": 26,
+          "params": [
+            "s"
+          ]
+        },
+        {
+          "name": "resolver",
+          "startLine": 31,
+          "endLine": 34,
+          "params": [
+            "values",
+            "ctx",
+            "opts"
+          ]
+        },
+        {
+          "name": "TaxCurrencyTab",
+          "startLine": 36,
+          "endLine": 187,
+          "params": [
+            "{ settings, save, onDirtyChange, online }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "TaxCurrencyTab",
+          "line": 36,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "minorDigitsOf",
+          "callee": "new Intl.NumberFormat('en', { style: 'currency', currency }).resolvedOptions",
+          "lineNumber": 22
+        },
+        {
+          "caller": "valuesOf",
+          "callee": "structuredClone",
+          "lineNumber": 25
+        },
+        {
+          "caller": "valuesOf",
+          "callee": "s.paymentMethods.map",
+          "lineNumber": 25
+        },
+        {
+          "caller": "resolver",
+          "callee": "schemaResolver",
+          "lineNumber": 32
+        },
+        {
+          "caller": "resolver",
+          "callee": "values.paymentMethods.map",
+          "lineNumber": 32
+        },
+        {
+          "caller": "resolver",
+          "callee": "Object.keys",
+          "lineNumber": 33
+        },
+        {
+          "caller": "TaxCurrencyTab",
+          "callee": "useForm",
+          "lineNumber": 37
+        },
+        {
+          "caller": "TaxCurrencyTab",
+          "callee": "valuesOf",
+          "lineNumber": 37
+        },
+        {
+          "caller": "TaxCurrencyTab",
+          "callee": "useReportDirty",
+          "lineNumber": 39
+        },
+        {
+          "caller": "TaxCurrencyTab",
+          "callee": "useFieldArray",
+          "lineNumber": 41
+        },
+        {
+          "caller": "TaxCurrencyTab",
+          "callee": "useFieldArray",
+          "lineNumber": 42
+        },
+        {
+          "caller": "TaxCurrencyTab",
+          "callee": "useWatch",
+          "lineNumber": 43
+        },
+        {
+          "caller": "TaxCurrencyTab",
+          "callee": "useMemo",
+          "lineNumber": 44
+        },
+        {
+          "caller": "TaxCurrencyTab",
+          "callee": "handleSubmit",
+          "lineNumber": 46
+        },
+        {
+          "caller": "TaxCurrencyTab",
+          "callee": "values.paymentMethods.map",
+          "lineNumber": 47
+        },
+        {
+          "caller": "TaxCurrencyTab",
+          "callee": "m.name.trim",
+          "lineNumber": 47
+        },
+        {
+          "caller": "TaxCurrencyTab",
+          "callee": "save",
+          "lineNumber": 48
+        },
+        {
+          "caller": "TaxCurrencyTab",
+          "callee": "reset",
+          "lineNumber": 48
+        },
+        {
+          "caller": "TaxCurrencyTab",
+          "callee": "minorDigitsOf",
+          "lineNumber": 59
+        },
+        {
+          "caller": "TaxCurrencyTab",
+          "callee": "CURRENCIES.map",
+          "lineNumber": 63
+        },
+        {
+          "caller": "TaxCurrencyTab",
+          "callee": "names.of",
+          "lineNumber": 63
+        },
+        {
+          "caller": "TaxCurrencyTab",
+          "callee": "register",
+          "lineNumber": 66
+        },
+        {
+          "caller": "TaxCurrencyTab",
+          "callee": "setValue",
+          "lineNumber": 66
+        },
+        {
+          "caller": "TaxCurrencyTab",
+          "callee": "minorDigitsOf",
+          "lineNumber": 66
+        },
+        {
+          "caller": "TaxCurrencyTab",
+          "callee": "rates.fields.map",
+          "lineNumber": 105
+        },
+        {
+          "caller": "TaxCurrencyTab",
+          "callee": "register",
+          "lineNumber": 110
+        },
+        {
+          "caller": "TaxCurrencyTab",
+          "callee": "field.onChange",
+          "lineNumber": 117
+        },
+        {
+          "caller": "TaxCurrencyTab",
+          "callee": "setValue",
+          "lineNumber": 127
+        },
+        {
+          "caller": "TaxCurrencyTab",
+          "callee": "rates.remove",
+          "lineNumber": 136
+        },
+        {
+          "caller": "TaxCurrencyTab",
+          "callee": "rates.append",
+          "lineNumber": 154
+        },
+        {
+          "caller": "TaxCurrencyTab",
+          "callee": "crypto.randomUUID().slice",
+          "lineNumber": 154
+        },
+        {
+          "caller": "TaxCurrencyTab",
+          "callee": "crypto.randomUUID",
+          "lineNumber": 154
+        },
+        {
+          "caller": "TaxCurrencyTab",
+          "callee": "methods.fields.map",
+          "lineNumber": 164
+        },
+        {
+          "caller": "TaxCurrencyTab",
+          "callee": "register",
+          "lineNumber": 167
+        },
+        {
+          "caller": "TaxCurrencyTab",
+          "callee": "methods.remove",
+          "lineNumber": 169
+        },
+        {
+          "caller": "TaxCurrencyTab",
+          "callee": "methods.append",
+          "lineNumber": 178
+        },
+        {
+          "caller": "TaxCurrencyTab",
+          "callee": "reset",
+          "lineNumber": 184
+        },
+        {
+          "caller": "TaxCurrencyTab",
+          "callee": "valuesOf",
+          "lineNumber": 184
+        }
+      ],
+      "metrics": {
+        "importCount": 9,
+        "exportCount": 1,
+        "functionCount": 4,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/(admin)/admin/settings/emails/[template]/page.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 35,
+      "nonEmptyLines": 32,
+      "functions": [
+        {
+          "name": "generateMetadata",
+          "startLine": 10,
+          "endLine": 14,
+          "params": [
+            "{ params }"
+          ]
+        },
+        {
+          "name": "EmailPreviewPage",
+          "startLine": 17,
+          "endLine": 35,
+          "params": [
+            "{ params }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "generateMetadata",
+          "line": 10,
+          "isDefault": false
+        },
+        {
+          "name": "EmailPreviewPage",
+          "line": 17,
+          "isDefault": true
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "generateMetadata",
+          "callee": "EMAIL_TEMPLATES.find",
+          "lineNumber": 12
+        },
+        {
+          "caller": "EmailPreviewPage",
+          "callee": "EMAIL_TEMPLATES.find",
+          "lineNumber": 19
+        },
+        {
+          "caller": "EmailPreviewPage",
+          "callee": "notFound",
+          "lineNumber": 20
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 2,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/(admin)/admin/settings/shared.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 63,
+      "nonEmptyLines": 57,
+      "functions": [
+        {
+          "name": "useReportDirty",
+          "startLine": 19,
+          "endLine": 24,
+          "params": [
+            "dirty",
+            "onDirtyChange"
+          ]
+        },
+        {
+          "name": "FieldGroup",
+          "startLine": 27,
+          "endLine": 37,
+          "params": [
+            "{ title, description, children }"
+          ]
+        },
+        {
+          "name": "SaveBar",
+          "startLine": 40,
+          "endLine": 63,
+          "params": [
+            "{ dirty, saving, online, saveLabel, onDiscard }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "useReportDirty",
+          "line": 19,
+          "isDefault": false
+        },
+        {
+          "name": "FieldGroup",
+          "line": 27,
+          "isDefault": false
+        },
+        {
+          "name": "SaveBar",
+          "line": 40,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "useReportDirty",
+          "callee": "useEffect",
+          "lineNumber": 20
+        },
+        {
+          "caller": "useReportDirty",
+          "callee": "onDirtyChange",
+          "lineNumber": 21
+        },
+        {
+          "caller": "useReportDirty",
+          "callee": "onDirtyChange",
+          "lineNumber": 22
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 3,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/(admin)/admin/staff/InviteModal.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 118,
+      "nonEmptyLines": 111,
+      "functions": [
+        {
+          "name": "InviteModal",
+          "startLine": 24,
+          "endLine": 118,
+          "params": [
+            "{ open, onOpenChange, onInvited }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "InviteModal",
+          "line": 24,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "InviteModal",
+          "callee": "useState",
+          "lineNumber": 25
+        },
+        {
+          "caller": "InviteModal",
+          "callee": "useState",
+          "lineNumber": 26
+        },
+        {
+          "caller": "InviteModal",
+          "callee": "useOnline",
+          "lineNumber": 27
+        },
+        {
+          "caller": "InviteModal",
+          "callee": "useStore",
+          "lineNumber": 28
+        },
+        {
+          "caller": "InviteModal",
+          "callee": "useForm",
+          "lineNumber": 29
+        },
+        {
+          "caller": "InviteModal",
+          "callee": "zodResolver",
+          "lineNumber": 30
+        },
+        {
+          "caller": "close",
+          "callee": "onOpenChange",
+          "lineNumber": 37
+        },
+        {
+          "caller": "close",
+          "callee": "reset",
+          "lineNumber": 39
+        },
+        {
+          "caller": "close",
+          "callee": "setResult",
+          "lineNumber": 40
+        },
+        {
+          "caller": "close",
+          "callee": "setFormError",
+          "lineNumber": 41
+        },
+        {
+          "caller": "InviteModal",
+          "callee": "handleSubmit",
+          "lineNumber": 45
+        },
+        {
+          "caller": "InviteModal",
+          "callee": "setFormError",
+          "lineNumber": 46
+        },
+        {
+          "caller": "InviteModal",
+          "callee": "api.users.create",
+          "lineNumber": 48
+        },
+        {
+          "caller": "InviteModal",
+          "callee": "setResult",
+          "lineNumber": 49
+        },
+        {
+          "caller": "InviteModal",
+          "callee": "onInvited",
+          "lineNumber": 50
+        },
+        {
+          "caller": "InviteModal",
+          "callee": "isApiError",
+          "lineNumber": 52
+        },
+        {
+          "caller": "InviteModal",
+          "callee": "setError",
+          "lineNumber": 53
+        },
+        {
+          "caller": "InviteModal",
+          "callee": "setFocus",
+          "lineNumber": 54
+        },
+        {
+          "caller": "InviteModal",
+          "callee": "setFormError",
+          "lineNumber": 55
+        },
+        {
+          "caller": "InviteModal",
+          "callee": "errorMessage",
+          "lineNumber": 55
+        },
+        {
+          "caller": "InviteModal",
+          "callee": "reset",
+          "lineNumber": 72
+        },
+        {
+          "caller": "InviteModal",
+          "callee": "setResult",
+          "lineNumber": 73
+        },
+        {
+          "caller": "InviteModal",
+          "callee": "close",
+          "lineNumber": 78
+        },
+        {
+          "caller": "InviteModal",
+          "callee": "close",
+          "lineNumber": 82
+        },
+        {
+          "caller": "InviteModal",
+          "callee": "instant",
+          "lineNumber": 98
+        },
+        {
+          "caller": "InviteModal",
+          "callee": "register",
+          "lineNumber": 104
+        },
+        {
+          "caller": "InviteModal",
+          "callee": "register",
+          "lineNumber": 107
+        }
+      ],
+      "metrics": {
+        "importCount": 12,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/dev/design-system/Forms.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 177,
+      "nonEmptyLines": 162,
+      "functions": [
+        {
+          "name": "HookFormDemo",
+          "startLine": 47,
+          "endLine": 75,
+          "params": []
+        },
+        {
+          "name": "Forms",
+          "startLine": 77,
+          "endLine": 177,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Forms",
+          "line": 77,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "HookFormDemo",
+          "callee": "useToast",
+          "lineNumber": 48
+        },
+        {
+          "caller": "HookFormDemo",
+          "callee": "useForm",
+          "lineNumber": 49
+        },
+        {
+          "caller": "HookFormDemo",
+          "callee": "zodResolver",
+          "lineNumber": 49
+        },
+        {
+          "caller": "HookFormDemo",
+          "callee": "handleSubmit",
+          "lineNumber": 54
+        },
+        {
+          "caller": "HookFormDemo",
+          "callee": "setTimeout",
+          "lineNumber": 55
+        },
+        {
+          "caller": "HookFormDemo",
+          "callee": "toast",
+          "lineNumber": 56
+        },
+        {
+          "caller": "HookFormDemo",
+          "callee": "register",
+          "lineNumber": 61
+        },
+        {
+          "caller": "HookFormDemo",
+          "callee": "register",
+          "lineNumber": 64
+        },
+        {
+          "caller": "HookFormDemo",
+          "callee": "register",
+          "lineNumber": 67
+        },
+        {
+          "caller": "HookFormDemo",
+          "callee": "register",
+          "lineNumber": 69
+        },
+        {
+          "caller": "Forms",
+          "callee": "useState",
+          "lineNumber": 78
+        },
+        {
+          "caller": "Forms",
+          "callee": "useState",
+          "lineNumber": 79
+        },
+        {
+          "caller": "Forms",
+          "callee": "useState",
+          "lineNumber": 80
+        },
+        {
+          "caller": "Forms",
+          "callee": "useState",
+          "lineNumber": 81
+        },
+        {
+          "caller": "Forms",
+          "callee": "useState",
+          "lineNumber": 82
+        },
+        {
+          "caller": "Forms",
+          "callee": "useState",
+          "lineNumber": 83
+        },
+        {
+          "caller": "onScan",
+          "callee": "setScan",
+          "lineNumber": 86
+        },
+        {
+          "caller": "onScan",
+          "callee": "setScanLoading",
+          "lineNumber": 87
+        },
+        {
+          "caller": "onScan",
+          "callee": "window.setTimeout",
+          "lineNumber": 88
+        },
+        {
+          "caller": "onScan",
+          "callee": "setScanLoading",
+          "lineNumber": 89
+        },
+        {
+          "caller": "onScan",
+          "callee": "setScan",
+          "lineNumber": 90
+        },
+        {
+          "caller": "onScan",
+          "callee": "code.startsWith",
+          "lineNumber": 90
+        }
+      ],
+      "metrics": {
+        "importCount": 15,
+        "exportCount": 1,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/admin/Breadcrumbs.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 28,
+      "nonEmptyLines": 27,
+      "functions": [
+        {
+          "name": "Breadcrumbs",
+          "startLine": 7,
+          "endLine": 28,
+          "params": [
+            "{ items }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "Breadcrumbs",
+          "line": 7,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "Breadcrumbs",
+          "callee": "items.map",
+          "lineNumber": 11
+        },
+        {
+          "caller": "Breadcrumbs",
+          "callee": "cn",
+          "lineNumber": 15
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/admin/CopyLink.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 37,
+      "nonEmptyLines": 33,
+      "functions": [
+        {
+          "name": "CopyLink",
+          "startLine": 10,
+          "endLine": 37,
+          "params": [
+            "{ label, url }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "CopyLink",
+          "line": 10,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "CopyLink",
+          "callee": "useRef",
+          "lineNumber": 11
+        },
+        {
+          "caller": "CopyLink",
+          "callee": "useState",
+          "lineNumber": 12
+        },
+        {
+          "caller": "copy",
+          "callee": "navigator.clipboard.writeText",
+          "lineNumber": 16
+        },
+        {
+          "caller": "copy",
+          "callee": "setCopied",
+          "lineNumber": 17
+        },
+        {
+          "caller": "copy",
+          "callee": "window.setTimeout",
+          "lineNumber": 18
+        },
+        {
+          "caller": "copy",
+          "callee": "setCopied",
+          "lineNumber": 18
+        },
+        {
+          "caller": "copy",
+          "callee": "ref.current?.select",
+          "lineNumber": 20
+        },
+        {
+          "caller": "CopyLink",
+          "callee": "e.currentTarget.select",
+          "lineNumber": 27
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/bookings/ActionDialogs.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 319,
+      "nonEmptyLines": 300,
+      "functions": [
+        {
+          "name": "CancelDialog",
+          "startLine": 29,
+          "endLine": 106,
+          "params": [
+            "{ data, settings, onClose }"
+          ]
+        },
+        {
+          "name": "CompleteDialog",
+          "startLine": 111,
+          "endLine": 155,
+          "params": [
+            "{ data, today, onClose }"
+          ]
+        },
+        {
+          "name": "PaymentDialog",
+          "startLine": 167,
+          "endLine": 251,
+          "params": [
+            "{ data, settings, onClose }"
+          ]
+        },
+        {
+          "name": "RefundDialog",
+          "startLine": 256,
+          "endLine": 319,
+          "params": [
+            "{ data, settings, onClose }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "CancelDialog",
+          "line": 29,
+          "isDefault": false
+        },
+        {
+          "name": "CompleteDialog",
+          "line": 111,
+          "isDefault": false
+        },
+        {
+          "name": "PaymentDialog",
+          "line": 167,
+          "isDefault": false
+        },
+        {
+          "name": "RefundDialog",
+          "line": 256,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "CancelDialog",
+          "callee": "useStore",
+          "lineNumber": 31
+        },
+        {
+          "caller": "CancelDialog",
+          "callee": "useToast",
+          "lineNumber": 32
+        },
+        {
+          "caller": "CancelDialog",
+          "callee": "useIdempotencyKey",
+          "lineNumber": 33
+        },
+        {
+          "caller": "CancelDialog",
+          "callee": "useState",
+          "lineNumber": 35
+        },
+        {
+          "caller": "CancelDialog",
+          "callee": "useState",
+          "lineNumber": 36
+        },
+        {
+          "caller": "CancelDialog",
+          "callee": "useState",
+          "lineNumber": 37
+        },
+        {
+          "caller": "CancelDialog",
+          "callee": "useState",
+          "lineNumber": 38
+        },
+        {
+          "caller": "CancelDialog",
+          "callee": "useState",
+          "lineNumber": 39
+        },
+        {
+          "caller": "CancelDialog",
+          "callee": "useState",
+          "lineNumber": 40
+        },
+        {
+          "caller": "CancelDialog",
+          "callee": "[!reason && 'Choose a reason.', reason === 'other' && note.trim().length < 3 && 'Say why the booking is cancelled.'].filter",
+          "lineNumber": 42
+        },
+        {
+          "caller": "CancelDialog",
+          "callee": "note.trim",
+          "lineNumber": 42
+        },
+        {
+          "caller": "confirm",
+          "callee": "setSubmitted",
+          "lineNumber": 47
+        },
+        {
+          "caller": "confirm",
+          "callee": "setError",
+          "lineNumber": 49
+        },
+        {
+          "caller": "confirm",
+          "callee": "api.bookings.cancel",
+          "lineNumber": 51
+        },
+        {
+          "caller": "confirm",
+          "callee": "note.trim",
+          "lineNumber": 55
+        },
+        {
+          "caller": "confirm",
+          "callee": "key.get",
+          "lineNumber": 61
+        },
+        {
+          "caller": "confirm",
+          "callee": "key.reset",
+          "lineNumber": 63
+        },
+        {
+          "caller": "confirm",
+          "callee": "afterBookingChange",
+          "lineNumber": 64
+        },
+        {
+          "caller": "confirm",
+          "callee": "toast",
+          "lineNumber": 65
+        },
+        {
+          "caller": "confirm",
+          "callee": "money",
+          "lineNumber": 65
+        },
+        {
+          "caller": "confirm",
+          "callee": "isApiError",
+          "lineNumber": 67
+        },
+        {
+          "caller": "confirm",
+          "callee": "key.reset",
+          "lineNumber": 67
+        },
+        {
+          "caller": "confirm",
+          "callee": "setError",
+          "lineNumber": 68
+        },
+        {
+          "caller": "confirm",
+          "callee": "errorMessage",
+          "lineNumber": 68
+        },
+        {
+          "caller": "CancelDialog",
+          "callee": "onClose",
+          "lineNumber": 76
+        },
+        {
+          "caller": "CancelDialog",
+          "callee": "money",
+          "lineNumber": 80
+        },
+        {
+          "caller": "CancelDialog",
+          "callee": "CANCEL_REASONS.map",
+          "lineNumber": 85
+        },
+        {
+          "caller": "CancelDialog",
+          "callee": "note.trim",
+          "lineNumber": 86
+        },
+        {
+          "caller": "CancelDialog",
+          "callee": "setNote",
+          "lineNumber": 87
+        },
+        {
+          "caller": "CancelDialog",
+          "callee": "setRefund",
+          "lineNumber": 91
+        },
+        {
+          "caller": "CancelDialog",
+          "callee": "money",
+          "lineNumber": 91
+        },
+        {
+          "caller": "CancelDialog",
+          "callee": "setRefund",
+          "lineNumber": 92
+        },
+        {
+          "caller": "CancelDialog",
+          "callee": "setDeposit",
+          "lineNumber": 97
+        },
+        {
+          "caller": "CancelDialog",
+          "callee": "money",
+          "lineNumber": 97
+        },
+        {
+          "caller": "CancelDialog",
+          "callee": "setDeposit",
+          "lineNumber": 98
+        },
+        {
+          "caller": "CompleteDialog",
+          "callee": "useStore",
+          "lineNumber": 113
+        },
+        {
+          "caller": "CompleteDialog",
+          "callee": "useToast",
+          "lineNumber": 114
+        },
+        {
+          "caller": "CompleteDialog",
+          "callee": "bookingDates",
+          "lineNumber": 115
+        },
+        {
+          "caller": "CompleteDialog",
+          "callee": "diffDays",
+          "lineNumber": 117
+        },
+        {
+          "caller": "CompleteDialog",
+          "callee": "useState",
+          "lineNumber": 118
+        },
+        {
+          "caller": "CompleteDialog",
+          "callee": "useState",
+          "lineNumber": 119
+        },
+        {
+          "caller": "CompleteDialog",
+          "callee": "useState",
+          "lineNumber": 120
+        },
+        {
+          "caller": "confirm",
+          "callee": "setSubmitted",
+          "lineNumber": 123
+        },
+        {
+          "caller": "confirm",
+          "callee": "note.trim",
+          "lineNumber": 124
+        },
+        {
+          "caller": "confirm",
+          "callee": "setError",
+          "lineNumber": 125
+        },
+        {
+          "caller": "confirm",
+          "callee": "api.bookings.complete",
+          "lineNumber": 127
+        },
+        {
+          "caller": "confirm",
+          "callee": "note.trim",
+          "lineNumber": 127
+        },
+        {
+          "caller": "confirm",
+          "callee": "afterBookingChange",
+          "lineNumber": 128
+        },
+        {
+          "caller": "confirm",
+          "callee": "toast",
+          "lineNumber": 129
+        },
+        {
+          "caller": "confirm",
+          "callee": "setError",
+          "lineNumber": 131
+        },
+        {
+          "caller": "confirm",
+          "callee": "errorMessage",
+          "lineNumber": 131
+        },
+        {
+          "caller": "CompleteDialog",
+          "callee": "onClose",
+          "lineNumber": 139
+        },
+        {
+          "caller": "CompleteDialog",
+          "callee": "day",
+          "lineNumber": 141
+        },
+        {
+          "caller": "CompleteDialog",
+          "callee": "note.trim",
+          "lineNumber": 148
+        },
+        {
+          "caller": "CompleteDialog",
+          "callee": "setNote",
+          "lineNumber": 149
+        },
+        {
+          "caller": "PaymentDialog",
+          "callee": "useStore",
+          "lineNumber": 169
+        },
+        {
+          "caller": "PaymentDialog",
+          "callee": "useToast",
+          "lineNumber": 170
+        },
+        {
+          "caller": "PaymentDialog",
+          "callee": "useIdempotencyKey",
+          "lineNumber": 171
+        },
+        {
+          "caller": "paidFor",
+          "callee": "data.payments.filter((p) => p.kind === kind && p.direction === 'in').reduce",
+          "lineNumber": 173
+        },
+        {
+          "caller": "paidFor",
+          "callee": "data.payments.filter",
+          "lineNumber": 173
+        },
+        {
+          "caller": "PaymentDialog",
+          "callee": "Math.max",
+          "lineNumber": 174
+        },
+        {
+          "caller": "PaymentDialog",
+          "callee": "DUE_KINDS.map((k) => ({ ...k, due: Math.min(b.balanceDue, Math.max(0, (charged[k.kind] ?? 0) - paidFor(k.kind))) })).filter",
+          "lineNumber": 176
+        },
+        {
+          "caller": "PaymentDialog",
+          "callee": "DUE_KINDS.map",
+          "lineNumber": 176
+        },
+        {
+          "caller": "PaymentDialog",
+          "callee": "Math.min",
+          "lineNumber": 176
+        },
+        {
+          "caller": "PaymentDialog",
+          "callee": "Math.max",
+          "lineNumber": 176
+        },
+        {
+          "caller": "PaymentDialog",
+          "callee": "paidFor",
+          "lineNumber": 176
+        },
+        {
+          "caller": "PaymentDialog",
+          "callee": "useState",
+          "lineNumber": 179
+        },
+        {
+          "caller": "PaymentDialog",
+          "callee": "options.find",
+          "lineNumber": 180
+        },
+        {
+          "caller": "PaymentDialog",
+          "callee": "useState",
+          "lineNumber": 181
+        },
+        {
+          "caller": "PaymentDialog",
+          "callee": "useState",
+          "lineNumber": 182
+        },
+        {
+          "caller": "PaymentDialog",
+          "callee": "useState",
+          "lineNumber": 183
+        },
+        {
+          "caller": "PaymentDialog",
+          "callee": "useState",
+          "lineNumber": 184
+        },
+        {
+          "caller": "PaymentDialog",
+          "callee": "useState",
+          "lineNumber": 185
+        },
+        {
+          "caller": "confirm",
+          "callee": "setSaving",
+          "lineNumber": 190
+        },
+        {
+          "caller": "confirm",
+          "callee": "setError",
+          "lineNumber": 191
+        },
+        {
+          "caller": "confirm",
+          "callee": "api.orders.addPayment",
+          "lineNumber": 193
+        },
+        {
+          "caller": "confirm",
+          "callee": "reference.trim",
+          "lineNumber": 193
+        },
+        {
+          "caller": "confirm",
+          "callee": "key.get",
+          "lineNumber": 193
+        },
+        {
+          "caller": "confirm",
+          "callee": "key.reset",
+          "lineNumber": 194
+        },
+        {
+          "caller": "confirm",
+          "callee": "invalidate",
+          "lineNumber": 195
+        },
+        {
+          "caller": "confirm",
+          "callee": "bookingKey",
+          "lineNumber": 195
+        },
+        {
+          "caller": "confirm",
+          "callee": "invalidate",
+          "lineNumber": 196
+        },
+        {
+          "caller": "confirm",
+          "callee": "toast",
+          "lineNumber": 197
+        },
+        {
+          "caller": "confirm",
+          "callee": "money",
+          "lineNumber": 197
+        },
+        {
+          "caller": "confirm",
+          "callee": "receiptToast",
+          "lineNumber": 197
+        },
+        {
+          "caller": "confirm",
+          "callee": "onClose",
+          "lineNumber": 198
+        },
+        {
+          "caller": "confirm",
+          "callee": "isApiError",
+          "lineNumber": 200
+        },
+        {
+          "caller": "confirm",
+          "callee": "key.reset",
+          "lineNumber": 200
+        },
+        {
+          "caller": "confirm",
+          "callee": "setError",
+          "lineNumber": 201
+        },
+        {
+          "caller": "confirm",
+          "callee": "errorMessage",
+          "lineNumber": 201
+        },
+        {
+          "caller": "confirm",
+          "callee": "setSaving",
+          "lineNumber": 203
+        },
+        {
+          "caller": "PaymentDialog",
+          "callee": "onClose",
+          "lineNumber": 210
+        },
+        {
+          "caller": "PaymentDialog",
+          "callee": "money",
+          "lineNumber": 213
+        },
+        {
+          "caller": "PaymentDialog",
+          "callee": "money",
+          "lineNumber": 213
+        },
+        {
+          "caller": "PaymentDialog",
+          "callee": "confirm",
+          "lineNumber": 219
+        },
+        {
+          "caller": "PaymentDialog",
+          "callee": "money",
+          "lineNumber": 220
+        },
+        {
+          "caller": "PaymentDialog",
+          "callee": "options.map",
+          "lineNumber": 231
+        },
+        {
+          "caller": "PaymentDialog",
+          "callee": "money",
+          "lineNumber": 231
+        },
+        {
+          "caller": "PaymentDialog",
+          "callee": "key.reset",
+          "lineNumber": 234
+        },
+        {
+          "caller": "PaymentDialog",
+          "callee": "setKind",
+          "lineNumber": 235
+        },
+        {
+          "caller": "PaymentDialog",
+          "callee": "setAmount",
+          "lineNumber": 236
+        },
+        {
+          "caller": "PaymentDialog",
+          "callee": "options.find",
+          "lineNumber": 236
+        },
+        {
+          "caller": "PaymentDialog",
+          "callee": "key.reset",
+          "lineNumber": 240
+        },
+        {
+          "caller": "PaymentDialog",
+          "callee": "setAmount",
+          "lineNumber": 240
+        },
+        {
+          "caller": "PaymentDialog",
+          "callee": "money",
+          "lineNumber": 240
+        },
+        {
+          "caller": "PaymentDialog",
+          "callee": "setReference",
+          "lineNumber": 244
+        },
+        {
+          "caller": "RefundDialog",
+          "callee": "useStore",
+          "lineNumber": 258
+        },
+        {
+          "caller": "RefundDialog",
+          "callee": "useToast",
+          "lineNumber": 259
+        },
+        {
+          "caller": "RefundDialog",
+          "callee": "useIdempotencyKey",
+          "lineNumber": 260
+        },
+        {
+          "caller": "RefundDialog",
+          "callee": "data.payments.filter((p) => p.direction === 'in' && p.kind !== 'deposit' && p.method !== DEPOSIT_OFFSET_METHOD).reduce",
+          "lineNumber": 261
+        },
+        {
+          "caller": "RefundDialog",
+          "callee": "data.payments.filter",
+          "lineNumber": 261
+        },
+        {
+          "caller": "RefundDialog",
+          "callee": "data.payments.filter((p) => p.kind === 'refund').reduce",
+          "lineNumber": 261
+        },
+        {
+          "caller": "RefundDialog",
+          "callee": "data.payments.filter",
+          "lineNumber": 261
+        },
+        {
+          "caller": "RefundDialog",
+          "callee": "useState",
+          "lineNumber": 266
+        },
+        {
+          "caller": "RefundDialog",
+          "callee": "options.find",
+          "lineNumber": 267
+        },
+        {
+          "caller": "RefundDialog",
+          "callee": "useState",
+          "lineNumber": 268
+        },
+        {
+          "caller": "RefundDialog",
+          "callee": "useState",
+          "lineNumber": 269
+        },
+        {
+          "caller": "RefundDialog",
+          "callee": "useState",
+          "lineNumber": 270
+        },
+        {
+          "caller": "RefundDialog",
+          "callee": "useState",
+          "lineNumber": 271
+        },
+        {
+          "caller": "RefundDialog",
+          "callee": "useState",
+          "lineNumber": 272
+        },
+        {
+          "caller": "confirm",
+          "callee": "setSubmitted",
+          "lineNumber": 276
+        },
+        {
+          "caller": "confirm",
+          "callee": "reason.trim",
+          "lineNumber": 277
+        },
+        {
+          "caller": "confirm",
+          "callee": "setError",
+          "lineNumber": 278
+        },
+        {
+          "caller": "confirm",
+          "callee": "api.orders.refund",
+          "lineNumber": 280
+        },
+        {
+          "caller": "confirm",
+          "callee": "reason.trim",
+          "lineNumber": 280
+        },
+        {
+          "caller": "confirm",
+          "callee": "key.get",
+          "lineNumber": 280
+        },
+        {
+          "caller": "confirm",
+          "callee": "key.reset",
+          "lineNumber": 281
+        },
+        {
+          "caller": "confirm",
+          "callee": "invalidate",
+          "lineNumber": 282
+        },
+        {
+          "caller": "confirm",
+          "callee": "bookingKey",
+          "lineNumber": 282
+        },
+        {
+          "caller": "confirm",
+          "callee": "invalidate",
+          "lineNumber": 283
+        },
+        {
+          "caller": "confirm",
+          "callee": "toast",
+          "lineNumber": 284
+        },
+        {
+          "caller": "confirm",
+          "callee": "money",
+          "lineNumber": 284
+        },
+        {
+          "caller": "confirm",
+          "callee": "isApiError",
+          "lineNumber": 286
+        },
+        {
+          "caller": "confirm",
+          "callee": "key.reset",
+          "lineNumber": 286
+        },
+        {
+          "caller": "confirm",
+          "callee": "setError",
+          "lineNumber": 287
+        },
+        {
+          "caller": "confirm",
+          "callee": "errorMessage",
+          "lineNumber": 287
+        },
+        {
+          "caller": "RefundDialog",
+          "callee": "onClose",
+          "lineNumber": 295
+        },
+        {
+          "caller": "RefundDialog",
+          "callee": "money",
+          "lineNumber": 298
+        },
+        {
+          "caller": "RefundDialog",
+          "callee": "options.map",
+          "lineNumber": 304
+        },
+        {
+          "caller": "RefundDialog",
+          "callee": "money",
+          "lineNumber": 304
+        },
+        {
+          "caller": "RefundDialog",
+          "callee": "key.reset",
+          "lineNumber": 304
+        },
+        {
+          "caller": "RefundDialog",
+          "callee": "setKind",
+          "lineNumber": 304
+        },
+        {
+          "caller": "RefundDialog",
+          "callee": "setAmount",
+          "lineNumber": 304
+        },
+        {
+          "caller": "RefundDialog",
+          "callee": "key.reset",
+          "lineNumber": 306
+        },
+        {
+          "caller": "RefundDialog",
+          "callee": "setAmount",
+          "lineNumber": 306
+        },
+        {
+          "caller": "RefundDialog",
+          "callee": "money",
+          "lineNumber": 306
+        },
+        {
+          "caller": "RefundDialog",
+          "callee": "reason.trim",
+          "lineNumber": 309
+        },
+        {
+          "caller": "RefundDialog",
+          "callee": "setReason",
+          "lineNumber": 310
+        },
+        {
+          "caller": "RefundDialog",
+          "callee": "Math.max",
+          "lineNumber": 313
+        }
+      ],
+      "metrics": {
+        "importCount": 20,
+        "exportCount": 4,
+        "functionCount": 4,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/bookings/ExtendDialog.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 247,
+      "nonEmptyLines": 235,
+      "functions": [
+        {
+          "name": "ExtendDialog",
+          "startLine": 44,
+          "endLine": 202,
+          "params": [
+            "{ data, settings, today, onClose }"
+          ]
+        },
+        {
+          "name": "ConflictExplanation",
+          "startLine": 204,
+          "endLine": 247,
+          "params": [
+            "{ conflict, requested, onUseLatest }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "ExtendDialog",
+          "line": 44,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "ExtendDialog",
+          "callee": "useStore",
+          "lineNumber": 46
+        },
+        {
+          "caller": "ExtendDialog",
+          "callee": "useToast",
+          "lineNumber": 47
+        },
+        {
+          "caller": "ExtendDialog",
+          "callee": "useIdempotencyKey",
+          "lineNumber": 48
+        },
+        {
+          "caller": "ExtendDialog",
+          "callee": "bookingDates",
+          "lineNumber": 49
+        },
+        {
+          "caller": "ExtendDialog",
+          "callee": "addDays",
+          "lineNumber": 50
+        },
+        {
+          "caller": "ExtendDialog",
+          "callee": "useState",
+          "lineNumber": 51
+        },
+        {
+          "caller": "ExtendDialog",
+          "callee": "addDays",
+          "lineNumber": 51
+        },
+        {
+          "caller": "ExtendDialog",
+          "callee": "useState",
+          "lineNumber": 52
+        },
+        {
+          "caller": "ExtendDialog",
+          "callee": "useState",
+          "lineNumber": 53
+        },
+        {
+          "caller": "ExtendDialog",
+          "callee": "useState",
+          "lineNumber": 54
+        },
+        {
+          "caller": "ExtendDialog",
+          "callee": "useState",
+          "lineNumber": 56
+        },
+        {
+          "caller": "ExtendDialog",
+          "callee": "useState",
+          "lineNumber": 57
+        },
+        {
+          "caller": "ExtendDialog",
+          "callee": "useState",
+          "lineNumber": 58
+        },
+        {
+          "caller": "ExtendDialog",
+          "callee": "useQuery",
+          "lineNumber": 60
+        },
+        {
+          "caller": "ExtendDialog",
+          "callee": "api.bookings.extend",
+          "lineNumber": 60
+        },
+        {
+          "caller": "ExtendDialog",
+          "callee": "isApiError",
+          "lineNumber": 61
+        },
+        {
+          "caller": "choose",
+          "callee": "key.reset",
+          "lineNumber": 67
+        },
+        {
+          "caller": "choose",
+          "callee": "setError",
+          "lineNumber": 68
+        },
+        {
+          "caller": "choose",
+          "callee": "setNewEnd",
+          "lineNumber": 69
+        },
+        {
+          "caller": "confirm",
+          "callee": "setSaving",
+          "lineNumber": 74
+        },
+        {
+          "caller": "confirm",
+          "callee": "setError",
+          "lineNumber": 75
+        },
+        {
+          "caller": "confirm",
+          "callee": "api.bookings.extend",
+          "lineNumber": 77
+        },
+        {
+          "caller": "confirm",
+          "callee": "note.trim",
+          "lineNumber": 77
+        },
+        {
+          "caller": "confirm",
+          "callee": "key.get",
+          "lineNumber": 77
+        },
+        {
+          "caller": "confirm",
+          "callee": "key.reset",
+          "lineNumber": 78
+        },
+        {
+          "caller": "confirm",
+          "callee": "afterBookingChange",
+          "lineNumber": 79
+        },
+        {
+          "caller": "confirm",
+          "callee": "toast",
+          "lineNumber": 80
+        },
+        {
+          "caller": "confirm",
+          "callee": "day",
+          "lineNumber": 80
+        },
+        {
+          "caller": "confirm",
+          "callee": "money",
+          "lineNumber": 80
+        },
+        {
+          "caller": "confirm",
+          "callee": "receiptToast",
+          "lineNumber": 80
+        },
+        {
+          "caller": "confirm",
+          "callee": "onClose",
+          "lineNumber": 81
+        },
+        {
+          "caller": "confirm",
+          "callee": "isApiError",
+          "lineNumber": 83
+        },
+        {
+          "caller": "confirm",
+          "callee": "key.reset",
+          "lineNumber": 83
+        },
+        {
+          "caller": "confirm",
+          "callee": "isApiError",
+          "lineNumber": 85
+        },
+        {
+          "caller": "confirm",
+          "callee": "quote.reload",
+          "lineNumber": 85
+        },
+        {
+          "caller": "confirm",
+          "callee": "setError",
+          "lineNumber": 86
+        },
+        {
+          "caller": "confirm",
+          "callee": "errorMessage",
+          "lineNumber": 86
+        },
+        {
+          "caller": "confirm",
+          "callee": "setSaving",
+          "lineNumber": 88
+        },
+        {
+          "caller": "ExtendDialog",
+          "callee": "diffDays",
+          "lineNumber": 92
+        },
+        {
+          "caller": "ExtendDialog",
+          "callee": "Boolean",
+          "lineNumber": 94
+        },
+        {
+          "caller": "ExtendDialog",
+          "callee": "onClose",
+          "lineNumber": 99
+        },
+        {
+          "caller": "ExtendDialog",
+          "callee": "day",
+          "lineNumber": 103
+        },
+        {
+          "caller": "ExtendDialog",
+          "callee": "confirm",
+          "lineNumber": 114
+        },
+        {
+          "caller": "ExtendDialog",
+          "callee": "Boolean",
+          "lineNumber": 115
+        },
+        {
+          "caller": "ExtendDialog",
+          "callee": "day",
+          "lineNumber": 118
+        },
+        {
+          "caller": "ExtendDialog",
+          "callee": "money",
+          "lineNumber": 118
+        },
+        {
+          "caller": "ExtendDialog",
+          "callee": "QUICK.map",
+          "lineNumber": 125
+        },
+        {
+          "caller": "ExtendDialog",
+          "callee": "addDays",
+          "lineNumber": 126
+        },
+        {
+          "caller": "ExtendDialog",
+          "callee": "choose",
+          "lineNumber": 128
+        },
+        {
+          "caller": "ExtendDialog",
+          "callee": "addDays",
+          "lineNumber": 134
+        },
+        {
+          "caller": "ExtendDialog",
+          "callee": "setMaxEnd",
+          "lineNumber": 146
+        },
+        {
+          "caller": "ExtendDialog",
+          "callee": "choose",
+          "lineNumber": 147
+        },
+        {
+          "caller": "ExtendDialog",
+          "callee": "errorMessage",
+          "lineNumber": 152
+        },
+        {
+          "caller": "ExtendDialog",
+          "callee": "day",
+          "lineNumber": 156
+        },
+        {
+          "caller": "ExtendDialog",
+          "callee": "day",
+          "lineNumber": 157
+        },
+        {
+          "caller": "ExtendDialog",
+          "callee": "current.perLine.reduce",
+          "lineNumber": 157
+        },
+        {
+          "caller": "ExtendDialog",
+          "callee": "current.perLine.map",
+          "lineNumber": 160
+        },
+        {
+          "caller": "ExtendDialog",
+          "callee": "setPay",
+          "lineNumber": 181
+        },
+        {
+          "caller": "ExtendDialog",
+          "callee": "setPay",
+          "lineNumber": 182
+        },
+        {
+          "caller": "ExtendDialog",
+          "callee": "setNote",
+          "lineNumber": 192
+        },
+        {
+          "caller": "ConflictExplanation",
+          "callee": "useStore",
+          "lineNumber": 205
+        },
+        {
+          "caller": "long",
+          "callee": "day",
+          "lineNumber": 207
+        },
+        {
+          "caller": "ConflictExplanation",
+          "callee": "long",
+          "lineNumber": 211
+        },
+        {
+          "caller": "ConflictExplanation",
+          "callee": "onUseLatest",
+          "lineNumber": 214
+        },
+        {
+          "caller": "ConflictExplanation",
+          "callee": "long",
+          "lineNumber": 215
+        },
+        {
+          "caller": "ConflictExplanation",
+          "callee": "conflict.lines.map",
+          "lineNumber": 221
+        },
+        {
+          "caller": "ConflictExplanation",
+          "callee": "l.conflicts\n                  .filter((c) => c.bookingId)\n                  .map",
+          "lineNumber": 226
+        },
+        {
+          "caller": "ConflictExplanation",
+          "callee": "l.conflicts\n                  .filter",
+          "lineNumber": 226
+        },
+        {
+          "caller": "ConflictExplanation",
+          "callee": "long",
+          "lineNumber": 234
+        },
+        {
+          "caller": "ConflictExplanation",
+          "callee": "long",
+          "lineNumber": 243
+        }
+      ],
+      "metrics": {
+        "importCount": 18,
+        "exportCount": 1,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/bookings/PickupDialog.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 208,
+      "nonEmptyLines": 195,
+      "functions": [
+        {
+          "name": "PickupDialog",
+          "startLine": 36,
+          "endLine": 208,
+          "params": [
+            "{ data, settings, onClose }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "PickupDialog",
+          "line": 36,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "PickupDialog",
+          "callee": "useSession",
+          "lineNumber": 38
+        },
+        {
+          "caller": "PickupDialog",
+          "callee": "useStore",
+          "lineNumber": 40
+        },
+        {
+          "caller": "PickupDialog",
+          "callee": "useToast",
+          "lineNumber": 41
+        },
+        {
+          "caller": "PickupDialog",
+          "callee": "useIdempotencyKey",
+          "lineNumber": 42
+        },
+        {
+          "caller": "PickupDialog",
+          "callee": "Math.max",
+          "lineNumber": 43
+        },
+        {
+          "caller": "PickupDialog",
+          "callee": "useState",
+          "lineNumber": 46
+        },
+        {
+          "caller": "PickupDialog",
+          "callee": "useState",
+          "lineNumber": 47
+        },
+        {
+          "caller": "PickupDialog",
+          "callee": "useState",
+          "lineNumber": 48
+        },
+        {
+          "caller": "PickupDialog",
+          "callee": "useState",
+          "lineNumber": 49
+        },
+        {
+          "caller": "PickupDialog",
+          "callee": "useState",
+          "lineNumber": 50
+        },
+        {
+          "caller": "PickupDialog",
+          "callee": "useState",
+          "lineNumber": 51
+        },
+        {
+          "caller": "PickupDialog",
+          "callee": "useState",
+          "lineNumber": 52
+        },
+        {
+          "caller": "PickupDialog",
+          "callee": "useState",
+          "lineNumber": 53
+        },
+        {
+          "caller": "PickupDialog",
+          "callee": "useState",
+          "lineNumber": 54
+        },
+        {
+          "caller": "PickupDialog",
+          "callee": "useState",
+          "lineNumber": 55
+        },
+        {
+          "caller": "PickupDialog",
+          "callee": "useState",
+          "lineNumber": 56
+        },
+        {
+          "caller": "PickupDialog",
+          "callee": "useState",
+          "lineNumber": 57
+        },
+        {
+          "caller": "PickupDialog",
+          "callee": "[\n    !idChecked && 'Check the customer’s photo ID.',\n    shortfall && !override && (isAdmin ? 'Collect what’s due, or hand over with money still due.' : 'Collect the full balance and deposit. Only an admin can make an exception.'),\n    override && overrideReason.trim().length < 3 && 'Say why the money can wait.',\n    (rentalPay > 0 && !rental.method) || (depositPay > 0 && !deposit.method) ? 'Choose how each payment is made.' : false,\n    uploading && 'Wait for the photos to finish uploading.',\n  ].filter",
+          "lineNumber": 66
+        },
+        {
+          "caller": "PickupDialog",
+          "callee": "overrideReason.trim",
+          "lineNumber": 69
+        },
+        {
+          "caller": "confirm",
+          "callee": "setSubmitted",
+          "lineNumber": 75
+        },
+        {
+          "caller": "confirm",
+          "callee": "setSaving",
+          "lineNumber": 77
+        },
+        {
+          "caller": "confirm",
+          "callee": "setError",
+          "lineNumber": 78
+        },
+        {
+          "caller": "confirm",
+          "callee": "api.bookings.pickup",
+          "lineNumber": 84
+        },
+        {
+          "caller": "confirm",
+          "callee": "idNote.trim",
+          "lineNumber": 84
+        },
+        {
+          "caller": "confirm",
+          "callee": "overrideReason.trim",
+          "lineNumber": 84
+        },
+        {
+          "caller": "confirm",
+          "callee": "note.trim",
+          "lineNumber": 84
+        },
+        {
+          "caller": "confirm",
+          "callee": "key.get",
+          "lineNumber": 84
+        },
+        {
+          "caller": "confirm",
+          "callee": "key.reset",
+          "lineNumber": 85
+        },
+        {
+          "caller": "confirm",
+          "callee": "afterBookingChange",
+          "lineNumber": 86
+        },
+        {
+          "caller": "confirm",
+          "callee": "toast",
+          "lineNumber": 87
+        },
+        {
+          "caller": "confirm",
+          "callee": "day",
+          "lineNumber": 87
+        },
+        {
+          "caller": "confirm",
+          "callee": "bookingDates",
+          "lineNumber": 87
+        },
+        {
+          "caller": "confirm",
+          "callee": "receiptToast",
+          "lineNumber": 87
+        },
+        {
+          "caller": "confirm",
+          "callee": "onClose",
+          "lineNumber": 88
+        },
+        {
+          "caller": "confirm",
+          "callee": "isApiError",
+          "lineNumber": 91
+        },
+        {
+          "caller": "confirm",
+          "callee": "key.reset",
+          "lineNumber": 91
+        },
+        {
+          "caller": "confirm",
+          "callee": "setError",
+          "lineNumber": 92
+        },
+        {
+          "caller": "confirm",
+          "callee": "errorMessage",
+          "lineNumber": 92
+        },
+        {
+          "caller": "confirm",
+          "callee": "setSaving",
+          "lineNumber": 94
+        },
+        {
+          "caller": "PickupDialog",
+          "callee": "onClose",
+          "lineNumber": 101
+        },
+        {
+          "caller": "PickupDialog",
+          "callee": "confirm",
+          "lineNumber": 111
+        },
+        {
+          "caller": "PickupDialog",
+          "callee": "money",
+          "lineNumber": 112
+        },
+        {
+          "caller": "PickupDialog",
+          "callee": "b.lines.map",
+          "lineNumber": 119
+        },
+        {
+          "caller": "PickupDialog",
+          "callee": "setIdChecked",
+          "lineNumber": 141
+        },
+        {
+          "caller": "PickupDialog",
+          "callee": "setIdNote",
+          "lineNumber": 145
+        },
+        {
+          "caller": "PickupDialog",
+          "callee": "setRental",
+          "lineNumber": 159
+        },
+        {
+          "caller": "PickupDialog",
+          "callee": "money",
+          "lineNumber": 159
+        },
+        {
+          "caller": "PickupDialog",
+          "callee": "money",
+          "lineNumber": 159
+        },
+        {
+          "caller": "PickupDialog",
+          "callee": "setRental",
+          "lineNumber": 160
+        },
+        {
+          "caller": "PickupDialog",
+          "callee": "setDeposit",
+          "lineNumber": 165
+        },
+        {
+          "caller": "PickupDialog",
+          "callee": "setDeposit",
+          "lineNumber": 166
+        },
+        {
+          "caller": "PickupDialog",
+          "callee": "money",
+          "lineNumber": 171
+        },
+        {
+          "caller": "PickupDialog",
+          "callee": "Math.max",
+          "lineNumber": 171
+        },
+        {
+          "caller": "PickupDialog",
+          "callee": "Math.max",
+          "lineNumber": 171
+        },
+        {
+          "caller": "PickupDialog",
+          "callee": "setOverride",
+          "lineNumber": 175
+        },
+        {
+          "caller": "PickupDialog",
+          "callee": "overrideReason.trim",
+          "lineNumber": 177
+        },
+        {
+          "caller": "PickupDialog",
+          "callee": "setOverrideReason",
+          "lineNumber": 178
+        },
+        {
+          "caller": "PickupDialog",
+          "callee": "setNote",
+          "lineNumber": 192
+        },
+        {
+          "caller": "PickupDialog",
+          "callee": "problems.map",
+          "lineNumber": 198
+        }
+      ],
+      "metrics": {
+        "importCount": 17,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/bookings/ReturnDialog.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 376,
+      "nonEmptyLines": 358,
+      "functions": [
+        {
+          "name": "ReturnDialog",
+          "startLine": 43,
+          "endLine": 367,
+          "params": [
+            "{ data, settings, today, onClose }"
+          ]
+        },
+        {
+          "name": "Row",
+          "startLine": 369,
+          "endLine": 376,
+          "params": [
+            "{ label, value, emphasis }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "ReturnDialog",
+          "line": 43,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "ReturnDialog",
+          "callee": "useSession",
+          "lineNumber": 45
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "useStore",
+          "lineNumber": 47
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "useToast",
+          "lineNumber": 48
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "useIdempotencyKey",
+          "lineNumber": 49
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "b.lines.map((line, index) => ({ line, index })).filter",
+          "lineNumber": 52
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "b.lines.map",
+          "lineNumber": 52
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "toStoreDay",
+          "lineNumber": 53
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "useState",
+          "lineNumber": 55
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "useState",
+          "lineNumber": 56
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "useState",
+          "lineNumber": 57
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "Object.fromEntries",
+          "lineNumber": 57
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "open.map",
+          "lineNumber": 57
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "useState",
+          "lineNumber": 58
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "useState",
+          "lineNumber": 59
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "useState",
+          "lineNumber": 60
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "useState",
+          "lineNumber": 61
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "useState",
+          "lineNumber": 62
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "useState",
+          "lineNumber": 63
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "useState",
+          "lineNumber": 64
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "useState",
+          "lineNumber": 65
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "useState",
+          "lineNumber": 66
+        },
+        {
+          "caller": "setLine",
+          "callee": "key.reset",
+          "lineNumber": 69
+        },
+        {
+          "caller": "setLine",
+          "callee": "setLines",
+          "lineNumber": 70
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "open.filter",
+          "lineNumber": 74
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "back.map",
+          "lineNumber": 75
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "lateFeeFor",
+          "lineNumber": 75
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "computed.reduce",
+          "lineNumber": 76
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "allocate",
+          "lineNumber": 78
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "computed.map",
+          "lineNumber": 78
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "computed.map",
+          "lineNumber": 78
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "back.reduce",
+          "lineNumber": 79
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "suggestDepositRefund",
+          "lineNumber": 84
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "back.reduce",
+          "lineNumber": 84
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "Math.min",
+          "lineNumber": 87
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "Math.max",
+          "lineNumber": 87
+        },
+        {
+          "caller": "owedPayments",
+          "callee": "Math.min",
+          "lineNumber": 92
+        },
+        {
+          "caller": "owedPayments",
+          "callee": "Math.min",
+          "lineNumber": 93
+        },
+        {
+          "caller": "owedPayments",
+          "callee": "Math.min",
+          "lineNumber": 94
+        },
+        {
+          "caller": "owedPayments",
+          "callee": "Math.min",
+          "lineNumber": 95
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "[\n    back.length === 0 && 'Tick at least one item that came back.',\n    back.some(({ index }) => lines[index]!.condition !== 'good' && lines[index]!.notes.trim().length < 3) && 'Describe what’s wrong with each item that isn’t in good condition.',\n    returnDate < today && backdateReason.trim().length < 3 && 'Say why the return is recorded on an earlier day.',\n    lateOverride.on && lateOverride.reason.trim().length < 3 && 'Say why the late fee changed.',\n    adjusted && adjustReason.trim().length < 3 && 'Say why the refund differs from the suggestion.',\n    refundAmount > 0 && !refund.method && 'Choose how the deposit goes back.',\n    collecting > 0 && !collect.method && 'Choose how the customer pays.',\n    collecting > owed && `That’s more than the ${money(owed)} owed.`,\n    uploading > 0 && 'Wait for the photos to finish uploading.',\n  ].filter",
+          "lineNumber": 104
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "back.some",
+          "lineNumber": 106
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "lines[index]!.condition !== 'good' && lines[index]!.notes.trim",
+          "lineNumber": 106
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "backdateReason.trim",
+          "lineNumber": 107
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "lateOverride.reason.trim",
+          "lineNumber": 108
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "adjustReason.trim",
+          "lineNumber": 109
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "money",
+          "lineNumber": 112
+        },
+        {
+          "caller": "confirm",
+          "callee": "setSubmitted",
+          "lineNumber": 117
+        },
+        {
+          "caller": "confirm",
+          "callee": "setSaving",
+          "lineNumber": 119
+        },
+        {
+          "caller": "confirm",
+          "callee": "setError",
+          "lineNumber": 120
+        },
+        {
+          "caller": "confirm",
+          "callee": "api.bookings.return",
+          "lineNumber": 122
+        },
+        {
+          "caller": "confirm",
+          "callee": "backdateReason.trim",
+          "lineNumber": 126
+        },
+        {
+          "caller": "confirm",
+          "callee": "back.map",
+          "lineNumber": 127
+        },
+        {
+          "caller": "confirm",
+          "callee": "l.notes.trim",
+          "lineNumber": 129
+        },
+        {
+          "caller": "confirm",
+          "callee": "lateOverride.reason.trim",
+          "lineNumber": 131
+        },
+        {
+          "caller": "confirm",
+          "callee": "adjustReason.trim",
+          "lineNumber": 133
+        },
+        {
+          "caller": "confirm",
+          "callee": "owedPayments",
+          "lineNumber": 134
+        },
+        {
+          "caller": "confirm",
+          "callee": "key.get",
+          "lineNumber": 136
+        },
+        {
+          "caller": "confirm",
+          "callee": "key.reset",
+          "lineNumber": 138
+        },
+        {
+          "caller": "confirm",
+          "callee": "afterBookingChange",
+          "lineNumber": 139
+        },
+        {
+          "caller": "confirm",
+          "callee": "setDone",
+          "lineNumber": 140
+        },
+        {
+          "caller": "confirm",
+          "callee": "toast",
+          "lineNumber": 142
+        },
+        {
+          "caller": "confirm",
+          "callee": "receiptToast",
+          "lineNumber": 142
+        },
+        {
+          "caller": "confirm",
+          "callee": "onClose",
+          "lineNumber": 143
+        },
+        {
+          "caller": "confirm",
+          "callee": "isApiError",
+          "lineNumber": 146
+        },
+        {
+          "caller": "confirm",
+          "callee": "key.reset",
+          "lineNumber": 146
+        },
+        {
+          "caller": "confirm",
+          "callee": "setError",
+          "lineNumber": 147
+        },
+        {
+          "caller": "confirm",
+          "callee": "errorMessage",
+          "lineNumber": 147
+        },
+        {
+          "caller": "confirm",
+          "callee": "setSaving",
+          "lineNumber": 149
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "onClose",
+          "lineNumber": 155
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "done.map",
+          "lineNumber": 158
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "day",
+          "lineNumber": 164
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "onClose",
+          "lineNumber": 176
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "confirm",
+          "lineNumber": 186
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "money",
+          "lineNumber": 187
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "money",
+          "lineNumber": 187
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "day",
+          "lineNumber": 195
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "key.reset",
+          "lineNumber": 202
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "setReturnDate",
+          "lineNumber": 202
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "backdateReason.trim",
+          "lineNumber": 204
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "setBackdateReason",
+          "lineNumber": 205
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "open.map",
+          "lineNumber": 214
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "lateFeeFor",
+          "lineNumber": 216
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "cn",
+          "lineNumber": 218
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "day",
+          "lineNumber": 228
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "diffDays",
+          "lineNumber": 232
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "diffDays",
+          "lineNumber": 232
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "setLine",
+          "lineNumber": 237
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "RETURN_CONDITIONS.map",
+          "lineNumber": 244
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "setLine",
+          "lineNumber": 246
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "st.notes.trim",
+          "lineNumber": 250
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "setLine",
+          "lineNumber": 251
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "setLine",
+          "lineNumber": 256
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "money",
+          "lineNumber": 257
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "setLines",
+          "lineNumber": 260
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "next",
+          "lineNumber": 260
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "setUploading",
+          "lineNumber": 260
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "Math.max",
+          "lineNumber": 260
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "computed.map",
+          "lineNumber": 278
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "money",
+          "lineNumber": 289
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "key.reset",
+          "lineNumber": 305
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "setLateOverride",
+          "lineNumber": 305
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "setLateOverride",
+          "lineNumber": 308
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "money",
+          "lineNumber": 308
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "lateOverride.reason.trim",
+          "lineNumber": 309
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "setLateOverride",
+          "lineNumber": 310
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "key.reset",
+          "lineNumber": 322
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "setRefund",
+          "lineNumber": 322
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "money",
+          "lineNumber": 324
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "money",
+          "lineNumber": 324
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "setRefund",
+          "lineNumber": 326
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "adjustReason.trim",
+          "lineNumber": 328
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "setAdjustReason",
+          "lineNumber": 329
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "setCollect",
+          "lineNumber": 337
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "money",
+          "lineNumber": 337
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "setCollect",
+          "lineNumber": 338
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "problems.map",
+          "lineNumber": 348
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "data.collisions.map((c) => `${c.productName}: ${c.booking.customerName} from ${day(c.booking.startDate)}`).join",
+          "lineNumber": 361
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "data.collisions.map",
+          "lineNumber": 361
+        },
+        {
+          "caller": "ReturnDialog",
+          "callee": "day",
+          "lineNumber": 361
+        },
+        {
+          "caller": "Row",
+          "callee": "cn",
+          "lineNumber": 371
+        }
+      ],
+      "metrics": {
+        "importCount": 22,
+        "exportCount": 1,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/bookings/fields.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 142,
+      "nonEmptyLines": 134,
+      "functions": [
+        {
+          "name": "StoreMoneyField",
+          "startLine": 17,
+          "endLine": 52,
+          "params": [
+            "{\n  label,\n  value,\n  onChange,\n  hint,\n  error,\n  max,\n  required,\n  disabled,\n  className,\n}"
+          ]
+        },
+        {
+          "name": "MethodField",
+          "startLine": 55,
+          "endLine": 61,
+          "params": [
+            "{ label = 'Method', value, onChange, methods, error, disabled }"
+          ]
+        },
+        {
+          "name": "PhotoPicker",
+          "startLine": 67,
+          "endLine": 125,
+          "params": [
+            "{ label, value, onChange, onBusy, max = 6 }"
+          ]
+        },
+        {
+          "name": "PhotoStrip",
+          "startLine": 128,
+          "endLine": 142,
+          "params": [
+            "{ urls, label }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "StoreMoneyField",
+          "line": 17,
+          "isDefault": false
+        },
+        {
+          "name": "MethodField",
+          "line": 55,
+          "isDefault": false
+        },
+        {
+          "name": "PhotoPicker",
+          "line": 67,
+          "isDefault": false
+        },
+        {
+          "name": "PhotoStrip",
+          "line": 128,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "StoreMoneyField",
+          "callee": "useStore",
+          "lineNumber": 39
+        },
+        {
+          "caller": "StoreMoneyField",
+          "callee": "onChange",
+          "lineNumber": 47
+        },
+        {
+          "caller": "StoreMoneyField",
+          "callee": "Math.min",
+          "lineNumber": 47
+        },
+        {
+          "caller": "MethodField",
+          "callee": "methods.map",
+          "lineNumber": 58
+        },
+        {
+          "caller": "MethodField",
+          "callee": "onChange",
+          "lineNumber": 58
+        },
+        {
+          "caller": "PhotoPicker",
+          "callee": "useId",
+          "lineNumber": 68
+        },
+        {
+          "caller": "PhotoPicker",
+          "callee": "useRef",
+          "lineNumber": 69
+        },
+        {
+          "caller": "PhotoPicker",
+          "callee": "useState",
+          "lineNumber": 70
+        },
+        {
+          "caller": "PhotoPicker",
+          "callee": "useState",
+          "lineNumber": 71
+        },
+        {
+          "caller": "add",
+          "callee": "setError",
+          "lineNumber": 75
+        },
+        {
+          "caller": "add",
+          "callee": "[...files].slice",
+          "lineNumber": 76
+        },
+        {
+          "caller": "add",
+          "callee": "Math.max",
+          "lineNumber": 76
+        },
+        {
+          "caller": "add",
+          "callee": "setUploading",
+          "lineNumber": 77
+        },
+        {
+          "caller": "add",
+          "callee": "onBusy",
+          "lineNumber": 78
+        },
+        {
+          "caller": "add",
+          "callee": "api.bookings.uploadPhoto",
+          "lineNumber": 81
+        },
+        {
+          "caller": "add",
+          "callee": "onChange",
+          "lineNumber": 82
+        },
+        {
+          "caller": "add",
+          "callee": "setError",
+          "lineNumber": 84
+        },
+        {
+          "caller": "add",
+          "callee": "errorMessage",
+          "lineNumber": 84
+        },
+        {
+          "caller": "add",
+          "callee": "setUploading",
+          "lineNumber": 86
+        },
+        {
+          "caller": "add",
+          "callee": "onBusy",
+          "lineNumber": 89
+        },
+        {
+          "caller": "PhotoPicker",
+          "callee": "add",
+          "lineNumber": 99
+        },
+        {
+          "caller": "PhotoPicker",
+          "callee": "input.current?.click",
+          "lineNumber": 100
+        },
+        {
+          "caller": "PhotoPicker",
+          "callee": "value.map",
+          "lineNumber": 113
+        },
+        {
+          "caller": "PhotoPicker",
+          "callee": "cn",
+          "lineNumber": 117
+        },
+        {
+          "caller": "PhotoPicker",
+          "callee": "onChange",
+          "lineNumber": 118
+        },
+        {
+          "caller": "PhotoPicker",
+          "callee": "value.filter",
+          "lineNumber": 118
+        },
+        {
+          "caller": "PhotoStrip",
+          "callee": "urls.map",
+          "lineNumber": 132
+        }
+      ],
+      "metrics": {
+        "importCount": 8,
+        "exportCount": 4,
+        "functionCount": 4,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/bookings/shared.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 77,
+      "nonEmptyLines": 66,
+      "functions": [
+        {
+          "name": "bookingKey",
+          "startLine": 13,
+          "endLine": 13,
+          "params": [
+            "id"
+          ]
+        },
+        {
+          "name": "usePosSettings",
+          "startLine": 16,
+          "endLine": 18,
+          "params": []
+        },
+        {
+          "name": "afterBookingChange",
+          "startLine": 24,
+          "endLine": 27,
+          "params": [
+            "res"
+          ]
+        },
+        {
+          "name": "minDay",
+          "startLine": 29,
+          "endLine": 29,
+          "params": [
+            "days"
+          ]
+        },
+        {
+          "name": "maxDay",
+          "startLine": 30,
+          "endLine": 30,
+          "params": [
+            "days"
+          ]
+        },
+        {
+          "name": "openLines",
+          "startLine": 33,
+          "endLine": 36,
+          "params": [
+            "b"
+          ]
+        },
+        {
+          "name": "bookingDates",
+          "startLine": 38,
+          "endLine": 44,
+          "params": [
+            "b"
+          ]
+        },
+        {
+          "name": "actionContext",
+          "startLine": 47,
+          "endLine": 51,
+          "params": [
+            "res",
+            "extra"
+          ]
+        },
+        {
+          "name": "PaymentStatus",
+          "startLine": 54,
+          "endLine": 68,
+          "params": [
+            "{ booking, size = 'md' }"
+          ]
+        },
+        {
+          "name": "OverdueBadge",
+          "startLine": 70,
+          "endLine": 77,
+          "params": [
+            "{ days, size = 'md' }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "bookingKey",
+          "line": 13,
+          "isDefault": false
+        },
+        {
+          "name": "usePosSettings",
+          "line": 16,
+          "isDefault": false
+        },
+        {
+          "name": "afterBookingChange",
+          "line": 24,
+          "isDefault": false
+        },
+        {
+          "name": "openLines",
+          "line": 33,
+          "isDefault": false
+        },
+        {
+          "name": "bookingDates",
+          "line": 38,
+          "isDefault": false
+        },
+        {
+          "name": "actionContext",
+          "line": 47,
+          "isDefault": false
+        },
+        {
+          "name": "PaymentStatus",
+          "line": 54,
+          "isDefault": false
+        },
+        {
+          "name": "OverdueBadge",
+          "line": 70,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "usePosSettings",
+          "callee": "useQuery",
+          "lineNumber": 17
+        },
+        {
+          "caller": "usePosSettings",
+          "callee": "api.settings.getPos",
+          "lineNumber": 17
+        },
+        {
+          "caller": "afterBookingChange",
+          "callee": "setQueryData",
+          "lineNumber": 25
+        },
+        {
+          "caller": "afterBookingChange",
+          "callee": "bookingKey",
+          "lineNumber": 25
+        },
+        {
+          "caller": "afterBookingChange",
+          "callee": "invalidate",
+          "lineNumber": 26
+        },
+        {
+          "caller": "minDay",
+          "callee": "days.reduce",
+          "lineNumber": 29
+        },
+        {
+          "caller": "maxDay",
+          "callee": "days.reduce",
+          "lineNumber": 30
+        },
+        {
+          "caller": "openLines",
+          "callee": "b.lines.map((line, index) => ({ line, index })).filter",
+          "lineNumber": 34
+        },
+        {
+          "caller": "openLines",
+          "callee": "b.lines.map",
+          "lineNumber": 34
+        },
+        {
+          "caller": "openLines",
+          "callee": "b.lines.map",
+          "lineNumber": 35
+        },
+        {
+          "caller": "bookingDates",
+          "callee": "minDay",
+          "lineNumber": 40
+        },
+        {
+          "caller": "bookingDates",
+          "callee": "b.lines.map",
+          "lineNumber": 40
+        },
+        {
+          "caller": "bookingDates",
+          "callee": "maxDay",
+          "lineNumber": 41
+        },
+        {
+          "caller": "bookingDates",
+          "callee": "openLines(b).map",
+          "lineNumber": 41
+        },
+        {
+          "caller": "bookingDates",
+          "callee": "openLines",
+          "lineNumber": 41
+        },
+        {
+          "caller": "bookingDates",
+          "callee": "maxDay",
+          "lineNumber": 42
+        },
+        {
+          "caller": "bookingDates",
+          "callee": "b.lines.map",
+          "lineNumber": 42
+        },
+        {
+          "caller": "actionContext",
+          "callee": "bookingDates",
+          "lineNumber": 49
+        }
+      ],
+      "metrics": {
+        "importCount": 6,
+        "exportCount": 8,
+        "functionCount": 10,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/customers/ProfileCards.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 422,
+      "nonEmptyLines": 399,
+      "functions": [
+        {
+          "name": "CardTitle",
+          "startLine": 27,
+          "endLine": 34,
+          "params": [
+            "{ children, action }"
+          ]
+        },
+        {
+          "name": "ContactCard",
+          "startLine": 38,
+          "endLine": 118,
+          "params": [
+            "{ profile }"
+          ]
+        },
+        {
+          "name": "MeasurementsCard",
+          "startLine": 125,
+          "endLine": 256,
+          "params": [
+            "{ profile, today }"
+          ]
+        },
+        {
+          "name": "IdProofsCard",
+          "startLine": 260,
+          "endLine": 369,
+          "params": [
+            "{ profile }"
+          ]
+        },
+        {
+          "name": "CustomerNotesCard",
+          "startLine": 373,
+          "endLine": 422,
+          "params": [
+            "{ profile }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "ContactCard",
+          "line": 38,
+          "isDefault": false
+        },
+        {
+          "name": "MeasurementsCard",
+          "line": 125,
+          "isDefault": false
+        },
+        {
+          "name": "IdProofsCard",
+          "line": 260,
+          "isDefault": false
+        },
+        {
+          "name": "CustomerNotesCard",
+          "line": 373,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "ContactCard",
+          "callee": "useOnline",
+          "lineNumber": 40
+        },
+        {
+          "caller": "ContactCard",
+          "callee": "useToast",
+          "lineNumber": 41
+        },
+        {
+          "caller": "ContactCard",
+          "callee": "useState",
+          "lineNumber": 42
+        },
+        {
+          "caller": "ContactCard",
+          "callee": "useState",
+          "lineNumber": 43
+        },
+        {
+          "caller": "ContactCard",
+          "callee": "useState",
+          "lineNumber": 44
+        },
+        {
+          "caller": "ContactCard",
+          "callee": "useState",
+          "lineNumber": 45
+        },
+        {
+          "caller": "save",
+          "callee": "form.name.trim",
+          "lineNumber": 49
+        },
+        {
+          "caller": "save",
+          "callee": "form.phone.replace",
+          "lineNumber": 50
+        },
+        {
+          "caller": "save",
+          "callee": "/^\\+?[\\d\\s()-]+$/.test",
+          "lineNumber": 51
+        },
+        {
+          "caller": "save",
+          "callee": "form.phone.trim",
+          "lineNumber": 51
+        },
+        {
+          "caller": "save",
+          "callee": "form.email.trim",
+          "lineNumber": 52
+        },
+        {
+          "caller": "save",
+          "callee": "/^\\S+@\\S+\\.\\S+$/.test",
+          "lineNumber": 52
+        },
+        {
+          "caller": "save",
+          "callee": "form.email.trim",
+          "lineNumber": 52
+        },
+        {
+          "caller": "save",
+          "callee": "setErrors",
+          "lineNumber": 53
+        },
+        {
+          "caller": "save",
+          "callee": "Object.keys",
+          "lineNumber": 54
+        },
+        {
+          "caller": "save",
+          "callee": "setSaving",
+          "lineNumber": 55
+        },
+        {
+          "caller": "save",
+          "callee": "api.customers.update",
+          "lineNumber": 57
+        },
+        {
+          "caller": "save",
+          "callee": "form.name.trim",
+          "lineNumber": 57
+        },
+        {
+          "caller": "save",
+          "callee": "form.phone.trim",
+          "lineNumber": 57
+        },
+        {
+          "caller": "save",
+          "callee": "form.email.trim",
+          "lineNumber": 57
+        },
+        {
+          "caller": "save",
+          "callee": "afterCustomerChange",
+          "lineNumber": 58
+        },
+        {
+          "caller": "save",
+          "callee": "setEditing",
+          "lineNumber": 59
+        },
+        {
+          "caller": "save",
+          "callee": "toast",
+          "lineNumber": 60
+        },
+        {
+          "caller": "save",
+          "callee": "isApiError",
+          "lineNumber": 62
+        },
+        {
+          "caller": "save",
+          "callee": "setErrors",
+          "lineNumber": 64
+        },
+        {
+          "caller": "save",
+          "callee": "setErrors",
+          "lineNumber": 65
+        },
+        {
+          "caller": "save",
+          "callee": "errorMessage",
+          "lineNumber": 65
+        },
+        {
+          "caller": "save",
+          "callee": "setSaving",
+          "lineNumber": 67
+        },
+        {
+          "caller": "ContactCard",
+          "callee": "setForm",
+          "lineNumber": 73
+        },
+        {
+          "caller": "ContactCard",
+          "callee": "setErrors",
+          "lineNumber": 73
+        },
+        {
+          "caller": "ContactCard",
+          "callee": "setEditing",
+          "lineNumber": 73
+        },
+        {
+          "caller": "ContactCard",
+          "callee": "e.preventDefault",
+          "lineNumber": 81
+        },
+        {
+          "caller": "ContactCard",
+          "callee": "save",
+          "lineNumber": 82
+        },
+        {
+          "caller": "ContactCard",
+          "callee": "setForm",
+          "lineNumber": 86
+        },
+        {
+          "caller": "ContactCard",
+          "callee": "setForm",
+          "lineNumber": 89
+        },
+        {
+          "caller": "ContactCard",
+          "callee": "setForm",
+          "lineNumber": 93
+        },
+        {
+          "caller": "ContactCard",
+          "callee": "setEditing",
+          "lineNumber": 96
+        },
+        {
+          "caller": "ContactCard",
+          "callee": "c.phone.replace",
+          "lineNumber": 108
+        },
+        {
+          "caller": "MeasurementsCard",
+          "callee": "useOnline",
+          "lineNumber": 127
+        },
+        {
+          "caller": "MeasurementsCard",
+          "callee": "useStore",
+          "lineNumber": 128
+        },
+        {
+          "caller": "MeasurementsCard",
+          "callee": "useToast",
+          "lineNumber": 129
+        },
+        {
+          "caller": "MeasurementsCard",
+          "callee": "useState",
+          "lineNumber": 130
+        },
+        {
+          "caller": "MeasurementsCard",
+          "callee": "useState",
+          "lineNumber": 131
+        },
+        {
+          "caller": "MeasurementsCard",
+          "callee": "useState",
+          "lineNumber": 132
+        },
+        {
+          "caller": "MeasurementsCard",
+          "callee": "useState",
+          "lineNumber": 133
+        },
+        {
+          "caller": "MeasurementsCard",
+          "callee": "useState",
+          "lineNumber": 134
+        },
+        {
+          "caller": "start",
+          "callee": "setDraft",
+          "lineNumber": 137
+        },
+        {
+          "caller": "start",
+          "callee": "Object.fromEntries",
+          "lineNumber": 137
+        },
+        {
+          "caller": "start",
+          "callee": "MEASUREMENT_FIELDS.map",
+          "lineNumber": 137
+        },
+        {
+          "caller": "start",
+          "callee": "c.measurements?.[f.key]?.toString",
+          "lineNumber": 137
+        },
+        {
+          "caller": "start",
+          "callee": "setMeasuredOn",
+          "lineNumber": 138
+        },
+        {
+          "caller": "start",
+          "callee": "setErrors",
+          "lineNumber": 139
+        },
+        {
+          "caller": "start",
+          "callee": "setOpen",
+          "lineNumber": 140
+        },
+        {
+          "caller": "save",
+          "callee": "draft[f.key].trim().replace",
+          "lineNumber": 147
+        },
+        {
+          "caller": "save",
+          "callee": "draft[f.key].trim",
+          "lineNumber": 147
+        },
+        {
+          "caller": "save",
+          "callee": "Number",
+          "lineNumber": 149
+        },
+        {
+          "caller": "save",
+          "callee": "Number.isFinite",
+          "lineNumber": 150
+        },
+        {
+          "caller": "save",
+          "callee": "Number.isInteger",
+          "lineNumber": 151
+        },
+        {
+          "caller": "save",
+          "callee": "Object.keys",
+          "lineNumber": 154
+        },
+        {
+          "caller": "save",
+          "callee": "Object.keys",
+          "lineNumber": 154
+        },
+        {
+          "caller": "save",
+          "callee": "setErrors",
+          "lineNumber": 155
+        },
+        {
+          "caller": "save",
+          "callee": "Object.keys",
+          "lineNumber": 156
+        },
+        {
+          "caller": "save",
+          "callee": "setSaving",
+          "lineNumber": 157
+        },
+        {
+          "caller": "save",
+          "callee": "api.customers.update",
+          "lineNumber": 159
+        },
+        {
+          "caller": "save",
+          "callee": "afterCustomerChange",
+          "lineNumber": 160
+        },
+        {
+          "caller": "save",
+          "callee": "setOpen",
+          "lineNumber": 161
+        },
+        {
+          "caller": "save",
+          "callee": "toast",
+          "lineNumber": 162
+        },
+        {
+          "caller": "save",
+          "callee": "day",
+          "lineNumber": 162
+        },
+        {
+          "caller": "save",
+          "callee": "setErrors",
+          "lineNumber": 164
+        },
+        {
+          "caller": "save",
+          "callee": "errorMessage",
+          "lineNumber": 164
+        },
+        {
+          "caller": "save",
+          "callee": "setSaving",
+          "lineNumber": 166
+        },
+        {
+          "caller": "MeasurementsCard",
+          "callee": "day",
+          "lineNumber": 178
+        },
+        {
+          "caller": "MeasurementsCard",
+          "callee": "MEASUREMENT_FIELDS.map",
+          "lineNumber": 180
+        },
+        {
+          "caller": "MeasurementsCard",
+          "callee": "fmt",
+          "lineNumber": 183
+        },
+        {
+          "caller": "MeasurementsCard",
+          "callee": "MEASUREMENT_FIELDS.map",
+          "lineNumber": 200
+        },
+        {
+          "caller": "MeasurementsCard",
+          "callee": "profile.measurementHistory.map",
+          "lineNumber": 208
+        },
+        {
+          "caller": "MeasurementsCard",
+          "callee": "instant",
+          "lineNumber": 209
+        },
+        {
+          "caller": "MeasurementsCard",
+          "callee": "day",
+          "lineNumber": 211
+        },
+        {
+          "caller": "MeasurementsCard",
+          "callee": "MEASUREMENT_FIELDS.map",
+          "lineNumber": 213
+        },
+        {
+          "caller": "MeasurementsCard",
+          "callee": "setOpen",
+          "lineNumber": 228
+        },
+        {
+          "caller": "MeasurementsCard",
+          "callee": "setOpen",
+          "lineNumber": 233
+        },
+        {
+          "caller": "MeasurementsCard",
+          "callee": "save",
+          "lineNumber": 236
+        },
+        {
+          "caller": "MeasurementsCard",
+          "callee": "MEASUREMENT_FIELDS.map",
+          "lineNumber": 244
+        },
+        {
+          "caller": "MeasurementsCard",
+          "callee": "setDraft",
+          "lineNumber": 246
+        },
+        {
+          "caller": "MeasurementsCard",
+          "callee": "addDays",
+          "lineNumber": 250
+        },
+        {
+          "caller": "IdProofsCard",
+          "callee": "useOnline",
+          "lineNumber": 262
+        },
+        {
+          "caller": "IdProofsCard",
+          "callee": "useSession",
+          "lineNumber": 263
+        },
+        {
+          "caller": "IdProofsCard",
+          "callee": "useStore",
+          "lineNumber": 264
+        },
+        {
+          "caller": "IdProofsCard",
+          "callee": "useToast",
+          "lineNumber": 265
+        },
+        {
+          "caller": "IdProofsCard",
+          "callee": "useRef",
+          "lineNumber": 266
+        },
+        {
+          "caller": "IdProofsCard",
+          "callee": "useState",
+          "lineNumber": 267
+        },
+        {
+          "caller": "IdProofsCard",
+          "callee": "useState",
+          "lineNumber": 268
+        },
+        {
+          "caller": "IdProofsCard",
+          "callee": "useState",
+          "lineNumber": 269
+        },
+        {
+          "caller": "IdProofsCard",
+          "callee": "useState",
+          "lineNumber": 270
+        },
+        {
+          "caller": "IdProofsCard",
+          "callee": "useState",
+          "lineNumber": 271
+        },
+        {
+          "caller": "upload",
+          "callee": "setError",
+          "lineNumber": 275
+        },
+        {
+          "caller": "upload",
+          "callee": "(ID_PROOF_TYPES as readonly string[]).includes",
+          "lineNumber": 276
+        },
+        {
+          "caller": "upload",
+          "callee": "setError",
+          "lineNumber": 276
+        },
+        {
+          "caller": "upload",
+          "callee": "setError",
+          "lineNumber": 277
+        },
+        {
+          "caller": "upload",
+          "callee": "setUploading",
+          "lineNumber": 278
+        },
+        {
+          "caller": "upload",
+          "callee": "api.customers.uploadIdProof",
+          "lineNumber": 280
+        },
+        {
+          "caller": "upload",
+          "callee": "afterCustomerChange",
+          "lineNumber": 281
+        },
+        {
+          "caller": "upload",
+          "callee": "api.customers.get",
+          "lineNumber": 281
+        },
+        {
+          "caller": "upload",
+          "callee": "toast",
+          "lineNumber": 282
+        },
+        {
+          "caller": "upload",
+          "callee": "setError",
+          "lineNumber": 284
+        },
+        {
+          "caller": "upload",
+          "callee": "errorMessage",
+          "lineNumber": 284
+        },
+        {
+          "caller": "upload",
+          "callee": "setUploading",
+          "lineNumber": 286
+        },
+        {
+          "caller": "view",
+          "callee": "setOpening",
+          "lineNumber": 292
+        },
+        {
+          "caller": "view",
+          "callee": "window.open",
+          "lineNumber": 294
+        },
+        {
+          "caller": "view",
+          "callee": "api.customers.idProofUrl",
+          "lineNumber": 296
+        },
+        {
+          "caller": "view",
+          "callee": "window.location.assign",
+          "lineNumber": 298
+        },
+        {
+          "caller": "view",
+          "callee": "tab?.close",
+          "lineNumber": 300
+        },
+        {
+          "caller": "view",
+          "callee": "setError",
+          "lineNumber": 301
+        },
+        {
+          "caller": "view",
+          "callee": "errorMessage",
+          "lineNumber": 301
+        },
+        {
+          "caller": "view",
+          "callee": "setOpening",
+          "lineNumber": 303
+        },
+        {
+          "caller": "IdProofsCard",
+          "callee": "profile.idProofs.map",
+          "lineNumber": 317
+        },
+        {
+          "caller": "IdProofsCard",
+          "callee": "Math.max",
+          "lineNumber": 323
+        },
+        {
+          "caller": "IdProofsCard",
+          "callee": "Math.round",
+          "lineNumber": 323
+        },
+        {
+          "caller": "IdProofsCard",
+          "callee": "instant",
+          "lineNumber": 323
+        },
+        {
+          "caller": "IdProofsCard",
+          "callee": "view",
+          "lineNumber": 326
+        },
+        {
+          "caller": "IdProofsCard",
+          "callee": "setRemoving",
+          "lineNumber": 329
+        },
+        {
+          "caller": "IdProofsCard",
+          "callee": "setKind",
+          "lineNumber": 338
+        },
+        {
+          "caller": "IdProofsCard",
+          "callee": "ID_PROOF_KINDS.map",
+          "lineNumber": 338
+        },
+        {
+          "caller": "IdProofsCard",
+          "callee": "ID_PROOF_TYPES.join",
+          "lineNumber": 340
+        },
+        {
+          "caller": "IdProofsCard",
+          "callee": "upload",
+          "lineNumber": 340
+        },
+        {
+          "caller": "IdProofsCard",
+          "callee": "input.current?.click",
+          "lineNumber": 341
+        },
+        {
+          "caller": "IdProofsCard",
+          "callee": "setRemoving",
+          "lineNumber": 351
+        },
+        {
+          "caller": "IdProofsCard",
+          "callee": "api.customers.removeIdProof",
+          "lineNumber": 358
+        },
+        {
+          "caller": "IdProofsCard",
+          "callee": "afterCustomerChange",
+          "lineNumber": 359
+        },
+        {
+          "caller": "IdProofsCard",
+          "callee": "api.customers.get",
+          "lineNumber": 359
+        },
+        {
+          "caller": "IdProofsCard",
+          "callee": "toast",
+          "lineNumber": 360
+        },
+        {
+          "caller": "IdProofsCard",
+          "callee": "toast",
+          "lineNumber": 362
+        },
+        {
+          "caller": "IdProofsCard",
+          "callee": "errorMessage",
+          "lineNumber": 362
+        },
+        {
+          "caller": "CustomerNotesCard",
+          "callee": "useOnline",
+          "lineNumber": 375
+        },
+        {
+          "caller": "CustomerNotesCard",
+          "callee": "useToast",
+          "lineNumber": 376
+        },
+        {
+          "caller": "CustomerNotesCard",
+          "callee": "useState",
+          "lineNumber": 377
+        },
+        {
+          "caller": "CustomerNotesCard",
+          "callee": "useState",
+          "lineNumber": 378
+        },
+        {
+          "caller": "CustomerNotesCard",
+          "callee": "useState",
+          "lineNumber": 379
+        },
+        {
+          "caller": "CustomerNotesCard",
+          "callee": "useState",
+          "lineNumber": 380
+        },
+        {
+          "caller": "save",
+          "callee": "setSaving",
+          "lineNumber": 383
+        },
+        {
+          "caller": "save",
+          "callee": "setError",
+          "lineNumber": 384
+        },
+        {
+          "caller": "save",
+          "callee": "api.customers.update",
+          "lineNumber": 386
+        },
+        {
+          "caller": "save",
+          "callee": "text.trim",
+          "lineNumber": 386
+        },
+        {
+          "caller": "save",
+          "callee": "afterCustomerChange",
+          "lineNumber": 387
+        },
+        {
+          "caller": "save",
+          "callee": "setEditing",
+          "lineNumber": 388
+        },
+        {
+          "caller": "save",
+          "callee": "toast",
+          "lineNumber": 389
+        },
+        {
+          "caller": "save",
+          "callee": "setError",
+          "lineNumber": 391
+        },
+        {
+          "caller": "save",
+          "callee": "errorMessage",
+          "lineNumber": 391
+        },
+        {
+          "caller": "save",
+          "callee": "setSaving",
+          "lineNumber": 393
+        },
+        {
+          "caller": "CustomerNotesCard",
+          "callee": "setText",
+          "lineNumber": 399
+        },
+        {
+          "caller": "CustomerNotesCard",
+          "callee": "setEditing",
+          "lineNumber": 399
+        },
+        {
+          "caller": "CustomerNotesCard",
+          "callee": "setText",
+          "lineNumber": 405
+        },
+        {
+          "caller": "CustomerNotesCard",
+          "callee": "setEditing",
+          "lineNumber": 409
+        },
+        {
+          "caller": "CustomerNotesCard",
+          "callee": "save",
+          "lineNumber": 412
+        }
+      ],
+      "metrics": {
+        "importCount": 18,
+        "exportCount": 4,
+        "functionCount": 5,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/inventory/BarcodePreview.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 40,
+      "nonEmptyLines": 37,
+      "exports": [
+        {
+          "name": "BarcodePreview",
+          "line": 27,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/inventory/ImageUploader.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 371,
+      "nonEmptyLines": 347,
+      "functions": [
+        {
+          "name": "rejectReason",
+          "startLine": 43,
+          "endLine": 47,
+          "params": [
+            "file"
+          ]
+        },
+        {
+          "name": "ImageUploader",
+          "startLine": 54,
+          "endLine": 302,
+          "params": [
+            "{ value, onChange, errors, onBusyChange, disabled, disabledReason }"
+          ]
+        },
+        {
+          "name": "PhotoRow",
+          "startLine": 304,
+          "endLine": 371,
+          "params": [
+            "{\n  image,\n  index,\n  count,\n  error,\n  disabled,\n  onAltChange,\n  onMove,\n  onRemove,\n}"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "ImageUploader",
+          "line": 54,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "rejectReason",
+          "callee": "(PRODUCT_IMAGE_TYPES as readonly string[]).includes",
+          "lineNumber": 44
+        },
+        {
+          "caller": "rejectReason",
+          "callee": "(file.size / MB).toFixed",
+          "lineNumber": 45
+        },
+        {
+          "caller": "ImageUploader",
+          "callee": "useId",
+          "lineNumber": 55
+        },
+        {
+          "caller": "ImageUploader",
+          "callee": "useRef",
+          "lineNumber": 56
+        },
+        {
+          "caller": "ImageUploader",
+          "callee": "useRef",
+          "lineNumber": 57
+        },
+        {
+          "caller": "ImageUploader",
+          "callee": "useState",
+          "lineNumber": 58
+        },
+        {
+          "caller": "ImageUploader",
+          "callee": "useState",
+          "lineNumber": 59
+        },
+        {
+          "caller": "ImageUploader",
+          "callee": "useState",
+          "lineNumber": 60
+        },
+        {
+          "caller": "ImageUploader",
+          "callee": "useState",
+          "lineNumber": 61
+        },
+        {
+          "caller": "ImageUploader",
+          "callee": "useRef",
+          "lineNumber": 63
+        },
+        {
+          "caller": "ImageUploader",
+          "callee": "useEffect",
+          "lineNumber": 64
+        },
+        {
+          "caller": "ImageUploader",
+          "callee": "uploads.some",
+          "lineNumber": 68
+        },
+        {
+          "caller": "ImageUploader",
+          "callee": "useEffect",
+          "lineNumber": 69
+        },
+        {
+          "caller": "ImageUploader",
+          "callee": "onBusyChange",
+          "lineNumber": 69
+        },
+        {
+          "caller": "ImageUploader",
+          "callee": "useRef",
+          "lineNumber": 72
+        },
+        {
+          "caller": "ImageUploader",
+          "callee": "useEffect",
+          "lineNumber": 73
+        },
+        {
+          "caller": "ImageUploader",
+          "callee": "useEffect",
+          "lineNumber": 76
+        },
+        {
+          "caller": "ImageUploader",
+          "callee": "u.controller.abort",
+          "lineNumber": 79
+        },
+        {
+          "caller": "ImageUploader",
+          "callee": "URL.revokeObjectURL",
+          "lineNumber": 80
+        },
+        {
+          "caller": "start",
+          "callee": "api.products\n      .uploadImage(upload.file, {\n        signal: upload.controller.signal,\n        onProgress: (progress) => setUploads((us) => us.map((u) => (u.id === upload.id ? { ...u, progress } : u))),\n      })\n      .then(({ image }) => {\n        URL.revokeObjectURL(upload.preview);\n        setUploads((us) => us.filter((u) => u.id !== upload.id));\n        // Several uploads can finish before the next render: update the ref now so none is lost.\n        const next = [...valueRef.current, { url: image.url, alt: '' }];\n        valueRef.current = next;\n        onChange(next);\n        setAnnouncement(`${upload.file.name} uploaded. Add a description for it.`);\n      })\n      .catch",
+          "lineNumber": 89
+        },
+        {
+          "caller": "start",
+          "callee": "api.products\n      .uploadImage(upload.file, {\n        signal: upload.controller.signal,\n        onProgress: (progress) => setUploads((us) => us.map((u) => (u.id === upload.id ? { ...u, progress } : u))),\n      })\n      .then",
+          "lineNumber": 89
+        },
+        {
+          "caller": "start",
+          "callee": "api.products\n      .uploadImage",
+          "lineNumber": 89
+        },
+        {
+          "caller": "start",
+          "callee": "setUploads",
+          "lineNumber": 92
+        },
+        {
+          "caller": "start",
+          "callee": "us.map",
+          "lineNumber": 92
+        },
+        {
+          "caller": "start",
+          "callee": "URL.revokeObjectURL",
+          "lineNumber": 95
+        },
+        {
+          "caller": "start",
+          "callee": "setUploads",
+          "lineNumber": 96
+        },
+        {
+          "caller": "start",
+          "callee": "us.filter",
+          "lineNumber": 96
+        },
+        {
+          "caller": "start",
+          "callee": "onChange",
+          "lineNumber": 100
+        },
+        {
+          "caller": "start",
+          "callee": "setAnnouncement",
+          "lineNumber": 101
+        },
+        {
+          "caller": "start",
+          "callee": "isApiError",
+          "lineNumber": 104
+        },
+        {
+          "caller": "start",
+          "callee": "setUploads",
+          "lineNumber": 105
+        },
+        {
+          "caller": "start",
+          "callee": "us.map",
+          "lineNumber": 105
+        },
+        {
+          "caller": "start",
+          "callee": "errorMessage",
+          "lineNumber": 105
+        },
+        {
+          "caller": "addFiles",
+          "callee": "Array.from",
+          "lineNumber": 110
+        },
+        {
+          "caller": "addFiles",
+          "callee": "rejectReason",
+          "lineNumber": 114
+        },
+        {
+          "caller": "addFiles",
+          "callee": "problems.push",
+          "lineNumber": 115
+        },
+        {
+          "caller": "addFiles",
+          "callee": "problems.push",
+          "lineNumber": 116
+        },
+        {
+          "caller": "addFiles",
+          "callee": "accepted.push",
+          "lineNumber": 117
+        },
+        {
+          "caller": "addFiles",
+          "callee": "crypto.randomUUID",
+          "lineNumber": 117
+        },
+        {
+          "caller": "addFiles",
+          "callee": "URL.createObjectURL",
+          "lineNumber": 117
+        },
+        {
+          "caller": "addFiles",
+          "callee": "setRejected",
+          "lineNumber": 119
+        },
+        {
+          "caller": "addFiles",
+          "callee": "setUploads",
+          "lineNumber": 121
+        },
+        {
+          "caller": "addFiles",
+          "callee": "accepted.forEach",
+          "lineNumber": 122
+        },
+        {
+          "caller": "addFiles",
+          "callee": "setAnnouncement",
+          "lineNumber": 123
+        },
+        {
+          "caller": "cancel",
+          "callee": "u.controller.abort",
+          "lineNumber": 128
+        },
+        {
+          "caller": "cancel",
+          "callee": "URL.revokeObjectURL",
+          "lineNumber": 129
+        },
+        {
+          "caller": "cancel",
+          "callee": "setUploads",
+          "lineNumber": 130
+        },
+        {
+          "caller": "cancel",
+          "callee": "us.filter",
+          "lineNumber": 130
+        },
+        {
+          "caller": "retry",
+          "callee": "setUploads",
+          "lineNumber": 135
+        },
+        {
+          "caller": "retry",
+          "callee": "us.map",
+          "lineNumber": 135
+        },
+        {
+          "caller": "retry",
+          "callee": "start",
+          "lineNumber": 136
+        },
+        {
+          "caller": "move",
+          "callee": "next.splice",
+          "lineNumber": 142
+        },
+        {
+          "caller": "move",
+          "callee": "next.splice",
+          "lineNumber": 143
+        },
+        {
+          "caller": "move",
+          "callee": "onChange",
+          "lineNumber": 144
+        },
+        {
+          "caller": "move",
+          "callee": "setAnnouncement",
+          "lineNumber": 145
+        },
+        {
+          "caller": "move",
+          "callee": "requestAnimationFrame",
+          "lineNumber": 147
+        },
+        {
+          "caller": "move",
+          "callee": "row?.querySelector",
+          "lineNumber": 149
+        },
+        {
+          "caller": "move",
+          "callee": "row?.querySelector",
+          "lineNumber": 149
+        },
+        {
+          "caller": "move",
+          "callee": "row?.querySelector",
+          "lineNumber": 149
+        },
+        {
+          "caller": "move",
+          "callee": "target?.focus",
+          "lineNumber": 150
+        },
+        {
+          "caller": "remove",
+          "callee": "onChange",
+          "lineNumber": 155
+        },
+        {
+          "caller": "remove",
+          "callee": "value.filter",
+          "lineNumber": 155
+        },
+        {
+          "caller": "remove",
+          "callee": "setAnnouncement",
+          "lineNumber": 156
+        },
+        {
+          "caller": "onDrop",
+          "callee": "e.preventDefault",
+          "lineNumber": 160
+        },
+        {
+          "caller": "onDrop",
+          "callee": "setDragOver",
+          "lineNumber": 161
+        },
+        {
+          "caller": "onDrop",
+          "callee": "addFiles",
+          "lineNumber": 162
+        },
+        {
+          "caller": "ImageUploader",
+          "callee": "e.dataTransfer.types.includes",
+          "lineNumber": 169
+        },
+        {
+          "caller": "ImageUploader",
+          "callee": "setDragOver",
+          "lineNumber": 169
+        },
+        {
+          "caller": "ImageUploader",
+          "callee": "e.dataTransfer.types.includes",
+          "lineNumber": 172
+        },
+        {
+          "caller": "ImageUploader",
+          "callee": "e.preventDefault",
+          "lineNumber": 172
+        },
+        {
+          "caller": "ImageUploader",
+          "callee": "e.currentTarget.contains",
+          "lineNumber": 175
+        },
+        {
+          "caller": "ImageUploader",
+          "callee": "setDragOver",
+          "lineNumber": 175
+        },
+        {
+          "caller": "ImageUploader",
+          "callee": "cn",
+          "lineNumber": 178
+        },
+        {
+          "caller": "ImageUploader",
+          "callee": "PRODUCT_IMAGE_TYPES.join",
+          "lineNumber": 196
+        },
+        {
+          "caller": "ImageUploader",
+          "callee": "addFiles",
+          "lineNumber": 201
+        },
+        {
+          "caller": "ImageUploader",
+          "callee": "inputRef.current?.click",
+          "lineNumber": 210
+        },
+        {
+          "caller": "ImageUploader",
+          "callee": "setRejected",
+          "lineNumber": 226
+        },
+        {
+          "caller": "ImageUploader",
+          "callee": "rejected.map",
+          "lineNumber": 232
+        },
+        {
+          "caller": "ImageUploader",
+          "callee": "value.map",
+          "lineNumber": 243
+        },
+        {
+          "caller": "ImageUploader",
+          "callee": "onChange",
+          "lineNumber": 251
+        },
+        {
+          "caller": "ImageUploader",
+          "callee": "value.map",
+          "lineNumber": 251
+        },
+        {
+          "caller": "ImageUploader",
+          "callee": "remove",
+          "lineNumber": 253
+        },
+        {
+          "caller": "ImageUploader",
+          "callee": "uploads.map",
+          "lineNumber": 262
+        },
+        {
+          "caller": "ImageUploader",
+          "callee": "Math.round",
+          "lineNumber": 280
+        },
+        {
+          "caller": "ImageUploader",
+          "callee": "Math.round",
+          "lineNumber": 285
+        },
+        {
+          "caller": "ImageUploader",
+          "callee": "retry",
+          "lineNumber": 289
+        },
+        {
+          "caller": "ImageUploader",
+          "callee": "cancel",
+          "lineNumber": 290
+        },
+        {
+          "caller": "PhotoRow",
+          "callee": "useDragControls",
+          "lineNumber": 323
+        },
+        {
+          "caller": "onHandleKey",
+          "callee": "e.preventDefault",
+          "lineNumber": 329
+        },
+        {
+          "caller": "onHandleKey",
+          "callee": "onMove",
+          "lineNumber": 330
+        },
+        {
+          "caller": "PhotoRow",
+          "callee": "controls.start",
+          "lineNumber": 339
+        },
+        {
+          "caller": "PhotoRow",
+          "callee": "cn",
+          "lineNumber": 342
+        },
+        {
+          "caller": "PhotoRow",
+          "callee": "onMove",
+          "lineNumber": 355
+        },
+        {
+          "caller": "PhotoRow",
+          "callee": "onAltChange",
+          "lineNumber": 361
+        },
+        {
+          "caller": "PhotoRow",
+          "callee": "onMove",
+          "lineNumber": 365
+        },
+        {
+          "caller": "PhotoRow",
+          "callee": "onMove",
+          "lineNumber": 366
+        }
+      ],
+      "metrics": {
+        "importCount": 12,
+        "exportCount": 1,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/inventory/ProductActions.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 193,
+      "nonEmptyLines": 180,
+      "functions": [
+        {
+          "name": "plural",
+          "startLine": 20,
+          "endLine": 20,
+          "params": [
+            "n",
+            "one",
+            "many"
+          ]
+        },
+        {
+          "name": "refreshProducts",
+          "startLine": 23,
+          "endLine": 30,
+          "params": [
+            "ids"
+          ]
+        },
+        {
+          "name": "resultText",
+          "startLine": 32,
+          "endLine": 36,
+          "params": [
+            "r",
+            "verb"
+          ]
+        },
+        {
+          "name": "useActivateProducts",
+          "startLine": 39,
+          "endLine": 52,
+          "params": []
+        },
+        {
+          "name": "DeactivateDialog",
+          "startLine": 59,
+          "endLine": 132,
+          "params": [
+            "{ products, open, onOpenChange, onDone }"
+          ]
+        },
+        {
+          "name": "CategoryDialog",
+          "startLine": 134,
+          "endLine": 193,
+          "params": [
+            "{\n  products,\n  categories,\n  open,\n  onOpenChange,\n  onDone,\n}"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "refreshProducts",
+          "line": 23,
+          "isDefault": false
+        },
+        {
+          "name": "useActivateProducts",
+          "line": 39,
+          "isDefault": false
+        },
+        {
+          "name": "DeactivateDialog",
+          "line": 59,
+          "isDefault": false
+        },
+        {
+          "name": "CategoryDialog",
+          "line": 134,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "refreshProducts",
+          "callee": "invalidate",
+          "lineNumber": 24
+        },
+        {
+          "caller": "refreshProducts",
+          "callee": "invalidate",
+          "lineNumber": 25
+        },
+        {
+          "caller": "refreshProducts",
+          "callee": "invalidate",
+          "lineNumber": 27
+        },
+        {
+          "caller": "refreshProducts",
+          "callee": "productKey",
+          "lineNumber": 27
+        },
+        {
+          "caller": "refreshProducts",
+          "callee": "invalidate",
+          "lineNumber": 28
+        },
+        {
+          "caller": "resultText",
+          "callee": "plural",
+          "lineNumber": 33
+        },
+        {
+          "caller": "resultText",
+          "callee": "parts.push",
+          "lineNumber": 34
+        },
+        {
+          "caller": "resultText",
+          "callee": "r.skipped[0]!.reason.toLowerCase",
+          "lineNumber": 34
+        },
+        {
+          "caller": "resultText",
+          "callee": "parts.join",
+          "lineNumber": 35
+        },
+        {
+          "caller": "useActivateProducts",
+          "callee": "useToast",
+          "lineNumber": 40
+        },
+        {
+          "caller": "useActivateProducts",
+          "callee": "api.products.bulk",
+          "lineNumber": 43
+        },
+        {
+          "caller": "useActivateProducts",
+          "callee": "products.map",
+          "lineNumber": 43
+        },
+        {
+          "caller": "useActivateProducts",
+          "callee": "refreshProducts",
+          "lineNumber": 44
+        },
+        {
+          "caller": "useActivateProducts",
+          "callee": "products.map",
+          "lineNumber": 44
+        },
+        {
+          "caller": "useActivateProducts",
+          "callee": "toast",
+          "lineNumber": 45
+        },
+        {
+          "caller": "useActivateProducts",
+          "callee": "resultText",
+          "lineNumber": 45
+        },
+        {
+          "caller": "useActivateProducts",
+          "callee": "toast",
+          "lineNumber": 48
+        },
+        {
+          "caller": "useActivateProducts",
+          "callee": "errorMessage",
+          "lineNumber": 48
+        },
+        {
+          "caller": "DeactivateDialog",
+          "callee": "useToast",
+          "lineNumber": 60
+        },
+        {
+          "caller": "DeactivateDialog",
+          "callee": "useState",
+          "lineNumber": 61
+        },
+        {
+          "caller": "DeactivateDialog",
+          "callee": "useState",
+          "lineNumber": 62
+        },
+        {
+          "caller": "DeactivateDialog",
+          "callee": "useState",
+          "lineNumber": 63
+        },
+        {
+          "caller": "close",
+          "callee": "setHeld",
+          "lineNumber": 69
+        },
+        {
+          "caller": "close",
+          "callee": "setError",
+          "lineNumber": 70
+        },
+        {
+          "caller": "close",
+          "callee": "onOpenChange",
+          "lineNumber": 72
+        },
+        {
+          "caller": "run",
+          "callee": "setBusy",
+          "lineNumber": 76
+        },
+        {
+          "caller": "run",
+          "callee": "setError",
+          "lineNumber": 77
+        },
+        {
+          "caller": "run",
+          "callee": "api.products.bulk",
+          "lineNumber": 79
+        },
+        {
+          "caller": "run",
+          "callee": "products.map",
+          "lineNumber": 79
+        },
+        {
+          "caller": "run",
+          "callee": "refreshProducts",
+          "lineNumber": 80
+        },
+        {
+          "caller": "run",
+          "callee": "products.map",
+          "lineNumber": 80
+        },
+        {
+          "caller": "run",
+          "callee": "toast",
+          "lineNumber": 81
+        },
+        {
+          "caller": "run",
+          "callee": "resultText",
+          "lineNumber": 81
+        },
+        {
+          "caller": "run",
+          "callee": "setHeld",
+          "lineNumber": 82
+        },
+        {
+          "caller": "run",
+          "callee": "onOpenChange",
+          "lineNumber": 83
+        },
+        {
+          "caller": "run",
+          "callee": "onDone",
+          "lineNumber": 84
+        },
+        {
+          "caller": "run",
+          "callee": "isApiError",
+          "lineNumber": 86
+        },
+        {
+          "caller": "run",
+          "callee": "setHeld",
+          "lineNumber": 86
+        },
+        {
+          "caller": "run",
+          "callee": "setError",
+          "lineNumber": 87
+        },
+        {
+          "caller": "run",
+          "callee": "errorMessage",
+          "lineNumber": 87
+        },
+        {
+          "caller": "run",
+          "callee": "setBusy",
+          "lineNumber": 89
+        },
+        {
+          "caller": "DeactivateDialog",
+          "callee": "plural",
+          "lineNumber": 99
+        },
+        {
+          "caller": "DeactivateDialog",
+          "callee": "close",
+          "lineNumber": 103
+        },
+        {
+          "caller": "DeactivateDialog",
+          "callee": "held.map",
+          "lineNumber": 116
+        },
+        {
+          "caller": "DeactivateDialog",
+          "callee": "plural",
+          "lineNumber": 119
+        },
+        {
+          "caller": "CategoryDialog",
+          "callee": "useToast",
+          "lineNumber": 147
+        },
+        {
+          "caller": "CategoryDialog",
+          "callee": "useState",
+          "lineNumber": 148
+        },
+        {
+          "caller": "CategoryDialog",
+          "callee": "useState",
+          "lineNumber": 149
+        },
+        {
+          "caller": "CategoryDialog",
+          "callee": "useState",
+          "lineNumber": 150
+        },
+        {
+          "caller": "run",
+          "callee": "setError",
+          "lineNumber": 153
+        },
+        {
+          "caller": "run",
+          "callee": "setBusy",
+          "lineNumber": 154
+        },
+        {
+          "caller": "run",
+          "callee": "setError",
+          "lineNumber": 155
+        },
+        {
+          "caller": "run",
+          "callee": "api.products.bulk",
+          "lineNumber": 157
+        },
+        {
+          "caller": "run",
+          "callee": "products.map",
+          "lineNumber": 157
+        },
+        {
+          "caller": "run",
+          "callee": "refreshProducts",
+          "lineNumber": 158
+        },
+        {
+          "caller": "run",
+          "callee": "products.map",
+          "lineNumber": 158
+        },
+        {
+          "caller": "run",
+          "callee": "toast",
+          "lineNumber": 159
+        },
+        {
+          "caller": "run",
+          "callee": "resultText",
+          "lineNumber": 159
+        },
+        {
+          "caller": "run",
+          "callee": "categories.find",
+          "lineNumber": 159
+        },
+        {
+          "caller": "run",
+          "callee": "onOpenChange",
+          "lineNumber": 160
+        },
+        {
+          "caller": "run",
+          "callee": "setCategory",
+          "lineNumber": 161
+        },
+        {
+          "caller": "run",
+          "callee": "onDone",
+          "lineNumber": 162
+        },
+        {
+          "caller": "run",
+          "callee": "setError",
+          "lineNumber": 164
+        },
+        {
+          "caller": "run",
+          "callee": "errorMessage",
+          "lineNumber": 164
+        },
+        {
+          "caller": "run",
+          "callee": "setBusy",
+          "lineNumber": 166
+        },
+        {
+          "caller": "CategoryDialog",
+          "callee": "onOpenChange",
+          "lineNumber": 173
+        },
+        {
+          "caller": "CategoryDialog",
+          "callee": "plural",
+          "lineNumber": 176
+        },
+        {
+          "caller": "CategoryDialog",
+          "callee": "onOpenChange",
+          "lineNumber": 179
+        },
+        {
+          "caller": "CategoryDialog",
+          "callee": "setCategory",
+          "lineNumber": 189
+        },
+        {
+          "caller": "CategoryDialog",
+          "callee": "categories.map",
+          "lineNumber": 189
+        }
+      ],
+      "metrics": {
+        "importCount": 9,
+        "exportCount": 4,
+        "functionCount": 6,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/inventory/ProductForm.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 633,
+      "nonEmptyLines": 599,
+      "functions": [
+        {
+          "name": "TagsInput",
+          "startLine": 38,
+          "endLine": 61,
+          "params": [
+            "{ value, onChange, onBlur }"
+          ]
+        },
+        {
+          "name": "fromProduct",
+          "startLine": 80,
+          "endLine": 87,
+          "params": [
+            "p"
+          ]
+        },
+        {
+          "name": "toPayload",
+          "startLine": 90,
+          "endLine": 103,
+          "params": [
+            "v"
+          ]
+        },
+        {
+          "name": "toPatch",
+          "startLine": 106,
+          "endLine": 110,
+          "params": [
+            "v",
+            "version"
+          ]
+        },
+        {
+          "name": "sectionErrorCount",
+          "startLine": 117,
+          "endLine": 119,
+          "params": [
+            "errors",
+            "section"
+          ]
+        },
+        {
+          "name": "ProductForm",
+          "startLine": 126,
+          "endLine": 600,
+          "params": [
+            "{ product: latest, initialBarcode }"
+          ]
+        },
+        {
+          "name": "depositRuleText",
+          "startLine": 602,
+          "endLine": 607,
+          "params": [
+            "s"
+          ]
+        },
+        {
+          "name": "Section",
+          "startLine": 609,
+          "endLine": 621,
+          "params": [
+            "{ id, title, description, children }"
+          ]
+        },
+        {
+          "name": "FieldError",
+          "startLine": 623,
+          "endLine": 633,
+          "params": [
+            "{ message }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "ProductForm",
+          "line": 126,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "TagsInput",
+          "callee": "useState",
+          "lineNumber": 39
+        },
+        {
+          "caller": "TagsInput",
+          "callee": "value.join",
+          "lineNumber": 39
+        },
+        {
+          "caller": "TagsInput",
+          "callee": "useState",
+          "lineNumber": 40
+        },
+        {
+          "caller": "parse",
+          "callee": "new Map(t.split(',').map((x) => x.trim()).filter(Boolean).map((x) => [x.toLowerCase(), x])).values",
+          "lineNumber": 41
+        },
+        {
+          "caller": "parse",
+          "callee": "t.split(',').map((x) => x.trim()).filter(Boolean).map",
+          "lineNumber": 41
+        },
+        {
+          "caller": "parse",
+          "callee": "t.split(',').map((x) => x.trim()).filter",
+          "lineNumber": 41
+        },
+        {
+          "caller": "parse",
+          "callee": "t.split(',').map",
+          "lineNumber": 41
+        },
+        {
+          "caller": "parse",
+          "callee": "t.split",
+          "lineNumber": 41
+        },
+        {
+          "caller": "parse",
+          "callee": "x.trim",
+          "lineNumber": 41
+        },
+        {
+          "caller": "parse",
+          "callee": "x.toLowerCase",
+          "lineNumber": 41
+        },
+        {
+          "caller": "TagsInput",
+          "callee": "setSeen",
+          "lineNumber": 44
+        },
+        {
+          "caller": "TagsInput",
+          "callee": "parse(text).join",
+          "lineNumber": 45
+        },
+        {
+          "caller": "TagsInput",
+          "callee": "parse",
+          "lineNumber": 45
+        },
+        {
+          "caller": "TagsInput",
+          "callee": "value.join",
+          "lineNumber": 45
+        },
+        {
+          "caller": "TagsInput",
+          "callee": "setText",
+          "lineNumber": 45
+        },
+        {
+          "caller": "TagsInput",
+          "callee": "value.join",
+          "lineNumber": 45
+        },
+        {
+          "caller": "TagsInput",
+          "callee": "setText",
+          "lineNumber": 52
+        },
+        {
+          "caller": "TagsInput",
+          "callee": "onChange",
+          "lineNumber": 53
+        },
+        {
+          "caller": "TagsInput",
+          "callee": "parse",
+          "lineNumber": 53
+        },
+        {
+          "caller": "TagsInput",
+          "callee": "setText",
+          "lineNumber": 56
+        },
+        {
+          "caller": "TagsInput",
+          "callee": "parse(text).join",
+          "lineNumber": 56
+        },
+        {
+          "caller": "TagsInput",
+          "callee": "parse",
+          "lineNumber": 56
+        },
+        {
+          "caller": "TagsInput",
+          "callee": "onBlur",
+          "lineNumber": 57
+        },
+        {
+          "caller": "fromProduct",
+          "callee": "p.images.map",
+          "lineNumber": 85
+        },
+        {
+          "caller": "text",
+          "callee": "s?.trim",
+          "lineNumber": 91
+        },
+        {
+          "caller": "text",
+          "callee": "s.trim",
+          "lineNumber": 91
+        },
+        {
+          "caller": "toPayload",
+          "callee": "text",
+          "lineNumber": 94
+        },
+        {
+          "caller": "toPayload",
+          "callee": "text",
+          "lineNumber": 95
+        },
+        {
+          "caller": "toPayload",
+          "callee": "text",
+          "lineNumber": 96
+        },
+        {
+          "caller": "toPayload",
+          "callee": "Boolean",
+          "lineNumber": 101
+        },
+        {
+          "caller": "toPatch",
+          "callee": "toPayload",
+          "lineNumber": 107
+        },
+        {
+          "caller": "sectionErrorCount",
+          "callee": "section.fields.filter",
+          "lineNumber": 118
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "useRouter",
+          "lineNumber": 127
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "useState",
+          "lineNumber": 128
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "useState",
+          "lineNumber": 129
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "useToast",
+          "lineNumber": 130
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "useOnline",
+          "lineNumber": 131
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "useQuery",
+          "lineNumber": 133
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "api.settings.get",
+          "lineNumber": 133
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "useQuery",
+          "lineNumber": 134
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "api.categories.list",
+          "lineNumber": 134
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "useQuery",
+          "lineNumber": 135
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "api.products.facets",
+          "lineNumber": 135
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "useState",
+          "lineNumber": 136
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "useState",
+          "lineNumber": 137
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "useState",
+          "lineNumber": 138
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "useState",
+          "lineNumber": 139
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "useState",
+          "lineNumber": 140
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "useRef",
+          "lineNumber": 141
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "useForm",
+          "lineNumber": 143
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "zodResolver",
+          "lineNumber": 144
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "fromProduct",
+          "lineNumber": 145
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "useWatch",
+          "lineNumber": 148
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "useEffect",
+          "lineNumber": 154
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "LazyBarcodePreview.preload",
+          "lineNumber": 154
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "useEffect",
+          "lineNumber": 156
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "formErrorRef.current?.focus",
+          "lineNumber": 157
+        },
+        {
+          "caller": "moneyHint",
+          "callee": "formatMoney",
+          "lineNumber": 165
+        },
+        {
+          "caller": "syncBarcodeFromSku",
+          "callee": "setValue",
+          "lineNumber": 172
+        },
+        {
+          "caller": "syncBarcodeFromSku",
+          "callee": "next.trim().toUpperCase",
+          "lineNumber": 172
+        },
+        {
+          "caller": "syncBarcodeFromSku",
+          "callee": "next.trim",
+          "lineNumber": 172
+        },
+        {
+          "caller": "checkBarcode",
+          "callee": "raw.trim().toUpperCase",
+          "lineNumber": 177
+        },
+        {
+          "caller": "checkBarcode",
+          "callee": "raw.trim",
+          "lineNumber": 177
+        },
+        {
+          "caller": "checkBarcode",
+          "callee": "setBarcodeCheck",
+          "lineNumber": 178
+        },
+        {
+          "caller": "checkBarcode",
+          "callee": "setBarcodeCheck",
+          "lineNumber": 179
+        },
+        {
+          "caller": "checkBarcode",
+          "callee": "api.products.byBarcode",
+          "lineNumber": 181
+        },
+        {
+          "caller": "checkBarcode",
+          "callee": "setBarcodeCheck",
+          "lineNumber": 182
+        },
+        {
+          "caller": "checkBarcode",
+          "callee": "setBarcodeCheck",
+          "lineNumber": 183
+        },
+        {
+          "caller": "checkBarcode",
+          "callee": "setError",
+          "lineNumber": 184
+        },
+        {
+          "caller": "checkBarcode",
+          "callee": "setBarcodeCheck",
+          "lineNumber": 186
+        },
+        {
+          "caller": "checkBarcode",
+          "callee": "isApiError",
+          "lineNumber": 186
+        },
+        {
+          "caller": "applyServerError",
+          "callee": "isApiError",
+          "lineNumber": 191
+        },
+        {
+          "caller": "applyServerError",
+          "callee": "setStale",
+          "lineNumber": 191
+        },
+        {
+          "caller": "applyServerError",
+          "callee": "isApiError",
+          "lineNumber": 192
+        },
+        {
+          "caller": "applyServerError",
+          "callee": "isApiError",
+          "lineNumber": 193
+        },
+        {
+          "caller": "applyServerError",
+          "callee": "setError",
+          "lineNumber": 193
+        },
+        {
+          "caller": "applyServerError",
+          "callee": "isApiError",
+          "lineNumber": 194
+        },
+        {
+          "caller": "applyServerError",
+          "callee": "issues.filter",
+          "lineNumber": 196
+        },
+        {
+          "caller": "applyServerError",
+          "callee": "mapped.sort",
+          "lineNumber": 198
+        },
+        {
+          "caller": "applyServerError",
+          "callee": "fieldOrder.indexOf",
+          "lineNumber": 198
+        },
+        {
+          "caller": "applyServerError",
+          "callee": "fieldOrder.indexOf",
+          "lineNumber": 198
+        },
+        {
+          "caller": "applyServerError",
+          "callee": "mapped.forEach",
+          "lineNumber": 199
+        },
+        {
+          "caller": "applyServerError",
+          "callee": "setError",
+          "lineNumber": 199
+        },
+        {
+          "caller": "applyServerError",
+          "callee": "i.path.join",
+          "lineNumber": 199
+        },
+        {
+          "caller": "applyServerError",
+          "callee": "setFormError",
+          "lineNumber": 203
+        },
+        {
+          "caller": "applyServerError",
+          "callee": "errorMessage",
+          "lineNumber": 203
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "handleSubmit",
+          "lineNumber": 206
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "setFormError",
+          "lineNumber": 208
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "api.products.update",
+          "lineNumber": 210
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "toPatch",
+          "lineNumber": 210
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "api.products.create",
+          "lineNumber": 210
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "toPayload",
+          "lineNumber": 210
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "setSavedVersion",
+          "lineNumber": 211
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "reset",
+          "lineNumber": 212
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "fromProduct",
+          "lineNumber": 212
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "setQueryData",
+          "lineNumber": 214
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "productKey",
+          "lineNumber": 214
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "invalidate",
+          "lineNumber": 215
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "invalidate",
+          "lineNumber": 216
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "invalidate",
+          "lineNumber": 217
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "toast",
+          "lineNumber": 218
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "router.push",
+          "lineNumber": 219
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "applyServerError",
+          "lineNumber": 221
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "setFormError",
+          "lineNumber": 224
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "(cats.data?.items ?? []).map",
+          "lineNumber": 228
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "SECTIONS.map",
+          "lineNumber": 236
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "sectionErrorCount",
+          "lineNumber": 237
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "cn",
+          "lineNumber": 240
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "window.location.reload",
+          "lineNumber": 262
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "Object.keys",
+          "lineNumber": 275
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "Object.keys",
+          "lineNumber": 278
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "Object.keys",
+          "lineNumber": 278
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "register",
+          "lineNumber": 285
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "register",
+          "lineNumber": 288
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "syncBarcodeFromSku",
+          "lineNumber": 288
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "register",
+          "lineNumber": 296
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "register",
+          "lineNumber": 299
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "register",
+          "lineNumber": 302
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "Array.isArray",
+          "lineNumber": 310
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "errors.tags.find",
+          "lineNumber": 310
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "facets.data?.sizes.map",
+          "lineNumber": 318
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "facets.data?.colours.map",
+          "lineNumber": 319
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "register",
+          "lineNumber": 321
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "register",
+          "lineNumber": 330
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "clearErrors",
+          "lineNumber": 330
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "Boolean",
+          "lineNumber": 330
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "register",
+          "lineNumber": 331
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "clearErrors",
+          "lineNumber": 331
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "Boolean",
+          "lineNumber": 331
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "Boolean",
+          "lineNumber": 347
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "moneyHint",
+          "lineNumber": 389
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "field.onChange",
+          "lineNumber": 390
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "moneyHint",
+          "lineNumber": 415
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "depositRuleText",
+          "lineNumber": 415
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "field.onChange",
+          "lineNumber": 416
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "moneyHint",
+          "lineNumber": 427
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "field.onChange",
+          "lineNumber": 428
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "moneyHint",
+          "lineNumber": 437
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "field.onChange",
+          "lineNumber": 438
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "field.onChange",
+          "lineNumber": 463
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "field.onChange",
+          "lineNumber": 493
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "setValue",
+          "lineNumber": 494
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "setBarcodeMode",
+          "lineNumber": 527
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "setBarcodeCheck",
+          "lineNumber": 528
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "setValue",
+          "lineNumber": 529
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "getValues('sku').trim().toUpperCase",
+          "lineNumber": 529
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "getValues('sku').trim",
+          "lineNumber": 529
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "getValues",
+          "lineNumber": 529
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "register",
+          "lineNumber": 544
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "checkBarcode",
+          "lineNumber": 545
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "setBarcodeCheck",
+          "lineNumber": 546
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "e.preventDefault",
+          "lineNumber": 552
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "checkBarcode",
+          "lineNumber": 553
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "cn",
+          "lineNumber": 559
+        },
+        {
+          "caller": "ProductForm",
+          "callee": "sku.trim",
+          "lineNumber": 576
+        },
+        {
+          "caller": "depositRuleText",
+          "callee": "formatMoney",
+          "lineNumber": 606
+        }
+      ],
+      "metrics": {
+        "importCount": 25,
+        "exportCount": 1,
+        "functionCount": 9,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/inventory/keys.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 2,
+      "nonEmptyLines": 2,
+      "functions": [
+        {
+          "name": "productKey",
+          "startLine": 2,
+          "endLine": 2,
+          "params": [
+            "id"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "productKey",
+          "line": 2,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,1152 @@
+{
+ "nodes": [
+  {
+   "id": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "type": "file",
+   "name": "BookingDetail.tsx",
+   "filePath": "src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "summary": "Admin booking detail screen (AD booking page): loads a booking with SWR, shows lines, dates, payments, receipts, history and notes, and gates pickup/return/extend/cancel/payment/refund actions through bookingActionState with lazily loaded dialogs.",
+   "tags": [
+    "component",
+    "admin",
+    "bookings",
+    "screen",
+    "state-machine"
+   ],
+   "complexity": "complex",
+   "languageNotes": "Large client component that derives available actions from a pure state function and code-splits its action dialogs."
+  },
+  {
+   "id": "file:src/app/(admin)/admin/bookings/[id]/page.tsx",
+   "type": "file",
+   "name": "page.tsx",
+   "filePath": "src/app/(admin)/admin/bookings/[id]/page.tsx",
+   "summary": "Next.js App Router page for /admin/bookings/[id]; awaits the async route params and renders BookingDetail keyed by the booking id.",
+   "tags": [
+    "entry-point",
+    "route",
+    "nextjs-page",
+    "bookings"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/app/(admin)/admin/inventory/labels/Labels.tsx",
+   "type": "file",
+   "name": "Labels.tsx",
+   "filePath": "src/app/(admin)/admin/inventory/labels/Labels.tsx",
+   "summary": "Admin barcode label printing screen (AD-05): choose products and copy counts, pick the label stock layout, preview paginated label sheets and print, keeping the selection in the URL.",
+   "tags": [
+    "component",
+    "admin",
+    "inventory",
+    "printing",
+    "barcode"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:src/app/(admin)/admin/settings/EmailTemplatesTab.tsx",
+   "type": "file",
+   "name": "EmailTemplatesTab.tsx",
+   "filePath": "src/app/(admin)/admin/settings/EmailTemplatesTab.tsx",
+   "summary": "Settings tab listing the store's email templates with enable toggles and sender details, linking to per-template previews.",
+   "tags": [
+    "component",
+    "settings",
+    "email",
+    "admin",
+    "form"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:src/app/(admin)/admin/settings/InvoiceTab.tsx",
+   "type": "file",
+   "name": "InvoiceTab.tsx",
+   "filePath": "src/app/(admin)/admin/settings/InvoiceTab.tsx",
+   "summary": "Settings tab for invoice and receipt options: document number series prefixes with a live sample number, footer text and print toggles.",
+   "tags": [
+    "component",
+    "settings",
+    "invoice",
+    "admin",
+    "form"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:src/app/(admin)/admin/settings/KioskTab.tsx",
+   "type": "file",
+   "name": "KioskTab.tsx",
+   "filePath": "src/app/(admin)/admin/settings/KioskTab.tsx",
+   "summary": "Settings tab configuring the client kiosk: enable switch, exit PIN and idle timeout, validated against kioskSettingsSchema.",
+   "tags": [
+    "component",
+    "settings",
+    "kiosk",
+    "admin",
+    "form"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:src/app/(admin)/admin/settings/RentalRulesTab.tsx",
+   "type": "file",
+   "name": "RentalRulesTab.tsx",
+   "filePath": "src/app/(admin)/admin/settings/RentalRulesTab.tsx",
+   "summary": "Settings tab for rental rules: deposit rule type and amount, late fee rule, buffer days and pickup rules, using decimal money inputs in minor units.",
+   "tags": [
+    "component",
+    "settings",
+    "rental-rules",
+    "admin",
+    "form"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx:BookingDetail",
+   "type": "function",
+   "name": "BookingDetail",
+   "filePath": "src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "lineRange": [
+    48,
+    289
+   ],
+   "summary": "Main booking detail component: fetches the booking, computes action availability, renders sections and opens the action dialogs.",
+   "tags": [
+    "component",
+    "bookings",
+    "screen"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx:ItemRow",
+   "type": "function",
+   "name": "ItemRow",
+   "filePath": "src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "lineRange": [
+    291,
+    335
+   ],
+   "summary": "Renders one booking line with product, dates, deposit and return condition.",
+   "tags": [
+    "component",
+    "bookings",
+    "table-row"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx:NotesCard",
+   "type": "function",
+   "name": "NotesCard",
+   "filePath": "src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "lineRange": [
+    337,
+    390
+   ],
+   "summary": "Card for viewing and editing a booking's internal notes.",
+   "tags": [
+    "component",
+    "bookings",
+    "notes"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/app/(admin)/admin/bookings/[id]/page.tsx:BookingPage",
+   "type": "function",
+   "name": "BookingPage",
+   "filePath": "src/app/(admin)/admin/bookings/[id]/page.tsx",
+   "lineRange": [
+    6,
+    9
+   ],
+   "summary": "Route component that awaits params and renders BookingDetail for the id.",
+   "tags": [
+    "nextjs-page",
+    "route",
+    "entry-point"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/app/(admin)/admin/inventory/labels/Labels.tsx:Labels",
+   "type": "function",
+   "name": "Labels",
+   "filePath": "src/app/(admin)/admin/inventory/labels/Labels.tsx",
+   "lineRange": [
+    46,
+    233
+   ],
+   "summary": "Label printing workflow: product selection, copies, layout choice, sheet preview and print.",
+   "tags": [
+    "component",
+    "printing",
+    "inventory"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:src/app/(admin)/admin/inventory/labels/Labels.tsx:Sheet",
+   "type": "function",
+   "name": "Sheet",
+   "filePath": "src/app/(admin)/admin/inventory/labels/Labels.tsx",
+   "lineRange": [
+    235,
+    259
+   ],
+   "summary": "Renders one printable label sheet grid for a layout.",
+   "tags": [
+    "component",
+    "printing",
+    "layout"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/app/(admin)/admin/inventory/labels/Labels.tsx:LabelContent",
+   "type": "function",
+   "name": "LabelContent",
+   "filePath": "src/app/(admin)/admin/inventory/labels/Labels.tsx",
+   "lineRange": [
+    261,
+    273
+   ],
+   "summary": "Contents of a single label: name, price and barcode.",
+   "tags": [
+    "component",
+    "printing",
+    "barcode"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/app/(admin)/admin/settings/EmailTemplatesTab.tsx:EmailTemplatesTab",
+   "type": "function",
+   "name": "EmailTemplatesTab",
+   "filePath": "src/app/(admin)/admin/settings/EmailTemplatesTab.tsx",
+   "lineRange": [
+    19,
+    73
+   ],
+   "summary": "Email templates settings tab with a table of templates and their toggles.",
+   "tags": [
+    "component",
+    "settings",
+    "email"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/app/(admin)/admin/settings/InvoiceTab.tsx:InvoiceTab",
+   "type": "function",
+   "name": "InvoiceTab",
+   "filePath": "src/app/(admin)/admin/settings/InvoiceTab.tsx",
+   "lineRange": [
+    19,
+    89
+   ],
+   "summary": "Invoice settings form with series prefixes and a sample document number.",
+   "tags": [
+    "component",
+    "settings",
+    "invoice"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/app/(admin)/admin/settings/KioskTab.tsx:KioskTab",
+   "type": "function",
+   "name": "KioskTab",
+   "filePath": "src/app/(admin)/admin/settings/KioskTab.tsx",
+   "lineRange": [
+    17,
+    66
+   ],
+   "summary": "Kiosk settings form for enable, PIN and idle timeout.",
+   "tags": [
+    "component",
+    "settings",
+    "kiosk"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/app/(admin)/admin/settings/RentalRulesTab.tsx:RentalRulesTab",
+   "type": "function",
+   "name": "RentalRulesTab",
+   "filePath": "src/app/(admin)/admin/settings/RentalRulesTab.tsx",
+   "lineRange": [
+    20,
+    174
+   ],
+   "summary": "Rental rules settings form for deposit, late fee, buffer and pickup rules.",
+   "tags": [
+    "component",
+    "settings",
+    "rental-rules"
+   ],
+   "complexity": "moderate"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "target": "function:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx:BookingDetail",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "target": "function:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx:BookingDetail",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "target": "function:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx:ItemRow",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "target": "function:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx:NotesCard",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/page.tsx",
+   "target": "function:src/app/(admin)/admin/bookings/[id]/page.tsx:BookingPage",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/page.tsx",
+   "target": "function:src/app/(admin)/admin/bookings/[id]/page.tsx:BookingPage",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/labels/Labels.tsx",
+   "target": "function:src/app/(admin)/admin/inventory/labels/Labels.tsx:Labels",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/labels/Labels.tsx",
+   "target": "function:src/app/(admin)/admin/inventory/labels/Labels.tsx:Labels",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/labels/Labels.tsx",
+   "target": "function:src/app/(admin)/admin/inventory/labels/Labels.tsx:Sheet",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/labels/Labels.tsx",
+   "target": "function:src/app/(admin)/admin/inventory/labels/Labels.tsx:LabelContent",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/EmailTemplatesTab.tsx",
+   "target": "function:src/app/(admin)/admin/settings/EmailTemplatesTab.tsx:EmailTemplatesTab",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/EmailTemplatesTab.tsx",
+   "target": "function:src/app/(admin)/admin/settings/EmailTemplatesTab.tsx:EmailTemplatesTab",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/InvoiceTab.tsx",
+   "target": "function:src/app/(admin)/admin/settings/InvoiceTab.tsx:InvoiceTab",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/InvoiceTab.tsx",
+   "target": "function:src/app/(admin)/admin/settings/InvoiceTab.tsx:InvoiceTab",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/KioskTab.tsx",
+   "target": "function:src/app/(admin)/admin/settings/KioskTab.tsx:KioskTab",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/KioskTab.tsx",
+   "target": "function:src/app/(admin)/admin/settings/KioskTab.tsx:KioskTab",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/RentalRulesTab.tsx",
+   "target": "function:src/app/(admin)/admin/settings/RentalRulesTab.tsx:RentalRulesTab",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/RentalRulesTab.tsx",
+   "target": "function:src/app/(admin)/admin/settings/RentalRulesTab.tsx:RentalRulesTab",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "target": "file:src/components/admin/Breadcrumbs.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "target": "file:src/components/admin/DetailParts.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "target": "file:src/components/admin/PageSkeletons.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "target": "file:src/components/auth/SessionProvider.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "target": "file:src/components/bookings/BookingHistory.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "target": "file:src/components/bookings/LazyDialogs.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "target": "file:src/components/bookings/fields.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "target": "file:src/components/bookings/shared.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "target": "file:src/components/print/Receipts.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "target": "file:src/components/settings/StoreProvider.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "target": "file:src/components/ui/Alert.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "target": "file:src/components/ui/Badge.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "target": "file:src/components/ui/Button.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "target": "file:src/components/ui/Card.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "target": "file:src/components/ui/EmptyState.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "target": "file:src/components/ui/FormField.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "target": "file:src/components/ui/StatusPill.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "target": "file:src/components/ui/Textarea.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "target": "file:src/components/ui/Toast.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "target": "file:src/components/ui/styles.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "target": "file:src/hooks/useOnline.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "target": "file:src/hooks/useQuery.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "target": "file:src/hooks/useStoreToday.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "target": "file:src/lib/availability-timeline.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "target": "file:src/lib/booking-actions.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "target": "file:src/lib/booking-constants.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "target": "file:src/lib/cn.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "target": "file:src/lib/day.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "target": "file:src/services/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/page.tsx",
+   "target": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/labels/Labels.tsx",
+   "target": "file:src/components/admin/Breadcrumbs.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/labels/Labels.tsx",
+   "target": "file:src/components/admin/PageHeader.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/labels/Labels.tsx",
+   "target": "file:src/components/inventory/BarcodePreview.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/labels/Labels.tsx",
+   "target": "file:src/components/inventory/product-status.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/labels/Labels.tsx",
+   "target": "file:src/components/settings/StoreProvider.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/labels/Labels.tsx",
+   "target": "file:src/components/ui/Alert.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/labels/Labels.tsx",
+   "target": "file:src/components/ui/Button.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/labels/Labels.tsx",
+   "target": "file:src/components/ui/Card.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/labels/Labels.tsx",
+   "target": "file:src/components/ui/Checkbox.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/labels/Labels.tsx",
+   "target": "file:src/components/ui/Combobox.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/labels/Labels.tsx",
+   "target": "file:src/components/ui/EmptyState.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/labels/Labels.tsx",
+   "target": "file:src/components/ui/FormField.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/labels/Labels.tsx",
+   "target": "file:src/components/ui/IconButton.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/labels/Labels.tsx",
+   "target": "file:src/components/ui/RadioGroup.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/labels/Labels.tsx",
+   "target": "file:src/components/ui/SegmentedControl.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/labels/Labels.tsx",
+   "target": "file:src/components/ui/Skeleton.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/labels/Labels.tsx",
+   "target": "file:src/components/ui/Stepper.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/labels/Labels.tsx",
+   "target": "file:src/components/ui/styles.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/labels/Labels.tsx",
+   "target": "file:src/hooks/useDebouncedValue.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/labels/Labels.tsx",
+   "target": "file:src/hooks/useQuery.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/labels/Labels.tsx",
+   "target": "file:src/lib/cn.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/labels/Labels.tsx",
+   "target": "file:src/lib/labels.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/labels/Labels.tsx",
+   "target": "file:src/services/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/EmailTemplatesTab.tsx",
+   "target": "file:src/app/(admin)/admin/settings/shared.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/EmailTemplatesTab.tsx",
+   "target": "file:src/components/ui/Badge.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/EmailTemplatesTab.tsx",
+   "target": "file:src/components/ui/DataTable.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/EmailTemplatesTab.tsx",
+   "target": "file:src/components/ui/FormField.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/EmailTemplatesTab.tsx",
+   "target": "file:src/components/ui/Input.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/EmailTemplatesTab.tsx",
+   "target": "file:src/components/ui/styles.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/EmailTemplatesTab.tsx",
+   "target": "file:src/lib/cn.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/EmailTemplatesTab.tsx",
+   "target": "file:src/lib/email-templates.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/EmailTemplatesTab.tsx",
+   "target": "file:src/validators/settings.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/InvoiceTab.tsx",
+   "target": "file:src/app/(admin)/admin/settings/shared.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/InvoiceTab.tsx",
+   "target": "file:src/components/ui/FormField.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/InvoiceTab.tsx",
+   "target": "file:src/components/ui/Input.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/InvoiceTab.tsx",
+   "target": "file:src/components/ui/Switch.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/InvoiceTab.tsx",
+   "target": "file:src/components/ui/Textarea.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/InvoiceTab.tsx",
+   "target": "file:src/hooks/useStoreToday.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/InvoiceTab.tsx",
+   "target": "file:src/lib/doc-numbers.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/InvoiceTab.tsx",
+   "target": "file:src/validators/settings.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/KioskTab.tsx",
+   "target": "file:src/app/(admin)/admin/settings/shared.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/KioskTab.tsx",
+   "target": "file:src/components/ui/FormField.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/KioskTab.tsx",
+   "target": "file:src/components/ui/Input.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/KioskTab.tsx",
+   "target": "file:src/components/ui/PasswordInput.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/KioskTab.tsx",
+   "target": "file:src/components/ui/Switch.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/KioskTab.tsx",
+   "target": "file:src/validators/settings.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/RentalRulesTab.tsx",
+   "target": "file:src/app/(admin)/admin/settings/shared.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/RentalRulesTab.tsx",
+   "target": "file:src/components/ui/Alert.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/RentalRulesTab.tsx",
+   "target": "file:src/components/ui/DecimalInput.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/RentalRulesTab.tsx",
+   "target": "file:src/components/ui/FormField.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/RentalRulesTab.tsx",
+   "target": "file:src/components/ui/RadioGroup.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/RentalRulesTab.tsx",
+   "target": "file:src/components/ui/Stepper.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/RentalRulesTab.tsx",
+   "target": "file:src/components/ui/Switch.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/RentalRulesTab.tsx",
+   "target": "file:src/lib/money.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/RentalRulesTab.tsx",
+   "target": "file:src/validators/settings.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "function:src/app/(admin)/admin/bookings/[id]/page.tsx:BookingPage",
+   "target": "function:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx:BookingDetail",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx:BookingDetail",
+   "target": "function:src/components/bookings/shared.tsx:actionContext",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx:BookingDetail",
+   "target": "function:src/components/bookings/shared.tsx:usePosSettings",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx:BookingDetail",
+   "target": "function:src/components/bookings/shared.tsx:bookingKey",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx:BookingDetail",
+   "target": "function:src/lib/booking-actions.ts:bookingActionState",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx:BookingDetail",
+   "target": "function:src/hooks/useQuery.ts:useQuery",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx:BookingDetail",
+   "target": "function:src/hooks/useStoreToday.ts:useStoreToday",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx:BookingDetail",
+   "target": "function:src/lib/availability-timeline.ts:splitWindow",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx:NotesCard",
+   "target": "function:src/components/bookings/shared.tsx:afterBookingChange",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/inventory/labels/Labels.tsx:Labels",
+   "target": "function:src/lib/labels.ts:paginateLabels",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/inventory/labels/Labels.tsx:Labels",
+   "target": "function:src/hooks/useDebouncedValue.ts:useDebouncedValue",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/inventory/labels/Labels.tsx:Labels",
+   "target": "function:src/app/(admin)/admin/inventory/labels/Labels.tsx:Sheet",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/inventory/labels/Labels.tsx:Sheet",
+   "target": "function:src/app/(admin)/admin/inventory/labels/Labels.tsx:LabelContent",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/settings/InvoiceTab.tsx:InvoiceTab",
+   "target": "function:src/lib/doc-numbers.ts:docNumber",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/settings/InvoiceTab.tsx:InvoiceTab",
+   "target": "function:src/app/(admin)/admin/settings/shared.tsx:useReportDirty",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/settings/KioskTab.tsx:KioskTab",
+   "target": "function:src/app/(admin)/admin/settings/shared.tsx:useReportDirty",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/settings/RentalRulesTab.tsx:RentalRulesTab",
+   "target": "function:src/app/(admin)/admin/settings/shared.tsx:useReportDirty",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/settings/EmailTemplatesTab.tsx:EmailTemplatesTab",
+   "target": "function:src/app/(admin)/admin/settings/shared.tsx:useReportDirty",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "target": "file:src/components/bookings/LazyDialogs.tsx",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  }
+ ]
+}

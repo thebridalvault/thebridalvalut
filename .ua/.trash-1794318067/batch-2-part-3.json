@@ -1,0 +1,1078 @@
+{
+ "nodes": [
+  {
+   "id": "file:src/components/ui/EmptyState.tsx",
+   "type": "file",
+   "name": "EmptyState.tsx",
+   "filePath": "src/components/ui/EmptyState.tsx",
+   "summary": "Reusable empty-state block with icon, title, description and optional action.",
+   "tags": [
+    "component",
+    "ui",
+    "empty-state",
+    "design-system"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/ui/EmptyState.tsx:EmptyState",
+   "type": "function",
+   "name": "EmptyState",
+   "filePath": "src/components/ui/EmptyState.tsx",
+   "lineRange": [
+    16,
+    41
+   ],
+   "summary": "Renders an empty-state message with optional icon and action.",
+   "tags": [
+    "component",
+    "empty-state"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/components/ui/ProductImage.tsx",
+   "type": "file",
+   "name": "ProductImage.tsx",
+   "filePath": "src/components/ui/ProductImage.tsx",
+   "summary": "Product photo component with responsive sizes, aspect ratio, eager loading for heroes, blur placeholders and a fallback when no image exists.",
+   "tags": [
+    "component",
+    "ui",
+    "image",
+    "accessibility"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/components/ui/ProductImage.tsx:ProductImage",
+   "type": "function",
+   "name": "ProductImage",
+   "filePath": "src/components/ui/ProductImage.tsx",
+   "lineRange": [
+    32,
+    54
+   ],
+   "summary": "Responsive product image with aspect, priority and blur placeholder, falling back when no src.",
+   "tags": [
+    "component",
+    "image"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/components/ui/SegmentedControl.tsx",
+   "type": "file",
+   "name": "SegmentedControl.tsx",
+   "filePath": "src/components/ui/SegmentedControl.tsx",
+   "summary": "Accessible segmented control (radio-group style) with an animated selection indicator.",
+   "tags": [
+    "component",
+    "ui",
+    "design-system",
+    "input",
+    "motion"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/components/ui/SegmentedControl.tsx:SegmentedControl",
+   "type": "function",
+   "name": "SegmentedControl",
+   "filePath": "src/components/ui/SegmentedControl.tsx",
+   "lineRange": [
+    20,
+    67
+   ],
+   "summary": "Radio-group segmented control with an animated active pill.",
+   "tags": [
+    "component",
+    "input",
+    "motion"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:src/components/ui/Skeleton.tsx",
+   "type": "file",
+   "name": "Skeleton.tsx",
+   "filePath": "src/components/ui/Skeleton.tsx",
+   "summary": "Skeleton placeholder block with a shimmer animation that respects reduced motion.",
+   "tags": [
+    "component",
+    "ui",
+    "loading-state",
+    "skeleton"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/ui/Skeleton.tsx:Skeleton",
+   "type": "function",
+   "name": "Skeleton",
+   "filePath": "src/components/ui/Skeleton.tsx",
+   "lineRange": [
+    15,
+    31
+   ],
+   "summary": "Shimmering placeholder block honouring reduced motion.",
+   "tags": [
+    "component",
+    "skeleton"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/components/ui/StatusPill.tsx",
+   "type": "file",
+   "name": "StatusPill.tsx",
+   "filePath": "src/components/ui/StatusPill.tsx",
+   "summary": "Booking status pill mapping each status to an icon, colour classes and label, so status is never conveyed by colour alone.",
+   "tags": [
+    "component",
+    "ui",
+    "status",
+    "accessibility",
+    "booking"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/ui/StatusPill.tsx:StatusPill",
+   "type": "function",
+   "name": "StatusPill",
+   "filePath": "src/components/ui/StatusPill.tsx",
+   "lineRange": [
+    29,
+    53
+   ],
+   "summary": "Renders a booking status pill with icon and label from STATUS_META.",
+   "tags": [
+    "component",
+    "status"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/hooks/useOnline.ts",
+   "type": "file",
+   "name": "useOnline.ts",
+   "filePath": "src/hooks/useOnline.ts",
+   "summary": "Hook reporting browser online/offline status via useSyncExternalStore.",
+   "tags": [
+    "hook",
+    "offline",
+    "utility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/hooks/useOnline.ts:useOnline",
+   "type": "function",
+   "name": "useOnline",
+   "filePath": "src/hooks/useOnline.ts",
+   "lineRange": [
+    18,
+    20
+   ],
+   "summary": "Returns whether the browser is currently online.",
+   "tags": [
+    "hook",
+    "offline"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/hooks/useQuery.ts",
+   "type": "file",
+   "name": "useQuery.ts",
+   "filePath": "src/hooks/useQuery.ts",
+   "summary": "SWR-backed data-loading hook with keyed caching, polling and focus revalidation, plus invalidate and setQueryData helpers for cache updates after writes.",
+   "tags": [
+    "hook",
+    "data-fetching",
+    "cache",
+    "swr"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/hooks/useQuery.ts:useQuery",
+   "type": "function",
+   "name": "useQuery",
+   "filePath": "src/hooks/useQuery.ts",
+   "lineRange": [
+    33,
+    46
+   ],
+   "summary": "Keyed SWR query returning data, error, loading and first-load flags.",
+   "tags": [
+    "hook",
+    "data-fetching"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/hooks/useQuery.ts:invalidate",
+   "type": "function",
+   "name": "invalidate",
+   "filePath": "src/hooks/useQuery.ts",
+   "lineRange": [
+    52,
+    54
+   ],
+   "summary": "Revalidates every cached query whose key starts with a prefix.",
+   "tags": [
+    "utility",
+    "cache"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/hooks/useQuery.ts:setQueryData",
+   "type": "function",
+   "name": "setQueryData",
+   "filePath": "src/hooks/useQuery.ts",
+   "lineRange": [
+    60,
+    62
+   ],
+   "summary": "Writes data directly into the cache for a key.",
+   "tags": [
+    "utility",
+    "cache"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/lib/pricing.ts",
+   "type": "file",
+   "name": "pricing.ts",
+   "filePath": "src/lib/pricing.ts",
+   "summary": "Pure integer minor-unit pricing engine shared by the POS and checkout: line gross, deposits, proportional discount allocation, inclusive/exclusive tax, cart totals and payment allocation, all driven by StoreSettings.",
+   "tags": [
+    "utility",
+    "pricing",
+    "money",
+    "business-logic",
+    "tax"
+   ],
+   "complexity": "complex",
+   "languageNotes": "Uses largest-remainder allocation so discounts and payments split across lines sum exactly in integer minor units."
+  },
+  {
+   "id": "function:src/lib/pricing.ts:rentalDays",
+   "type": "function",
+   "name": "rentalDays",
+   "filePath": "src/lib/pricing.ts",
+   "lineRange": [
+    77,
+    77
+   ],
+   "summary": "Number of rental days in an inclusive date range.",
+   "tags": [
+    "utility",
+    "rental"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/lib/pricing.ts:bufferFor",
+   "type": "function",
+   "name": "bufferFor",
+   "filePath": "src/lib/pricing.ts",
+   "lineRange": [
+    80,
+    80
+   ],
+   "summary": "Buffer days for a product, falling back to the store default.",
+   "tags": [
+    "utility",
+    "rental"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/lib/pricing.ts:lineGross",
+   "type": "function",
+   "name": "lineGross",
+   "filePath": "src/lib/pricing.ts",
+   "lineRange": [
+    82,
+    88
+   ],
+   "summary": "Gross amount for a sale or rental line, per rental or per day.",
+   "tags": [
+    "utility",
+    "pricing"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/lib/pricing.ts:lineDeposit",
+   "type": "function",
+   "name": "lineDeposit",
+   "filePath": "src/lib/pricing.ts",
+   "lineRange": [
+    91,
+    98
+   ],
+   "summary": "Deposit for a rental line using product deposit or the store deposit rule.",
+   "tags": [
+    "utility",
+    "pricing",
+    "deposit"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/lib/pricing.ts:discountAmount",
+   "type": "function",
+   "name": "discountAmount",
+   "filePath": "src/lib/pricing.ts",
+   "lineRange": [
+    100,
+    104
+   ],
+   "summary": "Resolves an amount or percent discount against a subtotal.",
+   "tags": [
+    "utility",
+    "discount"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/lib/pricing.ts:staffDiscountLimit",
+   "type": "function",
+   "name": "staffDiscountLimit",
+   "filePath": "src/lib/pricing.ts",
+   "lineRange": [
+    107,
+    107
+   ],
+   "summary": "Maximum discount staff may apply for a subtotal.",
+   "tags": [
+    "utility",
+    "permissions",
+    "discount"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/lib/pricing.ts:allocate",
+   "type": "function",
+   "name": "allocate",
+   "filePath": "src/lib/pricing.ts",
+   "lineRange": [
+    110,
+    123
+   ],
+   "summary": "Largest-remainder proportional split of an integer total across weights.",
+   "tags": [
+    "utility",
+    "allocation",
+    "money"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/lib/pricing.ts:taxOn",
+   "type": "function",
+   "name": "taxOn",
+   "filePath": "src/lib/pricing.ts",
+   "lineRange": [
+    125,
+    130
+   ],
+   "summary": "Computes tax for an amount under inclusive, exclusive or no-tax mode.",
+   "tags": [
+    "utility",
+    "tax"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/lib/pricing.ts:priceCart",
+   "type": "function",
+   "name": "priceCart",
+   "filePath": "src/lib/pricing.ts",
+   "lineRange": [
+    136,
+    175
+   ],
+   "summary": "Prices a whole cart: line gross, allocated discount, tax, deposits and totals.",
+   "tags": [
+    "utility",
+    "pricing",
+    "business-logic"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/lib/pricing.ts:allocatePayments",
+   "type": "function",
+   "name": "allocatePayments",
+   "filePath": "src/lib/pricing.ts",
+   "lineRange": [
+    186,
+    207
+   ],
+   "summary": "Splits payments across sale and rental orders of a mixed cart.",
+   "tags": [
+    "utility",
+    "payment",
+    "allocation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/lib/pricing.ts:isCashMethod",
+   "type": "function",
+   "name": "isCashMethod",
+   "filePath": "src/lib/pricing.ts",
+   "lineRange": [
+    210,
+    210
+   ],
+   "summary": "Whether a payment method is cash (for change calculation).",
+   "tags": [
+    "utility",
+    "payment"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/lib/scan-sound.ts",
+   "type": "file",
+   "name": "scan-sound.ts",
+   "filePath": "src/lib/scan-sound.ts",
+   "summary": "Generates scan success and error tones with the Web Audio API, failing silently when audio is unavailable.",
+   "tags": [
+    "utility",
+    "audio",
+    "pos",
+    "feedback"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/lib/scan-sound.ts:playScanSound",
+   "type": "function",
+   "name": "playScanSound",
+   "filePath": "src/lib/scan-sound.ts",
+   "lineRange": [
+    18,
+    38
+   ],
+   "summary": "Plays a success or error tone with Web Audio oscillators.",
+   "tags": [
+    "utility",
+    "audio"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/stores/usePosCart.ts",
+   "type": "file",
+   "name": "usePosCart.ts",
+   "filePath": "src/stores/usePosCart.ts",
+   "summary": "Persisted Zustand store for the POS cart: lines, modes, quantities, rental dates, customer, discount, wishlist, held carts, checkout idempotency key and completion state, plus a scanner status store.",
+   "tags": [
+    "state-management",
+    "zustand",
+    "pos",
+    "cart",
+    "persistence"
+   ],
+   "complexity": "complex",
+   "languageNotes": "Uses zustand persist with JSON localStorage and useSyncExternalStore to expose hydration status."
+  },
+  {
+   "id": "function:src/stores/usePosCart.ts:toCartProduct",
+   "type": "function",
+   "name": "toCartProduct",
+   "filePath": "src/stores/usePosCart.ts",
+   "lineRange": [
+    100,
+    106
+   ],
+   "summary": "Projects a ProductDTO to the fields the cart keeps.",
+   "tags": [
+    "utility",
+    "mapping"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/stores/usePosCart.ts:isOneOfAKind",
+   "type": "function",
+   "name": "isOneOfAKind",
+   "filePath": "src/stores/usePosCart.ts",
+   "lineRange": [
+    109,
+    109
+   ],
+   "summary": "Whether a cart product is uniquely tracked.",
+   "tags": [
+    "utility",
+    "inventory"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/stores/usePosCart.ts:usePosCart",
+   "type": "function",
+   "name": "usePosCart",
+   "filePath": "src/stores/usePosCart.ts",
+   "lineRange": [
+    113,
+    275
+   ],
+   "summary": "Persisted Zustand cart store with line, customer, discount, hold/resume, idempotency and completion actions.",
+   "tags": [
+    "state-management",
+    "store",
+    "cart"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:src/stores/usePosCart.ts:usePosCartHydrated",
+   "type": "function",
+   "name": "usePosCartHydrated",
+   "filePath": "src/stores/usePosCart.ts",
+   "lineRange": [
+    280,
+    282
+   ],
+   "summary": "Reports whether the persisted cart store has hydrated.",
+   "tags": [
+    "hook",
+    "persistence"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/stores/usePosCart.ts:usePosScanner",
+   "type": "function",
+   "name": "usePosScanner",
+   "filePath": "src/stores/usePosCart.ts",
+   "lineRange": [
+    300,
+    312
+   ],
+   "summary": "Zustand store tracking scanner readiness and queued scans.",
+   "tags": [
+    "state-management",
+    "barcode-scanner"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:src/components/ui/EmptyState.tsx",
+   "target": "function:src/components/ui/EmptyState.tsx:EmptyState",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/ui/EmptyState.tsx",
+   "target": "function:src/components/ui/EmptyState.tsx:EmptyState",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/ui/EmptyState.tsx",
+   "target": "file:src/lib/cn.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/ui/ProductImage.tsx",
+   "target": "function:src/components/ui/ProductImage.tsx:ProductImage",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/ui/ProductImage.tsx",
+   "target": "function:src/components/ui/ProductImage.tsx:ProductImage",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/ui/ProductImage.tsx",
+   "target": "file:src/lib/cn.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/ui/SegmentedControl.tsx",
+   "target": "function:src/components/ui/SegmentedControl.tsx:SegmentedControl",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/ui/SegmentedControl.tsx",
+   "target": "function:src/components/ui/SegmentedControl.tsx:SegmentedControl",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/ui/SegmentedControl.tsx",
+   "target": "file:src/components/ui/styles.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/ui/SegmentedControl.tsx",
+   "target": "file:src/lib/cn.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/ui/SegmentedControl.tsx",
+   "target": "file:src/lib/motion.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/ui/Skeleton.tsx",
+   "target": "function:src/components/ui/Skeleton.tsx:Skeleton",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/ui/Skeleton.tsx",
+   "target": "function:src/components/ui/Skeleton.tsx:Skeleton",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/ui/Skeleton.tsx",
+   "target": "file:src/lib/cn.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/ui/Skeleton.tsx",
+   "target": "file:src/lib/motion.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/ui/StatusPill.tsx",
+   "target": "function:src/components/ui/StatusPill.tsx:StatusPill",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/ui/StatusPill.tsx",
+   "target": "function:src/components/ui/StatusPill.tsx:StatusPill",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/ui/StatusPill.tsx",
+   "target": "file:src/lib/booking-status.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/ui/StatusPill.tsx",
+   "target": "file:src/lib/cn.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/ui/StatusPill.tsx",
+   "target": "file:src/lib/motion.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/hooks/useOnline.ts",
+   "target": "function:src/hooks/useOnline.ts:useOnline",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/hooks/useOnline.ts",
+   "target": "function:src/hooks/useOnline.ts:useOnline",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/hooks/useQuery.ts",
+   "target": "function:src/hooks/useQuery.ts:useQuery",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/hooks/useQuery.ts",
+   "target": "function:src/hooks/useQuery.ts:useQuery",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/hooks/useQuery.ts",
+   "target": "function:src/hooks/useQuery.ts:invalidate",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/hooks/useQuery.ts",
+   "target": "function:src/hooks/useQuery.ts:invalidate",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/hooks/useQuery.ts",
+   "target": "function:src/hooks/useQuery.ts:setQueryData",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/hooks/useQuery.ts",
+   "target": "function:src/hooks/useQuery.ts:setQueryData",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/lib/pricing.ts",
+   "target": "function:src/lib/pricing.ts:rentalDays",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/lib/pricing.ts",
+   "target": "function:src/lib/pricing.ts:rentalDays",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/lib/pricing.ts",
+   "target": "function:src/lib/pricing.ts:bufferFor",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/lib/pricing.ts",
+   "target": "function:src/lib/pricing.ts:bufferFor",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/lib/pricing.ts",
+   "target": "function:src/lib/pricing.ts:lineGross",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/lib/pricing.ts",
+   "target": "function:src/lib/pricing.ts:lineGross",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/lib/pricing.ts",
+   "target": "function:src/lib/pricing.ts:lineDeposit",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/lib/pricing.ts",
+   "target": "function:src/lib/pricing.ts:lineDeposit",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/lib/pricing.ts",
+   "target": "function:src/lib/pricing.ts:discountAmount",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/lib/pricing.ts",
+   "target": "function:src/lib/pricing.ts:discountAmount",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/lib/pricing.ts",
+   "target": "function:src/lib/pricing.ts:staffDiscountLimit",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/lib/pricing.ts",
+   "target": "function:src/lib/pricing.ts:staffDiscountLimit",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/lib/pricing.ts",
+   "target": "function:src/lib/pricing.ts:allocate",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/lib/pricing.ts",
+   "target": "function:src/lib/pricing.ts:allocate",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/lib/pricing.ts",
+   "target": "function:src/lib/pricing.ts:taxOn",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/lib/pricing.ts",
+   "target": "function:src/lib/pricing.ts:taxOn",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/lib/pricing.ts",
+   "target": "function:src/lib/pricing.ts:priceCart",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/lib/pricing.ts",
+   "target": "function:src/lib/pricing.ts:priceCart",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/lib/pricing.ts",
+   "target": "function:src/lib/pricing.ts:allocatePayments",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/lib/pricing.ts",
+   "target": "function:src/lib/pricing.ts:allocatePayments",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/lib/pricing.ts",
+   "target": "function:src/lib/pricing.ts:isCashMethod",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/lib/pricing.ts",
+   "target": "function:src/lib/pricing.ts:isCashMethod",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/lib/pricing.ts",
+   "target": "file:src/lib/day.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/lib/scan-sound.ts",
+   "target": "function:src/lib/scan-sound.ts:playScanSound",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/lib/scan-sound.ts",
+   "target": "function:src/lib/scan-sound.ts:playScanSound",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/stores/usePosCart.ts",
+   "target": "function:src/stores/usePosCart.ts:toCartProduct",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/stores/usePosCart.ts",
+   "target": "function:src/stores/usePosCart.ts:toCartProduct",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/stores/usePosCart.ts",
+   "target": "function:src/stores/usePosCart.ts:isOneOfAKind",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/stores/usePosCart.ts",
+   "target": "function:src/stores/usePosCart.ts:isOneOfAKind",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/stores/usePosCart.ts",
+   "target": "function:src/stores/usePosCart.ts:usePosCart",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/stores/usePosCart.ts",
+   "target": "function:src/stores/usePosCart.ts:usePosCart",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/stores/usePosCart.ts",
+   "target": "function:src/stores/usePosCart.ts:usePosCartHydrated",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/stores/usePosCart.ts",
+   "target": "function:src/stores/usePosCart.ts:usePosCartHydrated",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/stores/usePosCart.ts",
+   "target": "function:src/stores/usePosCart.ts:usePosScanner",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/stores/usePosCart.ts",
+   "target": "function:src/stores/usePosCart.ts:usePosScanner",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/stores/usePosCart.ts",
+   "target": "file:src/lib/day.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/stores/usePosCart.ts",
+   "target": "file:src/lib/pricing.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/stores/usePosCart.ts",
+   "target": "file:src/services/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "function:src/lib/pricing.ts:priceCart",
+   "target": "function:src/lib/pricing.ts:discountAmount",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/lib/pricing.ts:priceCart",
+   "target": "function:src/lib/pricing.ts:allocate",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/lib/pricing.ts:priceCart",
+   "target": "function:src/lib/pricing.ts:taxOn",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/lib/pricing.ts:priceCart",
+   "target": "function:src/lib/pricing.ts:lineGross",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/lib/pricing.ts:priceCart",
+   "target": "function:src/lib/pricing.ts:lineDeposit",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/lib/pricing.ts:allocatePayments",
+   "target": "function:src/lib/pricing.ts:allocate",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  }
+ ]
+}

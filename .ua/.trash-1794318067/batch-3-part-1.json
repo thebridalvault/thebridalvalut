@@ -1,0 +1,587 @@
+{
+ "nodes": [
+  {
+   "id": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "type": "file",
+   "name": "BookingDetail.tsx",
+   "filePath": "src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "summary": "Admin booking detail screen (AD-11) that loads one booking, shows its lines, dates, payments, history and notes, and exposes every state-machine action (pickup, return, extend, cancel, complete, payment, refund) through lazily loaded dialogs.",
+   "tags": [
+    "component",
+    "admin",
+    "booking",
+    "state-machine",
+    "screen"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx:BookingDetail",
+   "type": "function",
+   "name": "BookingDetail",
+   "filePath": "src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "lineRange": [
+    48,
+    289
+   ],
+   "summary": "Main booking detail component: queries the booking, computes allowed actions, and renders items, payments, history, receipts and action dialogs.",
+   "tags": [
+    "component",
+    "booking",
+    "screen"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx:ItemRow",
+   "type": "function",
+   "name": "ItemRow",
+   "filePath": "src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "lineRange": [
+    291,
+    335
+   ],
+   "summary": "Renders one booking line with product, dates, return condition and condition photos.",
+   "tags": [
+    "component",
+    "booking",
+    "list-item"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx:NotesCard",
+   "type": "function",
+   "name": "NotesCard",
+   "filePath": "src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "lineRange": [
+    337,
+    390
+   ],
+   "summary": "Card for viewing and editing the booking's notes, saving through the API.",
+   "tags": [
+    "component",
+    "booking",
+    "notes"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:src/app/(admin)/admin/bookings/[id]/page.tsx",
+   "type": "file",
+   "name": "page.tsx",
+   "filePath": "src/app/(admin)/admin/bookings/[id]/page.tsx",
+   "summary": "Next.js App Router page for /admin/bookings/[id] that awaits the route params and renders the BookingDetail client component keyed by booking id.",
+   "tags": [
+    "entry-point",
+    "route",
+    "admin",
+    "booking"
+   ],
+   "complexity": "simple",
+   "languageNotes": "Next.js 15 async params: `params` is a Promise awaited inside a server component."
+  },
+  {
+   "id": "function:src/app/(admin)/admin/bookings/[id]/page.tsx:BookingPage",
+   "type": "function",
+   "name": "BookingPage",
+   "filePath": "src/app/(admin)/admin/bookings/[id]/page.tsx",
+   "lineRange": [
+    6,
+    9
+   ],
+   "summary": "Async route component that awaits params and renders BookingDetail for the id.",
+   "tags": [
+    "entry-point",
+    "route",
+    "server-component"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "target": "file:src/components/admin/Breadcrumbs.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "target": "file:src/components/admin/DetailParts.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "target": "file:src/components/admin/PageSkeletons.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "target": "file:src/components/auth/SessionProvider.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "target": "file:src/components/bookings/BookingHistory.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "target": "file:src/components/bookings/LazyDialogs.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "target": "file:src/components/bookings/fields.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "target": "file:src/components/bookings/shared.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "target": "file:src/components/print/Receipts.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "target": "file:src/components/settings/StoreProvider.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "target": "file:src/components/ui/Alert.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "target": "file:src/components/ui/Badge.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "target": "file:src/components/ui/Button.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "target": "file:src/components/ui/Card.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "target": "file:src/components/ui/EmptyState.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "target": "file:src/components/ui/FormField.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "target": "file:src/components/ui/StatusPill.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "target": "file:src/components/ui/Textarea.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "target": "file:src/components/ui/Toast.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "target": "file:src/components/ui/styles.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "target": "file:src/hooks/useOnline.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "target": "file:src/hooks/useQuery.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "target": "file:src/hooks/useStoreToday.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "target": "file:src/lib/availability-timeline.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "target": "file:src/lib/booking-actions.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "target": "file:src/lib/booking-constants.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "target": "file:src/lib/cn.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "target": "file:src/lib/day.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "target": "file:src/services/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "target": "function:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx:BookingDetail",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "target": "function:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx:BookingDetail",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "target": "function:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx:ItemRow",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "target": "function:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx:NotesCard",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/page.tsx",
+   "target": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/page.tsx",
+   "target": "function:src/app/(admin)/admin/bookings/[id]/page.tsx:BookingPage",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/[id]/page.tsx",
+   "target": "function:src/app/(admin)/admin/bookings/[id]/page.tsx:BookingPage",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx:BookingDetail",
+   "target": "function:src/components/admin/Breadcrumbs.tsx:Breadcrumbs",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx:BookingDetail",
+   "target": "function:src/components/admin/PageSkeletons.tsx:BookingDetailSkeleton",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx:BookingDetail",
+   "target": "function:src/components/admin/DetailParts.tsx:DateRange",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx:BookingDetail",
+   "target": "function:src/components/admin/DetailParts.tsx:Facts",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx:BookingDetail",
+   "target": "function:src/components/admin/DetailParts.tsx:PaymentList",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx:BookingDetail",
+   "target": "function:src/components/print/Receipts.tsx:ReceiptList",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx:BookingDetail",
+   "target": "function:src/components/auth/SessionProvider.tsx:useSession",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx:BookingDetail",
+   "target": "function:src/components/bookings/fields.tsx:PhotoStrip",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx:BookingDetail",
+   "target": "function:src/components/bookings/BookingHistory.tsx:BookingHistory",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx:BookingDetail",
+   "target": "function:src/components/bookings/shared.tsx:actionContext",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx:BookingDetail",
+   "target": "function:src/components/bookings/shared.tsx:bookingDates",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx:BookingDetail",
+   "target": "function:src/components/bookings/shared.tsx:bookingKey",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx:BookingDetail",
+   "target": "function:src/components/bookings/shared.tsx:OverdueBadge",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx:BookingDetail",
+   "target": "function:src/components/bookings/shared.tsx:PaymentStatus",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx:BookingDetail",
+   "target": "function:src/components/bookings/shared.tsx:usePosSettings",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx:BookingDetail",
+   "target": "function:src/components/settings/StoreProvider.tsx:StoreMoney",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx:BookingDetail",
+   "target": "function:src/components/settings/StoreProvider.tsx:useStore",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx:BookingDetail",
+   "target": "function:src/hooks/useOnline.ts:useOnline",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx:BookingDetail",
+   "target": "function:src/hooks/useQuery.ts:useQuery",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx:BookingDetail",
+   "target": "function:src/hooks/useStoreToday.ts:useStoreToday",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx:BookingDetail",
+   "target": "function:src/lib/booking-actions.ts:bookingActionState",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx:BookingDetail",
+   "target": "function:src/lib/cn.ts:cn",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx:BookingDetail",
+   "target": "function:src/lib/day.ts:diffDays",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx:BookingDetail",
+   "target": "function:src/services/index.ts:errorMessage",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx:BookingDetail",
+   "target": "function:src/services/index.ts:isApiError",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx:ItemRow",
+   "target": "function:src/components/admin/DetailParts.tsx:DateRange",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx:ItemRow",
+   "target": "function:src/components/settings/StoreProvider.tsx:StoreMoney",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx:ItemRow",
+   "target": "function:src/components/settings/StoreProvider.tsx:useStore",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx:ItemRow",
+   "target": "function:src/lib/availability-timeline.ts:splitWindow",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx:NotesCard",
+   "target": "function:src/components/bookings/shared.tsx:afterBookingChange",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx:NotesCard",
+   "target": "function:src/lib/cn.ts:cn",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx:NotesCard",
+   "target": "function:src/services/index.ts:errorMessage",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/bookings/[id]/page.tsx:BookingPage",
+   "target": "function:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx:BookingDetail",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  }
+ ]
+}

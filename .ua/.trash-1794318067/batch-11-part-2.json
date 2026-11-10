@@ -1,0 +1,936 @@
+{
+ "nodes": [
+  {
+   "id": "file:src/app/(admin)/admin/settings/page.tsx",
+   "type": "file",
+   "name": "page.tsx",
+   "filePath": "src/app/(admin)/admin/settings/page.tsx",
+   "summary": "Server page for /admin/settings that validates ?tab= against SETTINGS_TABS (defaulting to profile) and renders the Settings client screen.",
+   "tags": [
+    "entry-point",
+    "next-page",
+    "admin",
+    "settings",
+    "routing"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/app/(admin)/admin/settings/tabs.ts",
+   "type": "file",
+   "name": "tabs.ts",
+   "filePath": "src/app/(admin)/admin/settings/tabs.ts",
+   "summary": "Defines the SETTINGS_TABS value/label list and SettingsTab type shared by the server settings page and the client screen.",
+   "tags": [
+    "constants",
+    "type-definition",
+    "settings",
+    "tabs"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/components/admin/LazyBookingDrawer.tsx",
+   "type": "file",
+   "name": "LazyBookingDrawer.tsx",
+   "filePath": "src/components/admin/LazyBookingDrawer.tsx",
+   "summary": "Code-split wrapper exporting the admin BookingDrawer as its own chunk via lazyComponent, so callers mount it on first open and keep it mounted for the exit animation (D-94).",
+   "tags": [
+    "code-splitting",
+    "lazy-loading",
+    "component",
+    "admin",
+    "bookings"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/components/admin/LazyRevenueChart.tsx",
+   "type": "file",
+   "name": "LazyRevenueChart.tsx",
+   "filePath": "src/components/admin/LazyRevenueChart.tsx",
+   "summary": "Code-splits the recharts-based RevenueChart (~105 KB gzipped) behind a height-matched skeleton placeholder and exports preloadRevenueChart to fetch it in parallel with revenue data (D-94).",
+   "tags": [
+    "code-splitting",
+    "lazy-loading",
+    "chart",
+    "admin",
+    "performance"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/components/bookings/LazyDialogs.tsx",
+   "type": "file",
+   "name": "LazyDialogs.tsx",
+   "filePath": "src/components/bookings/LazyDialogs.tsx",
+   "summary": "Exports each booking action dialog (pickup, return, extend, cancel, complete, payment, refund) as a separately loaded chunk via lazyComponent, preloaded on button hover or focus (D-94).",
+   "tags": [
+    "code-splitting",
+    "lazy-loading",
+    "dialog",
+    "bookings",
+    "barrel"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/components/bookings/LazyViews.tsx",
+   "type": "file",
+   "name": "LazyViews.tsx",
+   "filePath": "src/components/bookings/LazyViews.tsx",
+   "summary": "Code-split wrappers for the bookings calendar and timeline views, split from the list and preloaded when their view switch is hovered (D-94).",
+   "tags": [
+    "code-splitting",
+    "lazy-loading",
+    "bookings",
+    "calendar",
+    "component"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/components/inventory/LazyBarcodePreview.tsx",
+   "type": "file",
+   "name": "LazyBarcodePreview.tsx",
+   "filePath": "src/components/inventory/LazyBarcodePreview.tsx",
+   "summary": "Lazy wrapper that loads the JsBarcode-backed BarcodePreview in its own chunk with a skeleton fallback, so screens can preload it alongside their data (D-94).",
+   "tags": [
+    "code-splitting",
+    "lazy-loading",
+    "barcode",
+    "inventory",
+    "component"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/components/lazy.tsx",
+   "type": "file",
+   "name": "lazy.tsx",
+   "filePath": "src/components/lazy.tsx",
+   "summary": "Project-wide code-splitting utility lazyComponent that wraps a dynamic import into a component with a preload() method, rendering without Suspense so cached chunks appear on the first frame and hydration matches server HTML (D-94).",
+   "tags": [
+    "utility",
+    "code-splitting",
+    "lazy-loading",
+    "performance",
+    "hydration"
+   ],
+   "complexity": "simple",
+   "languageNotes": "Uses useSyncExternalStore with a no-op subscription to detect hydration, avoiding Suspense fallback delays introduced in React 19."
+  },
+  {
+   "id": "file:src/components/ui/Tabs.tsx",
+   "type": "file",
+   "name": "Tabs.tsx",
+   "filePath": "src/components/ui/Tabs.tsx",
+   "summary": "Accessible, generic Tabs UI primitive with ARIA tablist semantics, arrow/Home/End keyboard navigation, optional counts and a Framer Motion spring-animated active indicator; also exports tabIds for caller-rendered panels.",
+   "tags": [
+    "component",
+    "ui-primitive",
+    "accessibility",
+    "keyboard-navigation",
+    "motion"
+   ],
+   "complexity": "moderate",
+   "languageNotes": "Generic component signature Tabs<V extends string> lets callers get type-safe tab values from const tuples."
+  },
+  {
+   "id": "file:src/lib/search-params.ts",
+   "type": "file",
+   "name": "search-params.ts",
+   "filePath": "src/lib/search-params.ts",
+   "summary": "Tiny helper module defining the Next 16 SearchParams promise type and one(), which collapses a string | string[] search param to a single value.",
+   "tags": [
+    "utility",
+    "routing",
+    "next-js",
+    "type-definition"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/app/(admin)/admin/settings/page.tsx:SettingsPage",
+   "type": "function",
+   "name": "SettingsPage",
+   "filePath": "src/app/(admin)/admin/settings/page.tsx",
+   "lineRange": [
+    8,
+    12
+   ],
+   "summary": "Async server component validating the ?tab= param and rendering Settings.",
+   "tags": [
+    "next-page",
+    "server-component",
+    "routing"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/lazy.tsx:lazyComponent",
+   "type": "function",
+   "name": "lazyComponent",
+   "filePath": "src/components/lazy.tsx",
+   "lineRange": [
+    19,
+    43
+   ],
+   "summary": "Factory returning a component that renders a dynamically imported component once loaded (fallback otherwise), with a memoized, retry-on-failure preload().",
+   "tags": [
+    "factory",
+    "code-splitting",
+    "utility"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/components/ui/Tabs.tsx:Tabs",
+   "type": "function",
+   "name": "Tabs",
+   "filePath": "src/components/ui/Tabs.tsx",
+   "lineRange": [
+    34,
+    105
+   ],
+   "summary": "Generic tab list and panel component with roving keyboard focus, disabled items, counts and animated selection indicator.",
+   "tags": [
+    "component",
+    "accessibility",
+    "ui-primitive"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/components/ui/Tabs.tsx:tabIds",
+   "type": "function",
+   "name": "tabIds",
+   "filePath": "src/components/ui/Tabs.tsx",
+   "lineRange": [
+    30,
+    32
+   ],
+   "summary": "Builds deterministic tab and panel element ids from a base id and tab value for ARIA wiring.",
+   "tags": [
+    "utility",
+    "accessibility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/lib/search-params.ts:one",
+   "type": "function",
+   "name": "one",
+   "filePath": "src/lib/search-params.ts",
+   "lineRange": [
+    4,
+    4
+   ],
+   "summary": "Returns the first value of a possibly repeated search param.",
+   "tags": [
+    "utility",
+    "routing"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/admin/LazyBookingDrawer.tsx:BookingDrawer",
+   "type": "function",
+   "name": "BookingDrawer",
+   "filePath": "src/components/admin/LazyBookingDrawer.tsx",
+   "lineRange": [
+    9,
+    9
+   ],
+   "summary": "Lazy-loaded BookingDrawer component created with lazyComponent.",
+   "tags": [
+    "lazy-loading",
+    "component",
+    "bookings"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/admin/LazyRevenueChart.tsx:RevenueChart",
+   "type": "function",
+   "name": "RevenueChart",
+   "filePath": "src/components/admin/LazyRevenueChart.tsx",
+   "lineRange": [
+    21,
+    21
+   ],
+   "summary": "Lazy-loaded revenue chart component with a skeleton placeholder.",
+   "tags": [
+    "lazy-loading",
+    "chart",
+    "component"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/admin/LazyRevenueChart.tsx:preloadRevenueChart",
+   "type": "function",
+   "name": "preloadRevenueChart",
+   "filePath": "src/components/admin/LazyRevenueChart.tsx",
+   "lineRange": [
+    24,
+    24
+   ],
+   "summary": "Alias of RevenueChart.preload to start downloading the chart chunk early.",
+   "tags": [
+    "lazy-loading",
+    "preload",
+    "performance"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/inventory/LazyBarcodePreview.tsx:LazyBarcodePreview",
+   "type": "function",
+   "name": "LazyBarcodePreview",
+   "filePath": "src/components/inventory/LazyBarcodePreview.tsx",
+   "lineRange": [
+    8,
+    11
+   ],
+   "summary": "Lazy-loaded BarcodePreview with typed props and a skeleton fallback.",
+   "tags": [
+    "lazy-loading",
+    "barcode",
+    "component"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/bookings/LazyViews.tsx:BookingsCalendar",
+   "type": "function",
+   "name": "BookingsCalendar",
+   "filePath": "src/components/bookings/LazyViews.tsx",
+   "lineRange": [
+    6,
+    6
+   ],
+   "summary": "Lazy-loaded bookings calendar view.",
+   "tags": [
+    "lazy-loading",
+    "calendar",
+    "component"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/bookings/LazyViews.tsx:BookingsTimeline",
+   "type": "function",
+   "name": "BookingsTimeline",
+   "filePath": "src/components/bookings/LazyViews.tsx",
+   "lineRange": [
+    7,
+    7
+   ],
+   "summary": "Lazy-loaded bookings timeline view.",
+   "tags": [
+    "lazy-loading",
+    "timeline",
+    "component"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/bookings/LazyDialogs.tsx:PickupDialog",
+   "type": "function",
+   "name": "PickupDialog",
+   "filePath": "src/components/bookings/LazyDialogs.tsx",
+   "lineRange": [
+    9,
+    9
+   ],
+   "summary": "Lazy-loaded booking pickup dialog chunk.",
+   "tags": [
+    "lazy-loading",
+    "dialog",
+    "bookings"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/bookings/LazyDialogs.tsx:ReturnDialog",
+   "type": "function",
+   "name": "ReturnDialog",
+   "filePath": "src/components/bookings/LazyDialogs.tsx",
+   "lineRange": [
+    10,
+    10
+   ],
+   "summary": "Lazy-loaded booking return dialog chunk.",
+   "tags": [
+    "lazy-loading",
+    "dialog",
+    "bookings"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/bookings/LazyDialogs.tsx:ExtendDialog",
+   "type": "function",
+   "name": "ExtendDialog",
+   "filePath": "src/components/bookings/LazyDialogs.tsx",
+   "lineRange": [
+    11,
+    11
+   ],
+   "summary": "Lazy-loaded booking extend dialog chunk.",
+   "tags": [
+    "lazy-loading",
+    "dialog",
+    "bookings"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/bookings/LazyDialogs.tsx:CancelDialog",
+   "type": "function",
+   "name": "CancelDialog",
+   "filePath": "src/components/bookings/LazyDialogs.tsx",
+   "lineRange": [
+    12,
+    12
+   ],
+   "summary": "Lazy-loaded booking cancel dialog chunk.",
+   "tags": [
+    "lazy-loading",
+    "dialog",
+    "bookings"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/bookings/LazyDialogs.tsx:CompleteDialog",
+   "type": "function",
+   "name": "CompleteDialog",
+   "filePath": "src/components/bookings/LazyDialogs.tsx",
+   "lineRange": [
+    13,
+    13
+   ],
+   "summary": "Lazy-loaded booking complete dialog chunk.",
+   "tags": [
+    "lazy-loading",
+    "dialog",
+    "bookings"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/bookings/LazyDialogs.tsx:PaymentDialog",
+   "type": "function",
+   "name": "PaymentDialog",
+   "filePath": "src/components/bookings/LazyDialogs.tsx",
+   "lineRange": [
+    14,
+    14
+   ],
+   "summary": "Lazy-loaded booking payment dialog chunk.",
+   "tags": [
+    "lazy-loading",
+    "dialog",
+    "bookings"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/bookings/LazyDialogs.tsx:RefundDialog",
+   "type": "function",
+   "name": "RefundDialog",
+   "filePath": "src/components/bookings/LazyDialogs.tsx",
+   "lineRange": [
+    15,
+    15
+   ],
+   "summary": "Lazy-loaded booking refund dialog chunk.",
+   "tags": [
+    "lazy-loading",
+    "dialog",
+    "bookings"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:src/app/(admin)/admin/settings/page.tsx",
+   "target": "file:src/app/(admin)/admin/settings/Settings.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/page.tsx",
+   "target": "file:src/app/(admin)/admin/settings/tabs.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/page.tsx",
+   "target": "file:src/lib/search-params.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/admin/LazyBookingDrawer.tsx",
+   "target": "file:src/components/lazy.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/admin/LazyRevenueChart.tsx",
+   "target": "file:src/components/lazy.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/admin/LazyRevenueChart.tsx",
+   "target": "file:src/components/ui/Skeleton.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/bookings/LazyDialogs.tsx",
+   "target": "file:src/components/lazy.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/bookings/LazyViews.tsx",
+   "target": "file:src/components/lazy.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/LazyBarcodePreview.tsx",
+   "target": "file:src/components/inventory/BarcodePreview.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/LazyBarcodePreview.tsx",
+   "target": "file:src/components/lazy.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/LazyBarcodePreview.tsx",
+   "target": "file:src/components/ui/Skeleton.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/ui/Tabs.tsx",
+   "target": "file:src/components/ui/styles.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/ui/Tabs.tsx",
+   "target": "file:src/lib/cn.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/ui/Tabs.tsx",
+   "target": "file:src/lib/motion.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/page.tsx",
+   "target": "function:src/app/(admin)/admin/settings/page.tsx:SettingsPage",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/page.tsx",
+   "target": "function:src/app/(admin)/admin/settings/page.tsx:SettingsPage",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/lazy.tsx",
+   "target": "function:src/components/lazy.tsx:lazyComponent",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/lazy.tsx",
+   "target": "function:src/components/lazy.tsx:lazyComponent",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/ui/Tabs.tsx",
+   "target": "function:src/components/ui/Tabs.tsx:Tabs",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/ui/Tabs.tsx",
+   "target": "function:src/components/ui/Tabs.tsx:Tabs",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/ui/Tabs.tsx",
+   "target": "function:src/components/ui/Tabs.tsx:tabIds",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/ui/Tabs.tsx",
+   "target": "function:src/components/ui/Tabs.tsx:tabIds",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/lib/search-params.ts",
+   "target": "function:src/lib/search-params.ts:one",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/lib/search-params.ts",
+   "target": "function:src/lib/search-params.ts:one",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/admin/LazyBookingDrawer.tsx",
+   "target": "function:src/components/admin/LazyBookingDrawer.tsx:BookingDrawer",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/admin/LazyBookingDrawer.tsx",
+   "target": "function:src/components/admin/LazyBookingDrawer.tsx:BookingDrawer",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/admin/LazyRevenueChart.tsx",
+   "target": "function:src/components/admin/LazyRevenueChart.tsx:RevenueChart",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/admin/LazyRevenueChart.tsx",
+   "target": "function:src/components/admin/LazyRevenueChart.tsx:RevenueChart",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/admin/LazyRevenueChart.tsx",
+   "target": "function:src/components/admin/LazyRevenueChart.tsx:preloadRevenueChart",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/admin/LazyRevenueChart.tsx",
+   "target": "function:src/components/admin/LazyRevenueChart.tsx:preloadRevenueChart",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/inventory/LazyBarcodePreview.tsx",
+   "target": "function:src/components/inventory/LazyBarcodePreview.tsx:LazyBarcodePreview",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/inventory/LazyBarcodePreview.tsx",
+   "target": "function:src/components/inventory/LazyBarcodePreview.tsx:LazyBarcodePreview",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/bookings/LazyViews.tsx",
+   "target": "function:src/components/bookings/LazyViews.tsx:BookingsCalendar",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/bookings/LazyViews.tsx",
+   "target": "function:src/components/bookings/LazyViews.tsx:BookingsCalendar",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/bookings/LazyViews.tsx",
+   "target": "function:src/components/bookings/LazyViews.tsx:BookingsTimeline",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/bookings/LazyViews.tsx",
+   "target": "function:src/components/bookings/LazyViews.tsx:BookingsTimeline",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/bookings/LazyDialogs.tsx",
+   "target": "function:src/components/bookings/LazyDialogs.tsx:PickupDialog",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/bookings/LazyDialogs.tsx",
+   "target": "function:src/components/bookings/LazyDialogs.tsx:PickupDialog",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/bookings/LazyDialogs.tsx",
+   "target": "function:src/components/bookings/LazyDialogs.tsx:ReturnDialog",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/bookings/LazyDialogs.tsx",
+   "target": "function:src/components/bookings/LazyDialogs.tsx:ReturnDialog",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/bookings/LazyDialogs.tsx",
+   "target": "function:src/components/bookings/LazyDialogs.tsx:ExtendDialog",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/bookings/LazyDialogs.tsx",
+   "target": "function:src/components/bookings/LazyDialogs.tsx:ExtendDialog",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/bookings/LazyDialogs.tsx",
+   "target": "function:src/components/bookings/LazyDialogs.tsx:CancelDialog",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/bookings/LazyDialogs.tsx",
+   "target": "function:src/components/bookings/LazyDialogs.tsx:CancelDialog",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/bookings/LazyDialogs.tsx",
+   "target": "function:src/components/bookings/LazyDialogs.tsx:CompleteDialog",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/bookings/LazyDialogs.tsx",
+   "target": "function:src/components/bookings/LazyDialogs.tsx:CompleteDialog",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/bookings/LazyDialogs.tsx",
+   "target": "function:src/components/bookings/LazyDialogs.tsx:PaymentDialog",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/bookings/LazyDialogs.tsx",
+   "target": "function:src/components/bookings/LazyDialogs.tsx:PaymentDialog",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/bookings/LazyDialogs.tsx",
+   "target": "function:src/components/bookings/LazyDialogs.tsx:RefundDialog",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/bookings/LazyDialogs.tsx",
+   "target": "function:src/components/bookings/LazyDialogs.tsx:RefundDialog",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/settings/page.tsx:SettingsPage",
+   "target": "function:src/app/(admin)/admin/settings/Settings.tsx:Settings",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/settings/page.tsx:SettingsPage",
+   "target": "function:src/lib/search-params.ts:one",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/ui/Tabs.tsx:Tabs",
+   "target": "function:src/components/ui/Tabs.tsx:tabIds",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/ui/Tabs.tsx:Tabs",
+   "target": "function:src/lib/cn.ts:cn",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/admin/LazyBookingDrawer.tsx:BookingDrawer",
+   "target": "function:src/components/lazy.tsx:lazyComponent",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/admin/LazyRevenueChart.tsx:RevenueChart",
+   "target": "function:src/components/lazy.tsx:lazyComponent",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/inventory/LazyBarcodePreview.tsx:LazyBarcodePreview",
+   "target": "function:src/components/lazy.tsx:lazyComponent",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/bookings/LazyViews.tsx:BookingsCalendar",
+   "target": "function:src/components/lazy.tsx:lazyComponent",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/bookings/LazyViews.tsx:BookingsTimeline",
+   "target": "function:src/components/lazy.tsx:lazyComponent",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/bookings/LazyDialogs.tsx:PickupDialog",
+   "target": "function:src/components/lazy.tsx:lazyComponent",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/bookings/LazyDialogs.tsx:ReturnDialog",
+   "target": "function:src/components/lazy.tsx:lazyComponent",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/bookings/LazyDialogs.tsx:ExtendDialog",
+   "target": "function:src/components/lazy.tsx:lazyComponent",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/bookings/LazyDialogs.tsx:CancelDialog",
+   "target": "function:src/components/lazy.tsx:lazyComponent",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/bookings/LazyDialogs.tsx:CompleteDialog",
+   "target": "function:src/components/lazy.tsx:lazyComponent",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/bookings/LazyDialogs.tsx:PaymentDialog",
+   "target": "function:src/components/lazy.tsx:lazyComponent",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/bookings/LazyDialogs.tsx:RefundDialog",
+   "target": "function:src/components/lazy.tsx:lazyComponent",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/inventory/LazyBarcodePreview.tsx:LazyBarcodePreview",
+   "target": "function:src/components/inventory/BarcodePreview.tsx:BarcodePreview",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/inventory/LazyBarcodePreview.tsx",
+   "target": "file:src/components/inventory/BarcodePreview.tsx",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  }
+ ]
+}

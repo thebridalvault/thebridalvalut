@@ -1,0 +1,52 @@
+/*
+ * Non-colour foundation tokens. Colour lives in tokens.css (FINAL, do not edit).
+ * Everything themeable sits on :root so a future [data-theme="dark"] block only
+ * has to override tokens.css values; nothing here references a literal colour.
+ */
+:root {
+  /* Type scale: UI sizes reuse Tailwind's scale; display sizes are for the serif. */
+  --text-display-sm: 1.75rem;   --leading-display-sm: 1.15;
+  --text-display-md: 2.25rem;   --leading-display-md: 1.1;
+  --text-display-lg: 3rem;      --leading-display-lg: 1.05;
+  --text-display-xl: 4rem;      --leading-display-xl: 1;
+  --tracking-display: -0.01em;
+  --tracking-eyebrow: 0.18em;
+
+  /* Density defaults = compact (admin, POS). Surfaces override below. */
+  --control-h: 2.75rem;         /* inputs, selects, icon buttons: 44px */
+  --target-min: 2.75rem;        /* minimum hit area: 44px */
+  --row-h: 2.5rem;              /* table rows: 40px */
+  --field-gap: 0.375rem;        /* label -> control -> help text */
+  --section-gap: 1.5rem;
+
+  /* Layout */
+  --sidebar-w: 15rem;
+  --sidebar-w-collapsed: 4.5rem;
+  --topbar-h: 3.5rem;
+  --posbar-h: 4rem;
+  --content-max: 80rem;
+  --drawer-w: 28rem;
+  --modal-w-sm: 26rem;  --modal-w-md: 34rem;  --modal-w-lg: 48rem;
+
+  /* Layering */
+  --z-sticky: 10;  --z-nav: 30;  --z-overlay: 40;  --z-modal: 50;  --z-toast: 60;
+
+  /* Calendar pattern geometry (pattern colours come from tokens.css) */
+  --pattern-size: 6px;
+}
+
+/* POS: still compact, but 48px targets for fast, imprecise taps at the counter. */
+[data-surface='pos'] {
+  --control-h: 3rem;
+  --target-min: 3rem;
+  --row-h: 3rem;
+}
+
+/* Kiosk: comfortable density, 56px targets, generous rhythm. */
+[data-density='comfortable'] {
+  --control-h: 3.5rem;
+  --target-min: 3.5rem;
+  --row-h: 4rem;
+  --field-gap: 0.5rem;
+  --section-gap: 2.5rem;
+}

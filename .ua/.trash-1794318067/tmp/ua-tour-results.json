@@ -1,0 +1,2503 @@
+{
+ "scriptCompleted": true,
+ "entryPointCandidates": [
+  {
+   "id": "file:src/services/index.ts",
+   "score": 4,
+   "name": "index.ts",
+   "summary": "Barrel for the typed API client that assembles all resource services into the `api` object and re-exports shared types, errors and the API mode.",
+   "type": "file"
+  },
+  {
+   "id": "file:src/lib/auth/index.ts",
+   "score": 3,
+   "name": "index.ts",
+   "summary": "Barrel and entry point for the auth client: selects live or lazily loaded mock auth from NEXT_PUBLIC_API_MODE and re-exports auth types and redirect helpers.",
+   "type": "file"
+  },
+  {
+   "id": "file:src/app/(admin)/admin/Dashboard.tsx",
+   "score": 2,
+   "name": "Dashboard.tsx",
+   "summary": "Admin dashboard screen (AD-01) that polls the dashboard API every minute and composes KPI tiles, revenue, schedule, attention and recent-bookings cards, each loading and failing independently.",
+   "type": "file"
+  },
+  {
+   "id": "file:src/app/(admin)/admin/customers/[id]/CustomerProfile.tsx",
+   "score": 2,
+   "name": "CustomerProfile.tsx",
+   "summary": "Admin customer profile screen (AD-12) showing contact details, measurements, ID proofs, notes, duplicate suggestions, upcoming events and booking history for one customer.",
+   "type": "file"
+  },
+  {
+   "id": "file:src/app/(admin)/admin/reports/Reports.tsx",
+   "score": 2,
+   "name": "Reports.tsx",
+   "summary": "Admin reports screen (AD-09) showing revenue over a selectable range with KPI tiles, a lazily loaded revenue chart and a breakdown table; CSV export is disabled until Phase 9.",
+   "type": "file"
+  }
+ ],
+ "fanInRanking": [
+  {
+   "id": "file:src/components/ui/Button.tsx",
+   "fanIn": 85,
+   "name": "Button.tsx"
+  },
+  {
+   "id": "file:src/lib/cn.ts",
+   "fanIn": 78,
+   "name": "cn.ts"
+  },
+  {
+   "id": "file:src/services/index.ts",
+   "fanIn": 76,
+   "name": "index.ts"
+  },
+  {
+   "id": "file:src/lib/day.ts",
+   "fanIn": 57,
+   "name": "day.ts"
+  },
+  {
+   "id": "file:src/lib/motion.ts",
+   "fanIn": 55,
+   "name": "motion.ts"
+  },
+  {
+   "id": "file:src/hooks/useQuery.ts",
+   "fanIn": 45,
+   "name": "useQuery.ts"
+  },
+  {
+   "id": "file:src/components/ui/styles.ts",
+   "fanIn": 41,
+   "name": "styles.ts"
+  },
+  {
+   "id": "file:src/components/ui/FormField.tsx",
+   "fanIn": 39,
+   "name": "FormField.tsx"
+  },
+  {
+   "id": "file:src/components/settings/StoreProvider.tsx",
+   "fanIn": 34,
+   "name": "StoreProvider.tsx"
+  },
+  {
+   "id": "file:src/components/ui/Skeleton.tsx",
+   "fanIn": 32,
+   "name": "Skeleton.tsx"
+  },
+  {
+   "id": "file:src/components/ui/Alert.tsx",
+   "fanIn": 32,
+   "name": "Alert.tsx"
+  },
+  {
+   "id": "file:src/components/ui/Input.tsx",
+   "fanIn": 32,
+   "name": "Input.tsx"
+  },
+  {
+   "id": "file:src/components/ui/IconButton.tsx",
+   "fanIn": 31,
+   "name": "IconButton.tsx"
+  },
+  {
+   "id": "file:src/components/ui/EmptyState.tsx",
+   "fanIn": 30,
+   "name": "EmptyState.tsx"
+  },
+  {
+   "id": "file:src/components/ui/Modal.tsx",
+   "fanIn": 30,
+   "name": "Modal.tsx"
+  },
+  {
+   "id": "file:src/services/types.ts",
+   "fanIn": 28,
+   "name": "types.ts"
+  },
+  {
+   "id": "file:src/components/ui/Toast.tsx",
+   "fanIn": 25,
+   "name": "Toast.tsx"
+  },
+  {
+   "id": "file:src/hooks/useOnline.ts",
+   "fanIn": 23,
+   "name": "useOnline.ts"
+  },
+  {
+   "id": "file:src/lib/booking-status.ts",
+   "fanIn": 22,
+   "name": "booking-status.ts"
+  },
+  {
+   "id": "file:src/services/errors.ts",
+   "fanIn": 20,
+   "name": "errors.ts"
+  }
+ ],
+ "fanOutRanking": [
+  {
+   "id": "file:src/app/(admin)/admin/inventory/[id]/ProductDetail.tsx",
+   "fanOut": 31,
+   "name": "ProductDetail.tsx"
+  },
+  {
+   "id": "file:src/app/(admin)/admin/inventory/InventoryList.tsx",
+   "fanOut": 30,
+   "name": "InventoryList.tsx"
+  },
+  {
+   "id": "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+   "fanOut": 29,
+   "name": "BookingDetail.tsx"
+  },
+  {
+   "id": "file:src/components/inventory/ProductForm.tsx",
+   "fanOut": 25,
+   "name": "ProductForm.tsx"
+  },
+  {
+   "id": "file:src/app/(admin)/admin/bookings/BookingsList.tsx",
+   "fanOut": 24,
+   "name": "BookingsList.tsx"
+  },
+  {
+   "id": "file:src/app/(admin)/admin/staff/StaffManagement.tsx",
+   "fanOut": 24,
+   "name": "StaffManagement.tsx"
+  },
+  {
+   "id": "file:src/app/(admin)/admin/inventory/labels/Labels.tsx",
+   "fanOut": 23,
+   "name": "Labels.tsx"
+  },
+  {
+   "id": "file:src/components/bookings/ReturnDialog.tsx",
+   "fanOut": 22,
+   "name": "ReturnDialog.tsx"
+  },
+  {
+   "id": "file:src/components/kiosk/Catalogue.tsx",
+   "fanOut": 22,
+   "name": "Catalogue.tsx"
+  },
+  {
+   "id": "file:src/components/pos/Register.tsx",
+   "fanOut": 21,
+   "name": "Register.tsx"
+  },
+  {
+   "id": "file:src/components/shells/AdminShell.tsx",
+   "fanOut": 21,
+   "name": "AdminShell.tsx"
+  },
+  {
+   "id": "file:src/components/kiosk/WishlistDrawer.tsx",
+   "fanOut": 21,
+   "name": "WishlistDrawer.tsx"
+  },
+  {
+   "id": "file:src/components/pos/Confirmation.tsx",
+   "fanOut": 20,
+   "name": "Confirmation.tsx"
+  },
+  {
+   "id": "file:src/components/bookings/ActionDialogs.tsx",
+   "fanOut": 20,
+   "name": "ActionDialogs.tsx"
+  },
+  {
+   "id": "file:src/components/pos/CheckoutPanel.tsx",
+   "fanOut": 19,
+   "name": "CheckoutPanel.tsx"
+  },
+  {
+   "id": "file:src/components/pos/KioskQueueDrawer.tsx",
+   "fanOut": 19,
+   "name": "KioskQueueDrawer.tsx"
+  },
+  {
+   "id": "document:CLAUDE.md",
+   "fanOut": 19,
+   "name": "CLAUDE.md"
+  },
+  {
+   "id": "file:src/app/(admin)/admin/customers/[id]/CustomerProfile.tsx",
+   "fanOut": 18,
+   "name": "CustomerProfile.tsx"
+  },
+  {
+   "id": "file:src/components/bookings/ExtendDialog.tsx",
+   "fanOut": 18,
+   "name": "ExtendDialog.tsx"
+  },
+  {
+   "id": "file:src/components/customers/ProfileCards.tsx",
+   "fanOut": 18,
+   "name": "ProfileCards.tsx"
+  }
+ ],
+ "bfsTraversal": {
+  "startNode": "file:src/services/index.ts",
+  "order": [
+   "file:src/services/index.ts",
+   "file:src/services/availability.ts",
+   "file:src/services/bookings.ts",
+   "file:src/services/categories.ts",
+   "file:src/services/customers.ts",
+   "file:src/services/dashboard.ts",
+   "file:src/services/kiosk.ts",
+   "file:src/services/orders.ts",
+   "file:src/services/products.ts",
+   "file:src/services/reports.ts",
+   "file:src/services/settings.ts",
+   "file:src/services/users.ts",
+   "file:src/services/wishlists.ts",
+   "file:src/services/config.ts",
+   "file:src/services/http.ts",
+   "file:src/services/lazy.ts",
+   "file:src/services/types.ts",
+   "file:src/validators/booking.ts",
+   "file:src/lib/booking-status.ts",
+   "file:src/lib/day.ts",
+   "file:src/services/errors.ts",
+   "file:src/validators/category.ts",
+   "file:src/lib/customer-constants.ts",
+   "file:src/validators/customer.ts",
+   "file:src/validators/kiosk.ts",
+   "file:src/validators/product.ts",
+   "file:src/validators/settings.ts",
+   "file:src/validators/user.ts",
+   "file:src/lib/booking-constants.ts",
+   "file:src/validators/common.ts"
+  ],
+  "depthMap": {
+   "file:src/services/index.ts": 0,
+   "file:src/services/availability.ts": 1,
+   "file:src/services/bookings.ts": 1,
+   "file:src/services/categories.ts": 1,
+   "file:src/services/customers.ts": 1,
+   "file:src/services/dashboard.ts": 1,
+   "file:src/services/kiosk.ts": 1,
+   "file:src/services/orders.ts": 1,
+   "file:src/services/products.ts": 1,
+   "file:src/services/reports.ts": 1,
+   "file:src/services/settings.ts": 1,
+   "file:src/services/users.ts": 1,
+   "file:src/services/wishlists.ts": 1,
+   "file:src/services/config.ts": 2,
+   "file:src/services/http.ts": 2,
+   "file:src/services/lazy.ts": 2,
+   "file:src/services/types.ts": 2,
+   "file:src/validators/booking.ts": 2,
+   "file:src/lib/booking-status.ts": 2,
+   "file:src/lib/day.ts": 2,
+   "file:src/services/errors.ts": 2,
+   "file:src/validators/category.ts": 2,
+   "file:src/lib/customer-constants.ts": 2,
+   "file:src/validators/customer.ts": 2,
+   "file:src/validators/kiosk.ts": 2,
+   "file:src/validators/product.ts": 2,
+   "file:src/validators/settings.ts": 2,
+   "file:src/validators/user.ts": 2,
+   "file:src/lib/booking-constants.ts": 3,
+   "file:src/validators/common.ts": 3
+  },
+  "byDepth": {
+   "0": [
+    "file:src/services/index.ts"
+   ],
+   "1": [
+    "file:src/services/availability.ts",
+    "file:src/services/bookings.ts",
+    "file:src/services/categories.ts",
+    "file:src/services/customers.ts",
+    "file:src/services/dashboard.ts",
+    "file:src/services/kiosk.ts",
+    "file:src/services/orders.ts",
+    "file:src/services/products.ts",
+    "file:src/services/reports.ts",
+    "file:src/services/settings.ts",
+    "file:src/services/users.ts",
+    "file:src/services/wishlists.ts"
+   ],
+   "2": [
+    "file:src/services/config.ts",
+    "file:src/services/http.ts",
+    "file:src/services/lazy.ts",
+    "file:src/services/types.ts",
+    "file:src/validators/booking.ts",
+    "file:src/lib/booking-status.ts",
+    "file:src/lib/day.ts",
+    "file:src/services/errors.ts",
+    "file:src/validators/category.ts",
+    "file:src/lib/customer-constants.ts",
+    "file:src/validators/customer.ts",
+    "file:src/validators/kiosk.ts",
+    "file:src/validators/product.ts",
+    "file:src/validators/settings.ts",
+    "file:src/validators/user.ts"
+   ],
+   "3": [
+    "file:src/lib/booking-constants.ts",
+    "file:src/validators/common.ts"
+   ]
+  }
+ },
+ "nonCodeFiles": {
+  "documentation": [
+   {
+    "id": "document:AGENTS.md",
+    "name": "AGENTS.md",
+    "type": "document",
+    "summary": "Auto-generated agent-rules block written by `next dev` warning that this Next.js version has breaking changes and that agents must read the bundled guides in node_modules/next/dist/docs before writing code."
+   },
+   {
+    "id": "document:CLAUDE.md",
+    "name": "CLAUDE.md",
+    "type": "document",
+    "summary": "Project instructions for AI agents describing The Bridal Vault POS/inventory/rental system and its Admin, POS and Kiosk areas, with a read-first table of analysis docs plus hard rules (no double-booking, integer money, UTC days), performance, UI, working rules and a known-gap note on missing Phase 1 code."
+   },
+   {
+    "id": "document:docs/01-analysis/api-contract.md",
+    "name": "api-contract.md",
+    "type": "document",
+    "summary": "Mock-first v0 API contract defining conventions (minor-unit money, date-only wire format, idempotency keys, versioned PATCHes), roles and audit policy, error codes, every /api endpoint, Zod request sketches, response DTO shapes and the mock/live service-client strategy."
+   },
+   {
+    "id": "document:docs/01-analysis/booking-state-machine.md",
+    "name": "booking-state-machine.md",
+    "type": "document",
+    "summary": "Specifies the booking lifecycle (reserved, picked_up, returned, completed, cancelled) with a Mermaid state diagram, transition table with guards and side effects, buffer-window availability rules, money touchpoints, invariants and edge cases."
+   },
+   {
+    "id": "document:docs/01-analysis/open-questions.md",
+    "name": "open-questions.md",
+    "type": "document",
+    "summary": "Register of unresolved business questions (money and tax, rental policy, roles, kiosk, platform, catalogue, design), each with the default currently in use, alternatives, impact and the phase that needs it."
+   },
+   {
+    "id": "document:docs/01-analysis/schema-gaps.md",
+    "name": "schema-gaps.md",
+    "type": "document",
+    "summary": "Audit of gaps between the spec and the data model, with proposed entity sketches (User, Wishlist, Order, Payment, ReturnRecord, StoreSettings, Receipt, AuditLog), risks, a re-check checklist for the missing Phase 1 code and per-phase field additions required by the mocks."
+   },
+   {
+    "id": "document:docs/01-analysis/screen-inventory.md",
+    "name": "screen-inventory.md",
+    "type": "document",
+    "summary": "Inventory of every Admin, POS, Kiosk and auth screen with route, role, endpoints, build phase and empty/loading/error/conflict/offline states, plus route groups, proxy middleware order and the shared component list."
+   },
+   {
+    "id": "document:docs/DECISIONS.md",
+    "name": "DECISIONS.md",
+    "type": "document",
+    "summary": "One-line index of every project decision (D-01 to D-197), grouped by phase from analysis through kiosk, POS queue and separate sale/rental bills; full text lives in docs/archive/decisions-full.md."
+   },
+   {
+    "id": "document:docs/PROGRESS.md",
+    "name": "PROGRESS.md",
+    "type": "document",
+    "summary": "Short current-state progress tracker: a phase status table, open items for missing Phase 1 code and the live backend, the wishlist and bills backend contracts, and how to run the app, checks and e2e scripts."
+   },
+   {
+    "id": "document:docs/design/colour-system.md",
+    "name": "colour-system.md",
+    "type": "document",
+    "summary": "Locked colour system for the white, black and wild cherry palette: core tokens with WCAG contrast ratios, semantic and status colours, the button system and usage rules. Its declared pairings are verified by scripts/check-contrast.ts."
+   }
+  ],
+  "infrastructure": [
+   {
+    "id": "pipeline:.github/workflows/ci.yml",
+    "name": "ci.yml",
+    "type": "pipeline",
+    "summary": "GitHub Actions CI workflow that runs on pushes to main and on pull requests, installing dependencies on Node 24 and then running typecheck, lint, the WCAG AA colour-contrast check and a production Next.js build."
+   }
+  ],
+  "data": [
+   {
+    "id": "endpoint:src/app/api/dev/wishlists/[code]/claim/route.ts:POST /api/dev/wishlists/[code]/claim",
+    "name": "POST /api/dev/wishlists/[code]/claim",
+    "type": "endpoint",
+    "summary": "Dev-only endpoint that marks an open wishlist as claimed by a staff member; first claim wins (E14)."
+   },
+   {
+    "id": "endpoint:src/app/api/dev/wishlists/[code]/dismiss/route.ts:POST /api/dev/wishlists/[code]/dismiss",
+    "name": "POST /api/dev/wishlists/[code]/dismiss",
+    "type": "endpoint",
+    "summary": "Dev-only endpoint that takes an open wishlist off the POS queue."
+   },
+   {
+    "id": "endpoint:src/app/api/dev/wishlists/[code]/order/route.ts:POST /api/dev/wishlists/[code]/order",
+    "name": "POST /api/dev/wishlists/[code]/order",
+    "type": "endpoint",
+    "summary": "Dev-only endpoint that attaches the resulting order id to a claimed wishlist."
+   },
+   {
+    "id": "endpoint:src/app/api/dev/wishlists/[code]/route.ts:GET /api/dev/wishlists/[code]",
+    "name": "GET /api/dev/wishlists/[code]",
+    "type": "endpoint",
+    "summary": "Dev-only endpoint returning one wishlist with its contested-item annotations."
+   },
+   {
+    "id": "endpoint:src/app/api/dev/wishlists/reset/route.ts:POST /api/dev/wishlists/reset",
+    "name": "POST /api/dev/wishlists/reset",
+    "type": "endpoint",
+    "summary": "Dev-only endpoint used by e2e scripts to restore the seeded wishlist queue."
+   },
+   {
+    "id": "endpoint:src/app/api/dev/wishlists/route.ts:GET /api/dev/wishlists",
+    "name": "GET /api/dev/wishlists",
+    "type": "endpoint",
+    "summary": "Dev-only endpoint listing the POS wishlist queue."
+   },
+   {
+    "id": "endpoint:src/app/api/dev/wishlists/route.ts:POST /api/dev/wishlists",
+    "name": "POST /api/dev/wishlists",
+    "type": "endpoint",
+    "summary": "Dev-only endpoint that creates a kiosk wishlist and returns its code and QR payload."
+   }
+  ],
+  "config": [
+   {
+    "id": "config:package.json",
+    "name": "package.json",
+    "type": "config",
+    "summary": "npm manifest for the-bridal-vault defining Next.js dev/build/start, eslint and tsc typecheck scripts plus tsx-run check scripts (contrast, availability, checkout, bookings), with React 19, Next 16, Zod 4, Zustand, SWR, Framer Motion, Recharts and Tailwind 3 dependencies."
+   },
+   {
+    "id": "config:tsconfig.json",
+    "name": "tsconfig.json",
+    "type": "config",
+    "summary": "TypeScript compiler configuration for the Next.js app: strict mode with noUncheckedIndexedAccess, bundler module resolution, no emit, the Next TS plugin and an `@/*` path alias mapped to `./src/*`."
+   },
+   {
+    "id": "config:.ua/config.json",
+    "name": "config.json",
+    "type": "config",
+    "summary": "Tool configuration for the Understand-Anything knowledge-graph generator, setting its output language to English; not part of the application."
+   }
+  ]
+ },
+ "clusters": [
+  {
+   "nodes": [
+    "file:src/app/(admin)/admin/AttentionCard.tsx",
+    "file:src/app/(admin)/admin/Dashboard.tsx",
+    "file:src/components/settings/StoreProvider.tsx",
+    "file:src/services/index.ts"
+   ],
+   "edgeCount": 6
+  },
+  {
+   "nodes": [
+    "file:src/app/(admin)/admin/AttentionCard.tsx",
+    "file:src/app/(admin)/admin/Dashboard.tsx",
+    "file:src/app/(admin)/admin/RecentBookingsCard.tsx",
+    "file:src/components/ui/Button.tsx"
+   ],
+   "edgeCount": 5
+  },
+  {
+   "nodes": [
+    "file:src/app/(admin)/admin/customers/[id]/CustomerProfile.tsx",
+    "file:src/components/admin/DetailParts.tsx",
+    "file:src/components/ui/Button.tsx",
+    "file:src/lib/cn.ts"
+   ],
+   "edgeCount": 6
+  },
+  {
+   "nodes": [
+    "file:src/components/admin/BookingDrawer.tsx",
+    "file:src/components/admin/DetailParts.tsx",
+    "file:src/components/settings/StoreProvider.tsx",
+    "file:src/lib/day.ts"
+   ],
+   "edgeCount": 6
+  },
+  {
+   "nodes": [
+    "file:src/components/pos/CartPanel.tsx",
+    "file:src/components/pos/Confirmation.tsx",
+    "file:src/components/ui/Button.tsx",
+    "file:src/lib/motion.ts"
+   ],
+   "edgeCount": 5
+  },
+  {
+   "nodes": [
+    "file:src/app/(admin)/admin/Dashboard.tsx",
+    "file:src/app/(admin)/admin/RecentBookingsCard.tsx",
+    "file:src/components/settings/StoreProvider.tsx",
+    "file:src/hooks/useQuery.ts"
+   ],
+   "edgeCount": 6
+  },
+  {
+   "nodes": [
+    "file:src/components/inventory/ImageUploader.tsx",
+    "file:src/components/pos/Confirmation.tsx",
+    "file:src/components/ui/FormField.tsx",
+    "file:src/lib/motion.ts"
+   ],
+   "edgeCount": 5
+  },
+  {
+   "nodes": [
+    "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+    "file:src/app/(admin)/admin/customers/[id]/CustomerProfile.tsx",
+    "file:src/components/admin/Breadcrumbs.tsx",
+    "file:src/components/ui/styles.ts"
+   ],
+   "edgeCount": 5
+  },
+  {
+   "nodes": [
+    "file:src/components/pos/PosContext.tsx",
+    "file:src/lib/day.ts",
+    "file:src/services/types.ts",
+    "file:src/stores/usePosCart.ts"
+   ],
+   "edgeCount": 5
+  },
+  {
+   "nodes": [
+    "file:src/components/pos/Confirmation.tsx",
+    "file:src/components/pos/CustomerQuickAdd.tsx",
+    "file:src/components/ui/FormField.tsx",
+    "file:src/components/ui/Input.tsx"
+   ],
+   "edgeCount": 5
+  }
+ ],
+ "layers": {
+  "count": 10,
+  "list": [
+   {
+    "id": "layer:app-routes",
+    "name": "App Router Routes",
+    "description": "Next.js App Router pages, layouts, templates and loading skeletons for the (admin), (pos), (kiosk) and (auth) route groups, plus the dev design-system gallery and the proxy.ts route guard that redirects by role."
+   },
+   {
+    "id": "layer:feature-components",
+    "name": "Feature Components",
+    "description": "Area-specific React components for the Admin dashboard, Staff POS register, client Kiosk, booking dialogs, customer and inventory forms, print documents, app shells and global providers (data, motion, store settings, session)."
+   },
+   {
+    "id": "layer:ui-design-system",
+    "name": "UI Primitives & Design System",
+    "description": "Shared UI primitives (Button, Modal, DataTable, DayPicker, FormField, Toast and more) plus the white/black/wild-cherry tokens.css, foundation.css and globals.css that every screen builds on."
+   },
+   {
+    "id": "layer:client-state",
+    "name": "Hooks & Client State",
+    "description": "React hooks for SWR-style querying, paged and infinite lists, idempotency keys, store-day and online status, plus Zustand stores for the POS cart and kiosk wishlist."
+   },
+   {
+    "id": "layer:api-client",
+    "name": "Typed API Client",
+    "description": "Typed api client in src/services that switches between mock and live mode (NEXT_PUBLIC_API_MODE), wrapping HTTP calls, error types and per-resource modules for products, bookings, customers, orders, kiosk and settings."
+   },
+   {
+    "id": "layer:mock-backend",
+    "name": "Mock Backend & Dev API",
+    "description": "In-memory mock backend (fixtures, db, scenario switching, availability checks) behind the API client, and the /api/dev wishlist route handlers with their shared store that let the kiosk and POS exchange wishlists in dev."
+   },
+   {
+    "id": "layer:domain-logic",
+    "name": "Domain Logic",
+    "description": "Framework-free business rules in src/lib: UTC-day dates and store timezone, money and pricing, rental fees, booking status and actions, availability timelines, document numbers, email templates, motion presets and mock/live auth."
+   },
+   {
+    "id": "layer:validators",
+    "name": "Zod Validators",
+    "description": "Zod schemas and inferred types for products, bookings, customers, categories, users, settings, kiosk, auth and passwords, shared by client screens, the API client and the mock backend."
+   },
+   {
+    "id": "layer:tooling",
+    "name": "Build, Config & Verification",
+    "description": "Project configuration (package.json, tsconfig, Next, Tailwind, PostCSS, ESLint), the GitHub Actions CI workflow and the scripts/ check and e2e suites that verify availability, checkout, bookings, contrast and kiosk/POS flows."
+   },
+   {
+    "id": "layer:documentation",
+    "name": "Documentation",
+    "description": "Agent instructions (CLAUDE.md, AGENTS.md), the Phase 1 analysis docs (API contract, booking state machine, schema gaps, screen inventory, open questions), the colour system and the progress and decisions logs."
+   }
+  ]
+ },
+ "nodeSummaryIndex": {
+  "file:src/app/(admin)/admin/AttentionCard.tsx": {
+   "name": "AttentionCard.tsx",
+   "type": "file",
+   "summary": "Admin dashboard card listing items needing attention: overdue returns (collisions first), unpaid balances and booked-out products, with tabs, paging and links into the booking drawer."
+  },
+  "file:src/app/(admin)/admin/Dashboard.tsx": {
+   "name": "Dashboard.tsx",
+   "type": "file",
+   "summary": "Admin dashboard screen (AD-01) that polls the dashboard API every minute and composes KPI tiles, revenue, schedule, attention and recent-bookings cards, each loading and failing independently."
+  },
+  "file:src/app/(admin)/admin/RecentBookingsCard.tsx": {
+   "name": "RecentBookingsCard.tsx",
+   "type": "file",
+   "summary": "Dashboard card showing a paged table of the newest bookings with status pills; rows open the booking drawer."
+  },
+  "file:src/app/(admin)/admin/customers/[id]/CustomerProfile.tsx": {
+   "name": "CustomerProfile.tsx",
+   "type": "file",
+   "summary": "Admin customer profile screen (AD-12) showing contact details, measurements, ID proofs, notes, duplicate suggestions, upcoming events and booking history for one customer."
+  },
+  "file:src/app/(admin)/admin/customers/[id]/page.tsx": {
+   "name": "page.tsx",
+   "type": "file",
+   "summary": "Next.js route page for /admin/customers/[id] that sets metadata and renders the CustomerProfile client component."
+  },
+  "file:src/app/(admin)/admin/inventory/[id]/edit/EditProduct.tsx": {
+   "name": "EditProduct.tsx",
+   "type": "file",
+   "summary": "Admin product edit screen (AD-04) that loads a product via the shared product cache key and renders ProductForm with breadcrumbs, skeleton and error states."
+  },
+  "file:src/app/(admin)/admin/inventory/[id]/edit/page.tsx": {
+   "name": "page.tsx",
+   "type": "file",
+   "summary": "Next.js route page for /admin/inventory/[id]/edit that sets metadata and renders the EditProduct component."
+  },
+  "file:src/app/(admin)/admin/page.tsx": {
+   "name": "page.tsx",
+   "type": "file",
+   "summary": "Next.js route page for /admin that sets the page metadata and renders the admin Dashboard."
+  },
+  "file:src/app/(admin)/admin/reports/Reports.tsx": {
+   "name": "Reports.tsx",
+   "type": "file",
+   "summary": "Admin reports screen (AD-09) showing revenue over a selectable range with KPI tiles, a lazily loaded revenue chart and a breakdown table; CSV export is disabled until Phase 9."
+  },
+  "file:src/app/(admin)/admin/reports/page.tsx": {
+   "name": "page.tsx",
+   "type": "file",
+   "summary": "Next.js route page for /admin/reports that sets metadata and renders the Reports component."
+  },
+  "file:src/app/(admin)/admin/settings/emails/[template]/loading.tsx": {
+   "name": "loading.tsx",
+   "type": "file",
+   "summary": "Route loading skeleton for the email template editor settings page, mirroring its layout with Skeleton blocks."
+  },
+  "file:src/app/(auth)/loading.tsx": {
+   "name": "loading.tsx",
+   "type": "file",
+   "summary": "Loading skeleton for the auth route group (sign-in screens), built from Skeleton placeholders."
+  },
+  "file:src/app/(kiosk)/kiosk/(browse)/catalogue/loading.tsx": {
+   "name": "loading.tsx",
+   "type": "file",
+   "summary": "Kiosk catalogue loading skeleton mirroring the K-03 layout: search row, chip row, count and the product grid skeleton."
+  },
+  "file:src/app/(kiosk)/kiosk/(browse)/wishlist/[code]/loading.tsx": {
+   "name": "loading.tsx",
+   "type": "file",
+   "summary": "Loading skeleton for the kiosk wishlist page, shown while a shared wishlist code is resolved."
+  },
+  "file:src/app/(pos)/pos/loading.tsx": {
+   "name": "loading.tsx",
+   "type": "file",
+   "summary": "Route loading state for the POS register that renders the RegisterSkeleton."
+  },
+  "file:src/app/(pos)/pos/page.tsx": {
+   "name": "page.tsx",
+   "type": "file",
+   "summary": "Next.js route page for /pos (P-01) that normalises an optional wishlist query parameter and renders the POS Register with checkout on the same screen."
+  },
+  "file:src/app/not-found.tsx": {
+   "name": "not-found.tsx",
+   "type": "file",
+   "summary": "Global Next.js 404 page rendering an EmptyState with a link back, for unmatched routes."
+  },
+  "file:src/components/admin/BookingDrawer.tsx": {
+   "name": "BookingDrawer.tsx",
+   "type": "file",
+   "summary": "Read-only booking summary drawer (P-07 subset) for admin screens showing customer, lines, dates, totals, payments and overdue days; actions live on the booking page."
+  },
+  "file:src/components/admin/DetailParts.tsx": {
+   "name": "DetailParts.tsx",
+   "type": "file",
+   "summary": "Shared presentational building blocks for admin detail views and drawers: sections, label/value facts, date ranges, payment lists, payment kind labels and drawer loading/error states."
+  },
+  "file:src/components/admin/KpiCard.tsx": {
+   "name": "KpiCard.tsx",
+   "type": "file",
+   "summary": "Admin KPI stat tile showing a label, value, context line and optional attention marker; the whole card links to the filtered list behind the number."
+  },
+  "file:src/components/admin/OrderDrawer.tsx": {
+   "name": "OrderDrawer.tsx",
+   "type": "file",
+   "summary": "Read-only order summary drawer opened from global search, showing order lines, totals and payments, plus the ORDER_STATUS label/tone map."
+  },
+  "file:src/components/admin/RevenueCard.tsx": {
+   "name": "RevenueCard.tsx",
+   "type": "file",
+   "summary": "Revenue-over-time card (D-78) with range selector and lazily loaded chart, plus the shared useRevenue hook and RANGES used by both dashboard and reports."
+  },
+  "file:src/components/auth/RequireRole.tsx": {
+   "name": "RequireRole.tsx",
+   "type": "file",
+   "summary": "Client-side route guard that renders children for allowed roles and a 403 empty state otherwise; presentation only, the API enforces permissions."
+  },
+  "file:src/components/bookings/BookingHistory.tsx": {
+   "name": "BookingHistory.tsx",
+   "type": "file",
+   "summary": "Renders a booking's audit trail as a chronological status timeline, describing each audit entry (pickup, return, extend, cancel, payments) in words."
+  },
+  "file:src/components/bookings/BookingsCalendar.tsx": {
+   "name": "BookingsCalendar.tsx",
+   "type": "file",
+   "summary": "Month/week bookings calendar that fetches every booking overlapping the visible range across all pages and groups events by day into chips and lists."
+  },
+  "file:src/components/bookings/BookingsTimeline.tsx": {
+   "name": "BookingsTimeline.tsx",
+   "type": "file",
+   "summary": "Product availability timeline (Gantt-style) that loads the bookings calendar API, packs bookings into lanes per product, virtualises rows in blocks and flags overbooked days."
+  },
+  "file:src/components/bookings/views.ts": {
+   "name": "views.ts",
+   "type": "file",
+   "summary": "Constants and helpers for the bookings views: view names, calendar month/week ranges and timeline span windows."
+  },
+  "file:src/components/customers/DuplicatesCard.tsx": {
+   "name": "DuplicatesCard.tsx",
+   "type": "file",
+   "summary": "Merge-duplicate suggestion card (UI stub, D-156) listing customers with matching phone or email and a review modal comparing records; merging is disabled until the endpoint exists."
+  },
+  "file:src/components/customers/shared.ts": {
+   "name": "shared.ts",
+   "type": "file",
+   "summary": "Customer cache helpers: the customer SWR key builder and an afterCustomerChange routine that caches the fresh profile and invalidates related lists."
+  },
+  "file:src/components/pos/CartPanel.tsx": {
+   "name": "CartPanel.tsx",
+   "type": "file",
+   "summary": "POS cart panel listing cart lines with animated rows, sale/rental mode toggle, quantity steppers, rental date and availability status, plus hold/clear actions."
+  },
+  "file:src/components/pos/CheckoutPanel.tsx": {
+   "name": "CheckoutPanel.tsx",
+   "type": "file",
+   "summary": "POS checkout panel that computes payment plans (full, advance, later) and deposits, lists blockers with fixes, validates the payload and creates orders with an idempotency key."
+  },
+  "file:src/components/pos/Confirmation.tsx": {
+   "name": "Confirmation.tsx",
+   "type": "file",
+   "summary": "Post-checkout confirmation screen on the POS register that shows one card per bill (sale invoice, rental booking receipt or booking slip), with print and email actions; a scan here starts the next sale."
+  },
+  "file:src/components/pos/CustomerPanel.tsx": {
+   "name": "CustomerPanel.tsx",
+   "type": "file",
+   "summary": "Register panel for searching, selecting and changing the customer on the current cart via a debounced combobox, exposing an imperative focusSearch handle for the F3 shortcut and a hand-off to quick add."
+  },
+  "file:src/components/pos/CustomerQuickAdd.tsx": {
+   "name": "CustomerQuickAdd.tsx",
+   "type": "file",
+   "summary": "Drawer form for quickly creating a customer (name, phone, optional email and measurements) from the POS, prefilled from search text or a kiosk wishlist, then attaching them to the cart."
+  },
+  "file:src/components/pos/DiscountModal.tsx": {
+   "name": "DiscountModal.tsx",
+   "type": "file",
+   "summary": "Modal for applying a cart-wide amount or percentage discount, enforcing the staff discount limit from StoreSettings while admins may discount any amount."
+  },
+  "file:src/components/pos/HeldCartsDrawer.tsx": {
+   "name": "HeldCartsDrawer.tsx",
+   "type": "file",
+   "summary": "Drawer listing carts parked on this terminal, letting staff hold the current cart, resume a held one (swapping with the current cart) or discard it without reserving stock."
+  },
+  "file:src/components/pos/KioskQueueDrawer.tsx": {
+   "name": "KioskQueueDrawer.tsx",
+   "type": "file",
+   "summary": "POS drawer showing the live queue of kiosk wishlists in arrival order, with polling, wait-time labels, code entry and actions to open a list as the sale or dismiss it."
+  },
+  "file:src/components/pos/PaymentBlock.tsx": {
+   "name": "PaymentBlock.tsx",
+   "type": "file",
+   "summary": "Checkout payment entry block supporting split tenders across store payment methods, auto-filling the remaining due amount and computing cash change."
+  },
+  "file:src/components/pos/PosContext.tsx": {
+   "name": "PosContext.tsx",
+   "type": "file",
+   "summary": "React context providing POS settings, store-local today, admin flag, staff name and money/day formatters to all register components."
+  },
+  "file:src/components/pos/Register.tsx": {
+   "name": "Register.tsx",
+   "type": "file",
+   "summary": "Main POS register screen combining scan/search, cart, customer and checkout panels, wiring keyboard shortcuts, lazy-loaded modals, held carts, wishlist loading and the post-checkout confirmation."
+  },
+  "file:src/components/pos/RegisterSkeleton.tsx": {
+   "name": "RegisterSkeleton.tsx",
+   "type": "file",
+   "summary": "Loading skeleton mirroring the POS register layout, shown during first load and while the confirmation chunk loads."
+  },
+  "file:src/components/pos/RentalDatesModal.tsx": {
+   "name": "RentalDatesModal.tsx",
+   "type": "file",
+   "summary": "Modal for choosing rental start and end dates for a cart line, fetching product availability so booked and buffer (cleaning) days are blocked in the date range picker."
+  },
+  "file:src/components/pos/ScanField.tsx": {
+   "name": "ScanField.tsx",
+   "type": "file",
+   "summary": "The register's single scanner-and-search input that distinguishes fast keyboard-wedge scanner bursts from human typing, routes stray keystrokes into itself and shows animated status feedback."
+  },
+  "file:src/components/pos/ScanPanel.tsx": {
+   "name": "ScanPanel.tsx",
+   "type": "file",
+   "summary": "Register scan/search panel that looks up products by barcode or text, adds them to the cart with sound feedback, caches lookups for offline scans and recognises kiosk wishlist QR codes."
+  },
+  "file:src/components/pos/queue-state.ts": {
+   "name": "queue-state.ts",
+   "type": "file",
+   "summary": "Shared constants and a small Zustand store controlling the kiosk wishlist queue drawer's open state and refresh interval."
+  },
+  "file:src/components/pos/useCart.ts": {
+   "name": "useCart.ts",
+   "type": "file",
+   "summary": "Cart hooks for live advisory availability checks across all lines, refreshing stale product data and computing cart totals via the shared pricing engine."
+  },
+  "file:src/components/pos/useOpenWishlist.tsx": {
+   "name": "useOpenWishlist.tsx",
+   "type": "file",
+   "summary": "Hook that loads a kiosk wishlist as the sale on the counter, confirming conflicts with earlier lists and holding any existing cart before replacing it."
+  },
+  "file:src/components/print/Documents.tsx": {
+   "name": "Documents.tsx",
+   "type": "file",
+   "summary": "Printable customer documents (sale invoice, rental receipt and booking slip) rendered from order, booking and payment data with store-formatted money and dates."
+  },
+  "file:src/components/print/print.tsx": {
+   "name": "print.tsx",
+   "type": "file",
+   "summary": "Module-level helper that renders a document into a body-level print root and opens the browser print dialog."
+  },
+  "file:src/components/ui/Button.tsx": {
+   "name": "Button.tsx",
+   "type": "file",
+   "summary": "Shared design-system Button and ButtonLink with variant/size styles, Framer Motion hover/press effects, loading and success states and reduced-motion support."
+  },
+  "file:src/components/ui/Card.tsx": {
+   "name": "Card.tsx",
+   "type": "file",
+   "summary": "Card container and CardHeader primitives with optional motion presets for surfaces across the app."
+  },
+  "file:src/components/ui/EmptyState.tsx": {
+   "name": "EmptyState.tsx",
+   "type": "file",
+   "summary": "Reusable empty-state block with icon, title, description and optional action."
+  },
+  "file:src/components/ui/ProductImage.tsx": {
+   "name": "ProductImage.tsx",
+   "type": "file",
+   "summary": "Product photo component with responsive sizes, aspect ratio, eager loading for heroes, blur placeholders and a fallback when no image exists."
+  },
+  "file:src/components/ui/SegmentedControl.tsx": {
+   "name": "SegmentedControl.tsx",
+   "type": "file",
+   "summary": "Accessible segmented control (radio-group style) with an animated selection indicator."
+  },
+  "file:src/components/ui/Skeleton.tsx": {
+   "name": "Skeleton.tsx",
+   "type": "file",
+   "summary": "Skeleton placeholder block with a shimmer animation that respects reduced motion."
+  },
+  "file:src/components/ui/StatusPill.tsx": {
+   "name": "StatusPill.tsx",
+   "type": "file",
+   "summary": "Booking status pill mapping each status to an icon, colour classes and label, so status is never conveyed by colour alone."
+  },
+  "file:src/hooks/useOnline.ts": {
+   "name": "useOnline.ts",
+   "type": "file",
+   "summary": "Hook reporting browser online/offline status via useSyncExternalStore."
+  },
+  "file:src/hooks/useQuery.ts": {
+   "name": "useQuery.ts",
+   "type": "file",
+   "summary": "SWR-backed data-loading hook with keyed caching, polling and focus revalidation, plus invalidate and setQueryData helpers for cache updates after writes."
+  },
+  "file:src/lib/pricing.ts": {
+   "name": "pricing.ts",
+   "type": "file",
+   "summary": "Pure integer minor-unit pricing engine shared by the POS and checkout: line gross, deposits, proportional discount allocation, inclusive/exclusive tax, cart totals and payment allocation, all driven by StoreSettings."
+  },
+  "file:src/lib/scan-sound.ts": {
+   "name": "scan-sound.ts",
+   "type": "file",
+   "summary": "Generates scan success and error tones with the Web Audio API, failing silently when audio is unavailable."
+  },
+  "file:src/stores/usePosCart.ts": {
+   "name": "usePosCart.ts",
+   "type": "file",
+   "summary": "Persisted Zustand store for the POS cart: lines, modes, quantities, rental dates, customer, discount, wishlist, held carts, checkout idempotency key and completion state, plus a scanner status store."
+  },
+  "file:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx": {
+   "name": "BookingDetail.tsx",
+   "type": "file",
+   "summary": "Admin booking detail screen (AD-11) that loads one booking, shows its lines, dates, payments, history and notes, and exposes every state-machine action (pickup, return, extend, cancel, complete, payment, refund) through lazily loaded dialogs."
+  },
+  "file:src/app/(admin)/admin/bookings/[id]/page.tsx": {
+   "name": "page.tsx",
+   "type": "file",
+   "summary": "Next.js App Router page for /admin/bookings/[id] that awaits the route params and renders the BookingDetail client component keyed by booking id."
+  },
+  "file:src/app/(admin)/admin/inventory/labels/Labels.tsx": {
+   "name": "Labels.tsx",
+   "type": "file",
+   "summary": "Admin barcode label printing screen (AD-05): pick products and copy counts, choose a label layout, preview paginated sheets and print, with the selection persisted in the URL."
+  },
+  "file:src/app/(admin)/admin/settings/EmailTemplatesTab.tsx": {
+   "name": "EmailTemplatesTab.tsx",
+   "type": "file",
+   "summary": "Settings tab for configuring transactional email templates, listing the known templates in a table with enable state and editable fields, saved through the shared settings PATCH flow."
+  },
+  "file:src/app/(admin)/admin/settings/InvoiceTab.tsx": {
+   "name": "InvoiceTab.tsx",
+   "type": "file",
+   "summary": "Settings tab for invoice numbering and footer options, previewing the next document number and validating that the invoice counter is not lowered."
+  },
+  "file:src/app/(admin)/admin/settings/KioskTab.tsx": {
+   "name": "KioskTab.tsx",
+   "type": "file",
+   "summary": "Settings tab for the client kiosk (D-169, D-170), toggling the kiosk and setting a write-only PIN that is kept when left blank."
+  },
+  "file:src/app/(admin)/admin/settings/RentalRulesTab.tsx": {
+   "name": "RentalRulesTab.tsx",
+   "type": "file",
+   "summary": "Settings tab for rental business rules such as buffer days, deposit, late fees and minimum advance, with live money examples formatted in the store currency."
+  },
+  "file:src/app/(admin)/admin/settings/StoreProfileTab.tsx": {
+   "name": "StoreProfileTab.tsx",
+   "type": "file",
+   "summary": "Settings tab for the store profile (name, contact details, address and timezone) edited with react-hook-form and saved via the shared settings section API."
+  },
+  "file:src/app/(admin)/admin/settings/TaxCurrencyTab.tsx": {
+   "name": "TaxCurrencyTab.tsx",
+   "type": "file",
+   "summary": "Settings tab for currency, tax rates and payment methods using react-hook-form field arrays, validated against the shared settings schema before saving."
+  },
+  "file:src/app/(admin)/admin/settings/emails/[template]/page.tsx": {
+   "name": "page.tsx",
+   "type": "file",
+   "summary": "App Router page for previewing a single email template by slug, generating per-template metadata and rendering a placeholder until templates are written (D-85)."
+  },
+  "file:src/app/(admin)/admin/settings/shared.tsx": {
+   "name": "shared.tsx",
+   "type": "file",
+   "summary": "Shared building blocks for settings tabs: the SectionProps contract, a dirty-state reporting hook, a titled FieldGroup and the SaveBar with save/discard controls."
+  },
+  "file:src/app/(admin)/admin/staff/InviteModal.tsx": {
+   "name": "InviteModal.tsx",
+   "type": "file",
+   "summary": "Two-step modal for inviting staff via POST /api/users: choose email and role, then show the one-time invite link to share (D-79)."
+  },
+  "file:src/app/dev/design-system/Forms.tsx": {
+   "name": "Forms.tsx",
+   "type": "file",
+   "summary": "Design-system showcase page section that renders specimens of every form control (inputs, selects, combobox, barcode input, switches, steppers) plus a react-hook-form demo."
+  },
+  "file:src/components/admin/Breadcrumbs.tsx": {
+   "name": "Breadcrumbs.tsx",
+   "type": "file",
+   "summary": "Accessible breadcrumb trail rendered above admin page titles, where the last item is the current page and not a link."
+  },
+  "file:src/components/admin/CopyLink.tsx": {
+   "name": "CopyLink.tsx",
+   "type": "file",
+   "summary": "Read-only link field with a Copy button that writes to the clipboard and falls back to selecting the text when clipboard access is blocked."
+  },
+  "file:src/components/bookings/ActionDialogs.tsx": {
+   "name": "ActionDialogs.tsx",
+   "type": "file",
+   "summary": "Booking action dialogs for cancel (with reason and optional refund), mark cleaned/complete, adding a payment and admin refunds, each posting to the API with idempotency keys and refreshing booking caches."
+  },
+  "file:src/components/bookings/ExtendDialog.tsx": {
+   "name": "ExtendDialog.tsx",
+   "type": "file",
+   "summary": "Extend-booking dialog (P-10) that dry-runs a later return day to price it or explain a conflict with the next booking, offering the latest non-conflicting end date; conflicts cannot be overridden."
+  },
+  "file:src/components/bookings/PickupDialog.tsx": {
+   "name": "PickupDialog.tsx",
+   "type": "file",
+   "summary": "Pickup dialog (P-08) that enforces the photo-ID check, collects remaining rental balance and deposit, takes optional condition photos, and allows an admin override with a reason; also defines the shared FlowDialogProps."
+  },
+  "file:src/components/bookings/ReturnDialog.tsx": {
+   "name": "ReturnDialog.tsx",
+   "type": "file",
+   "summary": "Return dialog (P-09) capturing per-item condition, late days and fees from settings, damage charges and a deposit refund calculator, mirroring the server's allocation logic and surfacing collisions with the next booking."
+  },
+  "file:src/components/bookings/fields.tsx": {
+   "name": "fields.tsx",
+   "type": "file",
+   "summary": "Form fields shared by booking action dialogs: a store-currency money input in minor units, a payment method select from StoreSettings, and condition photo picker/strip components."
+  },
+  "file:src/components/bookings/shared.tsx": {
+   "name": "shared.tsx",
+   "type": "file",
+   "summary": "Shared booking helpers: cache key, POS settings hook, post-action cache refresh, open-line and date helpers, action-context builder, and payment/overdue status badges."
+  },
+  "file:src/components/customers/ProfileCards.tsx": {
+   "name": "ProfileCards.tsx",
+   "type": "file",
+   "summary": "Customer profile cards for contact details, dated measurements (D-152), ID proof uploads with short-lived view links (D-153), and notes, each editable via modals and the API client."
+  },
+  "file:src/components/inventory/BarcodePreview.tsx": {
+   "name": "BarcodePreview.tsx",
+   "type": "file",
+   "summary": "Renders a CODE128 barcode as a scalable SVG via react-barcode, validating the upper-cased value against BARCODE_PATTERN and showing a hint when invalid."
+  },
+  "file:src/components/inventory/ImageUploader.tsx": {
+   "name": "ImageUploader.tsx",
+   "type": "file",
+   "summary": "Product photo uploader (AD-03) supporting multi-file pick/drop with per-upload progress, drag or keyboard reordering, primary-photo semantics and required alt text, cancelling in-flight uploads on unmount."
+  },
+  "file:src/components/inventory/ProductActions.tsx": {
+   "name": "ProductActions.tsx",
+   "type": "file",
+   "summary": "Bulk product actions: activate hook, deactivate dialog that handles PRODUCTS_HAVE_BOOKINGS confirmation (E19), category change dialog, and a cache refresh helper for affected views."
+  },
+  "file:src/components/inventory/ProductForm.tsx": {
+   "name": "ProductForm.tsx",
+   "type": "file",
+   "summary": "Sectioned create/edit product form (AD-03/AD-04) with images, pricing, rental fields, barcode scan checks, tags and status, pinned to the opened version to surface STALE_VERSION conflicts."
+  },
+  "file:src/components/inventory/keys.ts": {
+   "name": "keys.ts",
+   "type": "file",
+   "summary": "Defines the shared SWR cache key builder for product queries so product screens share one request."
+  },
+  "file:scripts/check-availability.ts": {
+   "name": "check-availability.ts",
+   "type": "file",
+   "summary": "Verification script that brute-forces product availability day by day over the mock seed and checks the availability-timeline maths (splitWindow, dayStates, lanes, month segments) against the no-double-booking hard rule; exits 1 on any mismatch."
+  },
+  "file:scripts/check-bookings.ts": {
+   "name": "check-bookings.ts",
+   "type": "file",
+   "summary": "End-to-end verification script for after-the-sale rules: rental fee maths, the booking action matrix, and the mock booking handlers through pickup, return, extend, cancel and complete, including idempotent replays, receipts and audit invariants."
+  },
+  "file:scripts/check-checkout.ts": {
+   "name": "check-checkout.ts",
+   "type": "file",
+   "summary": "Randomised verification script that checks the mock cart availability check (checkCart) against a brute-force stock count, verifies pricing invariants, and exercises the mock checkout on mixed sale and rental carts."
+  },
+  "file:src/components/inventory/AvailabilityTimeline.tsx": {
+   "name": "AvailabilityTimeline.tsx",
+   "type": "file",
+   "summary": "Admin inventory Availability tab component that renders a seven-month per-product timeline of free, partly booked, booked and cleaning days, with blocking-window bars packed into lanes that open the related booking."
+  },
+  "file:src/lib/availability-timeline.ts": {
+   "name": "availability-timeline.ts",
+   "type": "file",
+   "summary": "Pure, client-safe maths for the product availability timeline: splits blocking windows into rental and cleaning parts, computes per-day states, packs windows into lanes and clips them to month grid segments."
+  },
+  "file:src/lib/booking-actions.ts": {
+   "name": "booking-actions.ts",
+   "type": "file",
+   "summary": "Single pure decision matrix for which booking actions (pickup, return, complete, extend, cancel, notes, payment, refund) are allowed now and why not, shared by detail screens and mock handlers."
+  },
+  "file:src/lib/booking-constants.ts": {
+   "name": "booking-constants.ts",
+   "type": "file",
+   "summary": "Zod-free booking action constants shared by screens and validators: return conditions, cancel reasons with labels, the deposit-offset payment method and balance-due wording."
+  },
+  "file:src/lib/booking-status.ts": {
+   "name": "booking-status.ts",
+   "type": "file",
+   "summary": "Booking status constants for the UI: the ordered status list, the statuses that block availability (reserved, picked_up, returned) and display labels."
+  },
+  "file:src/lib/customer-constants.ts": {
+   "name": "customer-constants.ts",
+   "type": "file",
+   "summary": "Zod-free customer constants: phone normalisation key, measurement fields, ID proof document kinds, labels, accepted MIME types and size limit."
+  },
+  "file:src/lib/day.ts": {
+   "name": "day.ts",
+   "type": "file",
+   "summary": "Whole-UTC-day helpers for calendar UI using ISO YYYY-MM-DD strings: parsing, formatting, day and month arithmetic, iteration, labels and store-timezone conversion via toStoreDay."
+  },
+  "file:src/lib/doc-numbers.ts": {
+   "name": "doc-numbers.ts",
+   "type": "file",
+   "summary": "Document numbering helpers for the three never-reused series (sale invoices, bookings, rental receipts) with configurable prefixes and optional yearly reset."
+  },
+  "file:src/lib/rental-fees.ts": {
+   "name": "rental-fees.ts",
+   "type": "file",
+   "summary": "Pure fee maths after the sale: late days and fees, pro-rata extension fees, deposit refund suggestions and how a return settles into the append-only ledger, in integer minor units."
+  },
+  "file:src/services/availability.ts": {
+   "name": "availability.ts",
+   "type": "file",
+   "summary": "Typed availability service for the advisory cart availability check, switching between the live HTTP endpoint and a lazily loaded mock by API mode."
+  },
+  "file:src/services/bookings.ts": {
+   "name": "bookings.ts",
+   "type": "file",
+   "summary": "Typed bookings API client covering list, counts, detail, notes, pickup, return, extend, cancel, complete, calendar and photo upload, with idempotency keys on money-moving actions and a lazy mock fallback."
+  },
+  "file:src/services/categories.ts": {
+   "name": "categories.ts",
+   "type": "file",
+   "summary": "Typed categories API client for listing, creating, renaming and deleting product categories, with a lazy mock fallback."
+  },
+  "file:src/services/config.ts": {
+   "name": "config.ts",
+   "type": "file",
+   "summary": "Shared API mode flag read from NEXT_PUBLIC_API_MODE, defaulting to mock, that every service uses to choose live or mock implementations."
+  },
+  "file:src/services/customers.ts": {
+   "name": "customers.ts",
+   "type": "file",
+   "summary": "Typed customers API client for search, create, profile, update, duplicate suggestions and private ID proof upload, link and removal, with a lazy mock fallback."
+  },
+  "file:src/services/dashboard.ts": {
+   "name": "dashboard.ts",
+   "type": "file",
+   "summary": "Typed dashboard API client returning dashboard metrics, with money fields omitted for staff, and a lazy mock fallback."
+  },
+  "file:src/services/errors.ts": {
+   "name": "errors.ts",
+   "type": "file",
+   "summary": "Defines the API error envelope as a thrown ApiError class with a union of contract error codes, plus helpers to detect error codes and produce UI-friendly messages."
+  },
+  "file:src/services/http.ts": {
+   "name": "http.ts",
+   "type": "file",
+   "summary": "Live JSON-over-fetch transport used only by services: builds query strings, sets Idempotency-Key headers, and maps network failures and error envelopes to ApiError."
+  },
+  "file:src/services/kiosk.ts": {
+   "name": "kiosk.ts",
+   "type": "file",
+   "summary": "Typed kiosk API client for device-scoped settings, catalogue, facets, featured products, availability, wishlist creation and exit PIN verification, with a lazy mock fallback."
+  },
+  "file:src/services/lazy.ts": {
+   "name": "lazy.ts",
+   "type": "file",
+   "summary": "Proxy-based lazy service loader that defers importing a service implementation chunk until its first method call, keeping mocks and zod out of page bundles."
+  },
+  "file:src/services/mock/availability-check.ts": {
+   "name": "availability-check.ts",
+   "type": "file",
+   "summary": "Mock implementation of the availability service that validates input and runs the cart check against the in-memory mock database."
+  },
+  "file:src/services/mock/availability.ts": {
+   "name": "availability.ts",
+   "type": "file",
+   "summary": "Pure availability maths for the mocks enforcing the no-double-booking rule: overlap test, effective windows for overdue items, free units per day, seed double-booking detection and the ordered cart check with next-available search."
+  },
+  "file:src/services/mock/bookings.ts": {
+   "name": "bookings.ts",
+   "type": "file",
+   "summary": "Mock bookings service implementing list, counts, detail, notes, pickup, return, extend, cancel, complete and calendar on the in-memory database, re-checking guards, idempotency, fees, payments, receipts and audit entries."
+  },
+  "file:src/services/mock/categories.ts": {
+   "name": "categories.ts",
+   "type": "file",
+   "summary": "Mock categories service with admin-only create, rename and delete on the in-memory database, enforcing unique names and blocking deletion while products use a category."
+  },
+  "file:src/components/inventory/product-status.tsx": {
+   "name": "product-status.tsx",
+   "type": "file",
+   "summary": "Maps each product status to a label, Badge tone, icon and description, and renders a ProductStatusBadge for inventory screens."
+  },
+  "file:src/components/pos/WishlistModal.tsx": {
+   "name": "WishlistModal.tsx",
+   "type": "file",
+   "summary": "POS modal that looks up a kiosk wishlist by its 6-character code (or scanned QR), lets staff pick items and loads them into the register cart via useOpenWishlist."
+  },
+  "file:src/components/print/Receipts.tsx": {
+   "name": "Receipts.tsx",
+   "type": "file",
+   "summary": "Receipt printing helpers for bookings: refetches a booking to print a fresh rental receipt, builds a \"Print receipt\" toast action, and lists printable receipts plus the booking slip."
+  },
+  "file:src/components/settings/StoreProvider.tsx": {
+   "name": "StoreProvider.tsx",
+   "type": "file",
+   "summary": "React context provider that loads public store settings (currency, locale, timezone) and exposes money/day/instant formatters through useStore, plus a StoreMoney component."
+  },
+  "file:src/components/shells/ShellPlaceholder.tsx": {
+   "name": "ShellPlaceholder.tsx",
+   "type": "file",
+   "summary": "Stand-in section showing a screen ID, title and target phase so app shells can be reviewed before their real screens are built."
+  },
+  "file:src/components/ui/Alert.tsx": {
+   "name": "Alert.tsx",
+   "type": "file",
+   "summary": "Accessible inline alert component with error/warning/success/info tones, icon plus text label, and role=\"alert\" for urgent tones; forwards a ref for focus management."
+  },
+  "file:src/components/ui/Badge.tsx": {
+   "name": "Badge.tsx",
+   "type": "file",
+   "summary": "Animated status badge primitive with semantic tones, optional leading icon and two sizes, using Framer Motion overlay presets."
+  },
+  "file:src/components/ui/Checkbox.tsx": {
+   "name": "Checkbox.tsx",
+   "type": "file",
+   "summary": "Accessible checkbox control with label, description, error text and indeterminate state, wired to aria-describedby and animated check marks."
+  },
+  "file:src/components/ui/Combobox.tsx": {
+   "name": "Combobox.tsx",
+   "type": "file",
+   "summary": "ARIA 1.2 editable combobox with list autocomplete, keyboard navigation, local or caller-side filtering, loading and empty states."
+  },
+  "file:src/components/ui/DayPicker.tsx": {
+   "name": "DayPicker.tsx",
+   "type": "file",
+   "summary": "Single-day picker that reuses the DateRangePicker calendar with start and end pinned to the same store-local day."
+  },
+  "file:src/components/ui/DecimalInput.tsx": {
+   "name": "DecimalInput.tsx",
+   "type": "file",
+   "summary": "Decimal text inputs that parse and emit scaled integers, exposing MoneyInput (minor units with currency symbol) and PercentInput variants built on Input."
+  },
+  "file:src/components/ui/FormField.tsx": {
+   "name": "FormField.tsx",
+   "type": "file",
+   "summary": "Form field wrapper that renders label, hint and animated error text and provides a context so nested controls pick up id, aria-describedby, aria-invalid and required via useFormField."
+  },
+  "file:src/components/ui/Input.tsx": {
+   "name": "Input.tsx",
+   "type": "file",
+   "summary": "Text input primitive with optional leading/trailing adornments that integrates with FormField for accessible ids and error state."
+  },
+  "file:src/components/ui/Money.tsx": {
+   "name": "Money.tsx",
+   "type": "file",
+   "summary": "Renders an integer minor-unit amount as formatted currency with tabular numbers using formatMoney."
+  },
+  "file:src/components/ui/RadioGroup.tsx": {
+   "name": "RadioGroup.tsx",
+   "type": "file",
+   "summary": "Generic, typed radio group control with roving keyboard selection, option descriptions and animated selection indicator."
+  },
+  "file:src/components/ui/Select.tsx": {
+   "name": "Select.tsx",
+   "type": "file",
+   "summary": "Native select primitive styled with shared control styles and wired to FormField context for accessible labelling."
+  },
+  "file:src/components/ui/Stepper.tsx": {
+   "name": "Stepper.tsx",
+   "type": "file",
+   "summary": "Numeric quantity stepper with plus/minus IconButtons, clamped min/max, keyboard support and draft text editing (used for label copies and cart quantity)."
+  },
+  "file:src/components/ui/Switch.tsx": {
+   "name": "Switch.tsx",
+   "type": "file",
+   "summary": "Accessible toggle switch button with label, description and on/off text so state never relies on colour or position alone."
+  },
+  "file:src/components/ui/Textarea.tsx": {
+   "name": "Textarea.tsx",
+   "type": "file",
+   "summary": "Multiline text input primitive sharing control styles and FormField accessibility wiring."
+  },
+  "file:src/components/ui/Toast.tsx": {
+   "name": "Toast.tsx",
+   "type": "file",
+   "summary": "Toast notification system: a context provider managing a queue of toasts with tones, auto-dismiss timing (errors persist), optional actions and animated cards, accessed via useToast."
+  },
+  "file:src/hooks/useIdempotencyKey.ts": {
+   "name": "useIdempotencyKey.ts",
+   "type": "file",
+   "summary": "React hook that issues one Idempotency-Key per money-action attempt, reused across retries and reset after success or input change."
+  },
+  "file:src/lib/cn.ts": {
+   "name": "cn.ts",
+   "type": "file",
+   "summary": "Tiny className composition helper combining conditional class values with Tailwind class merging."
+  },
+  "file:src/lib/email-templates.ts": {
+   "name": "email-templates.ts",
+   "type": "file",
+   "summary": "Catalogue of transactional email templates the system sends (invoice, booking confirmation, cancellation, staff invite, password reset) with audience and trigger descriptions."
+  },
+  "file:src/lib/labels.ts": {
+   "name": "labels.ts",
+   "type": "file",
+   "summary": "Printable barcode label sheet layouts and pagination helpers that lay labels onto pages, supporting skipped positions on part-used sheets."
+  },
+  "file:src/lib/money.ts": {
+   "name": "money.ts",
+   "type": "file",
+   "summary": "Currency formatting for integer minor-unit money using cached Intl.NumberFormat instances, with an option to drop zero minor digits for the kiosk."
+  },
+  "file:src/validators/settings.ts": {
+   "name": "settings.ts",
+   "type": "file",
+   "summary": "Zod schemas for StoreSettings sections (profile, rental rules, tax and currency, invoice, email, kiosk) plus the full settings document and PATCH update schema with inferred types."
+  },
+  "file:src/services/mock/customers.ts": {
+   "name": "customers.ts",
+   "type": "file",
+   "summary": "Mock implementation of the CustomersService: list with filters (upcoming, out, balance due, deposit held), create/update with duplicate-phone checks, profiles with bookings, orders and measurement history, and ID-proof upload/view/remove."
+  },
+  "file:src/services/mock/dashboard.ts": {
+   "name": "dashboard.ts",
+   "type": "file",
+   "summary": "Mock DashboardService that computes the admin/staff dashboard from the in-memory DB: KPIs, today/tomorrow pickup and return schedules, overdue and collision alerts, unpaid balances and fully-booked products over a 30-day horizon."
+  },
+  "file:src/services/mock/db.ts": {
+   "name": "db.ts",
+   "type": "file",
+   "summary": "In-memory mock database for mock API mode, seeded on first use and kept for the tab lifetime, plus shared helpers every mock service uses: id and document-number issuing, receipts, actor/role checks, Zod input parsing, booking and order money derivations, DTO builders, audit logging and booking collision detection."
+  },
+  "file:src/services/mock/fixtures.ts": {
+   "name": "fixtures.ts",
+   "type": "file",
+   "summary": "Deterministic seed data (seeded PRNG) for an Indian bridal boutique in Mumbai with users, categories, products, customers, bookings, orders, payments, receipts and audit entries, all dated relative to store-local today and covering deliberate edge cases; optionally bulk-seeds 1,200 extra products."
+  },
+  "file:src/services/mock/image-placeholders.ts": {
+   "name": "image-placeholders.ts",
+   "type": "file",
+   "summary": "Generated map of mock product image paths to tiny base64 SVG data-URI placeholders used as blur/placeholder images in mock mode."
+  },
+  "file:src/services/mock/kiosk.ts": {
+   "name": "kiosk.ts",
+   "type": "file",
+   "summary": "Mock KioskService for the client kiosk: device-scoped catalogue search with facets and sorting, featured items, product detail, date availability checks, wishlist creation with idempotency, and exit-PIN verification."
+  },
+  "file:src/services/mock/orders.ts": {
+   "name": "orders.ts",
+   "type": "file",
+   "summary": "Mock OrdersService implementing checkout (mixed sale and rental carts, pricing, payment validation, availability re-check, idempotent replay and a simulated other-terminal race), order listing and detail, receipt email, added payments and refunds."
+  },
+  "file:src/services/mock/products.ts": {
+   "name": "products.ts",
+   "type": "file",
+   "summary": "Mock ProductsService for inventory: filtered/paginated listing with date-availability filtering, CRUD with unique SKU/barcode checks and booking-safety guards, bulk actions, barcode lookup, facets, per-day availability and simulated image upload with progress."
+  },
+  "file:src/services/mock/reports.ts": {
+   "name": "reports.ts",
+   "type": "file",
+   "summary": "Mock ReportsService computing a daily revenue report (sales vs rentals and fees, net of refunds, excluding held deposits) from mock payments."
+  },
+  "file:src/services/mock/scenario.ts": {
+   "name": "scenario.ts",
+   "type": "file",
+   "summary": "Mock behaviour switches read from the ?scenario= URL parameter (slow, error, offline, empty, conflict, bulk) plus shared latency/failure simulation, pagination and deep-clone helpers for mock services."
+  },
+  "file:src/services/mock/settings.ts": {
+   "name": "settings.ts",
+   "type": "file",
+   "summary": "Mock SettingsService returning and updating store settings with optimistic version checks, plus public and POS-scoped settings subsets."
+  },
+  "file:src/services/mock/users.ts": {
+   "name": "users.ts",
+   "type": "file",
+   "summary": "Mock UsersService for admin user management: listing, invites with expiring links, role/status updates guarded against removing the last admin or self-changes, and invite rotation/revocation."
+  },
+  "file:src/services/mock/wishlists.ts": {
+   "name": "wishlists.ts",
+   "type": "file",
+   "summary": "Mock WishlistsService for the POS wishlist queue; lists live in the dev server memory shared between kiosk and POS, with product availability joined from the tab mock DB, plus claim, dismiss and mark-ordered helpers."
+  },
+  "file:src/services/orders.ts": {
+   "name": "orders.ts",
+   "type": "file",
+   "summary": "Typed OrdersService contract and client (checkout with Idempotency-Key, list, get, email receipt, payments, refunds) that switches between live HTTP calls and a lazily loaded mock by API_MODE."
+  },
+  "file:src/services/products.ts": {
+   "name": "products.ts",
+   "type": "file",
+   "summary": "Typed ProductsService contract and client for inventory listing, CRUD, bulk actions, barcode lookup, facets, availability and XHR image upload with progress, switching between live HTTP and a lazy mock."
+  },
+  "file:src/services/reports.ts": {
+   "name": "reports.ts",
+   "type": "file",
+   "summary": "Typed ReportsService contract and client for the admin revenue report, selecting the live HTTP implementation or a lazily loaded mock."
+  },
+  "file:src/services/settings.ts": {
+   "name": "settings.ts",
+   "type": "file",
+   "summary": "Typed SettingsService contract and client for full admin store settings, versioned updates, and public/POS settings subsets, with live/mock switching."
+  },
+  "file:src/services/types.ts": {
+   "name": "types.ts",
+   "type": "file",
+   "summary": "Central response DTO type definitions for client code (api-contract section 5): paging, users, products, customers, orders, payments, receipts, bookings, returns, calendar, dashboard, reports, availability, POS/public settings, wishlists and kiosk types."
+  },
+  "file:src/services/users.ts": {
+   "name": "users.ts",
+   "type": "file",
+   "summary": "Typed UsersService contract and client for admin user management (list, invite, update, resend and revoke invites) with live/mock switching."
+  },
+  "file:src/services/wishlists.ts": {
+   "name": "wishlists.ts",
+   "type": "file",
+   "summary": "Typed WishlistsService contract and client for the staff-side wishlist queue (queue, get, claim, dismiss) with live/mock switching."
+  },
+  "file:src/validators/booking.ts": {
+   "name": "booking.ts",
+   "type": "file",
+   "summary": "Zod schemas for checkout and booking actions: cart lines, payments, booking create/checkout, availability checks, notes, pickup, return with per-line conditions, extend, cancel, complete, order payments and refunds, plus wishlist code constants."
+  },
+  "file:src/validators/category.ts": {
+   "name": "category.ts",
+   "type": "file",
+   "summary": "Zod schema for creating or renaming a product category."
+  },
+  "file:src/validators/common.ts": {
+   "name": "common.ts",
+   "type": "file",
+   "summary": "Shared Zod primitives: ObjectId, YYYY-MM-DD DateOnly, integer minor-unit Money, BasisPoints and page/pageSize pagination."
+  },
+  "file:src/validators/customer.ts": {
+   "name": "customer.ts",
+   "type": "file",
+   "summary": "Zod schemas for customers: normalised phone, half-centimetre body measurements, and customer create/update payloads."
+  },
+  "file:src/validators/product.ts": {
+   "name": "product.ts",
+   "type": "file",
+   "summary": "Zod schemas and constants for products: statuses, tracking modes, rental price units, image limits, SKU/barcode patterns, create/update with cross-field rules, bulk actions and availability queries."
+  },
+  "file:src/validators/user.ts": {
+   "name": "user.ts",
+   "type": "file",
+   "summary": "Zod schemas and enums for staff accounts: roles, user statuses, invite, update and send-invite payloads."
+  },
+  "file:src/app/(admin)/admin/bookings/BookingsList.tsx": {
+   "name": "BookingsList.tsx",
+   "type": "file",
+   "summary": "Admin bookings list screen (AD) with status tabs and counts, date presets, search, URL-synced filters, and switchable list, calendar and timeline views backed by a paged bookings query."
+  },
+  "file:src/app/(admin)/admin/customers/CustomersList.tsx": {
+   "name": "CustomersList.tsx",
+   "type": "file",
+   "summary": "Admin customers list with debounced search and a segment filter, paging customers through usePagedList and navigating to the customer detail on row click."
+  },
+  "file:src/app/(admin)/admin/inventory/InventoryList.tsx": {
+   "name": "InventoryList.tsx",
+   "type": "file",
+   "summary": "Admin inventory browser (AD-02) showing products as a dense table or photo grid, with category/mode/status/size/colour and availability-window filters, bulk selection and product actions."
+  },
+  "file:src/app/(admin)/admin/settings/CategoriesTab.tsx": {
+   "name": "CategoriesTab.tsx",
+   "type": "file",
+   "summary": "Settings tab for managing product categories: lists them, creates new ones, renames via a modal form, and deletes with confirmation, all through the typed api client."
+  },
+  "file:src/app/(admin)/admin/staff/StaffManagement.tsx": {
+   "name": "StaffManagement.tsx",
+   "type": "file",
+   "summary": "Admin staff management screen listing users with filters, inviting staff via a lazily loaded invite modal, changing roles, resending/revoking invites, resetting passwords and deactivating accounts."
+  },
+  "file:src/app/(admin)/admin/staff/page.tsx": {
+   "name": "page.tsx",
+   "type": "file",
+   "summary": "Next.js route page for /admin/staff that sets the page metadata and renders the StaffManagement client screen."
+  },
+  "file:src/app/(admin)/admin/staff/roles.ts": {
+   "name": "roles.ts",
+   "type": "file",
+   "summary": "Shared role option list (staff, admin) with labels and permission descriptions used by the invite form and the change-role dialog."
+  },
+  "file:src/app/(admin)/layout.tsx": {
+   "name": "layout.tsx",
+   "type": "file",
+   "summary": "Route-group layout for the admin area that wraps every admin page in the AdminShell."
+  },
+  "file:src/app/(pos)/layout.tsx": {
+   "name": "layout.tsx",
+   "type": "file",
+   "summary": "Route-group layout for the staff POS that wraps pages in the PosShell without page transitions, so motion never delays input."
+  },
+  "file:src/app/dev/design-system/Buttons.tsx": {
+   "name": "Buttons.tsx",
+   "type": "file",
+   "summary": "Design-system showcase sections for Button and IconButton variants and states, plus a motion showcase demonstrating button loading/success states, modal, drawer and toast presets."
+  },
+  "file:src/app/dev/design-system/Data.tsx": {
+   "name": "Data.tsx",
+   "type": "file",
+   "summary": "Design-system showcase for data components: a sortable, searchable DataTable demo and a DateRangePicker that blocks days overlapping demo rentals plus buffer."
+  },
+  "file:src/app/dev/design-system/DesignSystem.tsx": {
+   "name": "DesignSystem.tsx",
+   "type": "file",
+   "summary": "Root client component of the /dev/design-system page that composes all showcase sections with density and reduced-motion toggles and a toast provider."
+  },
+  "file:src/app/dev/design-system/Display.tsx": {
+   "name": "Display.tsx",
+   "type": "file",
+   "summary": "Design-system showcase for display components: Tabs, StatusPill per booking status, Alert tones, Badge, Money, Card, ImageGallery, Skeleton and EmptyState."
+  },
+  "file:src/app/dev/design-system/Foundations.tsx": {
+   "name": "Foundations.tsx",
+   "type": "file",
+   "summary": "Design-system foundations section rendering colour tokens with live CSS values, typography, radius, elevation, density and motion tokens."
+  },
+  "file:src/app/dev/design-system/Overlays.tsx": {
+   "name": "Overlays.tsx",
+   "type": "file",
+   "summary": "Design-system showcase for overlay components: Modal, non-dismissible Modal, Drawer, ConfirmDialog variants and Toast tones."
+  },
+  "file:src/app/dev/design-system/page.tsx": {
+   "name": "page.tsx",
+   "type": "file",
+   "summary": "Next.js route page for /dev/design-system (no-index) rendering the DesignSystem showcase."
+  },
+  "file:src/app/dev/design-system/parts.tsx": {
+   "name": "parts.tsx",
+   "type": "file",
+   "summary": "Layout primitives for the design-system page (Section, Group, Specimen, SpecimenGrid) plus a forced focus-ring class for previews."
+  },
+  "file:src/components/admin/FilterBar.tsx": {
+   "name": "FilterBar.tsx",
+   "type": "file",
+   "summary": "Admin list filter row components: a FilterBar container plus labelled SearchFilter and SelectFilter controls used above data tables."
+  },
+  "file:src/components/admin/GlobalSearch.tsx": {
+   "name": "GlobalSearch.tsx",
+   "type": "file",
+   "summary": "Admin global search combobox that queries products, customers and orders in parallel with debouncing and caching, supports keyboard navigation, and opens a lazily loaded order drawer."
+  },
+  "file:src/components/admin/NotificationsButton.tsx": {
+   "name": "NotificationsButton.tsx",
+   "type": "file",
+   "summary": "Placeholder notifications icon button that opens a drawer with an empty state pointing to the dashboard until notifications ship in Phase 9."
+  },
+  "file:src/components/admin/PageHeader.tsx": {
+   "name": "PageHeader.tsx",
+   "type": "file",
+   "summary": "Admin page header rendering the single h1 title, an optional description and page actions."
+  },
+  "file:src/components/admin/UnsavedChangesGuard.tsx": {
+   "name": "UnsavedChangesGuard.tsx",
+   "type": "file",
+   "summary": "Guard component that warns before unsaved edits are lost, using the beforeunload prompt and intercepting in-app link clicks to show a confirm dialog (D-109)."
+  },
+  "file:src/components/admin/prefetch.ts": {
+   "name": "prefetch.ts",
+   "type": "file",
+   "summary": "Admin route data prefetching (D-95): maps sidebar routes to SWR cache keys and fetchers, warms them on hover/focus, and exports shared page sizes and cache-key builders."
+  },
+  "file:src/app/(admin)/template.tsx": {
+   "name": "template.tsx",
+   "type": "file",
+   "summary": "Admin route-group template that wraps every admin page in a Framer Motion pageTransition so navigation fades/slides in using the shared motion presets."
+  },
+  "file:src/app/(auth)/layout.tsx": {
+   "name": "layout.tsx",
+   "type": "file",
+   "summary": "Auth route-group layout that renders sign-in screens inside the shared AuthShell frame."
+  },
+  "file:src/app/(kiosk)/kiosk/(browse)/catalogue/page.tsx": {
+   "name": "page.tsx",
+   "type": "file",
+   "summary": "Kiosk catalogue route (K-03) that sets page metadata and renders the Catalogue browsing component."
+  },
+  "file:src/app/(kiosk)/kiosk/(browse)/layout.tsx": {
+   "name": "layout.tsx",
+   "type": "file",
+   "summary": "Kiosk browse route-group layout that frames the catalogue and wishlist handoff screens in KioskBrowseFrame with the WishlistButton as the header action."
+  },
+  "file:src/app/(kiosk)/kiosk/(browse)/wishlist/[code]/page.tsx": {
+   "name": "page.tsx",
+   "type": "file",
+   "summary": "Kiosk wishlist handoff route (K-06) that reads the wishlist code from the dynamic [code] segment and renders the Handoff screen with its QR code."
+  },
+  "file:src/app/(kiosk)/kiosk/loading.tsx": {
+   "name": "loading.tsx",
+   "type": "file",
+   "summary": "Kiosk route loading fallback (D-96) showing the brand mark while kiosk screens stream in."
+  },
+  "file:src/app/(kiosk)/kiosk/page.tsx": {
+   "name": "page.tsx",
+   "type": "file",
+   "summary": "Kiosk entry route (K-02) that renders the black AttractScreen welcome carousel."
+  },
+  "file:src/app/(kiosk)/kiosk/pair/page.tsx": {
+   "name": "page.tsx",
+   "type": "file",
+   "summary": "Placeholder kiosk pairing page (K-01) where the proxy redirects unpaired devices; explains pairing is not built yet and offers the mock-mode DemoPairButton."
+  },
+  "file:src/app/(kiosk)/layout.tsx": {
+   "name": "layout.tsx",
+   "type": "file",
+   "summary": "Root kiosk layout that disables page zoom via the viewport export (D-180) and wraps all kiosk screens in KioskShell plus the KioskSession context provider."
+  },
+  "file:src/app/(kiosk)/template.tsx": {
+   "name": "template.tsx",
+   "type": "file",
+   "summary": "Kiosk route-group template applying the shared pageTransition animation on each navigation, sized flex-1 so full-bleed screens fill the frame."
+  },
+  "file:src/components/admin/RevenueChart.tsx": {
+   "name": "RevenueChart.tsx",
+   "type": "file",
+   "summary": "Admin dashboard revenue chart rendering stacked Recharts columns for rentals and sales, bucketing daily rows into weeks for long ranges, with an accessible custom tooltip and Framer-driven entrance (Recharts animation disabled)."
+  },
+  "file:src/components/kiosk/AttractScreen.tsx": {
+   "name": "AttractScreen.tsx",
+   "type": "file",
+   "summary": "Kiosk K-02 attract screen: a slow crossfade carousel of featured products in an arch with serif type; any touch starts browsing while the catalogue data and code are prefetched."
+  },
+  "file:src/components/kiosk/Catalogue.tsx": {
+   "name": "Catalogue.tsx",
+   "type": "file",
+   "summary": "Kiosk K-03 catalogue screen with debounced search, sort dialog, filter chips, an infinite-scrolling product grid, staggered first reveal, and lazily loaded ProductDetail and FilterDrawer overlays with empty/error/offline states."
+  },
+  "file:src/components/kiosk/Chip.tsx": {
+   "name": "Chip.tsx",
+   "type": "file",
+   "summary": "Touch-sized toggle chip used for kiosk filter options and active-filter pills, with focus ring and motion presets."
+  },
+  "file:src/components/kiosk/DateCheck.tsx": {
+   "name": "DateCheck.tsx",
+   "type": "file",
+   "summary": "Kiosk K-04 'Check my wedding date' widget (D-166): a read-only availability check for a chosen date range (including buffer days) that shows only a yes/no answer without holding stock."
+  },
+  "file:src/components/kiosk/DemoPairButton.tsx": {
+   "name": "DemoPairButton.tsx",
+   "type": "file",
+   "summary": "Mock-mode-only button (D-181) that sets the demo kiosk device cookie and reloads so the proxy treats the browser as a paired kiosk."
+  },
+  "file:src/components/kiosk/FilterDrawer.tsx": {
+   "name": "FilterDrawer.tsx",
+   "type": "file",
+   "summary": "Kiosk filter drawer with grouped chip choices (category, mode, price band, etc.) held as a draft and a live 'Show N pieces' count query before applying."
+  },
+  "file:src/components/kiosk/Handoff.tsx": {
+   "name": "Handoff.tsx",
+   "type": "file",
+   "summary": "Kiosk K-06 handoff screen showing the submitted wishlist code and a TBV-WL QR code for staff to scan at the POS, with an animated success check and validation of the code pattern."
+  },
+  "file:src/components/kiosk/HeartButton.tsx": {
+   "name": "HeartButton.tsx",
+   "type": "file",
+   "summary": "Wishlist heart controls for the kiosk: CardHeart on product cards and the larger WishButton on detail, with rent/buy mode choice, capacity limit, pop animation and screen-reader announcements."
+  },
+  "file:src/components/kiosk/KioskGallery.tsx": {
+   "name": "KioskGallery.tsx",
+   "type": "file",
+   "summary": "Touch gallery for kiosk product photos supporting swipe with springs, pinch and double-tap zoom and panning, writing motion values directly to avoid re-renders and honouring reduced motion."
+  },
+  "file:src/components/kiosk/KioskSession.tsx": {
+   "name": "KioskSession.tsx",
+   "type": "file",
+   "summary": "Kiosk session context provider exposing settings, store-local today, money/date formatters, announcements and session reset; also locks the tablet down (no zoom, context menu, selection) and runs the idle-reset timer with a warning."
+  },
+  "file:src/components/kiosk/ProductCard.tsx": {
+   "name": "ProductCard.tsx",
+   "type": "file",
+   "summary": "Memoized kiosk catalogue card (K-03) showing the product photo, category/mode eyebrow, name and price lines, with hover/press zoom and a corner wishlist heart."
+  },
+  "file:src/components/kiosk/ProductDetail.tsx": {
+   "name": "ProductDetail.tsx",
+   "type": "file",
+   "summary": "Kiosk K-04 product detail rendered as a full-screen Radix dialog layer over the catalogue (D-176), with gallery, prices, details, date check and wishlist actions plus loading/error/not-found states."
+  },
+  "file:src/components/auth/RoleGate.tsx": {
+   "name": "RoleGate.tsx",
+   "type": "file",
+   "summary": "Presentation-only role gate that renders children only when the signed-in user's role is in the allowed list, otherwise a fallback; the API still enforces permissions."
+  },
+  "file:src/components/auth/SessionExpiredModal.tsx": {
+   "name": "SessionExpiredModal.tsx",
+   "type": "file",
+   "summary": "Non-dismissible modal mounted by the Admin and POS shells that blocks the screen when the session expires and sends the user to login with a return path."
+  },
+  "file:src/components/auth/UserMenu.tsx": {
+   "name": "UserMenu.tsx",
+   "type": "file",
+   "summary": "Signed-in user widget with avatar initials, role label and a sign-out confirmation; in the admin top bar it renders as a dropdown menu with shortcuts."
+  },
+  "file:src/components/pos/PosCartHydrator.tsx": {
+   "name": "PosCartHydrator.tsx",
+   "type": "file",
+   "summary": "Renderless component that rehydrates the persisted Zustand POS cart after mount and re-reads it when another tab on the terminal changes it."
+  },
+  "file:src/components/pos/ShortcutsModal.tsx": {
+   "name": "ShortcutsModal.tsx",
+   "type": "file",
+   "summary": "F1 help sheet modal listing every POS keyboard shortcut from the shared shortcut map."
+  },
+  "file:src/components/pos/shortcuts.ts": {
+   "name": "shortcuts.ts",
+   "type": "file",
+   "summary": "Defines the POS function-key shortcut map and a window CustomEvent bus: the shell dispatches actions and the register screen subscribes with usePosActions."
+  },
+  "file:src/components/shells/AdminShell.tsx": {
+   "name": "AdminShell.tsx",
+   "type": "file",
+   "summary": "Admin dashboard layout shell with a collapsible role-filtered sidebar, mobile nav drawer, top bar with global search, notifications and user menu, offline banner, role guard and session-expiry modal, all wrapped in StoreProvider."
+  },
+  "file:src/components/shells/OfflineBanner.tsx": {
+   "name": "OfflineBanner.tsx",
+   "type": "file",
+   "summary": "Animated live-region banner shown when the browser goes offline, explaining which actions are disabled."
+  },
+  "file:src/components/shells/PosShell.tsx": {
+   "name": "PosShell.tsx",
+   "type": "file",
+   "summary": "Dense POS layout shell with top navigation, status bar, shortcut footer strip and a global F-key handler that focuses search/scan or broadcasts POS actions, plus cart hydration and session-expiry handling."
+  },
+  "file:src/components/shells/SkipLink.tsx": {
+   "name": "SkipLink.tsx",
+   "type": "file",
+   "summary": "Accessible skip-to-content link that becomes visible on keyboard focus."
+  },
+  "file:src/components/shells/nav.ts": {
+   "name": "nav.ts",
+   "type": "file",
+   "summary": "Navigation configuration for the Admin sidebar (grouped, role-scoped items) and POS top nav, plus a longest-prefix helper that resolves the active nav item."
+  },
+  "file:src/components/ui/ConfirmDialog.tsx": {
+   "name": "ConfirmDialog.tsx",
+   "type": "file",
+   "summary": "Reusable confirmation dialog built on Modal that supports async confirms with loading state, destructive (black with trash icon) styling and focus starting on Cancel."
+  },
+  "file:src/components/ui/DataTable.tsx": {
+   "name": "DataTable.tsx",
+   "type": "file",
+   "summary": "Generic accessible data table supporting client-side sort/search/paging or a manual server-paged mode, with skeleton, refreshing (dimmed), error and empty states."
+  },
+  "file:src/components/ui/DateRangePicker.tsx": {
+   "name": "DateRangePicker.tsx",
+   "type": "file",
+   "summary": "Keyboard-accessible one- or two-month rental date range calendar that marks booked and cleaning days, applies the cleaning buffer to reject overlapping ranges, and shows an availability legend."
+  },
+  "file:src/components/ui/Drawer.tsx": {
+   "name": "Drawer.tsx",
+   "type": "file",
+   "summary": "Radix Dialog based side drawer (left or right) with animated slide-in, shared scrim, header, scroll body and footer."
+  },
+  "file:src/components/ui/IconButton.tsx": {
+   "name": "IconButton.tsx",
+   "type": "file",
+   "summary": "Icon-only motion button with required accessible label/tooltip, variants, sizes with extended hit areas, pressed state and kiosk comfortable-density sizing."
+  },
+  "file:src/components/ui/Menu.tsx": {
+   "name": "Menu.tsx",
+   "type": "file",
+   "summary": "WAI-ARIA menu button that portals a fixed-position dropdown with full keyboard support (arrows, Home/End, Esc, Tab), link or action items, separators and labels."
+  },
+  "file:src/components/ui/Modal.tsx": {
+   "name": "Modal.tsx",
+   "type": "file",
+   "summary": "Radix Dialog modal with Framer Motion enter/exit, sizes, optional close button and non-dismissible mode, plus the shared Scrim overlay reused by Drawer."
+  },
+  "file:src/components/ui/Pager.tsx": {
+   "name": "Pager.tsx",
+   "type": "file",
+   "summary": "Pagination control showing 'Showing X-Y of N' with previous/next icon buttons, shared by DataTable and custom lists."
+  },
+  "file:src/hooks/useDebouncedValue.ts": {
+   "name": "useDebouncedValue.ts",
+   "type": "file",
+   "summary": "Hook that returns a value only after it stops changing for a delay, used to debounce search inputs."
+  },
+  "file:src/hooks/usePagedList.ts": {
+   "name": "usePagedList.ts",
+   "type": "file",
+   "summary": "Hook for server-paged lists built on the SWR-style useQuery cache: resets to page 1 on filter change and exposes tableState for DataTable to keep rows visible while loading."
+  },
+  "file:src/hooks/useStoreToday.ts": {
+   "name": "useStoreToday.ts",
+   "type": "file",
+   "summary": "Hook returning the store-local ISO day via toStoreDay, re-evaluated every minute so it rolls over at midnight, null on the server."
+  },
+  "file:src/hooks/useStoredFlag.ts": {
+   "name": "useStoredFlag.ts",
+   "type": "file",
+   "summary": "Hook for a per-browser boolean preference in localStorage via useSyncExternalStore, synced across tabs and hydration-safe."
+  },
+  "file:src/components/kiosk/QrCode.tsx": {
+   "name": "QrCode.tsx",
+   "type": "file",
+   "summary": "Renders a scannable QR code as a single SVG path using the uqr encoder with medium error correction and a standard quiet zone, used for kiosk wishlist handoff codes."
+  },
+  "file:src/components/kiosk/StaffDialogs.tsx": {
+   "name": "StaffDialogs.tsx",
+   "type": "file",
+   "summary": "Lazy-loaded kiosk staff dialogs: a PIN pad that verifies the exit PIN via the API (handling rate limits, wrong PINs and offline) and a staff menu to open the POS, Admin or restart the kiosk."
+  },
+  "file:src/components/kiosk/StaffExit.tsx": {
+   "name": "StaffExit.tsx",
+   "type": "file",
+   "summary": "Hidden press-and-hold corner button that lets staff leave kiosk mode; a two-second hold with drift tolerance shows a progress ring and opens the lazily loaded PIN dialogs."
+  },
+  "file:src/components/kiosk/WishlistButton.tsx": {
+   "name": "WishlistButton.tsx",
+   "type": "file",
+   "summary": "Kiosk header button that opens the wishlist drawer and shows an animated, hydration-safe count of wished items."
+  },
+  "file:src/components/kiosk/WishlistDrawer.tsx": {
+   "name": "WishlistDrawer.tsx",
+   "type": "file",
+   "summary": "Kiosk wishlist drawer listing wished pieces with rent/buy choice, notes, event date and contact details, validating contact info and sending the list to staff with an idempotency key before routing to the handoff screen."
+  },
+  "file:src/components/kiosk/data.ts": {
+   "name": "data.ts",
+   "type": "file",
+   "summary": "Shared kiosk SWR cache keys, catalogue fetcher and attract-screen prefetch, plus helpers that derive rent/buy price lines and mode labels for kiosk products."
+  },
+  "file:src/components/kiosk/filters.ts": {
+   "name": "filters.ts",
+   "type": "file",
+   "summary": "Kiosk catalogue filter model and helpers: converts customer choices to a stable service query, counts drawer filters, toggles list values and builds rounded price bands with labels."
+  },
+  "file:src/components/kiosk/reveal.ts": {
+   "name": "reveal.ts",
+   "type": "file",
+   "summary": "Module-level flag controlling the kiosk catalogue's staggered reveal so it plays once per customer and is re-armed by the idle reset."
+  },
+  "file:src/components/pos/KioskQueueButton.tsx": {
+   "name": "KioskQueueButton.tsx",
+   "type": "file",
+   "summary": "POS status-bar button that polls the kiosk wishlist queue, pops and announces newly arrived lists via aria-live, and lazily opens the queue drawer."
+  },
+  "file:src/components/pos/PosStatusBar.tsx": {
+   "name": "PosStatusBar.tsx",
+   "type": "file",
+   "summary": "Top strip of the POS showing scanner state with a scan pulse, the scan sound toggle, the kiosk queue button and a lazily loaded held-carts drawer."
+  },
+  "file:src/components/shells/AuthShell.tsx": {
+   "name": "AuthShell.tsx",
+   "type": "file",
+   "summary": "Layout shell for staff/admin auth pages with a black brand panel on desktop and a centered white card for the form."
+  },
+  "file:src/components/shells/Brand.tsx": {
+   "name": "Brand.tsx",
+   "type": "file",
+   "summary": "Serif 'The Bridal Vault' wordmark component with size variants that inherits text colour for light and dark surfaces."
+  },
+  "file:src/components/shells/KioskShell.tsx": {
+   "name": "KioskShell.tsx",
+   "type": "file",
+   "summary": "Client-facing kiosk tablet frame (comfortable density, touch-optimized, dvh sizing) and the white browsing frame with the wordmark header and actions slot."
+  },
+  "file:src/components/ui/BarcodeInput.tsx": {
+   "name": "BarcodeInput.tsx",
+   "type": "file",
+   "summary": "Keyboard-wedge barcode input that emits trimmed codes on Enter, shakes on errors, announces scan status politely, and in POS mode keeps focus and routes stray keystrokes into the field."
+  },
+  "file:src/components/ui/ImageGallery.tsx": {
+   "name": "ImageGallery.tsx",
+   "type": "file",
+   "summary": "Accessible product image gallery with next/image, swipe and keyboard navigation, thumbnails, zoom animation and an empty-image fallback, in compact and kiosk sizes."
+  },
+  "file:src/components/ui/styles.ts": {
+   "name": "styles.ts",
+   "type": "file",
+   "summary": "Shared Tailwind class recipes for the focus ring and base form-control styling so every field looks and focuses the same."
+  },
+  "file:src/hooks/useInfiniteList.ts": {
+   "name": "useInfiniteList.ts",
+   "type": "file",
+   "summary": "SWR-infinite hook that presents a server-paged list as one growing list with loadMore, sharing page keys with usePagedList and keeping stale items visible while filters change."
+  },
+  "file:src/hooks/useNow.ts": {
+   "name": "useNow.ts",
+   "type": "file",
+   "summary": "Hook returning the current time rounded to the minute via useSyncExternalStore, null on the server, for expiry checks."
+  },
+  "file:src/lib/motion.ts": {
+   "name": "motion.ts",
+   "type": "file",
+   "summary": "Single source of truth for Framer Motion presets: durations, easings, springs, shadows and variants for entrances, overlays, modals, drawers, toasts, hover, cart lines, heart pop and shake."
+  },
+  "file:src/services/index.ts": {
+   "name": "index.ts",
+   "type": "file",
+   "summary": "Barrel for the typed API client that assembles all resource services into the `api` object and re-exports shared types, errors and the API mode."
+  },
+  "file:src/stores/useKioskWishlist.ts": {
+   "name": "useKioskWishlist.ts",
+   "type": "file",
+   "summary": "Zustand store for the kiosk customer's wishlist persisted in sessionStorage, holding items with rent/buy mode and notes, event date and contact details, plus selector and hydration hooks."
+  },
+  "file:src/validators/kiosk.ts": {
+   "name": "kiosk.ts",
+   "type": "file",
+   "summary": "Zod schemas and constants for kiosk requests: catalogue query with CSV filters and price ranges, date availability checks, wishlist contact/create payloads and the exit PIN."
+  },
+  "file:src/app/(admin)/admin/ScheduleCard.tsx": {
+   "name": "ScheduleCard.tsx",
+   "type": "file",
+   "summary": "Dashboard card listing today's and tomorrow's pickups and returns in a DataTable with a day switcher (Tabs), status badges and quick actions for opening a booking (D-84)."
+  },
+  "file:src/app/(admin)/admin/bookings/page.tsx": {
+   "name": "page.tsx",
+   "type": "file",
+   "summary": "Server page for /admin/bookings that reads filter, view and calendar keys from the URL search params (mapping the dashboard's ?status= onto the tab) and renders the BookingsList client screen."
+  },
+  "file:src/app/(admin)/admin/customers/page.tsx": {
+   "name": "page.tsx",
+   "type": "file",
+   "summary": "Server page for /admin/customers that parses ?q= and ?filter= search params and renders the CustomersList keyed on them so a new query starts a fresh list."
+  },
+  "file:src/app/(admin)/admin/inventory/[id]/ProductDetail.tsx": {
+   "name": "ProductDetail.tsx",
+   "type": "file",
+   "summary": "Client screen (AD-04) for a single product with Overview, Availability timeline, booking History and Barcode tabs, plus activate/deactivate, print-label and edit actions; preloads the lazily split barcode preview and booking drawer alongside its data."
+  },
+  "file:src/app/(admin)/admin/inventory/[id]/page.tsx": {
+   "name": "page.tsx",
+   "type": "file",
+   "summary": "Server page for /admin/inventory/[id] that awaits route params and ?tab=, validates the tab against PRODUCT_TABS and renders ProductDetail keyed by product id."
+  },
+  "file:src/app/(admin)/admin/inventory/[id]/tabs.ts": {
+   "name": "tabs.ts",
+   "type": "file",
+   "summary": "Plain (non-client) module defining the product detail tab list PRODUCT_TABS and the ProductTab type, shared between the server page and the client screen."
+  },
+  "file:src/app/(admin)/admin/inventory/labels/page.tsx": {
+   "name": "page.tsx",
+   "type": "file",
+   "summary": "Server page (AD-05) for printing product labels that parses and validates a comma-separated ?ids= list of Mongo ObjectIds, dedupes it and renders the Labels screen."
+  },
+  "file:src/app/(admin)/admin/inventory/new/page.tsx": {
+   "name": "page.tsx",
+   "type": "file",
+   "summary": "Server page (AD-03) for creating a product that renders breadcrumbs, header and ProductForm, prefilling the barcode from ?barcode= (unknown POS scan, E10) when it matches BARCODE_PATTERN."
+  },
+  "file:src/app/(admin)/admin/inventory/page.tsx": {
+   "name": "page.tsx",
+   "type": "file",
+   "summary": "Server page for /admin/inventory that collects search, category, mode, status, size, colour and date-range filters from the URL and renders InventoryList keyed on them."
+  },
+  "file:src/app/(admin)/admin/settings/Settings.tsx": {
+   "name": "Settings.tsx",
+   "type": "file",
+   "summary": "Client settings screen (AD-08) with one lazily loaded form per tab (store profile, rental rules, tax, invoice, categories, kiosk, email templates); preloads the opening tab and warms the rest on idle, guards unsaved changes and handles STALE_VERSION save conflicts."
+  },
+  "file:src/app/(admin)/admin/settings/page.tsx": {
+   "name": "page.tsx",
+   "type": "file",
+   "summary": "Server page for /admin/settings that validates ?tab= against SETTINGS_TABS (defaulting to profile) and renders the Settings client screen."
+  },
+  "file:src/app/(admin)/admin/settings/tabs.ts": {
+   "name": "tabs.ts",
+   "type": "file",
+   "summary": "Defines the SETTINGS_TABS value/label list and SettingsTab type shared by the server settings page and the client screen."
+  },
+  "file:src/components/admin/LazyBookingDrawer.tsx": {
+   "name": "LazyBookingDrawer.tsx",
+   "type": "file",
+   "summary": "Code-split wrapper exporting the admin BookingDrawer as its own chunk via lazyComponent, so callers mount it on first open and keep it mounted for the exit animation (D-94)."
+  },
+  "file:src/components/admin/LazyRevenueChart.tsx": {
+   "name": "LazyRevenueChart.tsx",
+   "type": "file",
+   "summary": "Code-splits the recharts-based RevenueChart (~105 KB gzipped) behind a height-matched skeleton placeholder and exports preloadRevenueChart to fetch it in parallel with revenue data (D-94)."
+  },
+  "file:src/components/bookings/LazyDialogs.tsx": {
+   "name": "LazyDialogs.tsx",
+   "type": "file",
+   "summary": "Exports each booking action dialog (pickup, return, extend, cancel, complete, payment, refund) as a separately loaded chunk via lazyComponent, preloaded on button hover or focus (D-94)."
+  },
+  "file:src/components/bookings/LazyViews.tsx": {
+   "name": "LazyViews.tsx",
+   "type": "file",
+   "summary": "Code-split wrappers for the bookings calendar and timeline views, split from the list and preloaded when their view switch is hovered (D-94)."
+  },
+  "file:src/components/inventory/LazyBarcodePreview.tsx": {
+   "name": "LazyBarcodePreview.tsx",
+   "type": "file",
+   "summary": "Lazy wrapper that loads the JsBarcode-backed BarcodePreview in its own chunk with a skeleton fallback, so screens can preload it alongside their data (D-94)."
+  },
+  "file:src/components/lazy.tsx": {
+   "name": "lazy.tsx",
+   "type": "file",
+   "summary": "Project-wide code-splitting utility lazyComponent that wraps a dynamic import into a component with a preload() method, rendering without Suspense so cached chunks appear on the first frame and hydration matches server HTML (D-94)."
+  },
+  "file:src/components/ui/Tabs.tsx": {
+   "name": "Tabs.tsx",
+   "type": "file",
+   "summary": "Accessible, generic Tabs UI primitive with ARIA tablist semantics, arrow/Home/End keyboard navigation, optional counts and a Framer Motion spring-animated active indicator; also exports tabIds for caller-rendered panels."
+  },
+  "file:src/lib/search-params.ts": {
+   "name": "search-params.ts",
+   "type": "file",
+   "summary": "Tiny helper module defining the Next 16 SearchParams promise type and one(), which collapses a string | string[] search param to a single value."
+  },
+  "file:src/app/(auth)/accept-invite/[token]/AcceptInviteForm.tsx": {
+   "name": "AcceptInviteForm.tsx",
+   "type": "file",
+   "summary": "Client form for accepting a staff invite: validates the invite token via the auth client, shows token problem states (expired, used, invalid, unreachable), then collects name and password to activate the account."
+  },
+  "file:src/app/(auth)/accept-invite/[token]/page.tsx": {
+   "name": "page.tsx",
+   "type": "file",
+   "summary": "Next.js server page for /accept-invite/[token] that reads the route token and dev ?state= param and renders AcceptInviteForm."
+  },
+  "file:src/app/(auth)/forgot-password/ForgotPasswordForm.tsx": {
+   "name": "ForgotPasswordForm.tsx",
+   "type": "file",
+   "summary": "Client forgot-password form that requests a reset link, shows an enumeration-safe 'check your email' confirmation with resend and rate-limit countdown, and exposes the mock reset link in dev."
+  },
+  "file:src/app/(auth)/forgot-password/page.tsx": {
+   "name": "page.tsx",
+   "type": "file",
+   "summary": "Next.js server page for /forgot-password that maps the dev ?state= param and renders ForgotPasswordForm."
+  },
+  "file:src/app/(auth)/login/LoginForm.tsx": {
+   "name": "LoginForm.tsx",
+   "type": "file",
+   "summary": "Client sign-in form with Zod-validated email/password, reason banners (session expired, signed out, password reset), lockout countdown on rate limiting, generic non-enumerating errors, role-based redirect and dev-only demo account shortcuts."
+  },
+  "file:src/app/(auth)/login/page.tsx": {
+   "name": "page.tsx",
+   "type": "file",
+   "summary": "Next.js server page for /login that parses next, reason, email and dev state search params and renders LoginForm."
+  },
+  "file:src/app/(auth)/reset-password/[token]/ResetPasswordForm.tsx": {
+   "name": "ResetPasswordForm.tsx",
+   "type": "file",
+   "summary": "Client reset-password flow that verifies the reset token, shows token problem or success states, and renders a nested new-password form with a strength meter."
+  },
+  "file:src/app/(auth)/reset-password/[token]/page.tsx": {
+   "name": "page.tsx",
+   "type": "file",
+   "summary": "Next.js server page for /reset-password/[token] that passes the route token and dev state into ResetPasswordForm."
+  },
+  "file:src/app/(auth)/setup/SetupForm.tsx": {
+   "name": "SetupForm.tsx",
+   "type": "file",
+   "summary": "First-run store setup form that checks whether setup is still needed, then creates the store and first admin account with a setup code, handling invalid-code and already-set-up states."
+  },
+  "file:src/app/(auth)/setup/page.tsx": {
+   "name": "page.tsx",
+   "type": "file",
+   "summary": "Next.js server page for /setup that maps the dev ?state= param and renders SetupForm."
+  },
+  "file:src/app/(auth)/signup/page.tsx": {
+   "name": "page.tsx",
+   "type": "file",
+   "summary": "Static informational page explaining that accounts are invitation-only (no public sign-up) with three steps to get access and links to sign in or setup."
+  },
+  "file:src/app/(auth)/states.ts": {
+   "name": "states.ts",
+   "type": "file",
+   "summary": "Shared constant tuples and derived types for login reasons and dev-only ?state= values for each auth screen, kept out of client modules so server pages can import them."
+  },
+  "file:src/app/(auth)/unauthorized/Unauthorized.tsx": {
+   "name": "Unauthorized.tsx",
+   "type": "file",
+   "summary": "Client 403 screen shown when a signed-in user hits another role's area, offering a link to their role home and a sign-out-and-switch-account action."
+  },
+  "file:src/app/(auth)/unauthorized/page.tsx": {
+   "name": "page.tsx",
+   "type": "file",
+   "summary": "Next.js page for /unauthorized that renders the Unauthorized component."
+  },
+  "file:src/app/layout.tsx": {
+   "name": "layout.tsx",
+   "type": "file",
+   "summary": "Root App Router layout that loads the Cormorant Garamond and Inter fonts, sets site metadata and viewport, and wraps every page in Motion, Session, Data and Toast providers plus mock-mode DevTools."
+  },
+  "file:src/components/DataProvider.tsx": {
+   "name": "DataProvider.tsx",
+   "type": "file",
+   "summary": "Client SWR configuration provider (D-91) setting dedupe, focus throttle, keepPreviousData and retry rules, with a CacheGuard that clears the cache when the signed-in user changes."
+  },
+  "file:src/components/MotionProvider.tsx": {
+   "name": "MotionProvider.tsx",
+   "type": "file",
+   "summary": "Client wrapper around Framer Motion's MotionConfig that honours the user's reduced-motion preference and applies the soft spring as the default transition."
+  },
+  "file:src/components/auth/AuthCard.tsx": {
+   "name": "AuthCard.tsx",
+   "type": "file",
+   "summary": "Shared animated card layout for all auth screens with optional icon, title, description, body and footer, plus the shared linkClass for footer links."
+  },
+  "file:src/components/auth/PasswordStrength.tsx": {
+   "name": "PasswordStrength.tsx",
+   "type": "file",
+   "summary": "Password strength meter that animates a score bar and lists each password rule with met/unmet icons and screen-reader text, driven by the password validator."
+  },
+  "file:src/components/auth/SessionProvider.tsx": {
+   "name": "SessionProvider.tsx",
+   "type": "file",
+   "summary": "Client-side session context that polls the auth client every 30 s, on focus and on navigation, detects unexpected session expiry and exposes status, refresh and signOut via useSession."
+  },
+  "file:src/components/auth/TokenStatus.tsx": {
+   "name": "TokenStatus.tsx",
+   "type": "file",
+   "summary": "Auth-card screens for expired, used, invalid or unreachable invite and password-reset links, with purpose-specific copy and recovery actions, plus a skeleton shown while a link is checked."
+  },
+  "file:src/components/auth/useFormAlert.ts": {
+   "name": "useFormAlert.ts",
+   "type": "file",
+   "summary": "Hook managing a form-level alert that focuses itself and shakes the form via Framer Motion when an error appears, plus a sleep helper and the success-tick pause constant."
+  },
+  "file:src/components/dev/DevStateSwitcher.tsx": {
+   "name": "DevStateSwitcher.tsx",
+   "type": "file",
+   "summary": "Dev-only drawer listing every auth screen state as a link and toggles for pinned mock flags (slow, network-error, server-error, needs-setup), with session expiry and mock-data reset controls."
+  },
+  "file:src/components/dev/DevTools.tsx": {
+   "name": "DevTools.tsx",
+   "type": "file",
+   "summary": "Dev-only wrapper that lazy-loads DevStateSwitcher as a separate client-only chunk so the mock modules stay out of page bundles."
+  },
+  "file:src/components/kiosk/IdleWarning.tsx": {
+   "name": "IdleWarning.tsx",
+   "type": "file",
+   "summary": "Kiosk 'Still browsing?' modal with an animated SVG countdown ring that resets the kiosk session on timeout unless the customer chooses to stay."
+  },
+  "file:src/components/ui/PasswordInput.tsx": {
+   "name": "PasswordInput.tsx",
+   "type": "file",
+   "summary": "forwardRef password field built on Input with a lock icon and an IconButton that toggles password visibility."
+  },
+  "file:src/hooks/useCountdown.ts": {
+   "name": "useCountdown.ts",
+   "type": "file",
+   "summary": "Hook that ticks down the seconds left on a lock object (restartable by passing a new object), plus an m:ss formatter."
+  },
+  "file:src/hooks/useDevLocationState.ts": {
+   "name": "useDevLocationState.ts",
+   "type": "file",
+   "summary": "Hook reading the dev-only ?state= query parameter via useSyncExternalStore for components rendered inside layouts; always null on the server and in production."
+  },
+  "file:src/lib/auth/index.ts": {
+   "name": "index.ts",
+   "type": "file",
+   "summary": "Barrel and entry point for the auth client: selects live or lazily loaded mock auth from NEXT_PUBLIC_API_MODE and re-exports auth types and redirect helpers."
+  },
+  "file:src/lib/auth/live.ts": {
+   "name": "live.ts",
+   "type": "file",
+   "summary": "Placeholder live AuthClient whose every method rejects with a 'not wired yet' error until NextAuth/API calls replace them."
+  },
+  "file:src/lib/auth/mock-cookie.ts": {
+   "name": "mock-cookie.ts",
+   "type": "file",
+   "summary": "Mock-only session cookie codec: base64-encodes and decodes the session JSON and checks expiry so proxy.ts can guard routes server-side."
+  },
+  "file:src/lib/auth/mock.ts": {
+   "name": "mock.ts",
+   "type": "file",
+   "summary": "In-memory mock AuthClient with seeded users and invite/reset tokens, login lockout, reset rate limiting, simulated latency and failures via URL or pinned mock flags, and dev controls."
+  },
+  "file:src/lib/auth/redirect.ts": {
+   "name": "redirect.ts",
+   "type": "file",
+   "summary": "Role-based routing rules: role home paths, staff-accessible admin paths, roleCanAccess and a safe post-login redirect resolver that rejects auth pages and off-site targets."
+  },
+  "file:src/lib/auth/types.ts": {
+   "name": "types.ts",
+   "type": "file",
+   "summary": "Auth contract types: Role, Session, AuthError codes, AuthResult union, TokenInfo and the AuthClient interface that mock and live implementations satisfy."
+  },
+  "file:src/lib/dev-state.ts": {
+   "name": "dev-state.ts",
+   "type": "file",
+   "summary": "Dev-only helpers that validate a ?state= screen-state value against an allowed list, from searchParams or window.location; disabled in production."
+  },
+  "file:src/proxy.ts": {
+   "name": "proxy.ts",
+   "type": "file",
+   "summary": "Next.js 16 proxy (formerly middleware) route guard: redirects unauthenticated users to login, unauthorized roles to /unauthorized, unpaired kiosks to pairing, and signed-in users away from signed-out-only pages."
+  },
+  "file:src/validators/auth.ts": {
+   "name": "auth.ts",
+   "type": "file",
+   "summary": "Zod schemas for login, first-run setup, invite acceptance, forgot and reset password, with a shared new-password rule and confirm-match refinement, plus inferred input types."
+  },
+  "file:src/validators/password.ts": {
+   "name": "password.ts",
+   "type": "file",
+   "summary": "Shared password policy: length limits, common-password and base-word blocklist, rule list for UI and Zod, and a 0-4 strength score with labels."
+  },
+  "file:src/app/(admin)/admin/bookings/[id]/loading.tsx": {
+   "name": "loading.tsx",
+   "type": "file",
+   "summary": "Next.js App Router route-level loading UI for the booking detail page (/admin/bookings/[id]); renders BookingDetailSkeleton from PageSkeletons so the layout appears instantly during navigation (D-96)."
+  },
+  "file:src/app/(admin)/admin/bookings/loading.tsx": {
+   "name": "loading.tsx",
+   "type": "file",
+   "summary": "Next.js App Router route-level loading UI for the bookings list page (/admin/bookings), titled \"Bookings\" with 3 filter placeholders; renders TablePageSkeleton from PageSkeletons so the layout appears instantly during navigation (D-96)."
+  },
+  "file:src/app/(admin)/admin/customers/[id]/loading.tsx": {
+   "name": "loading.tsx",
+   "type": "file",
+   "summary": "Next.js App Router route-level loading UI for the customer profile page (/admin/customers/[id]); renders CustomerProfileSkeleton from PageSkeletons so the layout appears instantly during navigation (D-96)."
+  },
+  "file:src/app/(admin)/admin/customers/loading.tsx": {
+   "name": "loading.tsx",
+   "type": "file",
+   "summary": "Next.js App Router route-level loading UI for the customers list page (/admin/customers), titled \"Customers\" with 2 filter placeholders; renders TablePageSkeleton from PageSkeletons so the layout appears instantly during navigation (D-96)."
+  },
+  "file:src/app/(admin)/admin/inventory/[id]/edit/loading.tsx": {
+   "name": "loading.tsx",
+   "type": "file",
+   "summary": "Next.js App Router route-level loading UI for the edit-product form (/admin/inventory/[id]/edit), titled \"Edit product\"; renders ProductFormSkeleton from PageSkeletons so the layout appears instantly during navigation (D-96)."
+  },
+  "file:src/app/(admin)/admin/inventory/[id]/loading.tsx": {
+   "name": "loading.tsx",
+   "type": "file",
+   "summary": "Next.js App Router route-level loading UI for the product detail page (/admin/inventory/[id]); renders ProductDetailSkeleton from PageSkeletons so the layout appears instantly during navigation (D-96)."
+  },
+  "file:src/app/(admin)/admin/inventory/labels/loading.tsx": {
+   "name": "loading.tsx",
+   "type": "file",
+   "summary": "Next.js App Router route-level loading UI for the barcode label printing page (/admin/inventory/labels); renders LabelsSkeleton from PageSkeletons so the layout appears instantly during navigation (D-96)."
+  },
+  "file:src/app/(admin)/admin/inventory/loading.tsx": {
+   "name": "loading.tsx",
+   "type": "file",
+   "summary": "Next.js App Router route-level loading UI for the inventory list page (/admin/inventory), titled \"Inventory\" with 7 filters and 2 header actions; renders TablePageSkeleton from PageSkeletons so the layout appears instantly during navigation (D-96)."
+  },
+  "file:src/app/(admin)/admin/inventory/new/loading.tsx": {
+   "name": "loading.tsx",
+   "type": "file",
+   "summary": "Next.js App Router route-level loading UI for the new-product form (/admin/inventory/new), titled \"New product\"; renders ProductFormSkeleton from PageSkeletons so the layout appears instantly during navigation (D-96)."
+  },
+  "file:src/app/(admin)/admin/loading.tsx": {
+   "name": "loading.tsx",
+   "type": "file",
+   "summary": "Next.js App Router route-level loading UI for the admin dashboard home (/admin); renders DashboardSkeleton from PageSkeletons so the layout appears instantly during navigation (D-96)."
+  },
+  "file:src/app/(admin)/admin/reports/loading.tsx": {
+   "name": "loading.tsx",
+   "type": "file",
+   "summary": "Next.js App Router route-level loading UI for the reports page (/admin/reports); renders ReportsSkeleton from PageSkeletons so the layout appears instantly during navigation (D-96)."
+  },
+  "file:src/app/(admin)/admin/settings/loading.tsx": {
+   "name": "loading.tsx",
+   "type": "file",
+   "summary": "Next.js App Router route-level loading UI for the store settings page (/admin/settings); renders SettingsSkeleton from PageSkeletons so the layout appears instantly during navigation (D-96)."
+  },
+  "file:src/app/(admin)/admin/staff/loading.tsx": {
+   "name": "loading.tsx",
+   "type": "file",
+   "summary": "Next.js App Router route-level loading UI for the staff management list (/admin/staff), titled \"Staff\" with 2 filters and 1 header action; renders TablePageSkeleton from PageSkeletons so the layout appears instantly during navigation (D-96)."
+  },
+  "file:src/components/admin/PageSkeletons.tsx": {
+   "name": "PageSkeletons.tsx",
+   "type": "file",
+   "summary": "Library of route-level skeleton screens for every admin page (dashboard, tables, reports, settings, product form/detail, labels, booking detail, customer profile), each mirroring its real layout and title and wrapped in an aria-busy status region."
+  },
+  "file:src/app/api/dev/wishlists/[code]/claim/route.ts": {
+   "name": "route.ts",
+   "type": "file",
+   "summary": "Dev-only Next.js route handler that lets a POS terminal claim (load) a kiosk wishlist by its code in the shared in-memory store, returning 409 if another terminal already claimed it."
+  },
+  "endpoint:src/app/api/dev/wishlists/[code]/claim/route.ts:POST /api/dev/wishlists/[code]/claim": {
+   "name": "POST /api/dev/wishlists/[code]/claim",
+   "type": "endpoint",
+   "summary": "Dev-only endpoint that marks an open wishlist as claimed by a staff member; first claim wins (E14)."
+  },
+  "file:src/app/api/dev/wishlists/[code]/dismiss/route.ts": {
+   "name": "route.ts",
+   "type": "file",
+   "summary": "Dev-only Next.js route handler that removes an open kiosk wishlist from the POS queue (dismiss), replying 204 on success."
+  },
+  "endpoint:src/app/api/dev/wishlists/[code]/dismiss/route.ts:POST /api/dev/wishlists/[code]/dismiss": {
+   "name": "POST /api/dev/wishlists/[code]/dismiss",
+   "type": "endpoint",
+   "summary": "Dev-only endpoint that takes an open wishlist off the POS queue."
+  },
+  "file:src/app/api/dev/wishlists/[code]/order/route.ts": {
+   "name": "route.ts",
+   "type": "file",
+   "summary": "Dev-only Next.js route handler that links a billed wishlist to its order id, mimicking what the real checkout does inside its transaction."
+  },
+  "endpoint:src/app/api/dev/wishlists/[code]/order/route.ts:POST /api/dev/wishlists/[code]/order": {
+   "name": "POST /api/dev/wishlists/[code]/order",
+   "type": "endpoint",
+   "summary": "Dev-only endpoint that attaches the resulting order id to a claimed wishlist."
+  },
+  "file:src/app/api/dev/wishlists/[code]/route.ts": {
+   "name": "route.ts",
+   "type": "file",
+   "summary": "Dev-only Next.js route handler that fetches a single kiosk wishlist by code, including which items were wanted earlier by other open lists."
+  },
+  "endpoint:src/app/api/dev/wishlists/[code]/route.ts:GET /api/dev/wishlists/[code]": {
+   "name": "GET /api/dev/wishlists/[code]",
+   "type": "endpoint",
+   "summary": "Dev-only endpoint returning one wishlist with its contested-item annotations."
+  },
+  "file:src/app/api/dev/wishlists/reset/route.ts": {
+   "name": "route.ts",
+   "type": "file",
+   "summary": "Dev-only route handler that resets the in-memory wishlist store to its seeded demo lists so each e2e run starts from the same queue."
+  },
+  "endpoint:src/app/api/dev/wishlists/reset/route.ts:POST /api/dev/wishlists/reset": {
+   "name": "POST /api/dev/wishlists/reset",
+   "type": "endpoint",
+   "summary": "Dev-only endpoint used by e2e scripts to restore the seeded wishlist queue."
+  },
+  "file:src/app/api/dev/wishlists/route.ts": {
+   "name": "route.ts",
+   "type": "file",
+   "summary": "Dev-only collection route for kiosk wishlists: GET returns the POS first-come-first-served queue and POST creates a list from the kiosk \"Send to staff\" flow with an Idempotency-Key and TTL."
+  },
+  "endpoint:src/app/api/dev/wishlists/route.ts:GET /api/dev/wishlists": {
+   "name": "GET /api/dev/wishlists",
+   "type": "endpoint",
+   "summary": "Dev-only endpoint listing the POS wishlist queue."
+  },
+  "endpoint:src/app/api/dev/wishlists/route.ts:POST /api/dev/wishlists": {
+   "name": "POST /api/dev/wishlists",
+   "type": "endpoint",
+   "summary": "Dev-only endpoint that creates a kiosk wishlist and returns its code and QR payload."
+  },
+  "file:src/app/api/dev/wishlists/shared.ts": {
+   "name": "shared.ts",
+   "type": "file",
+   "summary": "Shared helpers for the dev-only wishlist routes (D-187): a live-mode 404 guard, an api-contract error-envelope mapper and a Zod body parser that throws typed validation errors."
+  },
+  "file:src/lib/dev-wishlist-store.ts": {
+   "name": "dev-wishlist-store.ts",
+   "type": "file",
+   "summary": "Dev-only, server-side in-memory wishlist store (D-187) kept on globalThis so a kiosk tablet and the POS share lists in mock mode; implements seeding, expiry, first-come-first-served queue ordering with contested-item detection (D-188), idempotent creation, claim, dismiss and order linking."
+  },
+  "pipeline:.github/workflows/ci.yml": {
+   "name": "ci.yml",
+   "type": "pipeline",
+   "summary": "GitHub Actions CI workflow that runs on pushes to main and on pull requests, installing dependencies on Node 24 and then running typecheck, lint, the WCAG AA colour-contrast check and a production Next.js build."
+  },
+  "document:AGENTS.md": {
+   "name": "AGENTS.md",
+   "type": "document",
+   "summary": "Auto-generated agent-rules block written by `next dev` warning that this Next.js version has breaking changes and that agents must read the bundled guides in node_modules/next/dist/docs before writing code."
+  },
+  "document:CLAUDE.md": {
+   "name": "CLAUDE.md",
+   "type": "document",
+   "summary": "Project instructions for AI agents describing The Bridal Vault POS/inventory/rental system and its Admin, POS and Kiosk areas, with a read-first table of analysis docs plus hard rules (no double-booking, integer money, UTC days), performance, UI, working rules and a known-gap note on missing Phase 1 code."
+  },
+  "config:package.json": {
+   "name": "package.json",
+   "type": "config",
+   "summary": "npm manifest for the-bridal-vault defining Next.js dev/build/start, eslint and tsc typecheck scripts plus tsx-run check scripts (contrast, availability, checkout, bookings), with React 19, Next 16, Zod 4, Zustand, SWR, Framer Motion, Recharts and Tailwind 3 dependencies."
+  },
+  "config:tsconfig.json": {
+   "name": "tsconfig.json",
+   "type": "config",
+   "summary": "TypeScript compiler configuration for the Next.js app: strict mode with noUncheckedIndexedAccess, bundler module resolution, no emit, the Next TS plugin and an `@/*` path alias mapped to `./src/*`."
+  },
+  "document:docs/01-analysis/api-contract.md": {
+   "name": "api-contract.md",
+   "type": "document",
+   "summary": "Mock-first v0 API contract defining conventions (minor-unit money, date-only wire format, idempotency keys, versioned PATCHes), roles and audit policy, error codes, every /api endpoint, Zod request sketches, response DTO shapes and the mock/live service-client strategy."
+  },
+  "document:docs/01-analysis/booking-state-machine.md": {
+   "name": "booking-state-machine.md",
+   "type": "document",
+   "summary": "Specifies the booking lifecycle (reserved, picked_up, returned, completed, cancelled) with a Mermaid state diagram, transition table with guards and side effects, buffer-window availability rules, money touchpoints, invariants and edge cases."
+  },
+  "document:docs/01-analysis/open-questions.md": {
+   "name": "open-questions.md",
+   "type": "document",
+   "summary": "Register of unresolved business questions (money and tax, rental policy, roles, kiosk, platform, catalogue, design), each with the default currently in use, alternatives, impact and the phase that needs it."
+  },
+  "document:docs/01-analysis/schema-gaps.md": {
+   "name": "schema-gaps.md",
+   "type": "document",
+   "summary": "Audit of gaps between the spec and the data model, with proposed entity sketches (User, Wishlist, Order, Payment, ReturnRecord, StoreSettings, Receipt, AuditLog), risks, a re-check checklist for the missing Phase 1 code and per-phase field additions required by the mocks."
+  },
+  "document:docs/01-analysis/screen-inventory.md": {
+   "name": "screen-inventory.md",
+   "type": "document",
+   "summary": "Inventory of every Admin, POS, Kiosk and auth screen with route, role, endpoints, build phase and empty/loading/error/conflict/offline states, plus route groups, proxy middleware order and the shared component list."
+  },
+  "config:.ua/config.json": {
+   "name": "config.json",
+   "type": "config",
+   "summary": "Tool configuration for the Understand-Anything knowledge-graph generator, setting its output language to English; not part of the application."
+  },
+  "document:docs/DECISIONS.md": {
+   "name": "DECISIONS.md",
+   "type": "document",
+   "summary": "One-line index of every project decision (D-01 to D-197), grouped by phase from analysis through kiosk, POS queue and separate sale/rental bills; full text lives in docs/archive/decisions-full.md."
+  },
+  "document:docs/PROGRESS.md": {
+   "name": "PROGRESS.md",
+   "type": "document",
+   "summary": "Short current-state progress tracker: a phase status table, open items for missing Phase 1 code and the live backend, the wishlist and bills backend contracts, and how to run the app, checks and e2e scripts."
+  },
+  "document:docs/design/colour-system.md": {
+   "name": "colour-system.md",
+   "type": "document",
+   "summary": "Locked colour system for the white, black and wild cherry palette: core tokens with WCAG contrast ratios, semantic and status colours, the button system and usage rules. Its declared pairings are verified by scripts/check-contrast.ts."
+  },
+  "file:eslint.config.mjs": {
+   "name": "eslint.config.mjs",
+   "type": "file",
+   "summary": "ESLint flat config extending eslint-config-next and enforcing two project rules on client code: no imports from @/models (Mongoose) and no raw hex colour literals."
+  },
+  "file:next.config.ts": {
+   "name": "next.config.ts",
+   "type": "file",
+   "summary": "Next.js configuration enabling strict mode and the React Compiler, allowing LAN dev origins for kiosk tablets via DEV_ORIGINS, and redirecting /admin/products to /admin/inventory."
+  },
+  "file:postcss.config.mjs": {
+   "name": "postcss.config.mjs",
+   "type": "file",
+   "summary": "PostCSS pipeline config that runs Tailwind CSS and Autoprefixer."
+  },
+  "file:scripts/check-contrast.ts": {
+   "name": "check-contrast.ts",
+   "type": "file",
+   "summary": "CI contrast gate that reads hex tokens from tokens.css and every declared colour pairing in colour-system.md, recomputes WCAG 2.1 contrast, and fails if text is below 4.5:1, boundaries below 3:1, or documented ratios are overstated."
+  },
+  "file:scripts/e2e/bookings.mjs": {
+   "name": "bookings.mjs",
+   "type": "file",
+   "summary": "Puppeteer end-to-end checks for Phase 7 bookings and customers in mock mode: login, booking lists and calendar, pickup/return/extend/refund dialogs, scroll performance and console-error tracking."
+  },
+  "file:scripts/e2e/kiosk-perf.mjs": {
+   "name": "kiosk-perf.mjs",
+   "type": "file",
+   "summary": "Kiosk performance benchmark against a production build: emulates a mid-range tablet with CPU slowdown and 4G throttling and reports load and animation frame timings, optionally with reduced motion."
+  },
+  "file:scripts/e2e/kiosk.mjs": {
+   "name": "kiosk.mjs",
+   "type": "file",
+   "summary": "Puppeteer end-to-end checks for the Phase 8 kiosk: attract screen, catalogue filters, product gallery swipe and zoom, date availability, wishlist, touch-target sizes, orientation, overflow and idle reset."
+  },
+  "file:scripts/e2e/pos-queue.mjs": {
+   "name": "pos-queue.mjs",
+   "type": "file",
+   "summary": "Cross-browser end-to-end check of the kiosk-to-POS queue: a kiosk context sends lists, a staff POS context opens the queue first-come-first-served and bills them, sharing state only through the dev server."
+  },
+  "file:scripts/e2e/pos.mjs": {
+   "name": "pos.mjs",
+   "type": "file",
+   "summary": "Puppeteer end-to-end checks for the Phase 5 POS register: keyboard-wedge scanning, F-key shortcuts, rental date picking, customer lookup, checkout, held carts, conflict states, separate bills and the kiosk queue."
+  },
+  "file:scripts/generate-mock-images.ts": {
+   "name": "generate-mock-images.ts",
+   "type": "file",
+   "summary": "Generates SVG product illustrations (lehengas, sarees, gowns, jewellery and accessories) for mock mode in public/mock/products and writes tiny blurred placeholder data URIs to src/services/mock/image-placeholders.ts."
+  },
+  "file:src/app/globals.css": {
+   "name": "globals.css",
+   "type": "file",
+   "summary": "Global stylesheet importing the colour tokens and foundation tokens plus Tailwind layers, with tabular numbers, a hatched cleaning-day pattern, label print rules and kiosk touch lockdown styles."
+  },
+  "file:src/app/page.tsx": {
+   "name": "page.tsx",
+   "type": "file",
+   "summary": "Root route that redirects every visitor to /login until role-based home routing arrives with NextAuth."
+  },
+  "file:src/styles/foundation.css": {
+   "name": "foundation.css",
+   "type": "file",
+   "summary": "Non-colour design tokens: display type scale, control and row heights, layout widths, z-index layers and density overrides for the POS surface and the comfortable kiosk mode."
+  },
+  "file:src/styles/tokens.css": {
+   "name": "tokens.css",
+   "type": "file",
+   "summary": "Locked colour tokens as CSS custom properties: surfaces, lines, text, wild cherry, ink, focus ring and status/calendar colours, with contrast ratios noted inline. The only place raw hex is allowed."
+  },
+  "file:tailwind.config.ts": {
+   "name": "tailwind.config.ts",
+   "type": "file",
+   "summary": "Tailwind theme mapping semantic colour names, display font sizes, control heights and layout sizes onto the CSS variables in tokens.css and foundation.css."
+  }
+ },
+ "totalNodes": 373,
+ "totalEdges": 3946
+}

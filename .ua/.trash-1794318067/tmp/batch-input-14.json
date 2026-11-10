@@ -1,0 +1,181 @@
+{
+ "batchIndex": 14,
+ "files": [
+  {
+   "path": "src/app/(admin)/admin/bookings/[id]/loading.tsx",
+   "language": "typescript",
+   "sizeLines": 5,
+   "fileCategory": "code"
+  },
+  {
+   "path": "src/app/(admin)/admin/bookings/loading.tsx",
+   "language": "typescript",
+   "sizeLines": 5,
+   "fileCategory": "code"
+  },
+  {
+   "path": "src/app/(admin)/admin/customers/[id]/loading.tsx",
+   "language": "typescript",
+   "sizeLines": 5,
+   "fileCategory": "code"
+  },
+  {
+   "path": "src/app/(admin)/admin/customers/loading.tsx",
+   "language": "typescript",
+   "sizeLines": 5,
+   "fileCategory": "code"
+  },
+  {
+   "path": "src/app/(admin)/admin/inventory/[id]/edit/loading.tsx",
+   "language": "typescript",
+   "sizeLines": 5,
+   "fileCategory": "code"
+  },
+  {
+   "path": "src/app/(admin)/admin/inventory/[id]/loading.tsx",
+   "language": "typescript",
+   "sizeLines": 5,
+   "fileCategory": "code"
+  },
+  {
+   "path": "src/app/(admin)/admin/inventory/labels/loading.tsx",
+   "language": "typescript",
+   "sizeLines": 5,
+   "fileCategory": "code"
+  },
+  {
+   "path": "src/app/(admin)/admin/inventory/loading.tsx",
+   "language": "typescript",
+   "sizeLines": 5,
+   "fileCategory": "code"
+  },
+  {
+   "path": "src/app/(admin)/admin/inventory/new/loading.tsx",
+   "language": "typescript",
+   "sizeLines": 5,
+   "fileCategory": "code"
+  },
+  {
+   "path": "src/app/(admin)/admin/loading.tsx",
+   "language": "typescript",
+   "sizeLines": 5,
+   "fileCategory": "code"
+  },
+  {
+   "path": "src/app/(admin)/admin/reports/loading.tsx",
+   "language": "typescript",
+   "sizeLines": 5,
+   "fileCategory": "code"
+  },
+  {
+   "path": "src/app/(admin)/admin/settings/loading.tsx",
+   "language": "typescript",
+   "sizeLines": 5,
+   "fileCategory": "code"
+  },
+  {
+   "path": "src/app/(admin)/admin/staff/loading.tsx",
+   "language": "typescript",
+   "sizeLines": 5,
+   "fileCategory": "code"
+  },
+  {
+   "path": "src/components/admin/PageSkeletons.tsx",
+   "language": "typescript",
+   "sizeLines": 268,
+   "fileCategory": "code"
+  }
+ ],
+ "batchImportData": {
+  "src/app/(admin)/admin/bookings/[id]/loading.tsx": [
+   "src/components/admin/PageSkeletons.tsx"
+  ],
+  "src/app/(admin)/admin/bookings/loading.tsx": [
+   "src/components/admin/PageSkeletons.tsx"
+  ],
+  "src/app/(admin)/admin/customers/[id]/loading.tsx": [
+   "src/components/admin/PageSkeletons.tsx"
+  ],
+  "src/app/(admin)/admin/customers/loading.tsx": [
+   "src/components/admin/PageSkeletons.tsx"
+  ],
+  "src/app/(admin)/admin/inventory/[id]/edit/loading.tsx": [
+   "src/components/admin/PageSkeletons.tsx"
+  ],
+  "src/app/(admin)/admin/inventory/[id]/loading.tsx": [
+   "src/components/admin/PageSkeletons.tsx"
+  ],
+  "src/app/(admin)/admin/inventory/labels/loading.tsx": [
+   "src/components/admin/PageSkeletons.tsx"
+  ],
+  "src/app/(admin)/admin/inventory/loading.tsx": [
+   "src/components/admin/PageSkeletons.tsx"
+  ],
+  "src/app/(admin)/admin/inventory/new/loading.tsx": [
+   "src/components/admin/PageSkeletons.tsx"
+  ],
+  "src/app/(admin)/admin/loading.tsx": [
+   "src/components/admin/PageSkeletons.tsx"
+  ],
+  "src/app/(admin)/admin/reports/loading.tsx": [
+   "src/components/admin/PageSkeletons.tsx"
+  ],
+  "src/app/(admin)/admin/settings/loading.tsx": [
+   "src/components/admin/PageSkeletons.tsx"
+  ],
+  "src/app/(admin)/admin/staff/loading.tsx": [
+   "src/components/admin/PageSkeletons.tsx"
+  ],
+  "src/components/admin/PageSkeletons.tsx": [
+   "src/components/ui/Card.tsx",
+   "src/components/ui/Skeleton.tsx"
+  ]
+ },
+ "neighborMap": {
+  "src/components/admin/PageSkeletons.tsx": [
+   {
+    "path": "src/components/ui/Card.tsx",
+    "batchIndex": 2,
+    "symbols": [
+     "Card",
+     "CardHeader"
+    ]
+   },
+   {
+    "path": "src/components/ui/Skeleton.tsx",
+    "batchIndex": 2,
+    "symbols": [
+     "Skeleton"
+    ]
+   },
+   {
+    "path": "src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx",
+    "batchIndex": 3,
+    "symbols": [
+     "BookingDetail"
+    ]
+   },
+   {
+    "path": "src/app/(admin)/admin/customers/[id]/CustomerProfile.tsx",
+    "batchIndex": 1,
+    "symbols": [
+     "CustomerProfile"
+    ]
+   },
+   {
+    "path": "src/app/(admin)/admin/inventory/[id]/ProductDetail.tsx",
+    "batchIndex": 11,
+    "symbols": [
+     "ProductDetail"
+    ]
+   },
+   {
+    "path": "src/app/(admin)/admin/inventory/[id]/edit/EditProduct.tsx",
+    "batchIndex": 1,
+    "symbols": [
+     "EditProduct"
+    ]
+   }
+  ]
+ }
+}

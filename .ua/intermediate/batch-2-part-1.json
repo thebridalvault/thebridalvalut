@@ -1,0 +1,1436 @@
+{
+ "nodes": [
+  {
+   "id": "file:src/components/pos/Confirmation.tsx",
+   "type": "file",
+   "name": "Confirmation.tsx",
+   "filePath": "src/components/pos/Confirmation.tsx",
+   "summary": "Post-checkout confirmation screen for the POS register: shows one card per bill (sale invoice, rental booking with receipt or booking slip), with print and email actions, and lets a new scan start the next sale.",
+   "tags": [
+    "component",
+    "pos",
+    "checkout",
+    "receipt",
+    "printing"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:src/components/pos/Confirmation.tsx:Confirmation",
+   "type": "function",
+   "name": "Confirmation",
+   "filePath": "src/components/pos/Confirmation.tsx",
+   "lineRange": [
+    35,
+    182
+   ],
+   "summary": "Loads the completed orders and rental booking, then renders sale and rental cards with print/email actions and a dismiss to start a new sale.",
+   "tags": [
+    "component",
+    "checkout",
+    "receipt"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:src/components/pos/Confirmation.tsx:SaleCard",
+   "type": "function",
+   "name": "SaleCard",
+   "filePath": "src/components/pos/Confirmation.tsx",
+   "lineRange": [
+    184,
+    218
+   ],
+   "summary": "Card summarising a completed sale order with print and email buttons.",
+   "tags": [
+    "component",
+    "sale",
+    "receipt"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/pos/Confirmation.tsx:RentalCard",
+   "type": "function",
+   "name": "RentalCard",
+   "filePath": "src/components/pos/Confirmation.tsx",
+   "lineRange": [
+    220,
+    267
+   ],
+   "summary": "Card summarising a rental booking, its pickup/return dates and payment receipt, with print and email actions.",
+   "tags": [
+    "component",
+    "rental",
+    "receipt"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/components/pos/Confirmation.tsx:EmailModal",
+   "type": "function",
+   "name": "EmailModal",
+   "filePath": "src/components/pos/Confirmation.tsx",
+   "lineRange": [
+    278,
+    330
+   ],
+   "summary": "Modal that emails an order or receipt to the customer's address via the orders API.",
+   "tags": [
+    "component",
+    "modal",
+    "email"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:src/components/pos/CustomerPanel.tsx",
+   "type": "file",
+   "name": "CustomerPanel.tsx",
+   "filePath": "src/components/pos/CustomerPanel.tsx",
+   "summary": "Register customer picker that searches customers by phone or name, offers recent customers and kiosk-list prefills, and exposes a focusSearch handle for the F3 shortcut.",
+   "tags": [
+    "component",
+    "pos",
+    "customer",
+    "search"
+   ],
+   "complexity": "moderate",
+   "languageNotes": "Uses forwardRef with useImperativeHandle-style handle to let the parent register drive keyboard focus."
+  },
+  {
+   "id": "function:src/components/pos/CustomerPanel.tsx:CustomerPanel",
+   "type": "function",
+   "name": "CustomerPanel",
+   "filePath": "src/components/pos/CustomerPanel.tsx",
+   "lineRange": [
+    35,
+    131
+   ],
+   "summary": "Customer picker with debounced search, recent customers, wishlist prefill and an imperative focusSearch handle.",
+   "tags": [
+    "component",
+    "customer",
+    "search"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/components/pos/CustomerPanel.tsx:CustomerCard",
+   "type": "function",
+   "name": "CustomerCard",
+   "filePath": "src/components/pos/CustomerPanel.tsx",
+   "lineRange": [
+    133,
+    170
+   ],
+   "summary": "Displays the chosen customer with change and remove actions.",
+   "tags": [
+    "component",
+    "customer"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/components/pos/CustomerQuickAdd.tsx",
+   "type": "file",
+   "name": "CustomerQuickAdd.tsx",
+   "filePath": "src/components/pos/CustomerQuickAdd.tsx",
+   "summary": "Drawer form for quickly creating a customer from the POS (name, phone, optional email and measurements), validated with the customer Zod schema and attaching the new customer to the cart.",
+   "tags": [
+    "component",
+    "pos",
+    "customer",
+    "form",
+    "validation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/components/pos/CustomerQuickAdd.tsx:CustomerQuickAdd",
+   "type": "function",
+   "name": "CustomerQuickAdd",
+   "filePath": "src/components/pos/CustomerQuickAdd.tsx",
+   "lineRange": [
+    30,
+    36
+   ],
+   "summary": "Drawer wrapper that mounts the quick-add customer form when open.",
+   "tags": [
+    "component",
+    "drawer",
+    "customer"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/pos/CustomerQuickAdd.tsx:QuickAddForm",
+   "type": "function",
+   "name": "QuickAddForm",
+   "filePath": "src/components/pos/CustomerQuickAdd.tsx",
+   "lineRange": [
+    38,
+    120
+   ],
+   "summary": "Validates and creates a customer, handles duplicate-phone conflicts by offering the existing record, and sets it on the cart.",
+   "tags": [
+    "component",
+    "form",
+    "validation",
+    "customer"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:src/components/pos/DiscountModal.tsx",
+   "type": "file",
+   "name": "DiscountModal.tsx",
+   "filePath": "src/components/pos/DiscountModal.tsx",
+   "summary": "Modal for applying a whole-cart discount as an amount or percentage, enforcing the staff maximum discount limit from store settings while admins may discount freely.",
+   "tags": [
+    "component",
+    "pos",
+    "discount",
+    "modal",
+    "pricing"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/components/pos/DiscountModal.tsx:DiscountModal",
+   "type": "function",
+   "name": "DiscountModal",
+   "filePath": "src/components/pos/DiscountModal.tsx",
+   "lineRange": [
+    18,
+    24
+   ],
+   "summary": "Modal wrapper for the cart discount form.",
+   "tags": [
+    "component",
+    "modal",
+    "discount"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/pos/DiscountModal.tsx:DiscountForm",
+   "type": "function",
+   "name": "DiscountForm",
+   "filePath": "src/components/pos/DiscountModal.tsx",
+   "lineRange": [
+    26,
+    111
+   ],
+   "summary": "Form for amount or percent discounts with a reason, validated against the staff limit and applied to the cart store.",
+   "tags": [
+    "component",
+    "form",
+    "discount",
+    "validation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:src/components/pos/HeldCartsDrawer.tsx",
+   "type": "file",
+   "name": "HeldCartsDrawer.tsx",
+   "filePath": "src/components/pos/HeldCartsDrawer.tsx",
+   "summary": "Drawer listing carts parked on this terminal, allowing staff to hold the current cart, resume a held one (swapping carts) or discard it with confirmation.",
+   "tags": [
+    "component",
+    "pos",
+    "cart",
+    "drawer"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/components/pos/HeldCartsDrawer.tsx:HeldCartsDrawer",
+   "type": "function",
+   "name": "HeldCartsDrawer",
+   "filePath": "src/components/pos/HeldCartsDrawer.tsx",
+   "lineRange": [
+    21,
+    111
+   ],
+   "summary": "Lists held carts with hold, resume and discard actions and confirmation for discarding.",
+   "tags": [
+    "component",
+    "drawer",
+    "cart"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:src/components/pos/KioskQueueDrawer.tsx",
+   "type": "file",
+   "name": "KioskQueueDrawer.tsx",
+   "filePath": "src/components/pos/KioskQueueDrawer.tsx",
+   "summary": "POS drawer showing the live queue of kiosk wishlists awaiting service, polled periodically, with actions to open a list as the current sale or dismiss it.",
+   "tags": [
+    "component",
+    "pos",
+    "kiosk",
+    "wishlist",
+    "queue"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:src/components/pos/KioskQueueDrawer.tsx:Row",
+   "type": "function",
+   "name": "Row",
+   "filePath": "src/components/pos/KioskQueueDrawer.tsx",
+   "lineRange": [
+    33,
+    106
+   ],
+   "summary": "Queue row showing a kiosk wishlist's position, customer, items and wait time with open and dismiss buttons.",
+   "tags": [
+    "component",
+    "queue",
+    "wishlist"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/components/pos/KioskQueueDrawer.tsx:KioskQueueDrawer",
+   "type": "function",
+   "name": "KioskQueueDrawer",
+   "filePath": "src/components/pos/KioskQueueDrawer.tsx",
+   "lineRange": [
+    112,
+    224
+   ],
+   "summary": "Drawer polling the kiosk wishlist queue and opening or dismissing entries.",
+   "tags": [
+    "component",
+    "drawer",
+    "queue",
+    "kiosk"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:src/components/pos/PaymentBlock.tsx",
+   "type": "file",
+   "name": "PaymentBlock.tsx",
+   "filePath": "src/components/pos/PaymentBlock.tsx",
+   "summary": "Checkout tender editor supporting split payments across store payment methods, with auto-fill of the remaining due amount and cash change calculation.",
+   "tags": [
+    "component",
+    "pos",
+    "payment",
+    "checkout"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/components/pos/PaymentBlock.tsx:firstTender",
+   "type": "function",
+   "name": "firstTender",
+   "filePath": "src/components/pos/PaymentBlock.tsx",
+   "lineRange": [
+    20,
+    20
+   ],
+   "summary": "Creates the initial tender list using the first configured payment method.",
+   "tags": [
+    "utility",
+    "payment"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/pos/PaymentBlock.tsx:resolveTenders",
+   "type": "function",
+   "name": "resolveTenders",
+   "filePath": "src/components/pos/PaymentBlock.tsx",
+   "lineRange": [
+    23,
+    32
+   ],
+   "summary": "Resolves tender amounts so the last auto tender covers the remaining due, and flags short cash.",
+   "tags": [
+    "utility",
+    "payment",
+    "calculation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/pos/PaymentBlock.tsx:PaymentBlock",
+   "type": "function",
+   "name": "PaymentBlock",
+   "filePath": "src/components/pos/PaymentBlock.tsx",
+   "lineRange": [
+    39,
+    103
+   ],
+   "summary": "Tender editor UI for adding, removing and editing split payments with cash-received handling.",
+   "tags": [
+    "component",
+    "payment",
+    "checkout"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:src/components/pos/PosContext.tsx",
+   "type": "file",
+   "name": "PosContext.tsx",
+   "filePath": "src/components/pos/PosContext.tsx",
+   "summary": "React context providing POS settings, store-local today, signed-in role/name and money/date formatters to all register components.",
+   "tags": [
+    "context",
+    "provider",
+    "pos",
+    "hook"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/pos/PosContext.tsx:PosProvider",
+   "type": "function",
+   "name": "PosProvider",
+   "filePath": "src/components/pos/PosContext.tsx",
+   "lineRange": [
+    23,
+    41
+   ],
+   "summary": "Provides POS settings, store today, role and formatting helpers through context.",
+   "tags": [
+    "provider",
+    "context"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/pos/PosContext.tsx:usePos",
+   "type": "function",
+   "name": "usePos",
+   "filePath": "src/components/pos/PosContext.tsx",
+   "lineRange": [
+    43,
+    47
+   ],
+   "summary": "Reads the POS context, throwing when used outside PosProvider.",
+   "tags": [
+    "hook",
+    "context"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:src/components/pos/Confirmation.tsx",
+   "target": "function:src/components/pos/Confirmation.tsx:Confirmation",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/pos/Confirmation.tsx",
+   "target": "function:src/components/pos/Confirmation.tsx:Confirmation",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/pos/Confirmation.tsx",
+   "target": "function:src/components/pos/Confirmation.tsx:SaleCard",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/pos/Confirmation.tsx",
+   "target": "function:src/components/pos/Confirmation.tsx:RentalCard",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/pos/Confirmation.tsx",
+   "target": "function:src/components/pos/Confirmation.tsx:EmailModal",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/pos/Confirmation.tsx",
+   "target": "file:src/components/pos/PosContext.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/Confirmation.tsx",
+   "target": "file:src/components/pos/ScanField.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/Confirmation.tsx",
+   "target": "file:src/components/print/Documents.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/Confirmation.tsx",
+   "target": "file:src/components/print/print.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/Confirmation.tsx",
+   "target": "file:src/components/ui/Alert.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/Confirmation.tsx",
+   "target": "file:src/components/ui/Button.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/Confirmation.tsx",
+   "target": "file:src/components/ui/EmptyState.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/Confirmation.tsx",
+   "target": "file:src/components/ui/FormField.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/Confirmation.tsx",
+   "target": "file:src/components/ui/Input.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/Confirmation.tsx",
+   "target": "file:src/components/ui/Modal.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/Confirmation.tsx",
+   "target": "file:src/components/ui/SegmentedControl.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/Confirmation.tsx",
+   "target": "file:src/components/ui/Skeleton.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/Confirmation.tsx",
+   "target": "file:src/components/ui/Toast.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/Confirmation.tsx",
+   "target": "file:src/hooks/useOnline.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/Confirmation.tsx",
+   "target": "file:src/hooks/useQuery.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/Confirmation.tsx",
+   "target": "file:src/lib/booking-constants.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/Confirmation.tsx",
+   "target": "file:src/lib/day.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/Confirmation.tsx",
+   "target": "file:src/lib/motion.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/Confirmation.tsx",
+   "target": "file:src/services/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/Confirmation.tsx",
+   "target": "file:src/stores/usePosCart.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/CustomerPanel.tsx",
+   "target": "function:src/components/pos/CustomerPanel.tsx:CustomerPanel",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/pos/CustomerPanel.tsx",
+   "target": "function:src/components/pos/CustomerPanel.tsx:CustomerPanel",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/pos/CustomerPanel.tsx",
+   "target": "function:src/components/pos/CustomerPanel.tsx:CustomerCard",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/pos/CustomerPanel.tsx",
+   "target": "file:src/components/ui/Button.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/CustomerPanel.tsx",
+   "target": "file:src/components/ui/Combobox.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/CustomerPanel.tsx",
+   "target": "file:src/components/ui/IconButton.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/CustomerPanel.tsx",
+   "target": "file:src/hooks/useDebouncedValue.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/CustomerPanel.tsx",
+   "target": "file:src/hooks/useQuery.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/CustomerPanel.tsx",
+   "target": "file:src/lib/cn.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/CustomerPanel.tsx",
+   "target": "file:src/services/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/CustomerPanel.tsx",
+   "target": "file:src/stores/usePosCart.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/CustomerPanel.tsx",
+   "target": "file:src/validators/customer.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/CustomerQuickAdd.tsx",
+   "target": "function:src/components/pos/CustomerQuickAdd.tsx:CustomerQuickAdd",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/pos/CustomerQuickAdd.tsx",
+   "target": "function:src/components/pos/CustomerQuickAdd.tsx:CustomerQuickAdd",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/pos/CustomerQuickAdd.tsx",
+   "target": "function:src/components/pos/CustomerQuickAdd.tsx:QuickAddForm",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/pos/CustomerQuickAdd.tsx",
+   "target": "file:src/components/pos/CustomerPanel.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/CustomerQuickAdd.tsx",
+   "target": "file:src/components/ui/Alert.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/CustomerQuickAdd.tsx",
+   "target": "file:src/components/ui/Button.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/CustomerQuickAdd.tsx",
+   "target": "file:src/components/ui/Drawer.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/CustomerQuickAdd.tsx",
+   "target": "file:src/components/ui/FormField.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/CustomerQuickAdd.tsx",
+   "target": "file:src/components/ui/Input.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/CustomerQuickAdd.tsx",
+   "target": "file:src/components/ui/Textarea.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/CustomerQuickAdd.tsx",
+   "target": "file:src/hooks/useOnline.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/CustomerQuickAdd.tsx",
+   "target": "file:src/hooks/useQuery.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/CustomerQuickAdd.tsx",
+   "target": "file:src/services/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/CustomerQuickAdd.tsx",
+   "target": "file:src/stores/usePosCart.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/CustomerQuickAdd.tsx",
+   "target": "file:src/validators/customer.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/DiscountModal.tsx",
+   "target": "function:src/components/pos/DiscountModal.tsx:DiscountModal",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/pos/DiscountModal.tsx",
+   "target": "function:src/components/pos/DiscountModal.tsx:DiscountModal",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/pos/DiscountModal.tsx",
+   "target": "function:src/components/pos/DiscountModal.tsx:DiscountForm",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/pos/DiscountModal.tsx",
+   "target": "file:src/components/pos/PosContext.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/DiscountModal.tsx",
+   "target": "file:src/components/ui/Button.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/DiscountModal.tsx",
+   "target": "file:src/components/ui/DecimalInput.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/DiscountModal.tsx",
+   "target": "file:src/components/ui/FormField.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/DiscountModal.tsx",
+   "target": "file:src/components/ui/Input.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/DiscountModal.tsx",
+   "target": "file:src/components/ui/Modal.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/DiscountModal.tsx",
+   "target": "file:src/components/ui/SegmentedControl.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/DiscountModal.tsx",
+   "target": "file:src/lib/pricing.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/DiscountModal.tsx",
+   "target": "file:src/stores/usePosCart.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/HeldCartsDrawer.tsx",
+   "target": "function:src/components/pos/HeldCartsDrawer.tsx:HeldCartsDrawer",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/pos/HeldCartsDrawer.tsx",
+   "target": "function:src/components/pos/HeldCartsDrawer.tsx:HeldCartsDrawer",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/pos/HeldCartsDrawer.tsx",
+   "target": "file:src/components/auth/SessionProvider.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/HeldCartsDrawer.tsx",
+   "target": "file:src/components/ui/Button.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/HeldCartsDrawer.tsx",
+   "target": "file:src/components/ui/ConfirmDialog.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/HeldCartsDrawer.tsx",
+   "target": "file:src/components/ui/Drawer.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/HeldCartsDrawer.tsx",
+   "target": "file:src/components/ui/EmptyState.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/HeldCartsDrawer.tsx",
+   "target": "file:src/components/ui/Toast.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/HeldCartsDrawer.tsx",
+   "target": "file:src/stores/usePosCart.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/KioskQueueDrawer.tsx",
+   "target": "function:src/components/pos/KioskQueueDrawer.tsx:Row",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/pos/KioskQueueDrawer.tsx",
+   "target": "function:src/components/pos/KioskQueueDrawer.tsx:KioskQueueDrawer",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/pos/KioskQueueDrawer.tsx",
+   "target": "function:src/components/pos/KioskQueueDrawer.tsx:KioskQueueDrawer",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/pos/KioskQueueDrawer.tsx",
+   "target": "file:src/components/pos/queue-state.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/KioskQueueDrawer.tsx",
+   "target": "file:src/components/pos/useOpenWishlist.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/KioskQueueDrawer.tsx",
+   "target": "file:src/components/ui/Badge.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/KioskQueueDrawer.tsx",
+   "target": "file:src/components/ui/Button.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/KioskQueueDrawer.tsx",
+   "target": "file:src/components/ui/ConfirmDialog.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/KioskQueueDrawer.tsx",
+   "target": "file:src/components/ui/Drawer.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/KioskQueueDrawer.tsx",
+   "target": "file:src/components/ui/EmptyState.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/KioskQueueDrawer.tsx",
+   "target": "file:src/components/ui/FormField.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/KioskQueueDrawer.tsx",
+   "target": "file:src/components/ui/Input.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/KioskQueueDrawer.tsx",
+   "target": "file:src/components/ui/ProductImage.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/KioskQueueDrawer.tsx",
+   "target": "file:src/components/ui/Skeleton.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/KioskQueueDrawer.tsx",
+   "target": "file:src/components/ui/Toast.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/KioskQueueDrawer.tsx",
+   "target": "file:src/hooks/useNow.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/KioskQueueDrawer.tsx",
+   "target": "file:src/hooks/useOnline.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/KioskQueueDrawer.tsx",
+   "target": "file:src/hooks/useQuery.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/KioskQueueDrawer.tsx",
+   "target": "file:src/lib/cn.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/KioskQueueDrawer.tsx",
+   "target": "file:src/lib/day.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/KioskQueueDrawer.tsx",
+   "target": "file:src/services/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/KioskQueueDrawer.tsx",
+   "target": "file:src/validators/booking.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/PaymentBlock.tsx",
+   "target": "function:src/components/pos/PaymentBlock.tsx:firstTender",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/pos/PaymentBlock.tsx",
+   "target": "function:src/components/pos/PaymentBlock.tsx:firstTender",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/pos/PaymentBlock.tsx",
+   "target": "function:src/components/pos/PaymentBlock.tsx:resolveTenders",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/pos/PaymentBlock.tsx",
+   "target": "function:src/components/pos/PaymentBlock.tsx:resolveTenders",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/pos/PaymentBlock.tsx",
+   "target": "function:src/components/pos/PaymentBlock.tsx:PaymentBlock",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/pos/PaymentBlock.tsx",
+   "target": "function:src/components/pos/PaymentBlock.tsx:PaymentBlock",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/pos/PaymentBlock.tsx",
+   "target": "file:src/components/pos/PosContext.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/PaymentBlock.tsx",
+   "target": "file:src/components/ui/Button.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/PaymentBlock.tsx",
+   "target": "file:src/components/ui/DecimalInput.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/PaymentBlock.tsx",
+   "target": "file:src/components/ui/IconButton.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/PaymentBlock.tsx",
+   "target": "file:src/components/ui/SegmentedControl.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/PaymentBlock.tsx",
+   "target": "file:src/lib/pricing.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/PosContext.tsx",
+   "target": "function:src/components/pos/PosContext.tsx:PosProvider",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/pos/PosContext.tsx",
+   "target": "function:src/components/pos/PosContext.tsx:PosProvider",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/pos/PosContext.tsx",
+   "target": "function:src/components/pos/PosContext.tsx:usePos",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/pos/PosContext.tsx",
+   "target": "function:src/components/pos/PosContext.tsx:usePos",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/pos/PosContext.tsx",
+   "target": "file:src/components/auth/SessionProvider.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/PosContext.tsx",
+   "target": "file:src/hooks/useStoreToday.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/PosContext.tsx",
+   "target": "file:src/lib/day.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/PosContext.tsx",
+   "target": "file:src/lib/money.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/PosContext.tsx",
+   "target": "file:src/services/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "function:src/components/pos/Confirmation.tsx:Confirmation",
+   "target": "function:src/components/pos/PosContext.tsx:usePos",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/pos/Confirmation.tsx:Confirmation",
+   "target": "function:src/hooks/useQuery.ts:useQuery",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/pos/Confirmation.tsx:Confirmation",
+   "target": "function:src/components/print/print.tsx:printDocument",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/pos/Confirmation.tsx:Confirmation",
+   "target": "function:src/stores/usePosCart.ts:usePosCart",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/pos/Confirmation.tsx:Confirmation",
+   "target": "function:src/stores/usePosCart.ts:usePosScanner",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/pos/CustomerPanel.tsx:CustomerPanel",
+   "target": "function:src/hooks/useQuery.ts:useQuery",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/pos/CustomerPanel.tsx:CustomerPanel",
+   "target": "function:src/stores/usePosCart.ts:usePosCart",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/pos/CustomerPanel.tsx:CustomerPanel",
+   "target": "function:src/hooks/useDebouncedValue.ts:useDebouncedValue",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/pos/CustomerQuickAdd.tsx:QuickAddForm",
+   "target": "function:src/hooks/useQuery.ts:invalidate",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/pos/CustomerQuickAdd.tsx:QuickAddForm",
+   "target": "function:src/hooks/useOnline.ts:useOnline",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/pos/CustomerQuickAdd.tsx:QuickAddForm",
+   "target": "function:src/stores/usePosCart.ts:usePosCart",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/pos/DiscountModal.tsx:DiscountForm",
+   "target": "function:src/lib/pricing.ts:staffDiscountLimit",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/pos/DiscountModal.tsx:DiscountForm",
+   "target": "function:src/lib/pricing.ts:discountAmount",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/pos/DiscountModal.tsx:DiscountForm",
+   "target": "function:src/components/pos/PosContext.tsx:usePos",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/pos/DiscountModal.tsx:DiscountForm",
+   "target": "function:src/stores/usePosCart.ts:usePosCart",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/pos/HeldCartsDrawer.tsx:HeldCartsDrawer",
+   "target": "function:src/stores/usePosCart.ts:usePosCart",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/pos/HeldCartsDrawer.tsx:HeldCartsDrawer",
+   "target": "function:src/components/auth/SessionProvider.tsx:useSession",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/pos/KioskQueueDrawer.tsx:KioskQueueDrawer",
+   "target": "function:src/hooks/useQuery.ts:useQuery",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/pos/KioskQueueDrawer.tsx:KioskQueueDrawer",
+   "target": "function:src/hooks/useQuery.ts:invalidate",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/pos/KioskQueueDrawer.tsx:KioskQueueDrawer",
+   "target": "function:src/components/pos/useOpenWishlist.tsx:useOpenWishlist",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/pos/KioskQueueDrawer.tsx:KioskQueueDrawer",
+   "target": "function:src/hooks/useNow.ts:useNow",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/pos/PaymentBlock.tsx:resolveTenders",
+   "target": "function:src/lib/pricing.ts:isCashMethod",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/pos/PaymentBlock.tsx:PaymentBlock",
+   "target": "function:src/components/pos/PosContext.tsx:usePos",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/pos/PosContext.tsx:PosProvider",
+   "target": "function:src/hooks/useStoreToday.ts:useStoreToday",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/pos/PosContext.tsx:PosProvider",
+   "target": "function:src/lib/day.ts:toStoreDay",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/pos/PosContext.tsx:PosProvider",
+   "target": "function:src/components/auth/SessionProvider.tsx:useSession",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/pos/PosContext.tsx:PosProvider",
+   "target": "function:src/lib/money.ts:formatMoney",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/pos/PosContext.tsx:PosProvider",
+   "target": "function:src/lib/day.ts:formatDayLabel",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  }
+ ]
+}

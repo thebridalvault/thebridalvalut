@@ -1,0 +1,1340 @@
+{
+ "nodes": [
+  {
+   "id": "file:src/components/inventory/product-status.tsx",
+   "type": "file",
+   "name": "product-status.tsx",
+   "filePath": "src/components/inventory/product-status.tsx",
+   "summary": "Maps each product status to a label, Badge tone, icon and description, and renders a ProductStatusBadge for inventory screens.",
+   "tags": [
+    "component",
+    "inventory",
+    "status",
+    "ui-mapping"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/components/pos/WishlistModal.tsx",
+   "type": "file",
+   "name": "WishlistModal.tsx",
+   "filePath": "src/components/pos/WishlistModal.tsx",
+   "summary": "POS modal that looks up a kiosk wishlist by its 6-character code (or scanned QR), lets staff pick items and loads them into the register cart via useOpenWishlist.",
+   "tags": [
+    "component",
+    "pos",
+    "wishlist",
+    "modal",
+    "api-client"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:src/components/print/Receipts.tsx",
+   "type": "file",
+   "name": "Receipts.tsx",
+   "filePath": "src/components/print/Receipts.tsx",
+   "summary": "Receipt printing helpers for bookings: refetches a booking to print a fresh rental receipt, builds a \"Print receipt\" toast action, and lists printable receipts plus the booking slip.",
+   "tags": [
+    "component",
+    "printing",
+    "receipts",
+    "bookings"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:src/components/settings/StoreProvider.tsx",
+   "type": "file",
+   "name": "StoreProvider.tsx",
+   "filePath": "src/components/settings/StoreProvider.tsx",
+   "summary": "React context provider that loads public store settings (currency, locale, timezone) and exposes money/day/instant formatters through useStore, plus a StoreMoney component.",
+   "tags": [
+    "context-provider",
+    "hook",
+    "settings",
+    "formatting"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/components/shells/ShellPlaceholder.tsx",
+   "type": "file",
+   "name": "ShellPlaceholder.tsx",
+   "filePath": "src/components/shells/ShellPlaceholder.tsx",
+   "summary": "Stand-in section showing a screen ID, title and target phase so app shells can be reviewed before their real screens are built.",
+   "tags": [
+    "component",
+    "placeholder",
+    "layout"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/components/ui/Alert.tsx",
+   "type": "file",
+   "name": "Alert.tsx",
+   "filePath": "src/components/ui/Alert.tsx",
+   "summary": "Accessible inline alert component with error/warning/success/info tones, icon plus text label, and role=\"alert\" for urgent tones; forwards a ref for focus management.",
+   "tags": [
+    "component",
+    "ui-primitive",
+    "accessibility",
+    "feedback"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/components/ui/Badge.tsx",
+   "type": "file",
+   "name": "Badge.tsx",
+   "filePath": "src/components/ui/Badge.tsx",
+   "summary": "Animated status badge primitive with semantic tones, optional leading icon and two sizes, using Framer Motion overlay presets.",
+   "tags": [
+    "component",
+    "ui-primitive",
+    "status",
+    "motion"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/components/ui/Checkbox.tsx",
+   "type": "file",
+   "name": "Checkbox.tsx",
+   "filePath": "src/components/ui/Checkbox.tsx",
+   "summary": "Accessible checkbox control with label, description, error text and indeterminate state, wired to aria-describedby and animated check marks.",
+   "tags": [
+    "component",
+    "ui-primitive",
+    "form-control",
+    "accessibility"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:src/components/ui/Combobox.tsx",
+   "type": "file",
+   "name": "Combobox.tsx",
+   "filePath": "src/components/ui/Combobox.tsx",
+   "summary": "ARIA 1.2 editable combobox with list autocomplete, keyboard navigation, local or caller-side filtering, loading and empty states.",
+   "tags": [
+    "component",
+    "ui-primitive",
+    "form-control",
+    "accessibility",
+    "autocomplete"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:src/components/ui/DayPicker.tsx",
+   "type": "file",
+   "name": "DayPicker.tsx",
+   "filePath": "src/components/ui/DayPicker.tsx",
+   "summary": "Single-day picker that reuses the DateRangePicker calendar with start and end pinned to the same store-local day.",
+   "tags": [
+    "component",
+    "ui-primitive",
+    "date-picker",
+    "form-control"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/components/ui/DecimalInput.tsx",
+   "type": "file",
+   "name": "DecimalInput.tsx",
+   "filePath": "src/components/ui/DecimalInput.tsx",
+   "summary": "Decimal text inputs that parse and emit scaled integers, exposing MoneyInput (minor units with currency symbol) and PercentInput variants built on Input.",
+   "tags": [
+    "component",
+    "form-control",
+    "money",
+    "validation"
+   ],
+   "complexity": "moderate",
+   "languageNotes": "Uses React forwardRef wrappers to specialise one internal DecimalInput into money and percent variants."
+  },
+  {
+   "id": "file:src/components/ui/FormField.tsx",
+   "type": "file",
+   "name": "FormField.tsx",
+   "filePath": "src/components/ui/FormField.tsx",
+   "summary": "Form field wrapper that renders label, hint and animated error text and provides a context so nested controls pick up id, aria-describedby, aria-invalid and required via useFormField.",
+   "tags": [
+    "component",
+    "hook",
+    "form-control",
+    "accessibility",
+    "context-provider"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:src/components/ui/Input.tsx",
+   "type": "file",
+   "name": "Input.tsx",
+   "filePath": "src/components/ui/Input.tsx",
+   "summary": "Text input primitive with optional leading/trailing adornments that integrates with FormField for accessible ids and error state.",
+   "tags": [
+    "component",
+    "ui-primitive",
+    "form-control"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/inventory/product-status.tsx:ProductStatusBadge",
+   "type": "function",
+   "name": "ProductStatusBadge",
+   "filePath": "src/components/inventory/product-status.tsx",
+   "lineRange": [
+    17,
+    24
+   ],
+   "summary": "Renders a Badge for a product status using the PRODUCT_STATUS label, tone and icon mapping.",
+   "tags": [
+    "component",
+    "status",
+    "inventory"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/pos/WishlistModal.tsx:WishlistModal",
+   "type": "function",
+   "name": "WishlistModal",
+   "filePath": "src/components/pos/WishlistModal.tsx",
+   "lineRange": [
+    29,
+    35
+   ],
+   "summary": "Modal shell for loading a kiosk wishlist on the register; mounts WishlistBody keyed by the initial code.",
+   "tags": [
+    "component",
+    "modal",
+    "pos"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/pos/WishlistModal.tsx:WishlistBody",
+   "type": "function",
+   "name": "WishlistBody",
+   "filePath": "src/components/pos/WishlistModal.tsx",
+   "lineRange": [
+    39,
+    178
+   ],
+   "summary": "Handles wishlist code entry and validation, fetches the wishlist via the API, lets staff pick items and adds them to the cart, with offline, error and claimed states.",
+   "tags": [
+    "component",
+    "wishlist",
+    "api-client",
+    "state-management"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:src/components/print/Receipts.tsx:printReceipt",
+   "type": "function",
+   "name": "printReceipt",
+   "filePath": "src/components/print/Receipts.tsx",
+   "lineRange": [
+    14,
+    18
+   ],
+   "summary": "Fetches the latest booking detail and prints the matching rental receipt document.",
+   "tags": [
+    "printing",
+    "async",
+    "receipts"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/print/Receipts.tsx:receiptToast",
+   "type": "function",
+   "name": "receiptToast",
+   "filePath": "src/components/print/Receipts.tsx",
+   "lineRange": [
+    21,
+    24
+   ],
+   "summary": "Builds toast options with a \"Print receipt\" action when a money action issued a receipt.",
+   "tags": [
+    "utility",
+    "toast",
+    "receipts"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/print/Receipts.tsx:ReceiptList",
+   "type": "function",
+   "name": "ReceiptList",
+   "filePath": "src/components/print/Receipts.tsx",
+   "lineRange": [
+    27,
+    56
+   ],
+   "summary": "Lists a booking's receipts newest first with print buttons and always offers a booking slip print.",
+   "tags": [
+    "component",
+    "printing",
+    "list"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/settings/StoreProvider.tsx:StoreProvider",
+   "type": "function",
+   "name": "StoreProvider",
+   "filePath": "src/components/settings/StoreProvider.tsx",
+   "lineRange": [
+    21,
+    26
+   ],
+   "summary": "Loads public settings with useQuery (no focus revalidation) and provides them with a refresh callback via context.",
+   "tags": [
+    "context-provider",
+    "settings",
+    "data-fetching"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/settings/StoreProvider.tsx:useStore",
+   "type": "function",
+   "name": "useStore",
+   "filePath": "src/components/settings/StoreProvider.tsx",
+   "lineRange": [
+    28,
+    41
+   ],
+   "summary": "Returns store settings plus memoised money, day and instant formatters bound to the store currency, locale and timezone.",
+   "tags": [
+    "hook",
+    "formatting",
+    "settings"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/settings/StoreProvider.tsx:StoreMoney",
+   "type": "function",
+   "name": "StoreMoney",
+   "filePath": "src/components/settings/StoreProvider.tsx",
+   "lineRange": [
+    44,
+    48
+   ],
+   "summary": "Displays an amount in the store currency, showing a skeleton until settings load.",
+   "tags": [
+    "component",
+    "money",
+    "skeleton"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/shells/ShellPlaceholder.tsx:ShellPlaceholder",
+   "type": "function",
+   "name": "ShellPlaceholder",
+   "filePath": "src/components/shells/ShellPlaceholder.tsx",
+   "lineRange": [
+    5,
+    17
+   ],
+   "summary": "Renders a labelled placeholder section with screen ID, phase and title.",
+   "tags": [
+    "component",
+    "placeholder"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/ui/Alert.tsx:Alert",
+   "type": "function",
+   "name": "Alert",
+   "filePath": "src/components/ui/Alert.tsx",
+   "lineRange": [
+    29,
+    52
+   ],
+   "summary": "forwardRef alert rendering a tone icon, visually hidden tone label, title, body and optional action.",
+   "tags": [
+    "component",
+    "accessibility",
+    "feedback"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/ui/Badge.tsx:Badge",
+   "type": "function",
+   "name": "Badge",
+   "filePath": "src/components/ui/Badge.tsx",
+   "lineRange": [
+    29,
+    47
+   ],
+   "summary": "Animated badge rendering tone classes, size and an optional leading icon.",
+   "tags": [
+    "component",
+    "status",
+    "motion"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/ui/Checkbox.tsx:Checkbox",
+   "type": "function",
+   "name": "Checkbox",
+   "filePath": "src/components/ui/Checkbox.tsx",
+   "lineRange": [
+    28,
+    106
+   ],
+   "summary": "forwardRef checkbox that syncs the indeterminate DOM property, links description and error ids, and animates the check icon.",
+   "tags": [
+    "component",
+    "form-control",
+    "accessibility"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/components/ui/Combobox.tsx:Combobox",
+   "type": "function",
+   "name": "Combobox",
+   "filePath": "src/components/ui/Combobox.tsx",
+   "lineRange": [
+    38,
+    190
+   ],
+   "summary": "forwardRef combobox managing input text, open state and active option with keyboard handling, filtering and an animated listbox.",
+   "tags": [
+    "component",
+    "autocomplete",
+    "keyboard",
+    "accessibility"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:src/components/ui/DayPicker.tsx:DayPicker",
+   "type": "function",
+   "name": "DayPicker",
+   "filePath": "src/components/ui/DayPicker.tsx",
+   "lineRange": [
+    25,
+    43
+   ],
+   "summary": "Wraps DateRangePicker in single-month, neutral mode and emits the chosen start day.",
+   "tags": [
+    "component",
+    "date-picker"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/ui/DecimalInput.tsx:parseScaled",
+   "type": "function",
+   "name": "parseScaled",
+   "filePath": "src/components/ui/DecimalInput.tsx",
+   "lineRange": [
+    29,
+    35
+   ],
+   "summary": "Parses decimal text into a scaled integer (e.g. minor units or basis points), returning null for invalid input.",
+   "tags": [
+    "utility",
+    "parsing",
+    "money"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/ui/DecimalInput.tsx:DecimalInput",
+   "type": "function",
+   "name": "DecimalInput",
+   "filePath": "src/components/ui/DecimalInput.tsx",
+   "lineRange": [
+    37,
+    68
+   ],
+   "summary": "Internal forwardRef input that keeps a text draft and emits scaled integer values on change and blur.",
+   "tags": [
+    "component",
+    "form-control",
+    "parsing"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/components/ui/DecimalInput.tsx:MoneyInput",
+   "type": "function",
+   "name": "MoneyInput",
+   "filePath": "src/components/ui/DecimalInput.tsx",
+   "lineRange": [
+    86,
+    88
+   ],
+   "summary": "DecimalInput specialised for currency, scaling by minor digits and prefixing the currency symbol.",
+   "tags": [
+    "component",
+    "money",
+    "form-control"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/ui/DecimalInput.tsx:PercentInput",
+   "type": "function",
+   "name": "PercentInput",
+   "filePath": "src/components/ui/DecimalInput.tsx",
+   "lineRange": [
+    91,
+    93
+   ],
+   "summary": "DecimalInput specialised for percentages with a percent suffix.",
+   "tags": [
+    "component",
+    "form-control",
+    "percent"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/ui/FormField.tsx:useFormField",
+   "type": "function",
+   "name": "useFormField",
+   "filePath": "src/components/ui/FormField.tsx",
+   "lineRange": [
+    19,
+    28
+   ],
+   "summary": "Merges a control's own aria props with the surrounding FormField context for id, describedby, invalid and required.",
+   "tags": [
+    "hook",
+    "accessibility",
+    "form-control"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/ui/FormField.tsx:FormField",
+   "type": "function",
+   "name": "FormField",
+   "filePath": "src/components/ui/FormField.tsx",
+   "lineRange": [
+    43,
+    92
+   ],
+   "summary": "Renders label, hint and animated error message and provides field context to nested controls.",
+   "tags": [
+    "component",
+    "context-provider",
+    "form-control"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/components/ui/Input.tsx:Input",
+   "type": "function",
+   "name": "Input",
+   "filePath": "src/components/ui/Input.tsx",
+   "lineRange": [
+    17,
+    38
+   ],
+   "summary": "forwardRef text input with optional adornments using shared control styles and useFormField.",
+   "tags": [
+    "component",
+    "form-control"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:src/components/inventory/product-status.tsx",
+   "target": "file:src/components/ui/Badge.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/product-status.tsx",
+   "target": "file:src/services/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/WishlistModal.tsx",
+   "target": "file:src/components/pos/PosContext.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/WishlistModal.tsx",
+   "target": "file:src/components/pos/useOpenWishlist.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/WishlistModal.tsx",
+   "target": "file:src/components/ui/Alert.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/WishlistModal.tsx",
+   "target": "file:src/components/ui/Button.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/WishlistModal.tsx",
+   "target": "file:src/components/ui/Checkbox.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/WishlistModal.tsx",
+   "target": "file:src/components/ui/FormField.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/WishlistModal.tsx",
+   "target": "file:src/components/ui/Input.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/WishlistModal.tsx",
+   "target": "file:src/components/ui/Modal.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/WishlistModal.tsx",
+   "target": "file:src/components/ui/ProductImage.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/WishlistModal.tsx",
+   "target": "file:src/components/ui/Skeleton.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/WishlistModal.tsx",
+   "target": "file:src/components/ui/Toast.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/WishlistModal.tsx",
+   "target": "file:src/hooks/useOnline.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/WishlistModal.tsx",
+   "target": "file:src/lib/cn.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/WishlistModal.tsx",
+   "target": "file:src/services/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/WishlistModal.tsx",
+   "target": "file:src/validators/booking.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/print/Receipts.tsx",
+   "target": "file:src/components/print/Documents.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/print/Receipts.tsx",
+   "target": "file:src/components/print/print.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/print/Receipts.tsx",
+   "target": "file:src/components/settings/StoreProvider.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/print/Receipts.tsx",
+   "target": "file:src/components/ui/Button.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/print/Receipts.tsx",
+   "target": "file:src/services/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/settings/StoreProvider.tsx",
+   "target": "file:src/components/ui/Money.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/settings/StoreProvider.tsx",
+   "target": "file:src/components/ui/Skeleton.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/settings/StoreProvider.tsx",
+   "target": "file:src/hooks/useQuery.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/settings/StoreProvider.tsx",
+   "target": "file:src/lib/day.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/settings/StoreProvider.tsx",
+   "target": "file:src/lib/money.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/settings/StoreProvider.tsx",
+   "target": "file:src/services/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/shells/ShellPlaceholder.tsx",
+   "target": "file:src/lib/cn.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/ui/Alert.tsx",
+   "target": "file:src/lib/cn.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/ui/Badge.tsx",
+   "target": "file:src/lib/cn.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/ui/Badge.tsx",
+   "target": "file:src/lib/motion.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/ui/Checkbox.tsx",
+   "target": "file:src/lib/cn.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/ui/Checkbox.tsx",
+   "target": "file:src/lib/motion.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/ui/Combobox.tsx",
+   "target": "file:src/components/ui/FormField.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/ui/Combobox.tsx",
+   "target": "file:src/components/ui/styles.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/ui/Combobox.tsx",
+   "target": "file:src/lib/cn.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/ui/Combobox.tsx",
+   "target": "file:src/lib/motion.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/ui/DayPicker.tsx",
+   "target": "file:src/components/ui/DateRangePicker.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/ui/DayPicker.tsx",
+   "target": "file:src/lib/day.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/ui/DecimalInput.tsx",
+   "target": "file:src/components/ui/Input.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/ui/DecimalInput.tsx",
+   "target": "file:src/lib/cn.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/ui/FormField.tsx",
+   "target": "file:src/lib/cn.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/ui/FormField.tsx",
+   "target": "file:src/lib/motion.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/ui/Input.tsx",
+   "target": "file:src/components/ui/FormField.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/ui/Input.tsx",
+   "target": "file:src/components/ui/styles.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/ui/Input.tsx",
+   "target": "file:src/lib/cn.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/product-status.tsx",
+   "target": "function:src/components/inventory/product-status.tsx:ProductStatusBadge",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/inventory/product-status.tsx",
+   "target": "function:src/components/inventory/product-status.tsx:ProductStatusBadge",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/pos/WishlistModal.tsx",
+   "target": "function:src/components/pos/WishlistModal.tsx:WishlistModal",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/pos/WishlistModal.tsx",
+   "target": "function:src/components/pos/WishlistModal.tsx:WishlistModal",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/pos/WishlistModal.tsx",
+   "target": "function:src/components/pos/WishlistModal.tsx:WishlistBody",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/print/Receipts.tsx",
+   "target": "function:src/components/print/Receipts.tsx:printReceipt",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/print/Receipts.tsx",
+   "target": "function:src/components/print/Receipts.tsx:printReceipt",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/print/Receipts.tsx",
+   "target": "function:src/components/print/Receipts.tsx:receiptToast",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/print/Receipts.tsx",
+   "target": "function:src/components/print/Receipts.tsx:receiptToast",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/print/Receipts.tsx",
+   "target": "function:src/components/print/Receipts.tsx:ReceiptList",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/print/Receipts.tsx",
+   "target": "function:src/components/print/Receipts.tsx:ReceiptList",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/settings/StoreProvider.tsx",
+   "target": "function:src/components/settings/StoreProvider.tsx:StoreProvider",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/settings/StoreProvider.tsx",
+   "target": "function:src/components/settings/StoreProvider.tsx:StoreProvider",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/settings/StoreProvider.tsx",
+   "target": "function:src/components/settings/StoreProvider.tsx:useStore",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/settings/StoreProvider.tsx",
+   "target": "function:src/components/settings/StoreProvider.tsx:useStore",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/settings/StoreProvider.tsx",
+   "target": "function:src/components/settings/StoreProvider.tsx:StoreMoney",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/settings/StoreProvider.tsx",
+   "target": "function:src/components/settings/StoreProvider.tsx:StoreMoney",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/shells/ShellPlaceholder.tsx",
+   "target": "function:src/components/shells/ShellPlaceholder.tsx:ShellPlaceholder",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/shells/ShellPlaceholder.tsx",
+   "target": "function:src/components/shells/ShellPlaceholder.tsx:ShellPlaceholder",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/ui/Alert.tsx",
+   "target": "function:src/components/ui/Alert.tsx:Alert",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/ui/Alert.tsx",
+   "target": "function:src/components/ui/Alert.tsx:Alert",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/ui/Badge.tsx",
+   "target": "function:src/components/ui/Badge.tsx:Badge",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/ui/Badge.tsx",
+   "target": "function:src/components/ui/Badge.tsx:Badge",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/ui/Checkbox.tsx",
+   "target": "function:src/components/ui/Checkbox.tsx:Checkbox",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/ui/Checkbox.tsx",
+   "target": "function:src/components/ui/Checkbox.tsx:Checkbox",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/ui/Combobox.tsx",
+   "target": "function:src/components/ui/Combobox.tsx:Combobox",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/ui/Combobox.tsx",
+   "target": "function:src/components/ui/Combobox.tsx:Combobox",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/ui/DayPicker.tsx",
+   "target": "function:src/components/ui/DayPicker.tsx:DayPicker",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/ui/DayPicker.tsx",
+   "target": "function:src/components/ui/DayPicker.tsx:DayPicker",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/ui/DecimalInput.tsx",
+   "target": "function:src/components/ui/DecimalInput.tsx:parseScaled",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/ui/DecimalInput.tsx",
+   "target": "function:src/components/ui/DecimalInput.tsx:parseScaled",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/ui/DecimalInput.tsx",
+   "target": "function:src/components/ui/DecimalInput.tsx:DecimalInput",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/ui/DecimalInput.tsx",
+   "target": "function:src/components/ui/DecimalInput.tsx:MoneyInput",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/ui/DecimalInput.tsx",
+   "target": "function:src/components/ui/DecimalInput.tsx:MoneyInput",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/ui/DecimalInput.tsx",
+   "target": "function:src/components/ui/DecimalInput.tsx:PercentInput",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/ui/DecimalInput.tsx",
+   "target": "function:src/components/ui/DecimalInput.tsx:PercentInput",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/ui/FormField.tsx",
+   "target": "function:src/components/ui/FormField.tsx:useFormField",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/ui/FormField.tsx",
+   "target": "function:src/components/ui/FormField.tsx:useFormField",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/ui/FormField.tsx",
+   "target": "function:src/components/ui/FormField.tsx:FormField",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/ui/FormField.tsx",
+   "target": "function:src/components/ui/FormField.tsx:FormField",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/ui/Input.tsx",
+   "target": "function:src/components/ui/Input.tsx:Input",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/ui/Input.tsx",
+   "target": "function:src/components/ui/Input.tsx:Input",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/print/Receipts.tsx:printReceipt",
+   "target": "function:src/components/print/print.tsx:printDocument",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/print/Receipts.tsx:ReceiptList",
+   "target": "function:src/components/print/print.tsx:printDocument",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/print/Receipts.tsx:ReceiptList",
+   "target": "function:src/components/settings/StoreProvider.tsx:useStore",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/print/Receipts.tsx:receiptToast",
+   "target": "function:src/components/print/Receipts.tsx:printReceipt",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/settings/StoreProvider.tsx:StoreProvider",
+   "target": "function:src/hooks/useQuery.ts:useQuery",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/settings/StoreProvider.tsx:useStore",
+   "target": "function:src/lib/money.ts:formatMoney",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/settings/StoreProvider.tsx:useStore",
+   "target": "function:src/lib/day.ts:formatDayLabel",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/settings/StoreProvider.tsx:useStore",
+   "target": "function:src/lib/day.ts:formatInstant",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/settings/StoreProvider.tsx:StoreMoney",
+   "target": "function:src/components/settings/StoreProvider.tsx:useStore",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/ui/DayPicker.tsx:DayPicker",
+   "target": "function:src/components/ui/DateRangePicker.tsx:DateRangePicker",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/pos/WishlistModal.tsx:WishlistBody",
+   "target": "function:src/components/pos/PosContext.tsx:usePos",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/pos/WishlistModal.tsx:WishlistBody",
+   "target": "function:src/components/pos/useOpenWishlist.tsx:useOpenWishlist",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/pos/WishlistModal.tsx:WishlistBody",
+   "target": "function:src/hooks/useOnline.ts:useOnline",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/pos/WishlistModal.tsx:WishlistBody",
+   "target": "function:src/components/ui/Toast.tsx:useToast",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/pos/WishlistModal.tsx:WishlistModal",
+   "target": "function:src/components/ui/Modal.tsx:Modal",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/ui/Combobox.tsx:Combobox",
+   "target": "function:src/components/ui/FormField.tsx:useFormField",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/ui/Input.tsx:Input",
+   "target": "function:src/components/ui/FormField.tsx:useFormField",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/ui/DecimalInput.tsx:MoneyInput",
+   "target": "function:src/components/ui/DecimalInput.tsx:DecimalInput",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/ui/DecimalInput.tsx:PercentInput",
+   "target": "function:src/components/ui/DecimalInput.tsx:DecimalInput",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/ui/DecimalInput.tsx:DecimalInput",
+   "target": "function:src/components/ui/DecimalInput.tsx:parseScaled",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/inventory/product-status.tsx:ProductStatusBadge",
+   "target": "function:src/components/ui/Badge.tsx:Badge",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/pos/WishlistModal.tsx:WishlistModal",
+   "target": "function:src/components/pos/WishlistModal.tsx:WishlistBody",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+:root {
+  /* Surfaces */
+  --bg: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-muted: #F6F6F6;
+  --surface-sunken: #EDEDED;
+  --surface-hover: #F6F6F6;
+  --surface-disabled: #EDEDED;
+
+  /* Lines */
+  --border: #E5E5E5;          /* decorative dividers only */
+  --border-strong: #8A8A8A;   /* control edges: 3.4:1 on white, 3.2:1 on muted */
+
+  /* Text */
+  --text: #0A0A0A;            /* 19.8:1 on white */
+  --text-secondary: #404040;  /* 10.4:1 */
+  --text-subtle: #5C5C5C;     /* 6.7:1 */
+  --text-placeholder: #767676;/* 4.5:1 on white */
+  --text-disabled: #8A8A8A;   /* exempt, always paired with a reason */
+
+  /* Wild cherry (brand and primary action) */
+  --cherry: #C4143F;          /* white text 6.0:1 */
+  --cherry-hover: #A50F34;    /* 7.7:1 */
+  --cherry-active: #8A0C2B;   /* 9.7:1 */
+  --cherry-subtle: #FDECF1;   /* soft fills, selected rows */
+  --cherry-subtle-hover: #FAD3DE;
+  --cherry-text: #A50F34;     /* cherry as small text on tints: 6.8:1 on cherry-subtle */
+  --cherry-on-dark: #FF6B8E;  /* cherry on black: 7.3:1 */
+  --cherry-glow: rgba(196, 20, 63, 0.55);
+
+  /* Black (strong buttons, sidebar, kiosk attract screen) */
+  --ink: #0A0A0A;
+  --ink-hover: #262626;
+  --ink-active: #000000;
+  --ink-raised: #171717;
+  --on-ink-muted: #A3A3A3;    /* 7.1:1 on ink-raised */
+
+  /* Focus: black ring with white gap; flips on dark surfaces */
+  --focus-ring: #0A0A0A;
+
+  /* Semantic */
+  --success: #146C3A;  --success-text: #14532D;  --success-subtle: #E6F4EA;
+  --warning: #8A5300;  --warning-text: #6B4300;  --warning-subtle: #FDF0CF;
+  --danger:  #9B1C1C;  --danger-text:  #7F1D1D;  --danger-subtle:  #FBE9E7;
+  --info:    #1D5C99;  --info-text:    #17497A;  --info-subtle:    #E4EEF9;
+
+  /* Booking status pills (all 7.6:1 or better) */
+  --status-draft-fg: #404040;      --status-draft-bg: #F6F6F6;
+  --status-reserved-fg: #17497A;   --status-reserved-bg: #E4EEF9;
+  --status-pickedup-fg: #6B4300;   --status-pickedup-bg: #FDF0CF;
+  --status-returned-fg: #4A2D7A;   --status-returned-bg: #EEE7F8;
+  --status-completed-fg: #14532D;  --status-completed-bg: #E6F4EA;
+  --status-cancelled-fg: #404040;  --status-cancelled-bg: #EDEDED;
+
+  /* Availability calendar and timeline */
+  --cal-available-bg: #DDF1E4;  --cal-available-fg: #14532D;
+  --cal-booked-bg: #FAD3DE;     --cal-booked-fg: #8A0C2B;
+  --cal-cleaning-bg: #FBE8B8;   --cal-cleaning-fg: #6B4300;  --cal-cleaning-stripe: #F2D68A;
+  --cal-selected-bg: #0A0A0A;   --cal-selected-fg: #FFFFFF;
+
+  /* Charts */
+  --chart-1: #C4143F;  --chart-2: #262626;  --chart-3: #1D5C99;
+  --chart-4: #A8681A;  --chart-5: #146C3A;  --chart-6: #6B3FA0;  --chart-7: #737373;
+
+  /* Shape and elevation */
+  --radius-sm: 6px;  --radius-md: 10px;  --radius-lg: 14px;  --radius-xl: 20px;
+  --shadow-sm: 0 1px 2px rgba(10, 10, 10, 0.08);
+  --shadow-md: 0 4px 12px -2px rgba(10, 10, 10, 0.12);
+  --shadow-lg: 0 16px 40px -8px rgba(10, 10, 10, 0.22);
+
+  /* CSS-side motion (Framer Motion presets live in src/lib/motion.ts) */
+  --dur-fast: 120ms;  --dur-base: 200ms;  --dur-slow: 350ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.on-dark {
+  --focus-ring: #FFFFFF;
+}

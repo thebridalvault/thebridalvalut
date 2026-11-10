@@ -1,0 +1,791 @@
+{
+ "nodes": [
+  {
+   "id": "file:src/components/shells/Brand.tsx",
+   "type": "file",
+   "name": "Brand.tsx",
+   "filePath": "src/components/shells/Brand.tsx",
+   "summary": "Serif 'The Bridal Vault' wordmark component with size variants that inherits text colour for light and dark surfaces.",
+   "tags": [
+    "component",
+    "branding",
+    "ui",
+    "typography"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/shells/Brand.tsx:Brand",
+   "type": "function",
+   "name": "Brand",
+   "filePath": "src/components/shells/Brand.tsx",
+   "lineRange": [
+    11,
+    18
+   ],
+   "summary": "Serif wordmark with sm to xl size variants.",
+   "tags": [
+    "component",
+    "branding"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/components/shells/KioskShell.tsx",
+   "type": "file",
+   "name": "KioskShell.tsx",
+   "filePath": "src/components/shells/KioskShell.tsx",
+   "summary": "Client-facing kiosk tablet frame (comfortable density, touch-optimized, dvh sizing) and the white browsing frame with the wordmark header and actions slot.",
+   "tags": [
+    "component",
+    "layout",
+    "shell",
+    "kiosk"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/shells/KioskShell.tsx:KioskShell",
+   "type": "function",
+   "name": "KioskShell",
+   "filePath": "src/components/shells/KioskShell.tsx",
+   "lineRange": [
+    10,
+    16
+   ],
+   "summary": "Touch-optimized, comfortable-density full-height frame for kiosk screens.",
+   "tags": [
+    "component",
+    "layout",
+    "kiosk"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/shells/KioskShell.tsx:KioskBrowseFrame",
+   "type": "function",
+   "name": "KioskBrowseFrame",
+   "filePath": "src/components/shells/KioskShell.tsx",
+   "lineRange": [
+    25,
+    37
+   ],
+   "summary": "White browsing surface with the wordmark header, actions slot and main content area.",
+   "tags": [
+    "component",
+    "layout",
+    "kiosk"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/components/ui/BarcodeInput.tsx",
+   "type": "file",
+   "name": "BarcodeInput.tsx",
+   "filePath": "src/components/ui/BarcodeInput.tsx",
+   "summary": "Keyboard-wedge barcode input that emits trimmed codes on Enter, shakes on errors, announces scan status politely, and in POS mode keeps focus and routes stray keystrokes into the field.",
+   "tags": [
+    "component",
+    "form-control",
+    "scanner",
+    "pos",
+    "accessibility"
+   ],
+   "complexity": "moderate",
+   "languageNotes": "Uses forwardRef with useImperativeHandle and a MutationObserver on body to refocus after portal dialogs close."
+  },
+  {
+   "id": "function:src/components/ui/BarcodeInput.tsx:BarcodeInput",
+   "type": "function",
+   "name": "BarcodeInput",
+   "filePath": "src/components/ui/BarcodeInput.tsx",
+   "lineRange": [
+    37,
+    138
+   ],
+   "summary": "forwardRef scan field that submits on Enter, shakes on error, announces status and keeps POS focus while capturing stray scanner keystrokes.",
+   "tags": [
+    "component",
+    "scanner",
+    "form-control"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:src/components/ui/ImageGallery.tsx",
+   "type": "file",
+   "name": "ImageGallery.tsx",
+   "filePath": "src/components/ui/ImageGallery.tsx",
+   "summary": "Accessible product image gallery with next/image, swipe and keyboard navigation, thumbnails, zoom animation and an empty-image fallback, in compact and kiosk sizes.",
+   "tags": [
+    "component",
+    "ui",
+    "gallery",
+    "images",
+    "accessibility"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/components/ui/ImageGallery.tsx:ImageGallery",
+   "type": "function",
+   "name": "ImageGallery",
+   "filePath": "src/components/ui/ImageGallery.tsx",
+   "lineRange": [
+    34,
+    125
+   ],
+   "summary": "Image carousel with swipe, arrow keys, thumbnails and an empty fallback.",
+   "tags": [
+    "component",
+    "gallery",
+    "images"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:src/components/ui/styles.ts",
+   "type": "file",
+   "name": "styles.ts",
+   "filePath": "src/components/ui/styles.ts",
+   "summary": "Shared Tailwind class recipes for the focus ring and base form-control styling so every field looks and focuses the same.",
+   "tags": [
+    "utility",
+    "styles",
+    "design-system",
+    "form-control"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/hooks/useInfiniteList.ts",
+   "type": "file",
+   "name": "useInfiniteList.ts",
+   "filePath": "src/hooks/useInfiniteList.ts",
+   "summary": "SWR-infinite hook that presents a server-paged list as one growing list with loadMore, sharing page keys with usePagedList and keeping stale items visible while filters change.",
+   "tags": [
+    "hook",
+    "data-fetching",
+    "pagination",
+    "swr"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/hooks/useInfiniteList.ts:useInfiniteList",
+   "type": "function",
+   "name": "useInfiniteList",
+   "filePath": "src/hooks/useInfiniteList.ts",
+   "lineRange": [
+    13,
+    41
+   ],
+   "summary": "Wraps useSWRInfinite to merge pages, expose loadMore, pending/stale flags and reload.",
+   "tags": [
+    "hook",
+    "pagination",
+    "swr"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/hooks/useNow.ts",
+   "type": "file",
+   "name": "useNow.ts",
+   "filePath": "src/hooks/useNow.ts",
+   "summary": "Hook returning the current time rounded to the minute via useSyncExternalStore, null on the server, for expiry checks.",
+   "tags": [
+    "hook",
+    "time",
+    "utility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/hooks/useNow.ts:useNow",
+   "type": "function",
+   "name": "useNow",
+   "filePath": "src/hooks/useNow.ts",
+   "lineRange": [
+    13,
+    15
+   ],
+   "summary": "Returns the minute-rounded current time, updated every minute, null on the server.",
+   "tags": [
+    "hook",
+    "time"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/lib/motion.ts",
+   "type": "file",
+   "name": "motion.ts",
+   "filePath": "src/lib/motion.ts",
+   "summary": "Single source of truth for Framer Motion presets: durations, easings, springs, shadows and variants for entrances, overlays, modals, drawers, toasts, hover, cart lines, heart pop and shake.",
+   "tags": [
+    "config",
+    "animation",
+    "design-system",
+    "motion"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:src/services/index.ts",
+   "type": "file",
+   "name": "index.ts",
+   "filePath": "src/services/index.ts",
+   "summary": "Barrel for the typed API client that assembles all resource services into the `api` object and re-exports shared types, errors and the API mode.",
+   "tags": [
+    "barrel",
+    "entry-point",
+    "api-client",
+    "service"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/stores/useKioskWishlist.ts",
+   "type": "file",
+   "name": "useKioskWishlist.ts",
+   "filePath": "src/stores/useKioskWishlist.ts",
+   "summary": "Zustand store for the kiosk customer's wishlist persisted in sessionStorage, holding items with rent/buy mode and notes, event date and contact details, plus selector and hydration hooks.",
+   "tags": [
+    "store",
+    "state-management",
+    "kiosk",
+    "wishlist",
+    "persistence"
+   ],
+   "complexity": "moderate",
+   "languageNotes": "Uses zustand persist with skipHydration, versioned migrate and partialize, and exposes hydration via useSyncExternalStore."
+  },
+  {
+   "id": "function:src/stores/useKioskWishlist.ts:needsModeChoice",
+   "type": "function",
+   "name": "needsModeChoice",
+   "filePath": "src/stores/useKioskWishlist.ts",
+   "lineRange": [
+    27,
+    27
+   ],
+   "summary": "True when a product can be both rented and bought, so the customer must choose.",
+   "tags": [
+    "utility",
+    "wishlist"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/stores/useKioskWishlist.ts:onlyMode",
+   "type": "function",
+   "name": "onlyMode",
+   "filePath": "src/stores/useKioskWishlist.ts",
+   "lineRange": [
+    28,
+    28
+   ],
+   "summary": "Returns the single available mode (rent or sale) for a product.",
+   "tags": [
+    "utility",
+    "wishlist"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/stores/useKioskWishlist.ts:snapshot",
+   "type": "function",
+   "name": "snapshot",
+   "filePath": "src/stores/useKioskWishlist.ts",
+   "lineRange": [
+    56,
+    66
+   ],
+   "summary": "Copies the product fields needed to render a wishlist row offline.",
+   "tags": [
+    "utility",
+    "serialization"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/stores/useKioskWishlist.ts:useKioskWishlist",
+   "type": "function",
+   "name": "useKioskWishlist",
+   "filePath": "src/stores/useKioskWishlist.ts",
+   "lineRange": [
+    70,
+    104
+   ],
+   "summary": "Persisted zustand store hook with toggle, remove, mode, note, event date, contact, markSent and reset actions capped at the wishlist maximum.",
+   "tags": [
+    "store",
+    "hook",
+    "state-management"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/stores/useKioskWishlist.ts:useIsWished",
+   "type": "function",
+   "name": "useIsWished",
+   "filePath": "src/stores/useKioskWishlist.ts",
+   "lineRange": [
+    107,
+    107
+   ],
+   "summary": "Selector hook reporting whether a product is on the wishlist.",
+   "tags": [
+    "hook",
+    "selector"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/stores/useKioskWishlist.ts:useKioskWishlistHydrated",
+   "type": "function",
+   "name": "useKioskWishlistHydrated",
+   "filePath": "src/stores/useKioskWishlist.ts",
+   "lineRange": [
+    112,
+    114
+   ],
+   "summary": "Reports whether the session wishlist has been rehydrated from sessionStorage.",
+   "tags": [
+    "hook",
+    "persistence"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/validators/kiosk.ts",
+   "type": "file",
+   "name": "kiosk.ts",
+   "filePath": "src/validators/kiosk.ts",
+   "summary": "Zod schemas and constants for kiosk requests: catalogue query with CSV filters and price ranges, date availability checks, wishlist contact/create payloads and the exit PIN.",
+   "tags": [
+    "validation",
+    "schema-definition",
+    "kiosk",
+    "zod"
+   ],
+   "complexity": "moderate"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:src/components/shells/Brand.tsx",
+   "target": "file:src/lib/cn.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/shells/Brand.tsx",
+   "target": "function:src/components/shells/Brand.tsx:Brand",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/shells/Brand.tsx",
+   "target": "function:src/components/shells/Brand.tsx:Brand",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/shells/KioskShell.tsx",
+   "target": "file:src/components/shells/Brand.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/shells/KioskShell.tsx",
+   "target": "function:src/components/shells/KioskShell.tsx:KioskShell",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/shells/KioskShell.tsx",
+   "target": "function:src/components/shells/KioskShell.tsx:KioskShell",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/shells/KioskShell.tsx",
+   "target": "function:src/components/shells/KioskShell.tsx:KioskBrowseFrame",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/shells/KioskShell.tsx",
+   "target": "function:src/components/shells/KioskShell.tsx:KioskBrowseFrame",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/ui/BarcodeInput.tsx",
+   "target": "file:src/components/ui/styles.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/ui/BarcodeInput.tsx",
+   "target": "file:src/lib/cn.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/ui/BarcodeInput.tsx",
+   "target": "file:src/lib/motion.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/ui/BarcodeInput.tsx",
+   "target": "function:src/components/ui/BarcodeInput.tsx:BarcodeInput",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/ui/BarcodeInput.tsx",
+   "target": "function:src/components/ui/BarcodeInput.tsx:BarcodeInput",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/ui/ImageGallery.tsx",
+   "target": "file:src/components/ui/IconButton.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/ui/ImageGallery.tsx",
+   "target": "file:src/components/ui/styles.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/ui/ImageGallery.tsx",
+   "target": "file:src/lib/cn.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/ui/ImageGallery.tsx",
+   "target": "file:src/lib/motion.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/ui/ImageGallery.tsx",
+   "target": "function:src/components/ui/ImageGallery.tsx:ImageGallery",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/ui/ImageGallery.tsx",
+   "target": "function:src/components/ui/ImageGallery.tsx:ImageGallery",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/hooks/useInfiniteList.ts",
+   "target": "file:src/hooks/usePagedList.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/hooks/useInfiniteList.ts",
+   "target": "file:src/services/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/hooks/useInfiniteList.ts",
+   "target": "function:src/hooks/useInfiniteList.ts:useInfiniteList",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/hooks/useInfiniteList.ts",
+   "target": "function:src/hooks/useInfiniteList.ts:useInfiniteList",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/hooks/useNow.ts",
+   "target": "function:src/hooks/useNow.ts:useNow",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/hooks/useNow.ts",
+   "target": "function:src/hooks/useNow.ts:useNow",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/index.ts",
+   "target": "file:src/services/availability.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/index.ts",
+   "target": "file:src/services/bookings.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/index.ts",
+   "target": "file:src/services/categories.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/index.ts",
+   "target": "file:src/services/customers.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/index.ts",
+   "target": "file:src/services/dashboard.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/index.ts",
+   "target": "file:src/services/kiosk.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/index.ts",
+   "target": "file:src/services/orders.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/index.ts",
+   "target": "file:src/services/products.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/index.ts",
+   "target": "file:src/services/reports.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/index.ts",
+   "target": "file:src/services/settings.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/index.ts",
+   "target": "file:src/services/users.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/index.ts",
+   "target": "file:src/services/wishlists.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/stores/useKioskWishlist.ts",
+   "target": "file:src/lib/day.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/stores/useKioskWishlist.ts",
+   "target": "file:src/services/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/stores/useKioskWishlist.ts",
+   "target": "file:src/validators/kiosk.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/stores/useKioskWishlist.ts",
+   "target": "function:src/stores/useKioskWishlist.ts:needsModeChoice",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/stores/useKioskWishlist.ts",
+   "target": "function:src/stores/useKioskWishlist.ts:needsModeChoice",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/stores/useKioskWishlist.ts",
+   "target": "function:src/stores/useKioskWishlist.ts:onlyMode",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/stores/useKioskWishlist.ts",
+   "target": "function:src/stores/useKioskWishlist.ts:onlyMode",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/stores/useKioskWishlist.ts",
+   "target": "function:src/stores/useKioskWishlist.ts:snapshot",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/stores/useKioskWishlist.ts",
+   "target": "function:src/stores/useKioskWishlist.ts:useKioskWishlist",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/stores/useKioskWishlist.ts",
+   "target": "function:src/stores/useKioskWishlist.ts:useKioskWishlist",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/stores/useKioskWishlist.ts",
+   "target": "function:src/stores/useKioskWishlist.ts:useIsWished",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/stores/useKioskWishlist.ts",
+   "target": "function:src/stores/useKioskWishlist.ts:useIsWished",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/stores/useKioskWishlist.ts",
+   "target": "function:src/stores/useKioskWishlist.ts:useKioskWishlistHydrated",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/stores/useKioskWishlist.ts",
+   "target": "function:src/stores/useKioskWishlist.ts:useKioskWishlistHydrated",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/validators/kiosk.ts",
+   "target": "file:src/validators/booking.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/validators/kiosk.ts",
+   "target": "file:src/validators/common.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/validators/kiosk.ts",
+   "target": "file:src/validators/customer.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/validators/kiosk.ts",
+   "target": "file:src/validators/settings.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "function:src/hooks/useInfiniteList.ts:useInfiniteList",
+   "target": "function:src/hooks/usePagedList.ts:pagedKey",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/shells/KioskShell.tsx:KioskBrowseFrame",
+   "target": "function:src/components/shells/Brand.tsx:Brand",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/stores/useKioskWishlist.ts:useKioskWishlist",
+   "target": "function:src/stores/useKioskWishlist.ts:snapshot",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/stores/useKioskWishlist.ts:useKioskWishlist",
+   "target": "function:src/stores/useKioskWishlist.ts:onlyMode",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  }
+ ]
+}

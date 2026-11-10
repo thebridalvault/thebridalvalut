@@ -1,0 +1,3696 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 31,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 31,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 31,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "src/app/(admin)/admin/AttentionCard.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 159,
+      "nonEmptyLines": 149,
+      "functions": [
+        {
+          "name": "AlertRow",
+          "startLine": 33,
+          "endLine": 90,
+          "params": [
+            "{ alert, onOpenBooking }"
+          ]
+        },
+        {
+          "name": "AttentionCard",
+          "startLine": 93,
+          "endLine": 159,
+          "params": [
+            "{ data, loading, error, onOpenBooking }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "AttentionCard",
+          "line": 93,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "AlertRow",
+          "callee": "useStore",
+          "lineNumber": 34
+        },
+        {
+          "caller": "AlertRow",
+          "callee": "useRouter",
+          "lineNumber": 35
+        },
+        {
+          "caller": "AlertRow",
+          "callee": "day",
+          "lineNumber": 43
+        },
+        {
+          "caller": "AlertRow",
+          "callee": "router.push",
+          "lineNumber": 45
+        },
+        {
+          "caller": "AlertRow",
+          "callee": "day",
+          "lineNumber": 59
+        },
+        {
+          "caller": "AlertRow",
+          "callee": "day",
+          "lineNumber": 63
+        },
+        {
+          "caller": "AlertRow",
+          "callee": "day",
+          "lineNumber": 67
+        },
+        {
+          "caller": "AlertRow",
+          "callee": "onOpenBooking",
+          "lineNumber": 72
+        },
+        {
+          "caller": "AttentionCard",
+          "callee": "useState",
+          "lineNumber": 94
+        },
+        {
+          "caller": "AttentionCard",
+          "callee": "useState",
+          "lineNumber": 95
+        },
+        {
+          "caller": "count",
+          "callee": "alerts.filter",
+          "lineNumber": 97
+        },
+        {
+          "caller": "AttentionCard",
+          "callee": "alerts.filter",
+          "lineNumber": 98
+        },
+        {
+          "caller": "AttentionCard",
+          "callee": "Math.max",
+          "lineNumber": 99
+        },
+        {
+          "caller": "AttentionCard",
+          "callee": "Math.ceil",
+          "lineNumber": 99
+        },
+        {
+          "caller": "AttentionCard",
+          "callee": "Math.min",
+          "lineNumber": 100
+        },
+        {
+          "caller": "AttentionCard",
+          "callee": "shown.slice",
+          "lineNumber": 101
+        },
+        {
+          "caller": "AttentionCard",
+          "callee": "[0, 1, 2].map",
+          "lineNumber": 107
+        },
+        {
+          "caller": "AttentionCard",
+          "callee": "visible.map",
+          "lineNumber": 126
+        },
+        {
+          "caller": "AttentionCard",
+          "callee": "setFilter",
+          "lineNumber": 145
+        },
+        {
+          "caller": "AttentionCard",
+          "callee": "setPage",
+          "lineNumber": 146
+        },
+        {
+          "caller": "AttentionCard",
+          "callee": "count",
+          "lineNumber": 149
+        },
+        {
+          "caller": "AttentionCard",
+          "callee": "count",
+          "lineNumber": 150
+        },
+        {
+          "caller": "AttentionCard",
+          "callee": "count",
+          "lineNumber": 151
+        },
+        {
+          "caller": "AttentionCard",
+          "callee": "count",
+          "lineNumber": 152
+        }
+      ],
+      "metrics": {
+        "importCount": 9,
+        "exportCount": 1,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/(admin)/admin/Dashboard.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 139,
+      "nonEmptyLines": 128,
+      "functions": [
+        {
+          "name": "Dashboard",
+          "startLine": 24,
+          "endLine": 139,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Dashboard",
+          "line": 24,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "Dashboard",
+          "callee": "useQuery",
+          "lineNumber": 26
+        },
+        {
+          "caller": "Dashboard",
+          "callee": "api.dashboard.get",
+          "lineNumber": 26
+        },
+        {
+          "caller": "Dashboard",
+          "callee": "useStore",
+          "lineNumber": 27
+        },
+        {
+          "caller": "Dashboard",
+          "callee": "useOnline",
+          "lineNumber": 28
+        },
+        {
+          "caller": "Dashboard",
+          "callee": "useState",
+          "lineNumber": 29
+        },
+        {
+          "caller": "Dashboard",
+          "callee": "useState",
+          "lineNumber": 30
+        },
+        {
+          "caller": "openBooking",
+          "callee": "setDrawerUsed",
+          "lineNumber": 32
+        },
+        {
+          "caller": "openBooking",
+          "callee": "setBookingId",
+          "lineNumber": 33
+        },
+        {
+          "caller": "Dashboard",
+          "callee": "errorMessage",
+          "lineNumber": 37
+        },
+        {
+          "caller": "Dashboard",
+          "callee": "instant",
+          "lineNumber": 39
+        },
+        {
+          "caller": "Dashboard",
+          "callee": "day",
+          "lineNumber": 47
+        },
+        {
+          "caller": "Dashboard",
+          "callee": "Boolean",
+          "lineNumber": 53
+        },
+        {
+          "caller": "Dashboard",
+          "callee": "Boolean",
+          "lineNumber": 70
+        },
+        {
+          "caller": "Dashboard",
+          "callee": "errorMessage",
+          "lineNumber": 72
+        },
+        {
+          "caller": "Dashboard",
+          "callee": "Math.abs",
+          "lineNumber": 113
+        },
+        {
+          "caller": "Dashboard",
+          "callee": "setBookingId",
+          "lineNumber": 136
+        }
+      ],
+      "metrics": {
+        "importCount": 15,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/(admin)/admin/RecentBookingsCard.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 71,
+      "nonEmptyLines": 66,
+      "functions": [
+        {
+          "name": "RecentBookingsCard",
+          "startLine": 19,
+          "endLine": 71,
+          "params": [
+            "{ onOpenBooking }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "RecentBookingsCard",
+          "line": 19,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "RecentBookingsCard",
+          "callee": "useRouter",
+          "lineNumber": 20
+        },
+        {
+          "caller": "RecentBookingsCard",
+          "callee": "useState",
+          "lineNumber": 21
+        },
+        {
+          "caller": "RecentBookingsCard",
+          "callee": "useStore",
+          "lineNumber": 22
+        },
+        {
+          "caller": "RecentBookingsCard",
+          "callee": "useQuery",
+          "lineNumber": 23
+        },
+        {
+          "caller": "RecentBookingsCard",
+          "callee": "recentBookingsKey",
+          "lineNumber": 23
+        },
+        {
+          "caller": "RecentBookingsCard",
+          "callee": "api.bookings.list",
+          "lineNumber": 23
+        },
+        {
+          "caller": "RecentBookingsCard",
+          "callee": "instant",
+          "lineNumber": 41
+        },
+        {
+          "caller": "RecentBookingsCard",
+          "callee": "router.push",
+          "lineNumber": 50
+        },
+        {
+          "caller": "RecentBookingsCard",
+          "callee": "errorMessage",
+          "lineNumber": 62
+        },
+        {
+          "caller": "RecentBookingsCard",
+          "callee": "onOpenBooking",
+          "lineNumber": 65
+        }
+      ],
+      "metrics": {
+        "importCount": 9,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/(admin)/admin/customers/[id]/CustomerProfile.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 179,
+      "nonEmptyLines": 167,
+      "functions": [
+        {
+          "name": "CustomerProfile",
+          "startLine": 27,
+          "endLine": 169,
+          "params": [
+            "{ id }"
+          ]
+        },
+        {
+          "name": "Stat",
+          "startLine": 171,
+          "endLine": 179,
+          "params": [
+            "{ label, value, hint }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "CustomerProfile",
+          "line": 27,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "CustomerProfile",
+          "callee": "useRouter",
+          "lineNumber": 28
+        },
+        {
+          "caller": "CustomerProfile",
+          "callee": "useStore",
+          "lineNumber": 29
+        },
+        {
+          "caller": "CustomerProfile",
+          "callee": "useStoreToday",
+          "lineNumber": 31
+        },
+        {
+          "caller": "CustomerProfile",
+          "callee": "useQuery",
+          "lineNumber": 32
+        },
+        {
+          "caller": "CustomerProfile",
+          "callee": "customerKey",
+          "lineNumber": 32
+        },
+        {
+          "caller": "CustomerProfile",
+          "callee": "api.customers.get",
+          "lineNumber": 32
+        },
+        {
+          "caller": "CustomerProfile",
+          "callee": "isApiError",
+          "lineNumber": 37
+        },
+        {
+          "caller": "CustomerProfile",
+          "callee": "errorMessage",
+          "lineNumber": 46
+        },
+        {
+          "caller": "CustomerProfile",
+          "callee": "p.bookings\n    .filter((b) => (b.status === 'reserved' || b.status === 'picked_up') && (!today || b.endDate >= today || b.status === 'picked_up'))\n    .sort",
+          "lineNumber": 57
+        },
+        {
+          "caller": "CustomerProfile",
+          "callee": "p.bookings\n    .filter",
+          "lineNumber": 57
+        },
+        {
+          "caller": "CustomerProfile",
+          "callee": "(a.status === 'picked_up' ? a.endDate : a.startDate).localeCompare",
+          "lineNumber": 59
+        },
+        {
+          "caller": "CustomerProfile",
+          "callee": "instant",
+          "lineNumber": 95
+        },
+        {
+          "caller": "CustomerProfile",
+          "callee": "String",
+          "lineNumber": 101
+        },
+        {
+          "caller": "CustomerProfile",
+          "callee": "upcoming.map",
+          "lineNumber": 121
+        },
+        {
+          "caller": "CustomerProfile",
+          "callee": "cn",
+          "lineNumber": 126
+        },
+        {
+          "caller": "CustomerProfile",
+          "callee": "day",
+          "lineNumber": 128
+        },
+        {
+          "caller": "CustomerProfile",
+          "callee": "router.push",
+          "lineNumber": 153
+        }
+      ],
+      "metrics": {
+        "importCount": 18,
+        "exportCount": 1,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/(admin)/admin/customers/[id]/page.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 9,
+      "nonEmptyLines": 7,
+      "functions": [
+        {
+          "name": "CustomerPage",
+          "startLine": 6,
+          "endLine": 9,
+          "params": [
+            "{ params }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "metadata",
+          "line": 4,
+          "isDefault": false
+        },
+        {
+          "name": "CustomerPage",
+          "line": 6,
+          "isDefault": true
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 2,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/(admin)/admin/inventory/[id]/edit/EditProduct.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 34,
+      "nonEmptyLines": 30,
+      "functions": [
+        {
+          "name": "EditProduct",
+          "startLine": 15,
+          "endLine": 34,
+          "params": [
+            "{ id }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "EditProduct",
+          "line": 15,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "EditProduct",
+          "callee": "useQuery",
+          "lineNumber": 16
+        },
+        {
+          "caller": "EditProduct",
+          "callee": "productKey",
+          "lineNumber": 16
+        },
+        {
+          "caller": "EditProduct",
+          "callee": "api.products.get",
+          "lineNumber": 16
+        },
+        {
+          "caller": "EditProduct",
+          "callee": "isApiError",
+          "lineNumber": 19
+        },
+        {
+          "caller": "EditProduct",
+          "callee": "errorMessage",
+          "lineNumber": 23
+        }
+      ],
+      "metrics": {
+        "importCount": 9,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/(admin)/admin/inventory/[id]/edit/page.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 9,
+      "nonEmptyLines": 7,
+      "functions": [
+        {
+          "name": "EditProductPage",
+          "startLine": 6,
+          "endLine": 9,
+          "params": [
+            "{ params }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "metadata",
+          "line": 4,
+          "isDefault": false
+        },
+        {
+          "name": "EditProductPage",
+          "line": 6,
+          "isDefault": true
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 2,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/(admin)/admin/page.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 8,
+      "nonEmptyLines": 6,
+      "functions": [
+        {
+          "name": "AdminDashboardPage",
+          "startLine": 6,
+          "endLine": 8,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "metadata",
+          "line": 4,
+          "isDefault": false
+        },
+        {
+          "name": "AdminDashboardPage",
+          "line": 6,
+          "isDefault": true
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 2,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/(admin)/admin/reports/Reports.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 92,
+      "nonEmptyLines": 85,
+      "functions": [
+        {
+          "name": "Reports",
+          "startLine": 20,
+          "endLine": 92,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Reports",
+          "line": 20,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "Reports",
+          "callee": "useStore",
+          "lineNumber": 21
+        },
+        {
+          "caller": "Reports",
+          "callee": "useState",
+          "lineNumber": 22
+        },
+        {
+          "caller": "Reports",
+          "callee": "useRevenue",
+          "lineNumber": 23
+        },
+        {
+          "caller": "Reports",
+          "callee": "useEffect",
+          "lineNumber": 24
+        },
+        {
+          "caller": "Reports",
+          "callee": "preloadRevenueChart",
+          "lineNumber": 24
+        },
+        {
+          "caller": "Reports",
+          "callee": "Number",
+          "lineNumber": 25
+        },
+        {
+          "caller": "Reports",
+          "callee": "data.rows.every",
+          "lineNumber": 26
+        },
+        {
+          "caller": "Reports",
+          "callee": "day",
+          "lineNumber": 29
+        },
+        {
+          "caller": "Reports",
+          "callee": "Math.round",
+          "lineNumber": 56
+        },
+        {
+          "caller": "Reports",
+          "callee": "Math.round",
+          "lineNumber": 57
+        },
+        {
+          "caller": "Reports",
+          "callee": "Math.round",
+          "lineNumber": 58
+        },
+        {
+          "caller": "Reports",
+          "callee": "errorMessage",
+          "lineNumber": 68
+        },
+        {
+          "caller": "Reports",
+          "callee": "[...data.rows].reverse",
+          "lineNumber": 81
+        },
+        {
+          "caller": "Reports",
+          "callee": "errorMessage",
+          "lineNumber": 84
+        }
+      ],
+      "metrics": {
+        "importCount": 13,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/(admin)/admin/reports/page.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 8,
+      "nonEmptyLines": 6,
+      "functions": [
+        {
+          "name": "ReportsPage",
+          "startLine": 6,
+          "endLine": 8,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "metadata",
+          "line": 4,
+          "isDefault": false
+        },
+        {
+          "name": "ReportsPage",
+          "line": 6,
+          "isDefault": true
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 2,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/(admin)/admin/settings/emails/[template]/loading.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 11,
+      "nonEmptyLines": 10,
+      "functions": [
+        {
+          "name": "Loading",
+          "startLine": 3,
+          "endLine": 11,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Loading",
+          "line": 3,
+          "isDefault": true
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/(auth)/loading.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 13,
+      "nonEmptyLines": 12,
+      "functions": [
+        {
+          "name": "Loading",
+          "startLine": 3,
+          "endLine": 13,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Loading",
+          "line": 3,
+          "isDefault": true
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/(kiosk)/kiosk/(browse)/catalogue/loading.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 22,
+      "nonEmptyLines": 21,
+      "functions": [
+        {
+          "name": "Loading",
+          "startLine": 5,
+          "endLine": 22,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Loading",
+          "line": 5,
+          "isDefault": true
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "Loading",
+          "callee": "[0, 1, 2, 3, 4, 5].map",
+          "lineNumber": 14
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/(kiosk)/kiosk/(browse)/wishlist/[code]/loading.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 15,
+      "nonEmptyLines": 14,
+      "functions": [
+        {
+          "name": "Loading",
+          "startLine": 4,
+          "endLine": 15,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Loading",
+          "line": 4,
+          "isDefault": true
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/(pos)/pos/loading.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 6,
+      "nonEmptyLines": 5,
+      "functions": [
+        {
+          "name": "Loading",
+          "startLine": 4,
+          "endLine": 6,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Loading",
+          "line": 4,
+          "isDefault": true
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/(pos)/pos/page.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 11,
+      "nonEmptyLines": 9,
+      "functions": [
+        {
+          "name": "RegisterPage",
+          "startLine": 7,
+          "endLine": 11,
+          "params": [
+            "{ searchParams }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "metadata",
+          "line": 4,
+          "isDefault": false
+        },
+        {
+          "name": "RegisterPage",
+          "line": 7,
+          "isDefault": true
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "RegisterPage",
+          "callee": "wishlist.trim().toUpperCase",
+          "lineNumber": 9
+        },
+        {
+          "caller": "RegisterPage",
+          "callee": "wishlist.trim",
+          "lineNumber": 9
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 2,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/not-found.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 21,
+      "nonEmptyLines": 20,
+      "functions": [
+        {
+          "name": "NotFound",
+          "startLine": 5,
+          "endLine": 21,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "NotFound",
+          "line": 5,
+          "isDefault": true
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/admin/BookingDrawer.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 134,
+      "nonEmptyLines": 126,
+      "functions": [
+        {
+          "name": "BookingDrawer",
+          "startLine": 24,
+          "endLine": 134,
+          "params": [
+            "{ bookingId, onClose, today }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "BookingDrawer",
+          "line": 24,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "BookingDrawer",
+          "callee": "useQuery",
+          "lineNumber": 25
+        },
+        {
+          "caller": "BookingDrawer",
+          "callee": "api.bookings.get",
+          "lineNumber": 25
+        },
+        {
+          "caller": "BookingDrawer",
+          "callee": "useStore",
+          "lineNumber": 26
+        },
+        {
+          "caller": "BookingDrawer",
+          "callee": "b?.lines.reduce",
+          "lineNumber": 29
+        },
+        {
+          "caller": "BookingDrawer",
+          "callee": "diffDays",
+          "lineNumber": 30
+        },
+        {
+          "caller": "BookingDrawer",
+          "callee": "onClose",
+          "lineNumber": 36
+        },
+        {
+          "caller": "BookingDrawer",
+          "callee": "b.customer.phone.replace",
+          "lineNumber": 71
+        },
+        {
+          "caller": "BookingDrawer",
+          "callee": "cn",
+          "lineNumber": 71
+        },
+        {
+          "caller": "BookingDrawer",
+          "callee": "b.lines.map",
+          "lineNumber": 82
+        },
+        {
+          "caller": "BookingDrawer",
+          "callee": "day",
+          "lineNumber": 95
+        }
+      ],
+      "metrics": {
+        "importCount": 11,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/admin/DetailParts.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 109,
+      "nonEmptyLines": 100,
+      "functions": [
+        {
+          "name": "Section",
+          "startLine": 27,
+          "endLine": 34,
+          "params": [
+            "{ title, children, className }"
+          ]
+        },
+        {
+          "name": "Facts",
+          "startLine": 37,
+          "endLine": 48,
+          "params": [
+            "{ rows }"
+          ]
+        },
+        {
+          "name": "DateRange",
+          "startLine": 50,
+          "endLine": 58,
+          "params": [
+            "{ start, end }"
+          ]
+        },
+        {
+          "name": "PaymentList",
+          "startLine": 60,
+          "endLine": 87,
+          "params": [
+            "{ payments }"
+          ]
+        },
+        {
+          "name": "DrawerLoading",
+          "startLine": 89,
+          "endLine": 97,
+          "params": [
+            "{ label }"
+          ]
+        },
+        {
+          "name": "DrawerError",
+          "startLine": 99,
+          "endLine": 109,
+          "params": [
+            "{ error, onRetry }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "PAYMENT_KIND_LABEL",
+          "line": 16,
+          "isDefault": false
+        },
+        {
+          "name": "Section",
+          "line": 27,
+          "isDefault": false
+        },
+        {
+          "name": "Facts",
+          "line": 37,
+          "isDefault": false
+        },
+        {
+          "name": "DateRange",
+          "line": 50,
+          "isDefault": false
+        },
+        {
+          "name": "PaymentList",
+          "line": 60,
+          "isDefault": false
+        },
+        {
+          "name": "DrawerLoading",
+          "line": 89,
+          "isDefault": false
+        },
+        {
+          "name": "DrawerError",
+          "line": 99,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "Section",
+          "callee": "cn",
+          "lineNumber": 29
+        },
+        {
+          "caller": "Facts",
+          "callee": "rows.map",
+          "lineNumber": 40
+        },
+        {
+          "caller": "Facts",
+          "callee": "cn",
+          "lineNumber": 41
+        },
+        {
+          "caller": "DateRange",
+          "callee": "useStore",
+          "lineNumber": 51
+        },
+        {
+          "caller": "DateRange",
+          "callee": "diffDays",
+          "lineNumber": 52
+        },
+        {
+          "caller": "DateRange",
+          "callee": "day",
+          "lineNumber": 55
+        },
+        {
+          "caller": "DateRange",
+          "callee": "day",
+          "lineNumber": 55
+        },
+        {
+          "caller": "PaymentList",
+          "callee": "useStore",
+          "lineNumber": 61
+        },
+        {
+          "caller": "PaymentList",
+          "callee": "payments.map",
+          "lineNumber": 65
+        },
+        {
+          "caller": "PaymentList",
+          "callee": "instant",
+          "lineNumber": 75
+        },
+        {
+          "caller": "DrawerError",
+          "callee": "errorMessage",
+          "lineNumber": 105
+        }
+      ],
+      "metrics": {
+        "importCount": 8,
+        "exportCount": 7,
+        "functionCount": 6,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/admin/KpiCard.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 64,
+      "nonEmptyLines": 61,
+      "functions": [
+        {
+          "name": "KpiCard",
+          "startLine": 24,
+          "endLine": 64,
+          "params": [
+            "{ label, value, detail, icon, href, attention, loading }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "KpiCard",
+          "line": 24,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "KpiCard",
+          "callee": "Boolean",
+          "lineNumber": 26
+        },
+        {
+          "caller": "KpiCard",
+          "callee": "cn",
+          "lineNumber": 37
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/admin/OrderDrawer.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 114,
+      "nonEmptyLines": 106,
+      "functions": [
+        {
+          "name": "OrderDrawer",
+          "startLine": 24,
+          "endLine": 114,
+          "params": [
+            "{ orderId, onClose }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "ORDER_STATUS",
+          "line": 16,
+          "isDefault": false
+        },
+        {
+          "name": "OrderDrawer",
+          "line": 24,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "OrderDrawer",
+          "callee": "useQuery",
+          "lineNumber": 25
+        },
+        {
+          "caller": "OrderDrawer",
+          "callee": "api.orders.get",
+          "lineNumber": 25
+        },
+        {
+          "caller": "OrderDrawer",
+          "callee": "useStore",
+          "lineNumber": 26
+        },
+        {
+          "caller": "OrderDrawer",
+          "callee": "onClose",
+          "lineNumber": 34
+        },
+        {
+          "caller": "OrderDrawer",
+          "callee": "instant",
+          "lineNumber": 36
+        },
+        {
+          "caller": "OrderDrawer",
+          "callee": "o.saleLines.map",
+          "lineNumber": 57
+        },
+        {
+          "caller": "OrderDrawer",
+          "callee": "current.bookings.map",
+          "lineNumber": 73
+        },
+        {
+          "caller": "OrderDrawer",
+          "callee": "cn",
+          "lineNumber": 86
+        }
+      ],
+      "metrics": {
+        "importCount": 10,
+        "exportCount": 2,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/admin/RevenueCard.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 61,
+      "nonEmptyLines": 56,
+      "functions": [
+        {
+          "name": "useRevenue",
+          "startLine": 24,
+          "endLine": 26,
+          "params": [
+            "range"
+          ]
+        },
+        {
+          "name": "RevenueCard",
+          "startLine": 29,
+          "endLine": 61,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "RANGES",
+          "line": 16,
+          "isDefault": false
+        },
+        {
+          "name": "useRevenue",
+          "line": 24,
+          "isDefault": false
+        },
+        {
+          "name": "RevenueCard",
+          "line": 29,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "useRevenue",
+          "callee": "useQuery",
+          "lineNumber": 25
+        },
+        {
+          "caller": "useRevenue",
+          "callee": "revenueKey",
+          "lineNumber": 25
+        },
+        {
+          "caller": "useRevenue",
+          "callee": "api.reports.revenue",
+          "lineNumber": 25
+        },
+        {
+          "caller": "useRevenue",
+          "callee": "Number",
+          "lineNumber": 25
+        },
+        {
+          "caller": "RevenueCard",
+          "callee": "useState",
+          "lineNumber": 30
+        },
+        {
+          "caller": "RevenueCard",
+          "callee": "useRevenue",
+          "lineNumber": 31
+        },
+        {
+          "caller": "RevenueCard",
+          "callee": "useEffect",
+          "lineNumber": 33
+        },
+        {
+          "caller": "RevenueCard",
+          "callee": "preloadRevenueChart",
+          "lineNumber": 33
+        },
+        {
+          "caller": "RevenueCard",
+          "callee": "errorMessage",
+          "lineNumber": 53
+        },
+        {
+          "caller": "RevenueCard",
+          "callee": "data.rows.every",
+          "lineNumber": 54
+        }
+      ],
+      "metrics": {
+        "importCount": 10,
+        "exportCount": 3,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/auth/RequireRole.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 35,
+      "nonEmptyLines": 33,
+      "functions": [
+        {
+          "name": "RequireRole",
+          "startLine": 16,
+          "endLine": 35,
+          "params": [
+            "{ roles, children }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "RequireRole",
+          "line": 16,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "RequireRole",
+          "callee": "useSession",
+          "lineNumber": 17
+        },
+        {
+          "caller": "RequireRole",
+          "callee": "useRouter",
+          "lineNumber": 18
+        },
+        {
+          "caller": "RequireRole",
+          "callee": "roles.includes",
+          "lineNumber": 19
+        },
+        {
+          "caller": "RequireRole",
+          "callee": "router.push",
+          "lineNumber": 29
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/bookings/BookingHistory.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 71,
+      "nonEmptyLines": 67,
+      "functions": [
+        {
+          "name": "describe",
+          "startLine": 11,
+          "endLine": 47,
+          "params": [
+            "a",
+            "money",
+            "day"
+          ]
+        },
+        {
+          "name": "BookingHistory",
+          "startLine": 50,
+          "endLine": 71,
+          "params": [
+            "{ entries }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "BookingHistory",
+          "line": 50,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "describe",
+          "callee": "lines.map((l) => (typeof l === 'number' ? null : RETURN_CONDITION_LABEL[l.condition])).filter",
+          "lineNumber": 21
+        },
+        {
+          "caller": "describe",
+          "callee": "lines.map",
+          "lineNumber": 21
+        },
+        {
+          "caller": "describe",
+          "callee": "conditions.join(', ').toLowerCase",
+          "lineNumber": 22
+        },
+        {
+          "caller": "describe",
+          "callee": "conditions.join",
+          "lineNumber": 22
+        },
+        {
+          "caller": "describe",
+          "callee": "money",
+          "lineNumber": 22
+        },
+        {
+          "caller": "describe",
+          "callee": "money",
+          "lineNumber": 22
+        },
+        {
+          "caller": "describe",
+          "callee": "[bits.filter(Boolean).join(' · '), a.reason].filter(Boolean).join",
+          "lineNumber": 23
+        },
+        {
+          "caller": "describe",
+          "callee": "[bits.filter(Boolean).join(' · '), a.reason].filter",
+          "lineNumber": 23
+        },
+        {
+          "caller": "describe",
+          "callee": "bits.filter(Boolean).join",
+          "lineNumber": 23
+        },
+        {
+          "caller": "describe",
+          "callee": "bits.filter",
+          "lineNumber": 23
+        },
+        {
+          "caller": "describe",
+          "callee": "(a.reason ?? '').split",
+          "lineNumber": 28
+        },
+        {
+          "caller": "describe",
+          "callee": "[CANCEL_REASON_LABEL[code as CancelReason] ?? code, note.join(': ')].filter(Boolean).join",
+          "lineNumber": 29
+        },
+        {
+          "caller": "describe",
+          "callee": "[CANCEL_REASON_LABEL[code as CancelReason] ?? code, note.join(': ')].filter",
+          "lineNumber": 29
+        },
+        {
+          "caller": "describe",
+          "callee": "note.join",
+          "lineNumber": 29
+        },
+        {
+          "caller": "describe",
+          "callee": "day",
+          "lineNumber": 32
+        },
+        {
+          "caller": "describe",
+          "callee": "day",
+          "lineNumber": 32
+        },
+        {
+          "caller": "describe",
+          "callee": "money",
+          "lineNumber": 32
+        },
+        {
+          "caller": "describe",
+          "callee": "money",
+          "lineNumber": 39
+        },
+        {
+          "caller": "describe",
+          "callee": "[String(after?.method ?? ''), a.reason].filter(Boolean).join",
+          "lineNumber": 42
+        },
+        {
+          "caller": "describe",
+          "callee": "[String(after?.method ?? ''), a.reason].filter",
+          "lineNumber": 42
+        },
+        {
+          "caller": "describe",
+          "callee": "String",
+          "lineNumber": 42
+        },
+        {
+          "caller": "BookingHistory",
+          "callee": "useStore",
+          "lineNumber": 51
+        },
+        {
+          "caller": "BookingHistory",
+          "callee": "entries.map",
+          "lineNumber": 55
+        },
+        {
+          "caller": "BookingHistory",
+          "callee": "describe",
+          "lineNumber": 56
+        },
+        {
+          "caller": "BookingHistory",
+          "callee": "day",
+          "lineNumber": 56
+        },
+        {
+          "caller": "BookingHistory",
+          "callee": "a.action.startsWith",
+          "lineNumber": 57
+        },
+        {
+          "caller": "BookingHistory",
+          "callee": "instant",
+          "lineNumber": 64
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 1,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/bookings/BookingsCalendar.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 211,
+      "nonEmptyLines": 198,
+      "functions": [
+        {
+          "name": "fetchRange",
+          "startLine": 25,
+          "endLine": 33,
+          "params": [
+            "from",
+            "to",
+            "status",
+            "q"
+          ]
+        },
+        {
+          "name": "byDay",
+          "startLine": 40,
+          "endLine": 53,
+          "params": [
+            "rows"
+          ]
+        },
+        {
+          "name": "BookingsCalendar",
+          "startLine": 57,
+          "endLine": 165,
+          "params": [
+            "{ mode, anchor, today, status, q, onOpenWeek }"
+          ]
+        },
+        {
+          "name": "EventChip",
+          "startLine": 167,
+          "endLine": 181,
+          "params": [
+            "{ booking: b, kind }"
+          ]
+        },
+        {
+          "name": "EventList",
+          "startLine": 183,
+          "endLine": 211,
+          "params": [
+            "{ title, kind, items, today }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "BookingsCalendar",
+          "line": 57,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "fetchRange",
+          "callee": "api.bookings.list",
+          "lineNumber": 28
+        },
+        {
+          "caller": "fetchRange",
+          "callee": "out.push",
+          "lineNumber": 29
+        },
+        {
+          "caller": "get",
+          "callee": "map.get",
+          "lineNumber": 43
+        },
+        {
+          "caller": "get",
+          "callee": "map.set",
+          "lineNumber": 44
+        },
+        {
+          "caller": "byDay",
+          "callee": "get(b.startDate).pickups.push",
+          "lineNumber": 49
+        },
+        {
+          "caller": "byDay",
+          "callee": "get",
+          "lineNumber": 49
+        },
+        {
+          "caller": "byDay",
+          "callee": "get(b.endDate).returns.push",
+          "lineNumber": 50
+        },
+        {
+          "caller": "byDay",
+          "callee": "get",
+          "lineNumber": 50
+        },
+        {
+          "caller": "BookingsCalendar",
+          "callee": "calendarRange",
+          "lineNumber": 58
+        },
+        {
+          "caller": "BookingsCalendar",
+          "callee": "useStore",
+          "lineNumber": 59
+        },
+        {
+          "caller": "BookingsCalendar",
+          "callee": "useQuery",
+          "lineNumber": 60
+        },
+        {
+          "caller": "BookingsCalendar",
+          "callee": "fetchRange",
+          "lineNumber": 60
+        },
+        {
+          "caller": "BookingsCalendar",
+          "callee": "Array.from",
+          "lineNumber": 65
+        },
+        {
+          "caller": "BookingsCalendar",
+          "callee": "errorMessage",
+          "lineNumber": 72
+        },
+        {
+          "caller": "BookingsCalendar",
+          "callee": "byDay",
+          "lineNumber": 75
+        },
+        {
+          "caller": "BookingsCalendar",
+          "callee": "eachDay",
+          "lineNumber": 76
+        },
+        {
+          "caller": "BookingsCalendar",
+          "callee": "startOfMonth(anchor).slice",
+          "lineNumber": 77
+        },
+        {
+          "caller": "BookingsCalendar",
+          "callee": "startOfMonth",
+          "lineNumber": 77
+        },
+        {
+          "caller": "BookingsCalendar",
+          "callee": "days.reduce",
+          "lineNumber": 78
+        },
+        {
+          "caller": "BookingsCalendar",
+          "callee": "events.get",
+          "lineNumber": 78
+        },
+        {
+          "caller": "BookingsCalendar",
+          "callee": "events.get",
+          "lineNumber": 78
+        },
+        {
+          "caller": "BookingsCalendar",
+          "callee": "days.slice(0, 7).map",
+          "lineNumber": 79
+        },
+        {
+          "caller": "BookingsCalendar",
+          "callee": "days.slice",
+          "lineNumber": 79
+        },
+        {
+          "caller": "BookingsCalendar",
+          "callee": "day",
+          "lineNumber": 79
+        },
+        {
+          "caller": "BookingsCalendar",
+          "callee": "cn",
+          "lineNumber": 82
+        },
+        {
+          "caller": "BookingsCalendar",
+          "callee": "day",
+          "lineNumber": 92
+        },
+        {
+          "caller": "BookingsCalendar",
+          "callee": "day",
+          "lineNumber": 92
+        },
+        {
+          "caller": "BookingsCalendar",
+          "callee": "day",
+          "lineNumber": 99
+        },
+        {
+          "caller": "BookingsCalendar",
+          "callee": "weekdays.map",
+          "lineNumber": 102
+        },
+        {
+          "caller": "BookingsCalendar",
+          "callee": "Array.from",
+          "lineNumber": 110
+        },
+        {
+          "caller": "BookingsCalendar",
+          "callee": "days.slice(w * 7, w * 7 + 7).map",
+          "lineNumber": 112
+        },
+        {
+          "caller": "BookingsCalendar",
+          "callee": "days.slice",
+          "lineNumber": 112
+        },
+        {
+          "caller": "BookingsCalendar",
+          "callee": "events.get",
+          "lineNumber": 113
+        },
+        {
+          "caller": "BookingsCalendar",
+          "callee": "e.pickups.map",
+          "lineNumber": 114
+        },
+        {
+          "caller": "BookingsCalendar",
+          "callee": "e.returns.map",
+          "lineNumber": 114
+        },
+        {
+          "caller": "BookingsCalendar",
+          "callee": "d.slice",
+          "lineNumber": 115
+        },
+        {
+          "caller": "BookingsCalendar",
+          "callee": "cn",
+          "lineNumber": 117
+        },
+        {
+          "caller": "BookingsCalendar",
+          "callee": "cn",
+          "lineNumber": 119
+        },
+        {
+          "caller": "BookingsCalendar",
+          "callee": "day",
+          "lineNumber": 120
+        },
+        {
+          "caller": "BookingsCalendar",
+          "callee": "chips.slice(0, MAX_CHIPS).map",
+          "lineNumber": 125
+        },
+        {
+          "caller": "BookingsCalendar",
+          "callee": "chips.slice",
+          "lineNumber": 125
+        },
+        {
+          "caller": "BookingsCalendar",
+          "callee": "onOpenWeek",
+          "lineNumber": 132
+        },
+        {
+          "caller": "BookingsCalendar",
+          "callee": "cn",
+          "lineNumber": 132
+        },
+        {
+          "caller": "BookingsCalendar",
+          "callee": "day",
+          "lineNumber": 133
+        },
+        {
+          "caller": "BookingsCalendar",
+          "callee": "days.map",
+          "lineNumber": 146
+        },
+        {
+          "caller": "BookingsCalendar",
+          "callee": "events.get",
+          "lineNumber": 147
+        },
+        {
+          "caller": "BookingsCalendar",
+          "callee": "cn",
+          "lineNumber": 149
+        },
+        {
+          "caller": "BookingsCalendar",
+          "callee": "day",
+          "lineNumber": 151
+        },
+        {
+          "caller": "EventChip",
+          "callee": "cn",
+          "lineNumber": 173
+        },
+        {
+          "caller": "EventList",
+          "callee": "items.map",
+          "lineNumber": 193
+        },
+        {
+          "caller": "EventList",
+          "callee": "cn",
+          "lineNumber": 195
+        }
+      ],
+      "metrics": {
+        "importCount": 12,
+        "exportCount": 1,
+        "functionCount": 5,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/bookings/BookingsTimeline.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 328,
+      "nonEmptyLines": 309,
+      "functions": [
+        {
+          "name": "calendarKey",
+          "startLine": 38,
+          "endLine": 38,
+          "params": [
+            "from",
+            "to"
+          ]
+        },
+        {
+          "name": "buildRows",
+          "startLine": 50,
+          "endLine": 83,
+          "params": [
+            "data",
+            "from",
+            "span",
+            "statuses",
+            "q",
+            "onlyBooked"
+          ]
+        },
+        {
+          "name": "firstVisible",
+          "startLine": 86,
+          "endLine": 95,
+          "params": [
+            "rows",
+            "y"
+          ]
+        },
+        {
+          "name": "BookingsTimeline",
+          "startLine": 97,
+          "endLine": 229,
+          "params": [
+            "{ from, span, today, statuses, q }"
+          ]
+        },
+        {
+          "name": "TimelineRow",
+          "startLine": 231,
+          "endLine": 262,
+          "params": [
+            "{ row, from, days, dayW, todayCol, today }"
+          ]
+        },
+        {
+          "name": "Bar",
+          "startLine": 264,
+          "endLine": 307,
+          "params": [
+            "{ w, lane, from, days, dayW, today, fmt }"
+          ]
+        },
+        {
+          "name": "TimelineLegend",
+          "startLine": 309,
+          "endLine": 328,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "calendarKey",
+          "line": 38,
+          "isDefault": false
+        },
+        {
+          "name": "BookingsTimeline",
+          "line": 97,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "buildRows",
+          "callee": "q.trim().toLowerCase",
+          "lineNumber": 52
+        },
+        {
+          "caller": "buildRows",
+          "callee": "q.trim",
+          "lineNumber": 52
+        },
+        {
+          "caller": "buildRows",
+          "callee": "statuses.includes",
+          "lineNumber": 54
+        },
+        {
+          "caller": "buildRows",
+          "callee": "byProduct.get",
+          "lineNumber": 55
+        },
+        {
+          "caller": "buildRows",
+          "callee": "list.push",
+          "lineNumber": 56
+        },
+        {
+          "caller": "buildRows",
+          "callee": "byProduct.set",
+          "lineNumber": 57
+        },
+        {
+          "caller": "buildRows",
+          "callee": "eachDay",
+          "lineNumber": 59
+        },
+        {
+          "caller": "buildRows",
+          "callee": "addDays",
+          "lineNumber": 59
+        },
+        {
+          "caller": "buildRows",
+          "callee": "byProduct.get",
+          "lineNumber": 63
+        },
+        {
+          "caller": "buildRows",
+          "callee": "product.name.toLowerCase().includes",
+          "lineNumber": 64
+        },
+        {
+          "caller": "buildRows",
+          "callee": "product.name.toLowerCase",
+          "lineNumber": 64
+        },
+        {
+          "caller": "buildRows",
+          "callee": "product.sku.toLowerCase().includes",
+          "lineNumber": 64
+        },
+        {
+          "caller": "buildRows",
+          "callee": "product.sku.toLowerCase",
+          "lineNumber": 64
+        },
+        {
+          "caller": "buildRows",
+          "callee": "all.filter",
+          "lineNumber": 65
+        },
+        {
+          "caller": "buildRows",
+          "callee": "w.customerName.toLowerCase().includes",
+          "lineNumber": 65
+        },
+        {
+          "caller": "buildRows",
+          "callee": "w.customerName.toLowerCase",
+          "lineNumber": 65
+        },
+        {
+          "caller": "buildRows",
+          "callee": "w.bookingNumber.toLowerCase().includes",
+          "lineNumber": 65
+        },
+        {
+          "caller": "buildRows",
+          "callee": "w.bookingNumber.toLowerCase",
+          "lineNumber": 65
+        },
+        {
+          "caller": "buildRows",
+          "callee": "packLanes",
+          "lineNumber": 67
+        },
+        {
+          "caller": "buildRows",
+          "callee": "lanes.flatMap",
+          "lineNumber": 68
+        },
+        {
+          "caller": "buildRows",
+          "callee": "lane.map",
+          "lineNumber": 68
+        },
+        {
+          "caller": "buildRows",
+          "callee": "days.forEach",
+          "lineNumber": 72
+        },
+        {
+          "caller": "buildRows",
+          "callee": "clash.push",
+          "lineNumber": 75
+        },
+        {
+          "caller": "buildRows",
+          "callee": "Math.max",
+          "lineNumber": 78
+        },
+        {
+          "caller": "buildRows",
+          "callee": "rows.push",
+          "lineNumber": 79
+        },
+        {
+          "caller": "BookingsTimeline",
+          "callee": "addDays",
+          "lineNumber": 99
+        },
+        {
+          "caller": "BookingsTimeline",
+          "callee": "useStore",
+          "lineNumber": 101
+        },
+        {
+          "caller": "BookingsTimeline",
+          "callee": "useQuery",
+          "lineNumber": 102
+        },
+        {
+          "caller": "BookingsTimeline",
+          "callee": "calendarKey",
+          "lineNumber": 102
+        },
+        {
+          "caller": "BookingsTimeline",
+          "callee": "api.bookings.calendar",
+          "lineNumber": 102
+        },
+        {
+          "caller": "BookingsTimeline",
+          "callee": "useState",
+          "lineNumber": 103
+        },
+        {
+          "caller": "BookingsTimeline",
+          "callee": "useRef",
+          "lineNumber": 104
+        },
+        {
+          "caller": "BookingsTimeline",
+          "callee": "useState",
+          "lineNumber": 105
+        },
+        {
+          "caller": "BookingsTimeline",
+          "callee": "useMemo",
+          "lineNumber": 107
+        },
+        {
+          "caller": "BookingsTimeline",
+          "callee": "buildRows",
+          "lineNumber": 107
+        },
+        {
+          "caller": "BookingsTimeline",
+          "callee": "diffDays",
+          "lineNumber": 107
+        },
+        {
+          "caller": "BookingsTimeline",
+          "callee": "diffDays",
+          "lineNumber": 109
+        },
+        {
+          "caller": "BookingsTimeline",
+          "callee": "useMemo",
+          "lineNumber": 110
+        },
+        {
+          "caller": "BookingsTimeline",
+          "callee": "eachDay",
+          "lineNumber": 110
+        },
+        {
+          "caller": "BookingsTimeline",
+          "callee": "addDays",
+          "lineNumber": 110
+        },
+        {
+          "caller": "BookingsTimeline",
+          "callee": "rows.filter",
+          "lineNumber": 112
+        },
+        {
+          "caller": "BookingsTimeline",
+          "callee": "useEffect",
+          "lineNumber": 116
+        },
+        {
+          "caller": "measure",
+          "callee": "Math.max",
+          "lineNumber": 122
+        },
+        {
+          "caller": "measure",
+          "callee": "firstVisible",
+          "lineNumber": 123
+        },
+        {
+          "caller": "measure",
+          "callee": "Math.max",
+          "lineNumber": 126
+        },
+        {
+          "caller": "measure",
+          "callee": "Math.floor",
+          "lineNumber": 126
+        },
+        {
+          "caller": "measure",
+          "callee": "Math.min",
+          "lineNumber": 127
+        },
+        {
+          "caller": "measure",
+          "callee": "Math.ceil",
+          "lineNumber": 127
+        },
+        {
+          "caller": "measure",
+          "callee": "setWin",
+          "lineNumber": 128
+        },
+        {
+          "caller": "onScroll",
+          "callee": "requestAnimationFrame",
+          "lineNumber": 131
+        },
+        {
+          "caller": "BookingsTimeline",
+          "callee": "measure",
+          "lineNumber": 133
+        },
+        {
+          "caller": "BookingsTimeline",
+          "callee": "el.addEventListener",
+          "lineNumber": 134
+        },
+        {
+          "caller": "BookingsTimeline",
+          "callee": "ro.observe",
+          "lineNumber": 136
+        },
+        {
+          "caller": "BookingsTimeline",
+          "callee": "el.removeEventListener",
+          "lineNumber": 138
+        },
+        {
+          "caller": "BookingsTimeline",
+          "callee": "ro.disconnect",
+          "lineNumber": 139
+        },
+        {
+          "caller": "BookingsTimeline",
+          "callee": "cancelAnimationFrame",
+          "lineNumber": 140
+        },
+        {
+          "caller": "BookingsTimeline",
+          "callee": "useEffect",
+          "lineNumber": 145
+        },
+        {
+          "caller": "BookingsTimeline",
+          "callee": "diffDays",
+          "lineNumber": 148
+        },
+        {
+          "caller": "BookingsTimeline",
+          "callee": "Array.from",
+          "lineNumber": 155
+        },
+        {
+          "caller": "BookingsTimeline",
+          "callee": "errorMessage",
+          "lineNumber": 162
+        },
+        {
+          "caller": "BookingsTimeline",
+          "callee": "rows.slice",
+          "lineNumber": 165
+        },
+        {
+          "caller": "BookingsTimeline",
+          "callee": "diffDays",
+          "lineNumber": 166
+        },
+        {
+          "caller": "BookingsTimeline",
+          "callee": "setOnlyBooked",
+          "lineNumber": 173
+        },
+        {
+          "caller": "BookingsTimeline",
+          "callee": "rows.reduce",
+          "lineNumber": 176
+        },
+        {
+          "caller": "BookingsTimeline",
+          "callee": "day",
+          "lineNumber": 176
+        },
+        {
+          "caller": "BookingsTimeline",
+          "callee": "day",
+          "lineNumber": 176
+        },
+        {
+          "caller": "BookingsTimeline",
+          "callee": "addDays",
+          "lineNumber": 176
+        },
+        {
+          "caller": "BookingsTimeline",
+          "callee": "clashes.slice(0, 4).map((r) => r.product.name).join",
+          "lineNumber": 185
+        },
+        {
+          "caller": "BookingsTimeline",
+          "callee": "clashes.slice(0, 4).map",
+          "lineNumber": 185
+        },
+        {
+          "caller": "BookingsTimeline",
+          "callee": "clashes.slice",
+          "lineNumber": 185
+        },
+        {
+          "caller": "BookingsTimeline",
+          "callee": "cn",
+          "lineNumber": 197
+        },
+        {
+          "caller": "BookingsTimeline",
+          "callee": "dayList.map",
+          "lineNumber": 205
+        },
+        {
+          "caller": "BookingsTimeline",
+          "callee": "day",
+          "lineNumber": 206
+        },
+        {
+          "caller": "BookingsTimeline",
+          "callee": "d.endsWith",
+          "lineNumber": 207
+        },
+        {
+          "caller": "BookingsTimeline",
+          "callee": "cn",
+          "lineNumber": 209
+        },
+        {
+          "caller": "BookingsTimeline",
+          "callee": "cn",
+          "lineNumber": 210
+        },
+        {
+          "caller": "BookingsTimeline",
+          "callee": "day",
+          "lineNumber": 210
+        },
+        {
+          "caller": "BookingsTimeline",
+          "callee": "day",
+          "lineNumber": 211
+        },
+        {
+          "caller": "BookingsTimeline",
+          "callee": "visible.map",
+          "lineNumber": 218
+        },
+        {
+          "caller": "TimelineRow",
+          "callee": "useStore",
+          "lineNumber": 232
+        },
+        {
+          "caller": "TimelineRow",
+          "callee": "row.clash.map",
+          "lineNumber": 253
+        },
+        {
+          "caller": "TimelineRow",
+          "callee": "row.bars.map",
+          "lineNumber": 256
+        },
+        {
+          "caller": "TimelineRow",
+          "callee": "day",
+          "lineNumber": 257
+        },
+        {
+          "caller": "Bar",
+          "callee": "Math.max",
+          "lineNumber": 265
+        },
+        {
+          "caller": "Bar",
+          "callee": "diffDays",
+          "lineNumber": 265
+        },
+        {
+          "caller": "Bar",
+          "callee": "Math.min",
+          "lineNumber": 266
+        },
+        {
+          "caller": "Bar",
+          "callee": "diffDays",
+          "lineNumber": 266
+        },
+        {
+          "caller": "Bar",
+          "callee": "splitWindow",
+          "lineNumber": 268
+        },
+        {
+          "caller": "span",
+          "callee": "Math.max",
+          "lineNumber": 271
+        },
+        {
+          "caller": "span",
+          "callee": "diffDays",
+          "lineNumber": 271
+        },
+        {
+          "caller": "span",
+          "callee": "Math.min",
+          "lineNumber": 272
+        },
+        {
+          "caller": "span",
+          "callee": "diffDays",
+          "lineNumber": 272
+        },
+        {
+          "caller": "Bar",
+          "callee": "span",
+          "lineNumber": 275
+        },
+        {
+          "caller": "Bar",
+          "callee": "span",
+          "lineNumber": 276
+        },
+        {
+          "caller": "Bar",
+          "callee": "BOOKING_STATUS_LABEL[w.status].toLowerCase",
+          "lineNumber": 280
+        },
+        {
+          "caller": "Bar",
+          "callee": "fmt",
+          "lineNumber": 280
+        },
+        {
+          "caller": "Bar",
+          "callee": "fmt",
+          "lineNumber": 280
+        },
+        {
+          "caller": "Bar",
+          "callee": "fmt",
+          "lineNumber": 280
+        },
+        {
+          "caller": "Bar",
+          "callee": "fmt",
+          "lineNumber": 280
+        },
+        {
+          "caller": "Bar",
+          "callee": "cn",
+          "lineNumber": 286
+        },
+        {
+          "caller": "Bar",
+          "callee": "diffDays",
+          "lineNumber": 289
+        },
+        {
+          "caller": "Bar",
+          "callee": "diffDays",
+          "lineNumber": 290
+        },
+        {
+          "caller": "Bar",
+          "callee": "cn",
+          "lineNumber": 296
+        },
+        {
+          "caller": "TimelineLegend",
+          "callee": "items.map",
+          "lineNumber": 320
+        },
+        {
+          "caller": "TimelineLegend",
+          "callee": "cn",
+          "lineNumber": 322
+        }
+      ],
+      "metrics": {
+        "importCount": 15,
+        "exportCount": 2,
+        "functionCount": 7,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/bookings/views.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 26,
+      "nonEmptyLines": 20,
+      "functions": [
+        {
+          "name": "calendarRange",
+          "startLine": 11,
+          "endLine": 20,
+          "params": [
+            "mode",
+            "anchor"
+          ]
+        },
+        {
+          "name": "timelineFrom",
+          "startLine": 26,
+          "endLine": 26,
+          "params": [
+            "anchor"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "BOOKING_VIEWS",
+          "line": 5,
+          "isDefault": false
+        },
+        {
+          "name": "calendarRange",
+          "line": 11,
+          "isDefault": false
+        },
+        {
+          "name": "TIMELINE_SPANS",
+          "line": 22,
+          "isDefault": false
+        },
+        {
+          "name": "timelineFrom",
+          "line": 26,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "calendarRange",
+          "callee": "addDays",
+          "lineNumber": 13
+        },
+        {
+          "caller": "calendarRange",
+          "callee": "weekdayMon",
+          "lineNumber": 13
+        },
+        {
+          "caller": "calendarRange",
+          "callee": "addDays",
+          "lineNumber": 14
+        },
+        {
+          "caller": "calendarRange",
+          "callee": "startOfMonth",
+          "lineNumber": 16
+        },
+        {
+          "caller": "calendarRange",
+          "callee": "addDays",
+          "lineNumber": 17
+        },
+        {
+          "caller": "calendarRange",
+          "callee": "weekdayMon",
+          "lineNumber": 17
+        },
+        {
+          "caller": "calendarRange",
+          "callee": "addDays",
+          "lineNumber": 18
+        },
+        {
+          "caller": "calendarRange",
+          "callee": "daysInMonth",
+          "lineNumber": 18
+        },
+        {
+          "caller": "calendarRange",
+          "callee": "addDays",
+          "lineNumber": 19
+        },
+        {
+          "caller": "calendarRange",
+          "callee": "weekdayMon",
+          "lineNumber": 19
+        },
+        {
+          "caller": "timelineFrom",
+          "callee": "addDays",
+          "lineNumber": 26
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 4,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/customers/DuplicatesCard.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 126,
+      "nonEmptyLines": 121,
+      "functions": [
+        {
+          "name": "DuplicatesCard",
+          "startLine": 21,
+          "endLine": 57,
+          "params": [
+            "{ customer }"
+          ]
+        },
+        {
+          "name": "MergeReview",
+          "startLine": 59,
+          "endLine": 126,
+          "params": [
+            "{ current, other, onClose, onNotDuplicate }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "DuplicatesCard",
+          "line": 21,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "DuplicatesCard",
+          "callee": "useQuery",
+          "lineNumber": 22
+        },
+        {
+          "caller": "DuplicatesCard",
+          "callee": "api.customers.duplicates",
+          "lineNumber": 22
+        },
+        {
+          "caller": "DuplicatesCard",
+          "callee": "useState",
+          "lineNumber": 23
+        },
+        {
+          "caller": "DuplicatesCard",
+          "callee": "useState",
+          "lineNumber": 24
+        },
+        {
+          "caller": "DuplicatesCard",
+          "callee": "(data?.items ?? []).filter",
+          "lineNumber": 25
+        },
+        {
+          "caller": "DuplicatesCard",
+          "callee": "dismissed.includes",
+          "lineNumber": 25
+        },
+        {
+          "caller": "DuplicatesCard",
+          "callee": "items.map",
+          "lineNumber": 35
+        },
+        {
+          "caller": "DuplicatesCard",
+          "callee": "d.matchedOn.join",
+          "lineNumber": 41
+        },
+        {
+          "caller": "DuplicatesCard",
+          "callee": "setReview",
+          "lineNumber": 44
+        },
+        {
+          "caller": "DuplicatesCard",
+          "callee": "setDismissed",
+          "lineNumber": 47
+        },
+        {
+          "caller": "DuplicatesCard",
+          "callee": "setReview",
+          "lineNumber": 54
+        },
+        {
+          "caller": "DuplicatesCard",
+          "callee": "setDismissed",
+          "lineNumber": 54
+        },
+        {
+          "caller": "DuplicatesCard",
+          "callee": "setReview",
+          "lineNumber": 54
+        },
+        {
+          "caller": "MergeReview",
+          "callee": "useSession",
+          "lineNumber": 60
+        },
+        {
+          "caller": "MergeReview",
+          "callee": "onClose",
+          "lineNumber": 71
+        },
+        {
+          "caller": "MergeReview",
+          "callee": "other.matchedOn.join",
+          "lineNumber": 74
+        },
+        {
+          "caller": "MergeReview",
+          "callee": "rows.map",
+          "lineNumber": 100
+        },
+        {
+          "caller": "MergeReview",
+          "callee": "matched.has",
+          "lineNumber": 104
+        },
+        {
+          "caller": "MergeReview",
+          "callee": "String",
+          "lineNumber": 106
+        },
+        {
+          "caller": "MergeReview",
+          "callee": "String",
+          "lineNumber": 107
+        }
+      ],
+      "metrics": {
+        "importCount": 6,
+        "exportCount": 1,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/customers/shared.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 10,
+      "nonEmptyLines": 8,
+      "functions": [
+        {
+          "name": "customerKey",
+          "startLine": 4,
+          "endLine": 4,
+          "params": [
+            "id"
+          ]
+        },
+        {
+          "name": "afterCustomerChange",
+          "startLine": 7,
+          "endLine": 10,
+          "params": [
+            "p"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "customerKey",
+          "line": 4,
+          "isDefault": false
+        },
+        {
+          "name": "afterCustomerChange",
+          "line": 7,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "afterCustomerChange",
+          "callee": "setQueryData",
+          "lineNumber": 8
+        },
+        {
+          "caller": "afterCustomerChange",
+          "callee": "customerKey",
+          "lineNumber": 8
+        },
+        {
+          "caller": "afterCustomerChange",
+          "callee": "invalidate",
+          "lineNumber": 9
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 2,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/pos/CartPanel.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 326,
+      "nonEmptyLines": 309,
+      "functions": [
+        {
+          "name": "CartPanel",
+          "startLine": 33,
+          "endLine": 92,
+          "params": [
+            "{ totals, availability, onPickDates, onDatesIntent, onRemove, onHold, onClear }"
+          ]
+        },
+        {
+          "name": "CartLineRow",
+          "startLine": 104,
+          "endLine": 228,
+          "params": [
+            "{ line, index, priced, availability, onPickDates, onDatesIntent, onRemove }"
+          ]
+        },
+        {
+          "name": "AvailabilityRow",
+          "startLine": 230,
+          "endLine": 318,
+          "params": [
+            "{ line, availability, onSetQty, onMove, onPickDates }"
+          ]
+        },
+        {
+          "name": "describeConflict",
+          "startLine": 320,
+          "endLine": 326,
+          "params": [
+            "c",
+            "day"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "CartPanel",
+          "line": 33,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "CartPanel",
+          "callee": "usePosCart",
+          "lineNumber": 34
+        },
+        {
+          "caller": "CartPanel",
+          "callee": "usePosCart",
+          "lineNumber": 35
+        },
+        {
+          "caller": "CartPanel",
+          "callee": "usePosCart",
+          "lineNumber": 36
+        },
+        {
+          "caller": "CartPanel",
+          "callee": "lines.reduce",
+          "lineNumber": 37
+        },
+        {
+          "caller": "CartPanel",
+          "callee": "lines.map",
+          "lineNumber": 74
+        },
+        {
+          "caller": "CartPanel",
+          "callee": "availability.get",
+          "lineNumber": 80
+        },
+        {
+          "caller": "CartPanel",
+          "callee": "onPickDates",
+          "lineNumber": 81
+        },
+        {
+          "caller": "CartPanel",
+          "callee": "onRemove",
+          "lineNumber": 83
+        },
+        {
+          "caller": "CartLineRow",
+          "callee": "usePos",
+          "lineNumber": 105
+        },
+        {
+          "caller": "CartLineRow",
+          "callee": "useToast",
+          "lineNumber": 106
+        },
+        {
+          "caller": "CartLineRow",
+          "callee": "usePosCart",
+          "lineNumber": 107
+        },
+        {
+          "caller": "CartLineRow",
+          "callee": "usePosCart",
+          "lineNumber": 108
+        },
+        {
+          "caller": "CartLineRow",
+          "callee": "usePosCart",
+          "lineNumber": 109
+        },
+        {
+          "caller": "CartLineRow",
+          "callee": "usePosCart",
+          "lineNumber": 110
+        },
+        {
+          "caller": "CartLineRow",
+          "callee": "usePosCart",
+          "lineNumber": 111
+        },
+        {
+          "caller": "CartLineRow",
+          "callee": "usePosCart",
+          "lineNumber": 112
+        },
+        {
+          "caller": "CartLineRow",
+          "callee": "usePosCart",
+          "lineNumber": 113
+        },
+        {
+          "caller": "CartLineRow",
+          "callee": "s.lines.filter",
+          "lineNumber": 113
+        },
+        {
+          "caller": "CartLineRow",
+          "callee": "useAnimationControls",
+          "lineNumber": 117
+        },
+        {
+          "caller": "CartLineRow",
+          "callee": "useRef",
+          "lineNumber": 120
+        },
+        {
+          "caller": "CartLineRow",
+          "callee": "useEffect",
+          "lineNumber": 121
+        },
+        {
+          "caller": "CartLineRow",
+          "callee": "controls.start",
+          "lineNumber": 122
+        },
+        {
+          "caller": "CartLineRow",
+          "callee": "isOneOfAKind",
+          "lineNumber": 127
+        },
+        {
+          "caller": "CartLineRow",
+          "callee": "Math.max",
+          "lineNumber": 127
+        },
+        {
+          "caller": "CartLineRow",
+          "callee": "Math.max",
+          "lineNumber": 127
+        },
+        {
+          "caller": "CartLineRow",
+          "callee": "setActive",
+          "lineNumber": 135
+        },
+        {
+          "caller": "CartLineRow",
+          "callee": "cn",
+          "lineNumber": 136
+        },
+        {
+          "caller": "CartLineRow",
+          "callee": "money",
+          "lineNumber": 153
+        },
+        {
+          "caller": "CartLineRow",
+          "callee": "money",
+          "lineNumber": 154
+        },
+        {
+          "caller": "CartLineRow",
+          "callee": "money",
+          "lineNumber": 156
+        },
+        {
+          "caller": "CartLineRow",
+          "callee": "setMode",
+          "lineNumber": 165
+        },
+        {
+          "caller": "CartLineRow",
+          "callee": "isOneOfAKind",
+          "lineNumber": 171
+        },
+        {
+          "caller": "CartLineRow",
+          "callee": "setQty",
+          "lineNumber": 174
+        },
+        {
+          "caller": "CartLineRow",
+          "callee": "money",
+          "lineNumber": 178
+        },
+        {
+          "caller": "CartLineRow",
+          "callee": "money",
+          "lineNumber": 180
+        },
+        {
+          "caller": "CartLineRow",
+          "callee": "money",
+          "lineNumber": 181
+        },
+        {
+          "caller": "CartLineRow",
+          "callee": "money",
+          "lineNumber": 182
+        },
+        {
+          "caller": "CartLineRow",
+          "callee": "day",
+          "lineNumber": 196
+        },
+        {
+          "caller": "CartLineRow",
+          "callee": "day",
+          "lineNumber": 196
+        },
+        {
+          "caller": "CartLineRow",
+          "callee": "day",
+          "lineNumber": 199
+        },
+        {
+          "caller": "CartLineRow",
+          "callee": "day",
+          "lineNumber": 199
+        },
+        {
+          "caller": "CartLineRow",
+          "callee": "diffDays",
+          "lineNumber": 199
+        },
+        {
+          "caller": "CartLineRow",
+          "callee": "diffDays",
+          "lineNumber": 199
+        },
+        {
+          "caller": "CartLineRow",
+          "callee": "day",
+          "lineNumber": 204
+        },
+        {
+          "caller": "CartLineRow",
+          "callee": "addDays",
+          "lineNumber": 204
+        },
+        {
+          "caller": "CartLineRow",
+          "callee": "applyAll",
+          "lineNumber": 214
+        },
+        {
+          "caller": "CartLineRow",
+          "callee": "toast",
+          "lineNumber": 215
+        },
+        {
+          "caller": "CartLineRow",
+          "callee": "setQty",
+          "lineNumber": 224
+        },
+        {
+          "caller": "CartLineRow",
+          "callee": "setDates",
+          "lineNumber": 224
+        },
+        {
+          "caller": "AvailabilityRow",
+          "callee": "usePos",
+          "lineNumber": 231
+        },
+        {
+          "caller": "AvailabilityRow",
+          "callee": "diffDays",
+          "lineNumber": 282
+        },
+        {
+          "caller": "AvailabilityRow",
+          "callee": "r.conflicts.slice(0, 3).map",
+          "lineNumber": 293
+        },
+        {
+          "caller": "AvailabilityRow",
+          "callee": "r.conflicts.slice",
+          "lineNumber": 293
+        },
+        {
+          "caller": "AvailabilityRow",
+          "callee": "describeConflict",
+          "lineNumber": 294
+        },
+        {
+          "caller": "AvailabilityRow",
+          "callee": "onSetQty",
+          "lineNumber": 300
+        },
+        {
+          "caller": "AvailabilityRow",
+          "callee": "onMove",
+          "lineNumber": 305
+        },
+        {
+          "caller": "AvailabilityRow",
+          "callee": "addDays",
+          "lineNumber": 305
+        },
+        {
+          "caller": "AvailabilityRow",
+          "callee": "day",
+          "lineNumber": 306
+        },
+        {
+          "caller": "AvailabilityRow",
+          "callee": "day",
+          "lineNumber": 306
+        },
+        {
+          "caller": "AvailabilityRow",
+          "callee": "addDays",
+          "lineNumber": 306
+        },
+        {
+          "caller": "describeConflict",
+          "callee": "day",
+          "lineNumber": 321
+        },
+        {
+          "caller": "describeConflict",
+          "callee": "day",
+          "lineNumber": 321
+        },
+        {
+          "caller": "describeConflict",
+          "callee": "day",
+          "lineNumber": 323
+        },
+        {
+          "caller": "describeConflict",
+          "callee": "day",
+          "lineNumber": 323
+        },
+        {
+          "caller": "describeConflict",
+          "callee": "day",
+          "lineNumber": 323
+        },
+        {
+          "caller": "describeConflict",
+          "callee": "day",
+          "lineNumber": 323
+        },
+        {
+          "caller": "describeConflict",
+          "callee": "day",
+          "lineNumber": 323
+        }
+      ],
+      "metrics": {
+        "importCount": 16,
+        "exportCount": 1,
+        "functionCount": 4,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/pos/CheckoutPanel.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 427,
+      "nonEmptyLines": 399,
+      "functions": [
+        {
+          "name": "focusById",
+          "startLine": 47,
+          "endLine": 47,
+          "params": [
+            "id"
+          ]
+        },
+        {
+          "name": "Row",
+          "startLine": 420,
+          "endLine": 427,
+          "params": [
+            "{ label, value, muted, strong }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "CheckoutPanel",
+          "line": 57,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "focusById",
+          "callee": "document.getElementById(id)?.focus",
+          "lineNumber": 47
+        },
+        {
+          "caller": "focusById",
+          "callee": "document.getElementById",
+          "lineNumber": 47
+        },
+        {
+          "caller": "saleSays",
+          "callee": "text[0]!.toLowerCase",
+          "lineNumber": 109
+        },
+        {
+          "caller": "saleSays",
+          "callee": "text.slice",
+          "lineNumber": 109
+        },
+        {
+          "caller": "rentalSays",
+          "callee": "text[0]!.toLowerCase",
+          "lineNumber": 110
+        },
+        {
+          "caller": "rentalSays",
+          "callee": "text.slice",
+          "lineNumber": 110
+        },
+        {
+          "caller": "fix",
+          "callee": "focusById",
+          "lineNumber": 127
+        },
+        {
+          "caller": "fixAdvance",
+          "callee": "focusById",
+          "lineNumber": 133
+        },
+        {
+          "caller": "fix",
+          "callee": "focusById",
+          "lineNumber": 138
+        },
+        {
+          "caller": "resetPayment",
+          "callee": "setTerms",
+          "lineNumber": 148
+        },
+        {
+          "caller": "resetPayment",
+          "callee": "setPlan",
+          "lineNumber": 149
+        },
+        {
+          "caller": "resetPayment",
+          "callee": "setAdvance",
+          "lineNumber": 150
+        },
+        {
+          "caller": "resetPayment",
+          "callee": "setCollectDeposit",
+          "lineNumber": 151
+        },
+        {
+          "caller": "resetPayment",
+          "callee": "setSaleTenders",
+          "lineNumber": 152
+        },
+        {
+          "caller": "resetPayment",
+          "callee": "firstTender",
+          "lineNumber": 152
+        },
+        {
+          "caller": "resetPayment",
+          "callee": "setRentalTenders",
+          "lineNumber": 153
+        },
+        {
+          "caller": "resetPayment",
+          "callee": "firstTender",
+          "lineNumber": 153
+        },
+        {
+          "caller": "submit",
+          "callee": "setFailure",
+          "lineNumber": 158
+        },
+        {
+          "caller": "tendered",
+          "callee": "r.resolved.map",
+          "lineNumber": 159
+        },
+        {
+          "caller": "submit",
+          "callee": "lines.map",
+          "lineNumber": 162
+        },
+        {
+          "caller": "submit",
+          "callee": "allocatePayments",
+          "lineNumber": 169
+        },
+        {
+          "caller": "submit",
+          "callee": "tendered",
+          "lineNumber": 169
+        },
+        {
+          "caller": "submit",
+          "callee": "allocatePayments",
+          "lineNumber": 170
+        },
+        {
+          "caller": "submit",
+          "callee": "tendered",
+          "lineNumber": 170
+        },
+        {
+          "caller": "submit",
+          "callee": "bookingCreateSchema.safeParse",
+          "lineNumber": 178
+        },
+        {
+          "caller": "submit",
+          "callee": "setFailure",
+          "lineNumber": 180
+        },
+        {
+          "caller": "submit",
+          "callee": "lines.map",
+          "lineNumber": 183
+        },
+        {
+          "caller": "submit",
+          "callee": "setSubmitting",
+          "lineNumber": 184
+        },
+        {
+          "caller": "submit",
+          "callee": "api.orders.create",
+          "lineNumber": 186
+        },
+        {
+          "caller": "submit",
+          "callee": "ensureKey",
+          "lineNumber": 186
+        },
+        {
+          "caller": "submit",
+          "callee": "invalidate",
+          "lineNumber": 187
+        },
+        {
+          "caller": "submit",
+          "callee": "setSubmitting",
+          "lineNumber": 188
+        },
+        {
+          "caller": "submit",
+          "callee": "setSuccess",
+          "lineNumber": 189
+        },
+        {
+          "caller": "submit",
+          "callee": "setAnnounce",
+          "lineNumber": 190
+        },
+        {
+          "caller": "submit",
+          "callee": "[result.sale && `Sale invoice ${result.sale.invoiceNumber} complete.`, result.rental && `Booking ${result.rental.bookingNumber} confirmed.`].filter(Boolean).join",
+          "lineNumber": 190
+        },
+        {
+          "caller": "submit",
+          "callee": "[result.sale && `Sale invoice ${result.sale.invoiceNumber} complete.`, result.rental && `Booking ${result.rental.bookingNumber} confirmed.`].filter",
+          "lineNumber": 190
+        },
+        {
+          "caller": "submit",
+          "callee": "window.setTimeout",
+          "lineNumber": 191
+        },
+        {
+          "caller": "submit",
+          "callee": "completeOrder",
+          "lineNumber": 192
+        },
+        {
+          "caller": "submit",
+          "callee": "[result.sale?.order.id, result.rental?.order.id].filter",
+          "lineNumber": 192
+        },
+        {
+          "caller": "submit",
+          "callee": "Boolean",
+          "lineNumber": 192
+        },
+        {
+          "caller": "submit",
+          "callee": "setSuccess",
+          "lineNumber": 194
+        },
+        {
+          "caller": "submit",
+          "callee": "resetPayment",
+          "lineNumber": 195
+        },
+        {
+          "caller": "submit",
+          "callee": "setSubmitting",
+          "lineNumber": 198
+        },
+        {
+          "caller": "submit",
+          "callee": "isApiError",
+          "lineNumber": 199
+        },
+        {
+          "caller": "submit",
+          "callee": "isApiError",
+          "lineNumber": 199
+        },
+        {
+          "caller": "submit",
+          "callee": "invalidate",
+          "lineNumber": 200
+        },
+        {
+          "caller": "submit",
+          "callee": "onReloadAvailability",
+          "lineNumber": 201
+        },
+        {
+          "caller": "submit",
+          "callee": "setFailure",
+          "lineNumber": 202
+        },
+        {
+          "caller": "submit",
+          "callee": "isApiError",
+          "lineNumber": 202
+        },
+        {
+          "caller": "submit",
+          "callee": "toast",
+          "lineNumber": 203
+        },
+        {
+          "caller": "submit",
+          "callee": "isApiError",
+          "lineNumber": 204
+        },
+        {
+          "caller": "submit",
+          "callee": "invalidate",
+          "lineNumber": 205
+        },
+        {
+          "caller": "submit",
+          "callee": "setFailure",
+          "lineNumber": 206
+        },
+        {
+          "caller": "submit",
+          "callee": "isApiError",
+          "lineNumber": 207
+        },
+        {
+          "caller": "submit",
+          "callee": "setFailure",
+          "lineNumber": 208
+        },
+        {
+          "caller": "submit",
+          "callee": "setFailure",
+          "lineNumber": 210
+        },
+        {
+          "caller": "submit",
+          "callee": "errorMessage",
+          "lineNumber": 210
+        },
+        {
+          "caller": "submit",
+          "callee": "window.setTimeout",
+          "lineNumber": 212
+        },
+        {
+          "caller": "submit",
+          "callee": "failureRef.current?.focus",
+          "lineNumber": 212
+        },
+        {
+          "caller": "checkout",
+          "callee": "submit",
+          "lineNumber": 218
+        },
+        {
+          "caller": "checkout",
+          "callee": "blockers.find",
+          "lineNumber": 219
+        },
+        {
+          "caller": "checkout",
+          "callee": "setAnnounce",
+          "lineNumber": 220
+        },
+        {
+          "caller": "checkout",
+          "callee": "first?.fix",
+          "lineNumber": 221
+        },
+        {
+          "caller": "Row",
+          "callee": "cn",
+          "lineNumber": 424
+        }
+      ],
+      "metrics": {
+        "importCount": 19,
+        "exportCount": 1,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    }
+  ]
+}

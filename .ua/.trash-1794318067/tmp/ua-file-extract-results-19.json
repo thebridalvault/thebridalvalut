@@ -1,0 +1,4015 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 16,
+  "filesSkipped": [
+    "src/app/globals.css",
+    "src/styles/foundation.css",
+    "src/styles/tokens.css"
+  ],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 16,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 12,
+      "failed": 0,
+      "skipped": 4
+    }
+  },
+  "results": [
+    {
+      "path": ".ua/config.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 1,
+      "nonEmptyLines": 1,
+      "sections": [
+        {
+          "heading": "outputLanguage",
+          "level": 1,
+          "line": 1
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 1
+      }
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 224,
+      "nonEmptyLines": 211,
+      "sections": [
+        {
+          "heading": "Decisions (index)",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Phase 0: analysis (D-01–D-32)",
+          "level": 2,
+          "line": 6
+        },
+        {
+          "heading": "Phase 2a: foundation and shells (D-33–D-55)",
+          "level": 2,
+          "line": 40
+        },
+        {
+          "heading": "Phase 2b: auth screens (D-56–D-69)",
+          "level": 2,
+          "line": 65
+        },
+        {
+          "heading": "Phase 4a: admin on mock services (D-70–D-90)",
+          "level": 2,
+          "line": 81
+        },
+        {
+          "heading": "Phase 4b: performance (D-91–D-98)",
+          "level": 2,
+          "line": 104
+        },
+        {
+          "heading": "Phase 3: inventory (D-99–D-118)",
+          "level": 2,
+          "line": 114
+        },
+        {
+          "heading": "Phase 5: POS register and checkout (D-119–D-139)",
+          "level": 2,
+          "line": 136
+        },
+        {
+          "heading": "Phase 7: bookings and customers after the sale (D-140–D-163)",
+          "level": 2,
+          "line": 159
+        },
+        {
+          "heading": "Phase 8: kiosk (D-164–D-183)",
+          "level": 2,
+          "line": 185
+        },
+        {
+          "heading": "Phase 8b: kiosk → POS queue (D-184–D-190)",
+          "level": 2,
+          "line": 207
+        },
+        {
+          "heading": "Phase 8c: separate bills for sale and rental (D-191–D-197)",
+          "level": 2,
+          "line": 216
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 12
+      }
+    },
+    {
+      "path": "docs/PROGRESS.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 67,
+      "nonEmptyLines": 55,
+      "sections": [
+        {
+          "heading": "Progress (current state)",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Phases",
+          "level": 2,
+          "line": 6
+        },
+        {
+          "heading": "Open items (all phases)",
+          "level": 2,
+          "line": 27
+        },
+        {
+          "heading": "Wishlist contract (Phase 8: the backend must implement)",
+          "level": 2,
+          "line": 38
+        },
+        {
+          "heading": "Bills contract (Phase 8c: the backend must implement)",
+          "level": 2,
+          "line": 53
+        },
+        {
+          "heading": "Run and check",
+          "level": 2,
+          "line": 61
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 6
+      }
+    },
+    {
+      "path": "docs/design/colour-system.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 82,
+      "nonEmptyLines": 68,
+      "sections": [
+        {
+          "heading": "The Bridal Vault: Colour System (locked)",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Core palette",
+          "level": 2,
+          "line": 7
+        },
+        {
+          "heading": "Semantic and status colours",
+          "level": 2,
+          "line": 30
+        },
+        {
+          "heading": "Button system",
+          "level": 2,
+          "line": 57
+        },
+        {
+          "heading": "Usage rules",
+          "level": 2,
+          "line": 69
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 5
+      }
+    },
+    {
+      "path": "eslint.config.mjs",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 18,
+      "nonEmptyLines": 16,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "next.config.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 17,
+      "nonEmptyLines": 15,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "postcss.config.mjs",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 5,
+      "nonEmptyLines": 4,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "scripts/check-contrast.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 244,
+      "nonEmptyLines": 213,
+      "functions": [
+        {
+          "name": "hexToRgb",
+          "startLine": 37,
+          "endLine": 41,
+          "params": [
+            "hex"
+          ]
+        },
+        {
+          "name": "luminance",
+          "startLine": 43,
+          "endLine": 49,
+          "params": [
+            "[r, g, b]"
+          ]
+        },
+        {
+          "name": "contrast",
+          "startLine": 51,
+          "endLine": 54,
+          "params": [
+            "a",
+            "b"
+          ]
+        },
+        {
+          "name": "readTokens",
+          "startLine": 58,
+          "endLine": 64,
+          "params": []
+        },
+        {
+          "name": "fromHex",
+          "startLine": 74,
+          "endLine": 74,
+          "params": [
+            "hex"
+          ]
+        },
+        {
+          "name": "fromToken",
+          "startLine": 75,
+          "endLine": 75,
+          "params": [
+            "name"
+          ]
+        },
+        {
+          "name": "namedSurface",
+          "startLine": 78,
+          "endLine": 85,
+          "params": [
+            "word",
+            "subjectToken"
+          ]
+        },
+        {
+          "name": "ratioIn",
+          "startLine": 100,
+          "endLine": 103,
+          "params": [
+            "s"
+          ]
+        },
+        {
+          "name": "isBoundary",
+          "startLine": 106,
+          "endLine": 106,
+          "params": [
+            "s"
+          ]
+        },
+        {
+          "name": "cellsOf",
+          "startLine": 108,
+          "endLine": 110,
+          "params": [
+            "line"
+          ]
+        },
+        {
+          "name": "parseDoc",
+          "startLine": 112,
+          "endLine": 195,
+          "params": [
+            "md"
+          ]
+        },
+        {
+          "name": "main",
+          "startLine": 199,
+          "endLine": 242,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "contrast",
+          "line": 51,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "hexToRgb",
+          "callee": "hex.replace",
+          "lineNumber": 38
+        },
+        {
+          "caller": "hexToRgb",
+          "callee": "[...h].map((c) => c + c).join",
+          "lineNumber": 39
+        },
+        {
+          "caller": "hexToRgb",
+          "callee": "[...h].map",
+          "lineNumber": 39
+        },
+        {
+          "caller": "hexToRgb",
+          "callee": "[0, 2, 4].map",
+          "lineNumber": 40
+        },
+        {
+          "caller": "hexToRgb",
+          "callee": "parseInt",
+          "lineNumber": 40
+        },
+        {
+          "caller": "hexToRgb",
+          "callee": "h.slice",
+          "lineNumber": 40
+        },
+        {
+          "caller": "luminance",
+          "callee": "lin",
+          "lineNumber": 48
+        },
+        {
+          "caller": "luminance",
+          "callee": "lin",
+          "lineNumber": 48
+        },
+        {
+          "caller": "luminance",
+          "callee": "lin",
+          "lineNumber": 48
+        },
+        {
+          "caller": "contrast",
+          "callee": "[luminance(hexToRgb(a)), luminance(hexToRgb(b))].sort",
+          "lineNumber": 52
+        },
+        {
+          "caller": "contrast",
+          "callee": "luminance",
+          "lineNumber": 52
+        },
+        {
+          "caller": "contrast",
+          "callee": "hexToRgb",
+          "lineNumber": 52
+        },
+        {
+          "caller": "contrast",
+          "callee": "luminance",
+          "lineNumber": 52
+        },
+        {
+          "caller": "contrast",
+          "callee": "hexToRgb",
+          "lineNumber": 52
+        },
+        {
+          "caller": "readTokens",
+          "callee": "readFileSync(TOKENS, 'utf8').replace",
+          "lineNumber": 59
+        },
+        {
+          "caller": "readTokens",
+          "callee": "readFileSync",
+          "lineNumber": 59
+        },
+        {
+          "caller": "readTokens",
+          "callee": "css.match",
+          "lineNumber": 60
+        },
+        {
+          "caller": "readTokens",
+          "callee": "root.matchAll",
+          "lineNumber": 62
+        },
+        {
+          "caller": "readTokens",
+          "callee": "out.set",
+          "lineNumber": 62
+        },
+        {
+          "caller": "readTokens",
+          "callee": "m[2]!.toUpperCase",
+          "lineNumber": 62
+        },
+        {
+          "caller": "fromHex",
+          "callee": "hex.toUpperCase",
+          "lineNumber": 74
+        },
+        {
+          "caller": "fromHex",
+          "callee": "hex.toUpperCase",
+          "lineNumber": 74
+        },
+        {
+          "caller": "fromToken",
+          "callee": "tokens.has",
+          "lineNumber": 75
+        },
+        {
+          "caller": "fromToken",
+          "callee": "tokens.get",
+          "lineNumber": 75
+        },
+        {
+          "caller": "namedSurface",
+          "callee": "word.toLowerCase",
+          "lineNumber": 79
+        },
+        {
+          "caller": "namedSurface",
+          "callee": "fromToken",
+          "lineNumber": 80
+        },
+        {
+          "caller": "namedSurface",
+          "callee": "fromHex",
+          "lineNumber": 80
+        },
+        {
+          "caller": "namedSurface",
+          "callee": "fromHex",
+          "lineNumber": 81
+        },
+        {
+          "caller": "namedSurface",
+          "callee": "fromToken",
+          "lineNumber": 82
+        },
+        {
+          "caller": "namedSurface",
+          "callee": "subjectToken.split",
+          "lineNumber": 82
+        },
+        {
+          "caller": "namedSurface",
+          "callee": "fromToken",
+          "lineNumber": 83
+        },
+        {
+          "caller": "namedSurface",
+          "callee": "fromToken",
+          "lineNumber": 84
+        },
+        {
+          "caller": "ratioIn",
+          "callee": "s.match",
+          "lineNumber": 101
+        },
+        {
+          "caller": "ratioIn",
+          "callee": "Number",
+          "lineNumber": 102
+        },
+        {
+          "caller": "isBoundary",
+          "callee": "/\\bedges?\\b|boundary|border|outline|focus ring|icon only/i.test",
+          "lineNumber": 106
+        },
+        {
+          "caller": "cellsOf",
+          "callee": "line.replace(/^\\||\\|$/g, '').split('|').map",
+          "lineNumber": 109
+        },
+        {
+          "caller": "cellsOf",
+          "callee": "line.replace(/^\\||\\|$/g, '').split",
+          "lineNumber": 109
+        },
+        {
+          "caller": "cellsOf",
+          "callee": "line.replace",
+          "lineNumber": 109
+        },
+        {
+          "caller": "cellsOf",
+          "callee": "c.trim",
+          "lineNumber": 109
+        },
+        {
+          "caller": "parseDoc",
+          "callee": "md.split",
+          "lineNumber": 114
+        },
+        {
+          "caller": "parseDoc",
+          "callee": "namedSurface",
+          "lineNumber": 116
+        },
+        {
+          "caller": "parseDoc",
+          "callee": "lines.forEach",
+          "lineNumber": 118
+        },
+        {
+          "caller": "parseDoc",
+          "callee": "raw.trim",
+          "lineNumber": 119
+        },
+        {
+          "caller": "parseDoc",
+          "callee": "line.startsWith",
+          "lineNumber": 123
+        },
+        {
+          "caller": "parseDoc",
+          "callee": "line.match",
+          "lineNumber": 125
+        },
+        {
+          "caller": "parseDoc",
+          "callee": "line.match",
+          "lineNumber": 126
+        },
+        {
+          "caller": "parseDoc",
+          "callee": "namedSurface",
+          "lineNumber": 127
+        },
+        {
+          "caller": "parseDoc",
+          "callee": "pairs.push",
+          "lineNumber": 129
+        },
+        {
+          "caller": "parseDoc",
+          "callee": "fromHex",
+          "lineNumber": 129
+        },
+        {
+          "caller": "parseDoc",
+          "callee": "Number",
+          "lineNumber": 129
+        },
+        {
+          "caller": "parseDoc",
+          "callee": "cellsOf",
+          "lineNumber": 134
+        },
+        {
+          "caller": "parseDoc",
+          "callee": "cells.every",
+          "lineNumber": 135
+        },
+        {
+          "caller": "parseDoc",
+          "callee": "/^:?-{2,}:?$/.test",
+          "lineNumber": 135
+        },
+        {
+          "caller": "parseDoc",
+          "callee": "namedSurface",
+          "lineNumber": 138
+        },
+        {
+          "caller": "col",
+          "callee": "h.findIndex",
+          "lineNumber": 142
+        },
+        {
+          "caller": "col",
+          "callee": "re.test",
+          "lineNumber": 142
+        },
+        {
+          "caller": "parseDoc",
+          "callee": "col",
+          "lineNumber": 145
+        },
+        {
+          "caller": "parseDoc",
+          "callee": "ratioIn",
+          "lineNumber": 148
+        },
+        {
+          "caller": "parseDoc",
+          "callee": "(cells[col(/^token$/i)] ?? '').match",
+          "lineNumber": 150
+        },
+        {
+          "caller": "parseDoc",
+          "callee": "col",
+          "lineNumber": 150
+        },
+        {
+          "caller": "parseDoc",
+          "callee": "fromToken",
+          "lineNumber": 151
+        },
+        {
+          "caller": "parseDoc",
+          "callee": "cells[col(/^hex$/i)]?.match",
+          "lineNumber": 151
+        },
+        {
+          "caller": "parseDoc",
+          "callee": "col",
+          "lineNumber": 151
+        },
+        {
+          "caller": "parseDoc",
+          "callee": "fromHex",
+          "lineNumber": 151
+        },
+        {
+          "caller": "parseDoc",
+          "callee": "cells[col(/^hex$/i)]!.match",
+          "lineNumber": 151
+        },
+        {
+          "caller": "parseDoc",
+          "callee": "col",
+          "lineNumber": 151
+        },
+        {
+          "caller": "parseDoc",
+          "callee": "col",
+          "lineNumber": 153
+        },
+        {
+          "caller": "parseDoc",
+          "callee": "col",
+          "lineNumber": 153
+        },
+        {
+          "caller": "parseDoc",
+          "callee": "text.match",
+          "lineNumber": 154
+        },
+        {
+          "caller": "parseDoc",
+          "callee": "/white text/i.test",
+          "lineNumber": 155
+        },
+        {
+          "caller": "parseDoc",
+          "callee": "namedSurface",
+          "lineNumber": 157
+        },
+        {
+          "caller": "parseDoc",
+          "callee": "isBoundary",
+          "lineNumber": 160
+        },
+        {
+          "caller": "parseDoc",
+          "callee": "pairs.push",
+          "lineNumber": 162
+        },
+        {
+          "caller": "parseDoc",
+          "callee": "namedSurface",
+          "lineNumber": 162
+        },
+        {
+          "caller": "parseDoc",
+          "callee": "pairs.push",
+          "lineNumber": 163
+        },
+        {
+          "caller": "parseDoc",
+          "callee": "col",
+          "lineNumber": 168
+        },
+        {
+          "caller": "parseDoc",
+          "callee": "col",
+          "lineNumber": 169
+        },
+        {
+          "caller": "parseDoc",
+          "callee": "cells[textCol]?.match",
+          "lineNumber": 171
+        },
+        {
+          "caller": "parseDoc",
+          "callee": "cells[bgCol]?.match",
+          "lineNumber": 172
+        },
+        {
+          "caller": "parseDoc",
+          "callee": "pairs.push",
+          "lineNumber": 174
+        },
+        {
+          "caller": "parseDoc",
+          "callee": "fromHex",
+          "lineNumber": 174
+        },
+        {
+          "caller": "parseDoc",
+          "callee": "fromHex",
+          "lineNumber": 174
+        },
+        {
+          "caller": "parseDoc",
+          "callee": "c.match",
+          "lineNumber": 176
+        },
+        {
+          "caller": "parseDoc",
+          "callee": "pairs.push",
+          "lineNumber": 177
+        },
+        {
+          "caller": "parseDoc",
+          "callee": "fromHex",
+          "lineNumber": 177
+        },
+        {
+          "caller": "parseDoc",
+          "callee": "stripe.toUpperCase",
+          "lineNumber": 177
+        },
+        {
+          "caller": "parseDoc",
+          "callee": "cells.forEach",
+          "lineNumber": 183
+        },
+        {
+          "caller": "parseDoc",
+          "callee": "c.match",
+          "lineNumber": 184
+        },
+        {
+          "caller": "parseDoc",
+          "callee": "c.match",
+          "lineNumber": 186
+        },
+        {
+          "caller": "parseDoc",
+          "callee": "pairs.push",
+          "lineNumber": 187
+        },
+        {
+          "caller": "parseDoc",
+          "callee": "namedSurface",
+          "lineNumber": 187
+        },
+        {
+          "caller": "parseDoc",
+          "callee": "fromHex",
+          "lineNumber": 187
+        },
+        {
+          "caller": "parseDoc",
+          "callee": "Number",
+          "lineNumber": 187
+        },
+        {
+          "caller": "parseDoc",
+          "callee": "h[ci]?.match",
+          "lineNumber": 188
+        },
+        {
+          "caller": "parseDoc",
+          "callee": "col",
+          "lineNumber": 189
+        },
+        {
+          "caller": "parseDoc",
+          "callee": "cells[targetCol]?.match",
+          "lineNumber": 190
+        },
+        {
+          "caller": "parseDoc",
+          "callee": "pairs.push",
+          "lineNumber": 191
+        },
+        {
+          "caller": "parseDoc",
+          "callee": "fromHex",
+          "lineNumber": 191
+        },
+        {
+          "caller": "parseDoc",
+          "callee": "fromHex",
+          "lineNumber": 191
+        },
+        {
+          "caller": "parseDoc",
+          "callee": "ratioIn",
+          "lineNumber": 191
+        },
+        {
+          "caller": "main",
+          "callee": "console.error",
+          "lineNumber": 201
+        },
+        {
+          "caller": "main",
+          "callee": "process.exit",
+          "lineNumber": 202
+        },
+        {
+          "caller": "main",
+          "callee": "existsSync",
+          "lineNumber": 204
+        },
+        {
+          "caller": "main",
+          "callee": "console.error",
+          "lineNumber": 205
+        },
+        {
+          "caller": "main",
+          "callee": "process.exit",
+          "lineNumber": 206
+        },
+        {
+          "caller": "main",
+          "callee": "parseDoc",
+          "lineNumber": 208
+        },
+        {
+          "caller": "main",
+          "callee": "readFileSync",
+          "lineNumber": 208
+        },
+        {
+          "caller": "main",
+          "callee": "console.error",
+          "lineNumber": 210
+        },
+        {
+          "caller": "main",
+          "callee": "process.exit",
+          "lineNumber": 211
+        },
+        {
+          "caller": "main",
+          "callee": "pairs.map",
+          "lineNumber": 216
+        },
+        {
+          "caller": "main",
+          "callee": "contrast",
+          "lineNumber": 217
+        },
+        {
+          "caller": "main",
+          "callee": "Math.round",
+          "lineNumber": 219
+        },
+        {
+          "caller": "main",
+          "callee": "ratio.toFixed",
+          "lineNumber": 229
+        },
+        {
+          "caller": "main",
+          "callee": "console.table",
+          "lineNumber": 234
+        },
+        {
+          "caller": "main",
+          "callee": "console.log",
+          "lineNumber": 235
+        },
+        {
+          "caller": "main",
+          "callee": "DOC.replace",
+          "lineNumber": 235
+        },
+        {
+          "caller": "main",
+          "callee": "console.warn",
+          "lineNumber": 236
+        },
+        {
+          "caller": "main",
+          "callee": "console.error",
+          "lineNumber": 238
+        },
+        {
+          "caller": "main",
+          "callee": "process.exit",
+          "lineNumber": 239
+        },
+        {
+          "caller": "main",
+          "callee": "console.log",
+          "lineNumber": 241
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 12,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "scripts/e2e/bookings.mjs",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 357,
+      "nonEmptyLines": 342,
+      "functions": [
+        {
+          "name": "ok",
+          "startLine": 17,
+          "endLine": 20,
+          "params": [
+            "name",
+            "cond"
+          ]
+        },
+        {
+          "name": "sleep",
+          "startLine": 23,
+          "endLine": 23,
+          "params": [
+            "ms"
+          ]
+        },
+        {
+          "name": "shot",
+          "startLine": 24,
+          "endLine": 24,
+          "params": [
+            "page",
+            "name"
+          ]
+        },
+        {
+          "name": "newPage",
+          "startLine": 26,
+          "endLine": 38,
+          "params": []
+        },
+        {
+          "name": "login",
+          "startLine": 39,
+          "endLine": 45,
+          "params": [
+            "page",
+            "email"
+          ]
+        },
+        {
+          "name": "text",
+          "startLine": 46,
+          "endLine": 46,
+          "params": [
+            "page"
+          ]
+        },
+        {
+          "name": "waitText",
+          "startLine": 47,
+          "endLine": 52,
+          "params": [
+            "page",
+            "t"
+          ]
+        },
+        {
+          "name": "dialogText",
+          "startLine": 53,
+          "endLine": 53,
+          "params": [
+            "page"
+          ]
+        },
+        {
+          "name": "click",
+          "startLine": 55,
+          "endLine": 70,
+          "params": [
+            "page",
+            "label"
+          ]
+        },
+        {
+          "name": "waitEnabled",
+          "startLine": 72,
+          "endLine": 72,
+          "params": [
+            "page",
+            "label"
+          ]
+        },
+        {
+          "name": "buttonDisabled",
+          "startLine": 73,
+          "endLine": 73,
+          "params": [
+            "page",
+            "label"
+          ]
+        },
+        {
+          "name": "fieldByLabel",
+          "startLine": 76,
+          "endLine": 79,
+          "params": [
+            "page",
+            "label"
+          ]
+        },
+        {
+          "name": "clearField",
+          "startLine": 80,
+          "endLine": 85,
+          "params": [
+            "page",
+            "el"
+          ]
+        },
+        {
+          "name": "search",
+          "startLine": 86,
+          "endLine": 91,
+          "params": [
+            "page",
+            "value"
+          ]
+        },
+        {
+          "name": "openRow",
+          "startLine": 92,
+          "endLine": 95,
+          "params": [
+            "page",
+            "label"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "ok",
+          "callee": "results.push",
+          "lineNumber": 18
+        },
+        {
+          "caller": "ok",
+          "callee": "console.log",
+          "lineNumber": 19
+        },
+        {
+          "caller": "sleep",
+          "callee": "setTimeout",
+          "lineNumber": 23
+        },
+        {
+          "caller": "shot",
+          "callee": "page.screenshot",
+          "lineNumber": 24
+        },
+        {
+          "caller": "newPage",
+          "callee": "await (await browser.createBrowserContext()).newPage",
+          "lineNumber": 27
+        },
+        {
+          "caller": "newPage",
+          "callee": "await",
+          "lineNumber": 27
+        },
+        {
+          "caller": "newPage",
+          "callee": "browser.createBrowserContext",
+          "lineNumber": 27
+        },
+        {
+          "caller": "newPage",
+          "callee": "page.on",
+          "lineNumber": 28
+        },
+        {
+          "caller": "newPage",
+          "callee": "['error', 'warning'].includes",
+          "lineNumber": 29
+        },
+        {
+          "caller": "newPage",
+          "callee": "m.type",
+          "lineNumber": 29
+        },
+        {
+          "caller": "newPage",
+          "callee": "/Download the React DevTools|Fast Refresh|HMR|\\[mock\\]/.test",
+          "lineNumber": 29
+        },
+        {
+          "caller": "newPage",
+          "callee": "m.text",
+          "lineNumber": 29
+        },
+        {
+          "caller": "newPage",
+          "callee": "consoleProblems.push",
+          "lineNumber": 29
+        },
+        {
+          "caller": "newPage",
+          "callee": "m.type",
+          "lineNumber": 29
+        },
+        {
+          "caller": "newPage",
+          "callee": "m.text().slice",
+          "lineNumber": 29
+        },
+        {
+          "caller": "newPage",
+          "callee": "m.text",
+          "lineNumber": 29
+        },
+        {
+          "caller": "newPage",
+          "callee": "page.on",
+          "lineNumber": 31
+        },
+        {
+          "caller": "newPage",
+          "callee": "consoleProblems.push",
+          "lineNumber": 31
+        },
+        {
+          "caller": "newPage",
+          "callee": "page.on",
+          "lineNumber": 32
+        },
+        {
+          "caller": "newPage",
+          "callee": "r.url().replace",
+          "lineNumber": 33
+        },
+        {
+          "caller": "newPage",
+          "callee": "r.url",
+          "lineNumber": 33
+        },
+        {
+          "caller": "newPage",
+          "callee": "r.status",
+          "lineNumber": 34
+        },
+        {
+          "caller": "newPage",
+          "callee": "KNOWN_MISSING.some",
+          "lineNumber": 34
+        },
+        {
+          "caller": "newPage",
+          "callee": "path.startsWith",
+          "lineNumber": 34
+        },
+        {
+          "caller": "newPage",
+          "callee": "consoleProblems.push",
+          "lineNumber": 34
+        },
+        {
+          "caller": "newPage",
+          "callee": "r.status",
+          "lineNumber": 34
+        },
+        {
+          "caller": "newPage",
+          "callee": "r.status",
+          "lineNumber": 35
+        },
+        {
+          "caller": "newPage",
+          "callee": "KNOWN_MISSING.some",
+          "lineNumber": 35
+        },
+        {
+          "caller": "newPage",
+          "callee": "path.startsWith",
+          "lineNumber": 35
+        },
+        {
+          "caller": "newPage",
+          "callee": "knownMissing.add",
+          "lineNumber": 35
+        },
+        {
+          "caller": "newPage",
+          "callee": "path.split",
+          "lineNumber": 35
+        },
+        {
+          "caller": "login",
+          "callee": "page.goto",
+          "lineNumber": 40
+        },
+        {
+          "caller": "login",
+          "callee": "page.type",
+          "lineNumber": 41
+        },
+        {
+          "caller": "login",
+          "callee": "page.type",
+          "lineNumber": 42
+        },
+        {
+          "caller": "login",
+          "callee": "page.keyboard.press",
+          "lineNumber": 43
+        },
+        {
+          "caller": "login",
+          "callee": "page.waitForFunction",
+          "lineNumber": 44
+        },
+        {
+          "caller": "login",
+          "callee": "location.pathname.startsWith",
+          "lineNumber": 44
+        },
+        {
+          "caller": "text",
+          "callee": "page.evaluate",
+          "lineNumber": 46
+        },
+        {
+          "caller": "waitText",
+          "callee": "page.waitForFunction((t) => document.body.innerText.includes(t), { timeout }, t).catch",
+          "lineNumber": 48
+        },
+        {
+          "caller": "waitText",
+          "callee": "page.waitForFunction",
+          "lineNumber": 48
+        },
+        {
+          "caller": "waitText",
+          "callee": "document.body.innerText.includes",
+          "lineNumber": 48
+        },
+        {
+          "caller": "waitText",
+          "callee": "page.screenshot",
+          "lineNumber": 49
+        },
+        {
+          "caller": "waitText",
+          "callee": "t.replace(/\\W+/g, '-').slice",
+          "lineNumber": 49
+        },
+        {
+          "caller": "waitText",
+          "callee": "t.replace",
+          "lineNumber": 49
+        },
+        {
+          "caller": "dialogText",
+          "callee": "page.evaluate",
+          "lineNumber": 53
+        },
+        {
+          "caller": "dialogText",
+          "callee": "[...document.querySelectorAll('[role=\"dialog\"],[role=\"alertdialog\"]')].map((d) => d.innerText).join",
+          "lineNumber": 53
+        },
+        {
+          "caller": "dialogText",
+          "callee": "[...document.querySelectorAll('[role=\"dialog\"],[role=\"alertdialog\"]')].map",
+          "lineNumber": 53
+        },
+        {
+          "caller": "dialogText",
+          "callee": "document.querySelectorAll",
+          "lineNumber": 53
+        },
+        {
+          "caller": "click",
+          "callee": "page.evaluateHandle",
+          "lineNumber": 56
+        },
+        {
+          "caller": "click",
+          "callee": "document.querySelector",
+          "lineNumber": 58
+        },
+        {
+          "caller": "click",
+          "callee": "[...(root?.querySelectorAll(sel) ?? [])].find",
+          "lineNumber": 60
+        },
+        {
+          "caller": "click",
+          "callee": "root?.querySelectorAll",
+          "lineNumber": 60
+        },
+        {
+          "caller": "click",
+          "callee": "b.textContent?.replace(/\\s+/g, ' ').includes",
+          "lineNumber": 60
+        },
+        {
+          "caller": "click",
+          "callee": "b.textContent?.replace",
+          "lineNumber": 60
+        },
+        {
+          "caller": "click",
+          "callee": "handle.asElement",
+          "lineNumber": 66
+        },
+        {
+          "caller": "click",
+          "callee": "el.evaluate",
+          "lineNumber": 69
+        },
+        {
+          "caller": "click",
+          "callee": "e.click",
+          "lineNumber": 69
+        },
+        {
+          "caller": "waitEnabled",
+          "callee": "page.waitForFunction",
+          "lineNumber": 72
+        },
+        {
+          "caller": "waitEnabled",
+          "callee": "[...document.querySelectorAll('button')].some",
+          "lineNumber": 72
+        },
+        {
+          "caller": "waitEnabled",
+          "callee": "document.querySelectorAll",
+          "lineNumber": 72
+        },
+        {
+          "caller": "waitEnabled",
+          "callee": "b.textContent?.replace(/\\s+/g, ' ').includes",
+          "lineNumber": 72
+        },
+        {
+          "caller": "waitEnabled",
+          "callee": "b.textContent?.replace",
+          "lineNumber": 72
+        },
+        {
+          "caller": "buttonDisabled",
+          "callee": "page.evaluate",
+          "lineNumber": 73
+        },
+        {
+          "caller": "buttonDisabled",
+          "callee": "[...document.querySelectorAll('button')].find",
+          "lineNumber": 73
+        },
+        {
+          "caller": "buttonDisabled",
+          "callee": "document.querySelectorAll",
+          "lineNumber": 73
+        },
+        {
+          "caller": "buttonDisabled",
+          "callee": "b.textContent?.replace(/\\s+/g, ' ').includes",
+          "lineNumber": 73
+        },
+        {
+          "caller": "buttonDisabled",
+          "callee": "b.textContent?.replace",
+          "lineNumber": 73
+        },
+        {
+          "caller": "fieldByLabel",
+          "callee": "(await page.evaluateHandle((label) => {\n  const l = [...document.querySelectorAll('[role=\"dialog\"] label, [role=\"alertdialog\"] label')].find((x) => x.textContent.trim().startsWith(label));\n  return l ? document.getElementById(l.htmlFor) : null;\n}, label)).asElement",
+          "lineNumber": 76
+        },
+        {
+          "caller": "fieldByLabel",
+          "callee": "page.evaluateHandle",
+          "lineNumber": 76
+        },
+        {
+          "caller": "fieldByLabel",
+          "callee": "[...document.querySelectorAll('[role=\"dialog\"] label, [role=\"alertdialog\"] label')].find",
+          "lineNumber": 77
+        },
+        {
+          "caller": "fieldByLabel",
+          "callee": "document.querySelectorAll",
+          "lineNumber": 77
+        },
+        {
+          "caller": "fieldByLabel",
+          "callee": "x.textContent.trim().startsWith",
+          "lineNumber": 77
+        },
+        {
+          "caller": "fieldByLabel",
+          "callee": "x.textContent.trim",
+          "lineNumber": 77
+        },
+        {
+          "caller": "fieldByLabel",
+          "callee": "document.getElementById",
+          "lineNumber": 78
+        },
+        {
+          "caller": "clearField",
+          "callee": "el.focus",
+          "lineNumber": 81
+        },
+        {
+          "caller": "clearField",
+          "callee": "page.keyboard.press",
+          "lineNumber": 82
+        },
+        {
+          "caller": "clearField",
+          "callee": "el.evaluate",
+          "lineNumber": 83
+        },
+        {
+          "caller": "clearField",
+          "callee": "page.keyboard.press",
+          "lineNumber": 84
+        },
+        {
+          "caller": "search",
+          "callee": "page.waitForSelector",
+          "lineNumber": 87
+        },
+        {
+          "caller": "search",
+          "callee": "clearField",
+          "lineNumber": 88
+        },
+        {
+          "caller": "search",
+          "callee": "input.type",
+          "lineNumber": 89
+        },
+        {
+          "caller": "search",
+          "callee": "sleep",
+          "lineNumber": 90
+        },
+        {
+          "caller": "openRow",
+          "callee": "page.waitForFunction",
+          "lineNumber": 93
+        },
+        {
+          "caller": "openRow",
+          "callee": "[...document.querySelectorAll('tbody tr')].some",
+          "lineNumber": 93
+        },
+        {
+          "caller": "openRow",
+          "callee": "document.querySelectorAll",
+          "lineNumber": 93
+        },
+        {
+          "caller": "openRow",
+          "callee": "r.innerText.includes",
+          "lineNumber": 93
+        },
+        {
+          "caller": "openRow",
+          "callee": "page.evaluate",
+          "lineNumber": 94
+        },
+        {
+          "caller": "openRow",
+          "callee": "[...document.querySelectorAll('tbody tr')].find((r) => r.innerText.includes(l)).click",
+          "lineNumber": 94
+        },
+        {
+          "caller": "openRow",
+          "callee": "[...document.querySelectorAll('tbody tr')].find",
+          "lineNumber": 94
+        },
+        {
+          "caller": "openRow",
+          "callee": "document.querySelectorAll",
+          "lineNumber": 94
+        },
+        {
+          "caller": "openRow",
+          "callee": "r.innerText.includes",
+          "lineNumber": 94
+        },
+        {
+          "caller": "pickRadio",
+          "callee": "page.evaluate",
+          "lineNumber": 149
+        },
+        {
+          "caller": "pickRadio",
+          "callee": "[...document.querySelectorAll('[role=\"dialog\"] label')].find((l) => l.textContent.trim() === label)?.click",
+          "lineNumber": 149
+        },
+        {
+          "caller": "pickRadio",
+          "callee": "[...document.querySelectorAll('[role=\"dialog\"] label')].find",
+          "lineNumber": 149
+        },
+        {
+          "caller": "pickRadio",
+          "callee": "document.querySelectorAll",
+          "lineNumber": 149
+        },
+        {
+          "caller": "pickRadio",
+          "callee": "l.textContent.trim",
+          "lineNumber": 149
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 15,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "scripts/e2e/kiosk-perf.mjs",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 140,
+      "nonEmptyLines": 129,
+      "functions": [
+        {
+          "name": "sleep",
+          "startLine": 11,
+          "endLine": 11,
+          "params": [
+            "ms"
+          ]
+        },
+        {
+          "name": "tabletPage",
+          "startLine": 13,
+          "endLine": 37,
+          "params": []
+        },
+        {
+          "name": "frames",
+          "startLine": 40,
+          "endLine": 63,
+          "params": [
+            "page",
+            "drive"
+          ]
+        },
+        {
+          "name": "report",
+          "startLine": 66,
+          "endLine": 69,
+          "params": [
+            "name",
+            "value"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "sleep",
+          "callee": "setTimeout",
+          "lineNumber": 11
+        },
+        {
+          "caller": "tabletPage",
+          "callee": "browser.createBrowserContext",
+          "lineNumber": 14
+        },
+        {
+          "caller": "tabletPage",
+          "callee": "context.newPage",
+          "lineNumber": 15
+        },
+        {
+          "caller": "tabletPage",
+          "callee": "page.setCookie",
+          "lineNumber": 16
+        },
+        {
+          "caller": "tabletPage",
+          "callee": "page.createCDPSession",
+          "lineNumber": 17
+        },
+        {
+          "caller": "tabletPage",
+          "callee": "cdp.send",
+          "lineNumber": 18
+        },
+        {
+          "caller": "tabletPage",
+          "callee": "cdp.send",
+          "lineNumber": 19
+        },
+        {
+          "caller": "tabletPage",
+          "callee": "page.emulateCPUThrottling",
+          "lineNumber": 20
+        },
+        {
+          "caller": "tabletPage",
+          "callee": "page.emulateMediaFeatures",
+          "lineNumber": 21
+        },
+        {
+          "caller": "tabletPage",
+          "callee": "page.emulateNetworkConditions",
+          "lineNumber": 23
+        },
+        {
+          "caller": "tabletPage",
+          "callee": "page.evaluateOnNewDocument",
+          "lineNumber": 24
+        },
+        {
+          "caller": "tabletPage",
+          "callee": "new MutationObserver((_, obs) => {\n      if (document.querySelector('ul[aria-label=\"Catalogue\"] > li img')) {\n        window.__firstCard = performance.now();\n        obs.disconnect();\n      }\n    }).observe",
+          "lineNumber": 26
+        },
+        {
+          "caller": "tabletPage",
+          "callee": "document.querySelector",
+          "lineNumber": 27
+        },
+        {
+          "caller": "tabletPage",
+          "callee": "performance.now",
+          "lineNumber": 28
+        },
+        {
+          "caller": "tabletPage",
+          "callee": "obs.disconnect",
+          "lineNumber": 29
+        },
+        {
+          "caller": "tabletPage",
+          "callee": "new PerformanceObserver((list) => {\n      for (const e of list.getEntries()) window.__lcp = e.startTime;\n    }).observe",
+          "lineNumber": 32
+        },
+        {
+          "caller": "tabletPage",
+          "callee": "list.getEntries",
+          "lineNumber": 33
+        },
+        {
+          "caller": "frames",
+          "callee": "page.evaluate",
+          "lineNumber": 41
+        },
+        {
+          "caller": "frames",
+          "callee": "performance.now",
+          "lineNumber": 43
+        },
+        {
+          "caller": "tick",
+          "callee": "window.__frames.push",
+          "lineNumber": 45
+        },
+        {
+          "caller": "tick",
+          "callee": "requestAnimationFrame",
+          "lineNumber": 47
+        },
+        {
+          "caller": "frames",
+          "callee": "requestAnimationFrame",
+          "lineNumber": 50
+        },
+        {
+          "caller": "frames",
+          "callee": "drive",
+          "lineNumber": 52
+        },
+        {
+          "caller": "frames",
+          "callee": "sleep",
+          "lineNumber": 53
+        },
+        {
+          "caller": "frames",
+          "callee": "page.evaluate",
+          "lineNumber": 54
+        },
+        {
+          "caller": "frames",
+          "callee": "window.__frames.slice",
+          "lineNumber": 56
+        },
+        {
+          "caller": "frames",
+          "callee": "[...f].sort",
+          "lineNumber": 58
+        },
+        {
+          "caller": "p",
+          "callee": "sorted[Math.min(sorted.length - 1, Math.floor(q * sorted.length))]?.toFixed",
+          "lineNumber": 59
+        },
+        {
+          "caller": "p",
+          "callee": "Math.min",
+          "lineNumber": 59
+        },
+        {
+          "caller": "p",
+          "callee": "Math.floor",
+          "lineNumber": 59
+        },
+        {
+          "caller": "frames",
+          "callee": "(1000 / (f.reduce((a, b) => a + b, 0) / f.length)).toFixed",
+          "lineNumber": 60
+        },
+        {
+          "caller": "frames",
+          "callee": "f.reduce",
+          "lineNumber": 60
+        },
+        {
+          "caller": "frames",
+          "callee": "f.filter",
+          "lineNumber": 61
+        },
+        {
+          "caller": "frames",
+          "callee": "p",
+          "lineNumber": 62
+        },
+        {
+          "caller": "frames",
+          "callee": "p",
+          "lineNumber": 62
+        },
+        {
+          "caller": "report",
+          "callee": "rows.push",
+          "lineNumber": 67
+        },
+        {
+          "caller": "report",
+          "callee": "console.log",
+          "lineNumber": 68
+        },
+        {
+          "caller": "report",
+          "callee": "name.padEnd",
+          "lineNumber": 68
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 4,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "scripts/e2e/kiosk.mjs",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 358,
+      "nonEmptyLines": 334,
+      "functions": [
+        {
+          "name": "ok",
+          "startLine": 16,
+          "endLine": 19,
+          "params": [
+            "name",
+            "cond"
+          ]
+        },
+        {
+          "name": "sleep",
+          "startLine": 20,
+          "endLine": 20,
+          "params": [
+            "ms"
+          ]
+        },
+        {
+          "name": "shot",
+          "startLine": 21,
+          "endLine": 21,
+          "params": [
+            "page",
+            "name"
+          ]
+        },
+        {
+          "name": "newContext",
+          "startLine": 23,
+          "endLine": 26,
+          "params": []
+        },
+        {
+          "name": "watch",
+          "startLine": 27,
+          "endLine": 35,
+          "params": [
+            "page"
+          ]
+        },
+        {
+          "name": "text",
+          "startLine": 36,
+          "endLine": 36,
+          "params": [
+            "page"
+          ]
+        },
+        {
+          "name": "waitText",
+          "startLine": 37,
+          "endLine": 39,
+          "params": [
+            "page",
+            "t"
+          ]
+        },
+        {
+          "name": "clickButton",
+          "startLine": 41,
+          "endLine": 52,
+          "params": [
+            "page",
+            "match"
+          ]
+        },
+        {
+          "name": "openCard",
+          "startLine": 54,
+          "endLine": 61,
+          "params": [
+            "page",
+            "name"
+          ]
+        },
+        {
+          "name": "cardCount",
+          "startLine": 62,
+          "endLine": 62,
+          "params": [
+            "page"
+          ]
+        },
+        {
+          "name": "piecesShown",
+          "startLine": 63,
+          "endLine": 63,
+          "params": [
+            "page"
+          ]
+        },
+        {
+          "name": "wishCount",
+          "startLine": 64,
+          "endLine": 64,
+          "params": [
+            "page"
+          ]
+        },
+        {
+          "name": "pairDemo",
+          "startLine": 66,
+          "endLine": 73,
+          "params": [
+            "page"
+          ]
+        },
+        {
+          "name": "toCatalogue",
+          "startLine": 75,
+          "endLine": 81,
+          "params": [
+            "page"
+          ]
+        },
+        {
+          "name": "smallTargets",
+          "startLine": 84,
+          "endLine": 96,
+          "params": [
+            "page"
+          ]
+        },
+        {
+          "name": "overflowX",
+          "startLine": 97,
+          "endLine": 97,
+          "params": [
+            "page"
+          ]
+        },
+        {
+          "name": "cardLabels",
+          "startLine": 131,
+          "endLine": 131,
+          "params": [
+            "page"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "ok",
+          "callee": "results.push",
+          "lineNumber": 17
+        },
+        {
+          "caller": "ok",
+          "callee": "console.log",
+          "lineNumber": 18
+        },
+        {
+          "caller": "sleep",
+          "callee": "setTimeout",
+          "lineNumber": 20
+        },
+        {
+          "caller": "shot",
+          "callee": "page.screenshot",
+          "lineNumber": 21
+        },
+        {
+          "caller": "newContext",
+          "callee": "browser.createBrowserContext",
+          "lineNumber": 24
+        },
+        {
+          "caller": "newContext",
+          "callee": "watch",
+          "lineNumber": 25
+        },
+        {
+          "caller": "newContext",
+          "callee": "context.newPage",
+          "lineNumber": 25
+        },
+        {
+          "caller": "watch",
+          "callee": "page.on",
+          "lineNumber": 28
+        },
+        {
+          "caller": "watch",
+          "callee": "/status of 4\\d\\d/.test",
+          "lineNumber": 30
+        },
+        {
+          "caller": "watch",
+          "callee": "m.text",
+          "lineNumber": 30
+        },
+        {
+          "caller": "watch",
+          "callee": "(m.location()?.url ?? '').includes",
+          "lineNumber": 30
+        },
+        {
+          "caller": "watch",
+          "callee": "m.location",
+          "lineNumber": 30
+        },
+        {
+          "caller": "watch",
+          "callee": "['error', 'warning'].includes",
+          "lineNumber": 31
+        },
+        {
+          "caller": "watch",
+          "callee": "m.type",
+          "lineNumber": 31
+        },
+        {
+          "caller": "watch",
+          "callee": "/Download the React DevTools|Fast Refresh|HMR/.test",
+          "lineNumber": 31
+        },
+        {
+          "caller": "watch",
+          "callee": "m.text",
+          "lineNumber": 31
+        },
+        {
+          "caller": "watch",
+          "callee": "consoleProblems.push",
+          "lineNumber": 31
+        },
+        {
+          "caller": "watch",
+          "callee": "m.type",
+          "lineNumber": 31
+        },
+        {
+          "caller": "watch",
+          "callee": "m.text().slice",
+          "lineNumber": 31
+        },
+        {
+          "caller": "watch",
+          "callee": "m.text",
+          "lineNumber": 31
+        },
+        {
+          "caller": "watch",
+          "callee": "m.location",
+          "lineNumber": 31
+        },
+        {
+          "caller": "watch",
+          "callee": "m.location",
+          "lineNumber": 31
+        },
+        {
+          "caller": "watch",
+          "callee": "page.on",
+          "lineNumber": 33
+        },
+        {
+          "caller": "watch",
+          "callee": "consoleProblems.push",
+          "lineNumber": 33
+        },
+        {
+          "caller": "text",
+          "callee": "page.evaluate",
+          "lineNumber": 36
+        },
+        {
+          "caller": "waitText",
+          "callee": "page.waitForFunction",
+          "lineNumber": 38
+        },
+        {
+          "caller": "waitText",
+          "callee": "document.body.innerText.includes",
+          "lineNumber": 38
+        },
+        {
+          "caller": "clickButton",
+          "callee": "page.evaluate",
+          "lineNumber": 42
+        },
+        {
+          "caller": "clickButton",
+          "callee": "[...document.querySelectorAll('button, a')].find",
+          "lineNumber": 44
+        },
+        {
+          "caller": "clickButton",
+          "callee": "document.querySelectorAll",
+          "lineNumber": 44
+        },
+        {
+          "caller": "clickButton",
+          "callee": "b.getBoundingClientRect",
+          "lineNumber": 45
+        },
+        {
+          "caller": "clickButton",
+          "callee": "re.test",
+          "lineNumber": 46
+        },
+        {
+          "caller": "clickButton",
+          "callee": "b.textContent?.trim",
+          "lineNumber": 46
+        },
+        {
+          "caller": "clickButton",
+          "callee": "re.test",
+          "lineNumber": 46
+        },
+        {
+          "caller": "clickButton",
+          "callee": "b.getAttribute",
+          "lineNumber": 46
+        },
+        {
+          "caller": "clickButton",
+          "callee": "el?.click",
+          "lineNumber": 48
+        },
+        {
+          "caller": "clickButton",
+          "callee": "Boolean",
+          "lineNumber": 49
+        },
+        {
+          "caller": "openCard",
+          "callee": "page.$$eval",
+          "lineNumber": 55
+        },
+        {
+          "caller": "openCard",
+          "callee": "bs.find",
+          "lineNumber": 56
+        },
+        {
+          "caller": "openCard",
+          "callee": "x.textContent.includes",
+          "lineNumber": 56
+        },
+        {
+          "caller": "openCard",
+          "callee": "b?.click",
+          "lineNumber": 57
+        },
+        {
+          "caller": "openCard",
+          "callee": "Boolean",
+          "lineNumber": 58
+        },
+        {
+          "caller": "cardCount",
+          "callee": "page.$$eval",
+          "lineNumber": 62
+        },
+        {
+          "caller": "piecesShown",
+          "callee": "Number",
+          "lineNumber": 63
+        },
+        {
+          "caller": "piecesShown",
+          "callee": "(await text(page)).match",
+          "lineNumber": 63
+        },
+        {
+          "caller": "piecesShown",
+          "callee": "text",
+          "lineNumber": 63
+        },
+        {
+          "caller": "wishCount",
+          "callee": "page.evaluate",
+          "lineNumber": 64
+        },
+        {
+          "caller": "wishCount",
+          "callee": "JSON.parse",
+          "lineNumber": 64
+        },
+        {
+          "caller": "wishCount",
+          "callee": "sessionStorage.getItem",
+          "lineNumber": 64
+        },
+        {
+          "caller": "pairDemo",
+          "callee": "page.goto",
+          "lineNumber": 67
+        },
+        {
+          "caller": "pairDemo",
+          "callee": "page.url().includes",
+          "lineNumber": 68
+        },
+        {
+          "caller": "pairDemo",
+          "callee": "page.url",
+          "lineNumber": 68
+        },
+        {
+          "caller": "pairDemo",
+          "callee": "clickButton",
+          "lineNumber": 69
+        },
+        {
+          "caller": "pairDemo",
+          "callee": "page.waitForFunction",
+          "lineNumber": 70
+        },
+        {
+          "caller": "pairDemo",
+          "callee": "page.waitForSelector",
+          "lineNumber": 72
+        },
+        {
+          "caller": "toCatalogue",
+          "callee": "page.viewport",
+          "lineNumber": 76
+        },
+        {
+          "caller": "toCatalogue",
+          "callee": "page.mouse.click",
+          "lineNumber": 77
+        },
+        {
+          "caller": "toCatalogue",
+          "callee": "page.waitForFunction",
+          "lineNumber": 78
+        },
+        {
+          "caller": "toCatalogue",
+          "callee": "page.waitForSelector",
+          "lineNumber": 79
+        },
+        {
+          "caller": "toCatalogue",
+          "callee": "sleep",
+          "lineNumber": 80
+        },
+        {
+          "caller": "smallTargets",
+          "callee": "page.evaluate",
+          "lineNumber": 85
+        },
+        {
+          "caller": "smallTargets",
+          "callee": "[...document.querySelectorAll('button, a, input, [role=\"radio\"], [tabindex=\"0\"]')]\n      .filter((el) => {\n        const r = el.getBoundingClientRect();\n        const s = getComputedStyle(el);\n        if (!r.width || !r.height || s.visibility === 'hidden' || el.closest('[aria-hidden=\"true\"]') || el.getAttribute('aria-hidden') === 'true') return false;\n        if (el.matches('input[type=\"checkbox\"], input[type=\"radio\"]')) return false; // the label row is the target\n        if (el.matches('[aria-roledescription] [tabindex=\"0\"]')) return false; // the gallery frame itself\n        return r.height < 55.5 || r.width < 55.5;\n      })\n      .map",
+          "lineNumber": 86
+        },
+        {
+          "caller": "smallTargets",
+          "callee": "[...document.querySelectorAll('button, a, input, [role=\"radio\"], [tabindex=\"0\"]')]\n      .filter",
+          "lineNumber": 86
+        },
+        {
+          "caller": "smallTargets",
+          "callee": "document.querySelectorAll",
+          "lineNumber": 86
+        },
+        {
+          "caller": "smallTargets",
+          "callee": "el.getBoundingClientRect",
+          "lineNumber": 88
+        },
+        {
+          "caller": "smallTargets",
+          "callee": "getComputedStyle",
+          "lineNumber": 89
+        },
+        {
+          "caller": "smallTargets",
+          "callee": "el.closest",
+          "lineNumber": 90
+        },
+        {
+          "caller": "smallTargets",
+          "callee": "el.getAttribute",
+          "lineNumber": 90
+        },
+        {
+          "caller": "smallTargets",
+          "callee": "el.matches",
+          "lineNumber": 91
+        },
+        {
+          "caller": "smallTargets",
+          "callee": "el.matches",
+          "lineNumber": 92
+        },
+        {
+          "caller": "smallTargets",
+          "callee": "(el.getAttribute('aria-label') ?? el.textContent ?? '').trim().slice",
+          "lineNumber": 95
+        },
+        {
+          "caller": "smallTargets",
+          "callee": "(el.getAttribute('aria-label') ?? el.textContent ?? '').trim",
+          "lineNumber": 95
+        },
+        {
+          "caller": "smallTargets",
+          "callee": "el.getAttribute",
+          "lineNumber": 95
+        },
+        {
+          "caller": "smallTargets",
+          "callee": "Math.round",
+          "lineNumber": 95
+        },
+        {
+          "caller": "smallTargets",
+          "callee": "el.getBoundingClientRect",
+          "lineNumber": 95
+        },
+        {
+          "caller": "smallTargets",
+          "callee": "Math.round",
+          "lineNumber": 95
+        },
+        {
+          "caller": "smallTargets",
+          "callee": "el.getBoundingClientRect",
+          "lineNumber": 95
+        },
+        {
+          "caller": "overflowX",
+          "callee": "page.evaluate",
+          "lineNumber": 97
+        },
+        {
+          "caller": "cardLabels",
+          "callee": "page.$$eval",
+          "lineNumber": 131
+        },
+        {
+          "caller": "cardLabels",
+          "callee": "b.map((x) => x.textContent).join",
+          "lineNumber": 131
+        },
+        {
+          "caller": "cardLabels",
+          "callee": "b.map",
+          "lineNumber": 131
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 17,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "scripts/e2e/pos-queue.mjs",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 208,
+      "nonEmptyLines": 195,
+      "functions": [
+        {
+          "name": "ok",
+          "startLine": 13,
+          "endLine": 16,
+          "params": [
+            "name",
+            "cond"
+          ]
+        },
+        {
+          "name": "sleep",
+          "startLine": 17,
+          "endLine": 17,
+          "params": [
+            "ms"
+          ]
+        },
+        {
+          "name": "shot",
+          "startLine": 18,
+          "endLine": 18,
+          "params": [
+            "page",
+            "name"
+          ]
+        },
+        {
+          "name": "device",
+          "startLine": 20,
+          "endLine": 28,
+          "params": []
+        },
+        {
+          "name": "text",
+          "startLine": 29,
+          "endLine": 29,
+          "params": [
+            "page"
+          ]
+        },
+        {
+          "name": "dialogText",
+          "startLine": 30,
+          "endLine": 30,
+          "params": [
+            "page"
+          ]
+        },
+        {
+          "name": "waitText",
+          "startLine": 31,
+          "endLine": 33,
+          "params": [
+            "page",
+            "t"
+          ]
+        },
+        {
+          "name": "clickButton",
+          "startLine": 34,
+          "endLine": 45,
+          "params": [
+            "page",
+            "match"
+          ]
+        },
+        {
+          "name": "kioskSends",
+          "startLine": 48,
+          "endLine": 69,
+          "params": [
+            "name",
+            "phone",
+            "picks"
+          ]
+        },
+        {
+          "name": "staffTerminal",
+          "startLine": 71,
+          "endLine": 85,
+          "params": []
+        },
+        {
+          "name": "openQueue",
+          "startLine": 87,
+          "endLine": 93,
+          "params": [
+            "page"
+          ]
+        },
+        {
+          "name": "names",
+          "startLine": 95,
+          "endLine": 95,
+          "params": [
+            "rows"
+          ]
+        },
+        {
+          "name": "queueRows",
+          "startLine": 96,
+          "endLine": 96,
+          "params": [
+            "page"
+          ]
+        },
+        {
+          "name": "openRow",
+          "startLine": 97,
+          "endLine": 99,
+          "params": [
+            "page",
+            "name"
+          ]
+        },
+        {
+          "name": "acceptConfirms",
+          "startLine": 101,
+          "endLine": 108,
+          "params": [
+            "page"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "ok",
+          "callee": "results.push",
+          "lineNumber": 14
+        },
+        {
+          "caller": "ok",
+          "callee": "console.log",
+          "lineNumber": 15
+        },
+        {
+          "caller": "sleep",
+          "callee": "setTimeout",
+          "lineNumber": 17
+        },
+        {
+          "caller": "shot",
+          "callee": "page.screenshot",
+          "lineNumber": 18
+        },
+        {
+          "caller": "device",
+          "callee": "await (await browser.createBrowserContext()).newPage",
+          "lineNumber": 21
+        },
+        {
+          "caller": "device",
+          "callee": "await",
+          "lineNumber": 21
+        },
+        {
+          "caller": "device",
+          "callee": "browser.createBrowserContext",
+          "lineNumber": 21
+        },
+        {
+          "caller": "device",
+          "callee": "page.on",
+          "lineNumber": 22
+        },
+        {
+          "caller": "device",
+          "callee": "/status of 4\\d\\d/.test",
+          "lineNumber": 23
+        },
+        {
+          "caller": "device",
+          "callee": "m.text",
+          "lineNumber": 23
+        },
+        {
+          "caller": "device",
+          "callee": "(m.location()?.url ?? '').includes",
+          "lineNumber": 23
+        },
+        {
+          "caller": "device",
+          "callee": "m.location",
+          "lineNumber": 23
+        },
+        {
+          "caller": "device",
+          "callee": "['error', 'warning'].includes",
+          "lineNumber": 24
+        },
+        {
+          "caller": "device",
+          "callee": "m.type",
+          "lineNumber": 24
+        },
+        {
+          "caller": "device",
+          "callee": "/Download the React DevTools|Fast Refresh|HMR/.test",
+          "lineNumber": 24
+        },
+        {
+          "caller": "device",
+          "callee": "m.text",
+          "lineNumber": 24
+        },
+        {
+          "caller": "device",
+          "callee": "consoleProblems.push",
+          "lineNumber": 24
+        },
+        {
+          "caller": "device",
+          "callee": "m.type",
+          "lineNumber": 24
+        },
+        {
+          "caller": "device",
+          "callee": "m.text().slice",
+          "lineNumber": 24
+        },
+        {
+          "caller": "device",
+          "callee": "m.text",
+          "lineNumber": 24
+        },
+        {
+          "caller": "device",
+          "callee": "page.on",
+          "lineNumber": 26
+        },
+        {
+          "caller": "device",
+          "callee": "consoleProblems.push",
+          "lineNumber": 26
+        },
+        {
+          "caller": "text",
+          "callee": "page.evaluate",
+          "lineNumber": 29
+        },
+        {
+          "caller": "dialogText",
+          "callee": "page.evaluate",
+          "lineNumber": 30
+        },
+        {
+          "caller": "dialogText",
+          "callee": "[...document.querySelectorAll('[role=\"dialog\"], [role=\"alertdialog\"]')].map((d) => d.innerText).join",
+          "lineNumber": 30
+        },
+        {
+          "caller": "dialogText",
+          "callee": "[...document.querySelectorAll('[role=\"dialog\"], [role=\"alertdialog\"]')].map",
+          "lineNumber": 30
+        },
+        {
+          "caller": "dialogText",
+          "callee": "document.querySelectorAll",
+          "lineNumber": 30
+        },
+        {
+          "caller": "waitText",
+          "callee": "page.waitForFunction",
+          "lineNumber": 32
+        },
+        {
+          "caller": "waitText",
+          "callee": "document.body.innerText.includes",
+          "lineNumber": 32
+        },
+        {
+          "caller": "clickButton",
+          "callee": "page.evaluate",
+          "lineNumber": 35
+        },
+        {
+          "caller": "clickButton",
+          "callee": "[...document.querySelectorAll('button')].reverse().find",
+          "lineNumber": 37
+        },
+        {
+          "caller": "clickButton",
+          "callee": "[...document.querySelectorAll('button')].reverse",
+          "lineNumber": 37
+        },
+        {
+          "caller": "clickButton",
+          "callee": "document.querySelectorAll",
+          "lineNumber": 37
+        },
+        {
+          "caller": "clickButton",
+          "callee": "b.getBoundingClientRect",
+          "lineNumber": 38
+        },
+        {
+          "caller": "clickButton",
+          "callee": "re.test",
+          "lineNumber": 39
+        },
+        {
+          "caller": "clickButton",
+          "callee": "b.textContent?.trim",
+          "lineNumber": 39
+        },
+        {
+          "caller": "clickButton",
+          "callee": "re.test",
+          "lineNumber": 39
+        },
+        {
+          "caller": "clickButton",
+          "callee": "b.getAttribute",
+          "lineNumber": 39
+        },
+        {
+          "caller": "clickButton",
+          "callee": "el?.click",
+          "lineNumber": 41
+        },
+        {
+          "caller": "clickButton",
+          "callee": "Boolean",
+          "lineNumber": 42
+        },
+        {
+          "caller": "kioskSends",
+          "callee": "device",
+          "lineNumber": 49
+        },
+        {
+          "caller": "kioskSends",
+          "callee": "page.goto",
+          "lineNumber": 50
+        },
+        {
+          "caller": "kioskSends",
+          "callee": "page.evaluate",
+          "lineNumber": 51
+        },
+        {
+          "caller": "kioskSends",
+          "callee": "page.goto",
+          "lineNumber": 52
+        },
+        {
+          "caller": "kioskSends",
+          "callee": "page.waitForSelector",
+          "lineNumber": 53
+        },
+        {
+          "caller": "kioskSends",
+          "callee": "clickButton",
+          "lineNumber": 55
+        },
+        {
+          "caller": "kioskSends",
+          "callee": "product.replace",
+          "lineNumber": 55
+        },
+        {
+          "caller": "kioskSends",
+          "callee": "sleep",
+          "lineNumber": 56
+        },
+        {
+          "caller": "kioskSends",
+          "callee": "(await dialogText(page)).includes",
+          "lineNumber": 57
+        },
+        {
+          "caller": "kioskSends",
+          "callee": "dialogText",
+          "lineNumber": 57
+        },
+        {
+          "caller": "kioskSends",
+          "callee": "clickButton",
+          "lineNumber": 57
+        },
+        {
+          "caller": "kioskSends",
+          "callee": "sleep",
+          "lineNumber": 58
+        },
+        {
+          "caller": "kioskSends",
+          "callee": "clickButton",
+          "lineNumber": 60
+        },
+        {
+          "caller": "kioskSends",
+          "callee": "waitText",
+          "lineNumber": 61
+        },
+        {
+          "caller": "kioskSends",
+          "callee": "page.type",
+          "lineNumber": 62
+        },
+        {
+          "caller": "kioskSends",
+          "callee": "page.type",
+          "lineNumber": 63
+        },
+        {
+          "caller": "kioskSends",
+          "callee": "clickButton",
+          "lineNumber": 64
+        },
+        {
+          "caller": "kioskSends",
+          "callee": "page.waitForFunction",
+          "lineNumber": 65
+        },
+        {
+          "caller": "kioskSends",
+          "callee": "/^\\/kiosk\\/wishlist\\/[A-Z0-9]{6}$/.test",
+          "lineNumber": 65
+        },
+        {
+          "caller": "kioskSends",
+          "callee": "page.url().split('/').pop",
+          "lineNumber": 66
+        },
+        {
+          "caller": "kioskSends",
+          "callee": "page.url().split",
+          "lineNumber": 66
+        },
+        {
+          "caller": "kioskSends",
+          "callee": "page.url",
+          "lineNumber": 66
+        },
+        {
+          "caller": "kioskSends",
+          "callee": "page.browserContext().close",
+          "lineNumber": 67
+        },
+        {
+          "caller": "kioskSends",
+          "callee": "page.browserContext",
+          "lineNumber": 67
+        },
+        {
+          "caller": "staffTerminal",
+          "callee": "device",
+          "lineNumber": 72
+        },
+        {
+          "caller": "staffTerminal",
+          "callee": "page.goto",
+          "lineNumber": 73
+        },
+        {
+          "caller": "staffTerminal",
+          "callee": "page.type",
+          "lineNumber": 74
+        },
+        {
+          "caller": "staffTerminal",
+          "callee": "page.type",
+          "lineNumber": 75
+        },
+        {
+          "caller": "staffTerminal",
+          "callee": "page.keyboard.press",
+          "lineNumber": 76
+        },
+        {
+          "caller": "staffTerminal",
+          "callee": "page.waitForFunction",
+          "lineNumber": 77
+        },
+        {
+          "caller": "staffTerminal",
+          "callee": "location.pathname.startsWith",
+          "lineNumber": 77
+        },
+        {
+          "caller": "staffTerminal",
+          "callee": "page.goto",
+          "lineNumber": 78
+        },
+        {
+          "caller": "staffTerminal",
+          "callee": "page.waitForSelector",
+          "lineNumber": 79
+        },
+        {
+          "caller": "staffTerminal",
+          "callee": "page.evaluate",
+          "lineNumber": 80
+        },
+        {
+          "caller": "staffTerminal",
+          "callee": "localStorage.removeItem",
+          "lineNumber": 80
+        },
+        {
+          "caller": "staffTerminal",
+          "callee": "page.reload",
+          "lineNumber": 81
+        },
+        {
+          "caller": "staffTerminal",
+          "callee": "page.waitForSelector",
+          "lineNumber": 82
+        },
+        {
+          "caller": "staffTerminal",
+          "callee": "sleep",
+          "lineNumber": 83
+        },
+        {
+          "caller": "openQueue",
+          "callee": "page.evaluate",
+          "lineNumber": 88
+        },
+        {
+          "caller": "openQueue",
+          "callee": "document.activeElement?.blur",
+          "lineNumber": 88
+        },
+        {
+          "caller": "openQueue",
+          "callee": "page.keyboard.press",
+          "lineNumber": 89
+        },
+        {
+          "caller": "openQueue",
+          "callee": "waitText",
+          "lineNumber": 90
+        },
+        {
+          "caller": "openQueue",
+          "callee": "page.waitForFunction",
+          "lineNumber": 91
+        },
+        {
+          "caller": "openQueue",
+          "callee": "document.querySelector",
+          "lineNumber": 91
+        },
+        {
+          "caller": "openQueue",
+          "callee": "sleep",
+          "lineNumber": 92
+        },
+        {
+          "caller": "names",
+          "callee": "rows.map((r) => NAMES.find((n) => r.includes(n)) ?? '?').join",
+          "lineNumber": 95
+        },
+        {
+          "caller": "names",
+          "callee": "rows.map",
+          "lineNumber": 95
+        },
+        {
+          "caller": "names",
+          "callee": "NAMES.find",
+          "lineNumber": 95
+        },
+        {
+          "caller": "names",
+          "callee": "r.includes",
+          "lineNumber": 95
+        },
+        {
+          "caller": "queueRows",
+          "callee": "page.$$eval",
+          "lineNumber": 96
+        },
+        {
+          "caller": "queueRows",
+          "callee": "lis.map",
+          "lineNumber": 96
+        },
+        {
+          "caller": "openRow",
+          "callee": "page.evaluate",
+          "lineNumber": 98
+        },
+        {
+          "caller": "openRow",
+          "callee": "[...document.querySelectorAll('ol[aria-label^=\"Kiosk lists\"] > li')].find((li) => li.innerText.includes(name))?.querySelector('button')?.click",
+          "lineNumber": 98
+        },
+        {
+          "caller": "openRow",
+          "callee": "[...document.querySelectorAll('ol[aria-label^=\"Kiosk lists\"] > li')].find((li) => li.innerText.includes(name))?.querySelector",
+          "lineNumber": 98
+        },
+        {
+          "caller": "openRow",
+          "callee": "[...document.querySelectorAll('ol[aria-label^=\"Kiosk lists\"] > li')].find",
+          "lineNumber": 98
+        },
+        {
+          "caller": "openRow",
+          "callee": "document.querySelectorAll",
+          "lineNumber": 98
+        },
+        {
+          "caller": "openRow",
+          "callee": "li.innerText.includes",
+          "lineNumber": 98
+        },
+        {
+          "caller": "acceptConfirms",
+          "callee": "sleep",
+          "lineNumber": 103
+        },
+        {
+          "caller": "acceptConfirms",
+          "callee": "dialogText",
+          "lineNumber": 104
+        },
+        {
+          "caller": "acceptConfirms",
+          "callee": "/anyway$/m.test",
+          "lineNumber": 105
+        },
+        {
+          "caller": "acceptConfirms",
+          "callee": "t.includes",
+          "lineNumber": 105
+        },
+        {
+          "caller": "acceptConfirms",
+          "callee": "t.includes",
+          "lineNumber": 105
+        },
+        {
+          "caller": "acceptConfirms",
+          "callee": "clickButton",
+          "lineNumber": 105
+        },
+        {
+          "caller": "acceptConfirms",
+          "callee": "t.includes",
+          "lineNumber": 106
+        },
+        {
+          "caller": "acceptConfirms",
+          "callee": "clickButton",
+          "lineNumber": 106
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 15,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "scripts/e2e/pos.mjs",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 428,
+      "nonEmptyLines": 407,
+      "functions": [
+        {
+          "name": "ok",
+          "startLine": 14,
+          "endLine": 17,
+          "params": [
+            "name",
+            "cond"
+          ]
+        },
+        {
+          "name": "sleep",
+          "startLine": 18,
+          "endLine": 18,
+          "params": [
+            "ms"
+          ]
+        },
+        {
+          "name": "newPage",
+          "startLine": 21,
+          "endLine": 30,
+          "params": []
+        },
+        {
+          "name": "login",
+          "startLine": 32,
+          "endLine": 38,
+          "params": [
+            "page",
+            "email"
+          ]
+        },
+        {
+          "name": "text",
+          "startLine": 40,
+          "endLine": 40,
+          "params": [
+            "page"
+          ]
+        },
+        {
+          "name": "activeDesc",
+          "startLine": 41,
+          "endLine": 41,
+          "params": [
+            "page"
+          ]
+        },
+        {
+          "name": "scan",
+          "startLine": 43,
+          "endLine": 47,
+          "params": [
+            "page",
+            "code"
+          ]
+        },
+        {
+          "name": "blur",
+          "startLine": 48,
+          "endLine": 48,
+          "params": [
+            "page"
+          ]
+        },
+        {
+          "name": "waitText",
+          "startLine": 49,
+          "endLine": 51,
+          "params": [
+            "page",
+            "t"
+          ]
+        },
+        {
+          "name": "discountDisabled",
+          "startLine": 53,
+          "endLine": 53,
+          "params": [
+            "page"
+          ]
+        },
+        {
+          "name": "shot",
+          "startLine": 54,
+          "endLine": 54,
+          "params": [
+            "page",
+            "name"
+          ]
+        },
+        {
+          "name": "openRegister",
+          "startLine": 56,
+          "endLine": 60,
+          "params": [
+            "page"
+          ]
+        },
+        {
+          "name": "clearStorage",
+          "startLine": 62,
+          "endLine": 64,
+          "params": [
+            "page"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "ok",
+          "callee": "results.push",
+          "lineNumber": 15
+        },
+        {
+          "caller": "ok",
+          "callee": "console.log",
+          "lineNumber": 16
+        },
+        {
+          "caller": "sleep",
+          "callee": "setTimeout",
+          "lineNumber": 18
+        },
+        {
+          "caller": "newPage",
+          "callee": "await (await browser.createBrowserContext()).newPage",
+          "lineNumber": 22
+        },
+        {
+          "caller": "newPage",
+          "callee": "await",
+          "lineNumber": 22
+        },
+        {
+          "caller": "newPage",
+          "callee": "browser.createBrowserContext",
+          "lineNumber": 22
+        },
+        {
+          "caller": "newPage",
+          "callee": "page.on",
+          "lineNumber": 23
+        },
+        {
+          "caller": "newPage",
+          "callee": "/status of 4\\d\\d/.test",
+          "lineNumber": 25
+        },
+        {
+          "caller": "newPage",
+          "callee": "m.text",
+          "lineNumber": 25
+        },
+        {
+          "caller": "newPage",
+          "callee": "(m.location()?.url ?? '').includes",
+          "lineNumber": 25
+        },
+        {
+          "caller": "newPage",
+          "callee": "m.location",
+          "lineNumber": 25
+        },
+        {
+          "caller": "newPage",
+          "callee": "['error', 'warning'].includes",
+          "lineNumber": 26
+        },
+        {
+          "caller": "newPage",
+          "callee": "m.type",
+          "lineNumber": 26
+        },
+        {
+          "caller": "newPage",
+          "callee": "/Download the React DevTools|Fast Refresh|HMR/.test",
+          "lineNumber": 26
+        },
+        {
+          "caller": "newPage",
+          "callee": "m.text",
+          "lineNumber": 26
+        },
+        {
+          "caller": "newPage",
+          "callee": "consoleProblems.push",
+          "lineNumber": 26
+        },
+        {
+          "caller": "newPage",
+          "callee": "m.type",
+          "lineNumber": 26
+        },
+        {
+          "caller": "newPage",
+          "callee": "m.text().slice",
+          "lineNumber": 26
+        },
+        {
+          "caller": "newPage",
+          "callee": "m.text",
+          "lineNumber": 26
+        },
+        {
+          "caller": "newPage",
+          "callee": "m.location",
+          "lineNumber": 26
+        },
+        {
+          "caller": "newPage",
+          "callee": "m.location",
+          "lineNumber": 26
+        },
+        {
+          "caller": "newPage",
+          "callee": "page.on",
+          "lineNumber": 28
+        },
+        {
+          "caller": "newPage",
+          "callee": "consoleProblems.push",
+          "lineNumber": 28
+        },
+        {
+          "caller": "login",
+          "callee": "page.goto",
+          "lineNumber": 33
+        },
+        {
+          "caller": "login",
+          "callee": "page.type",
+          "lineNumber": 34
+        },
+        {
+          "caller": "login",
+          "callee": "page.type",
+          "lineNumber": 35
+        },
+        {
+          "caller": "login",
+          "callee": "page.keyboard.press",
+          "lineNumber": 36
+        },
+        {
+          "caller": "login",
+          "callee": "page.waitForFunction",
+          "lineNumber": 37
+        },
+        {
+          "caller": "login",
+          "callee": "location.pathname.startsWith",
+          "lineNumber": 37
+        },
+        {
+          "caller": "text",
+          "callee": "page.evaluate",
+          "lineNumber": 40
+        },
+        {
+          "caller": "activeDesc",
+          "callee": "page.evaluate",
+          "lineNumber": 41
+        },
+        {
+          "caller": "activeDesc",
+          "callee": "a.getAttribute",
+          "lineNumber": 41
+        },
+        {
+          "caller": "activeDesc",
+          "callee": "a.getAttribute",
+          "lineNumber": 41
+        },
+        {
+          "caller": "activeDesc",
+          "callee": "a.textContent?.slice",
+          "lineNumber": 41
+        },
+        {
+          "caller": "scan",
+          "callee": "page.keyboard.type",
+          "lineNumber": 45
+        },
+        {
+          "caller": "scan",
+          "callee": "page.keyboard.press",
+          "lineNumber": 46
+        },
+        {
+          "caller": "blur",
+          "callee": "page.evaluate",
+          "lineNumber": 48
+        },
+        {
+          "caller": "blur",
+          "callee": "(document.activeElement)?.blur",
+          "lineNumber": 48
+        },
+        {
+          "caller": "waitText",
+          "callee": "page.waitForFunction",
+          "lineNumber": 50
+        },
+        {
+          "caller": "waitText",
+          "callee": "document.body.innerText.includes",
+          "lineNumber": 50
+        },
+        {
+          "caller": "discountDisabled",
+          "callee": "page.$$eval",
+          "lineNumber": 53
+        },
+        {
+          "caller": "discountDisabled",
+          "callee": "bs.find",
+          "lineNumber": 53
+        },
+        {
+          "caller": "discountDisabled",
+          "callee": "/^(Add|Edit)\\s*F6$/.test",
+          "lineNumber": 53
+        },
+        {
+          "caller": "discountDisabled",
+          "callee": "b.textContent?.trim",
+          "lineNumber": 53
+        },
+        {
+          "caller": "shot",
+          "callee": "page.screenshot",
+          "lineNumber": 54
+        },
+        {
+          "caller": "openRegister",
+          "callee": "page.goto",
+          "lineNumber": 57
+        },
+        {
+          "caller": "openRegister",
+          "callee": "page.waitForSelector",
+          "lineNumber": 58
+        },
+        {
+          "caller": "openRegister",
+          "callee": "sleep",
+          "lineNumber": 59
+        },
+        {
+          "caller": "clearStorage",
+          "callee": "page.evaluate",
+          "lineNumber": 63
+        },
+        {
+          "caller": "clearStorage",
+          "callee": "localStorage.removeItem",
+          "lineNumber": 63
+        },
+        {
+          "caller": "injectDates",
+          "callee": "page.evaluate",
+          "lineNumber": 170
+        },
+        {
+          "caller": "injectDates",
+          "callee": "JSON.parse",
+          "lineNumber": 172
+        },
+        {
+          "caller": "injectDates",
+          "callee": "localStorage.getItem",
+          "lineNumber": 172
+        },
+        {
+          "caller": "iso",
+          "callee": "new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate() + n)).toISOString().slice",
+          "lineNumber": 173
+        },
+        {
+          "caller": "iso",
+          "callee": "new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate() + n)).toISOString",
+          "lineNumber": 173
+        },
+        {
+          "caller": "iso",
+          "callee": "Date.UTC",
+          "lineNumber": 173
+        },
+        {
+          "caller": "iso",
+          "callee": "d.getFullYear",
+          "lineNumber": 173
+        },
+        {
+          "caller": "iso",
+          "callee": "d.getMonth",
+          "lineNumber": 173
+        },
+        {
+          "caller": "iso",
+          "callee": "d.getDate",
+          "lineNumber": 173
+        },
+        {
+          "caller": "injectDates",
+          "callee": "s.state.lines.map",
+          "lineNumber": 174
+        },
+        {
+          "caller": "injectDates",
+          "callee": "iso",
+          "lineNumber": 174
+        },
+        {
+          "caller": "injectDates",
+          "callee": "iso",
+          "lineNumber": 174
+        },
+        {
+          "caller": "injectDates",
+          "callee": "localStorage.setItem",
+          "lineNumber": 175
+        },
+        {
+          "caller": "injectDates",
+          "callee": "JSON.stringify",
+          "lineNumber": 175
+        },
+        {
+          "caller": "injectDates",
+          "callee": "window.dispatchEvent",
+          "lineNumber": 176
+        },
+        {
+          "caller": "mixedCart",
+          "callee": "blur",
+          "lineNumber": 179
+        },
+        {
+          "caller": "mixedCart",
+          "callee": "scan",
+          "lineNumber": 180
+        },
+        {
+          "caller": "mixedCart",
+          "callee": "waitText",
+          "lineNumber": 181
+        },
+        {
+          "caller": "mixedCart",
+          "callee": "scan",
+          "lineNumber": 182
+        },
+        {
+          "caller": "mixedCart",
+          "callee": "waitText",
+          "lineNumber": 183
+        },
+        {
+          "caller": "mixedCart",
+          "callee": "injectDates",
+          "lineNumber": 184
+        },
+        {
+          "caller": "mixedCart",
+          "callee": "waitText",
+          "lineNumber": 185
+        },
+        {
+          "caller": "mixedCart",
+          "callee": "page.keyboard.press",
+          "lineNumber": 186
+        },
+        {
+          "caller": "mixedCart",
+          "callee": "sleep",
+          "lineNumber": 187
+        },
+        {
+          "caller": "mixedCart",
+          "callee": "page.keyboard.type",
+          "lineNumber": 188
+        },
+        {
+          "caller": "mixedCart",
+          "callee": "page.waitForSelector",
+          "lineNumber": 189
+        },
+        {
+          "caller": "mixedCart",
+          "callee": "page.keyboard.press",
+          "lineNumber": 190
+        },
+        {
+          "caller": "mixedCart",
+          "callee": "page.keyboard.press",
+          "lineNumber": 191
+        },
+        {
+          "caller": "mixedCart",
+          "callee": "sleep",
+          "lineNumber": 192
+        },
+        {
+          "caller": "mixedCart",
+          "callee": "page.click",
+          "lineNumber": 193
+        },
+        {
+          "caller": "mixedCart",
+          "callee": "sleep",
+          "lineNumber": 194
+        },
+        {
+          "caller": "iso",
+          "callee": "new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate() + n)).toISOString().slice",
+          "lineNumber": 255
+        },
+        {
+          "caller": "iso",
+          "callee": "new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate() + n)).toISOString",
+          "lineNumber": 255
+        },
+        {
+          "caller": "iso",
+          "callee": "Date.UTC",
+          "lineNumber": 255
+        },
+        {
+          "caller": "iso",
+          "callee": "d.getFullYear",
+          "lineNumber": 255
+        },
+        {
+          "caller": "iso",
+          "callee": "d.getMonth",
+          "lineNumber": 255
+        },
+        {
+          "caller": "iso",
+          "callee": "d.getDate",
+          "lineNumber": 255
+        },
+        {
+          "caller": "iso",
+          "callee": "new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate() + n)).toISOString().slice",
+          "lineNumber": 385
+        },
+        {
+          "caller": "iso",
+          "callee": "new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate() + n)).toISOString",
+          "lineNumber": 385
+        },
+        {
+          "caller": "iso",
+          "callee": "Date.UTC",
+          "lineNumber": 385
+        },
+        {
+          "caller": "iso",
+          "callee": "d.getFullYear",
+          "lineNumber": 385
+        },
+        {
+          "caller": "iso",
+          "callee": "d.getMonth",
+          "lineNumber": 385
+        },
+        {
+          "caller": "iso",
+          "callee": "d.getDate",
+          "lineNumber": 385
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 13,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "scripts/generate-mock-images.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 186,
+      "nonEmptyLines": 177,
+      "functions": [
+        {
+          "name": "frame",
+          "startLine": 40,
+          "endLine": 51,
+          "params": [
+            "body",
+            "defs"
+          ]
+        },
+        {
+          "name": "shade",
+          "startLine": 53,
+          "endLine": 53,
+          "params": [
+            "main"
+          ]
+        },
+        {
+          "name": "front",
+          "startLine": 55,
+          "endLine": 148,
+          "params": [
+            "kind",
+            "main",
+            "accent"
+          ]
+        },
+        {
+          "name": "detail",
+          "startLine": 151,
+          "endLine": 162,
+          "params": [
+            "main",
+            "accent"
+          ]
+        },
+        {
+          "name": "dataUri",
+          "startLine": 165,
+          "endLine": 165,
+          "params": [
+            "svg"
+          ]
+        },
+        {
+          "name": "placeholderFront",
+          "startLine": 166,
+          "endLine": 169,
+          "params": [
+            "main"
+          ]
+        },
+        {
+          "name": "placeholderDetail",
+          "startLine": 170,
+          "endLine": 171,
+          "params": [
+            "main",
+            "accent"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "front",
+          "callee": "shade",
+          "lineNumber": 56
+        },
+        {
+          "caller": "front",
+          "callee": "frame",
+          "lineNumber": 59
+        },
+        {
+          "caller": "front",
+          "callee": "Array.from({ length: 7 }, (_, i) => `<path d=\"M${205 + i * 32} 330 l6 300\" stroke=\"${accent}\" stroke-width=\"2\" opacity=\"0.35\"/>`).join",
+          "lineNumber": 64
+        },
+        {
+          "caller": "front",
+          "callee": "Array.from",
+          "lineNumber": 64
+        },
+        {
+          "caller": "front",
+          "callee": "frame",
+          "lineNumber": 69
+        },
+        {
+          "caller": "front",
+          "callee": "Array.from({ length: 6 }, (_, i) => `<path d=\"M${262 + i * 16} 470 l-8 230\" stroke=\"#000\" stroke-width=\"1.5\" opacity=\"0.12\"/>`).join",
+          "lineNumber": 74
+        },
+        {
+          "caller": "front",
+          "callee": "Array.from",
+          "lineNumber": 74
+        },
+        {
+          "caller": "front",
+          "callee": "frame",
+          "lineNumber": 78
+        },
+        {
+          "caller": "front",
+          "callee": "Array.from({ length: 40 }, (_, i) => `<circle cx=\"${180 + ((i * 53) % 240)}\" cy=\"${340 + ((i * 97) % 360)}\" r=\"2.2\" fill=\"${accent}\" opacity=\"0.7\"/>`).join",
+          "lineNumber": 82
+        },
+        {
+          "caller": "front",
+          "callee": "Array.from",
+          "lineNumber": 82
+        },
+        {
+          "caller": "front",
+          "callee": "Array.from({ length: 11 }, (_, i) => {\n        const a = Math.PI * (0.15 + (0.7 * i) / 10);\n        const x = 300 - Math.cos(a) * 130;\n        const y = 330 + Math.sin(a) * 130;\n        return `<circle cx=\"${x.toFixed(1)}\" cy=\"${y.toFixed(1)}\" r=\"15\" fill=\"${main}\" stroke=\"${accent}\" stroke-width=\"4\"/><path d=\"M${x.toFixed(1)} ${(y + 15).toFixed(1)} v26\" stroke=\"${main}\" stroke-width=\"3\"/><circle cx=\"${x.toFixed(1)}\" cy=\"${(y + 46).toFixed(1)}\" r=\"6\" fill=\"#F7F3EA\"/>`;\n      }).join",
+          "lineNumber": 86
+        },
+        {
+          "caller": "front",
+          "callee": "Array.from",
+          "lineNumber": 86
+        },
+        {
+          "caller": "front",
+          "callee": "Math.cos",
+          "lineNumber": 88
+        },
+        {
+          "caller": "front",
+          "callee": "Math.sin",
+          "lineNumber": 89
+        },
+        {
+          "caller": "front",
+          "callee": "x.toFixed",
+          "lineNumber": 90
+        },
+        {
+          "caller": "front",
+          "callee": "y.toFixed",
+          "lineNumber": 90
+        },
+        {
+          "caller": "front",
+          "callee": "x.toFixed",
+          "lineNumber": 90
+        },
+        {
+          "caller": "front",
+          "callee": "(y + 15).toFixed",
+          "lineNumber": 90
+        },
+        {
+          "caller": "front",
+          "callee": "x.toFixed",
+          "lineNumber": 90
+        },
+        {
+          "caller": "front",
+          "callee": "(y + 46).toFixed",
+          "lineNumber": 90
+        },
+        {
+          "caller": "front",
+          "callee": "frame",
+          "lineNumber": 92
+        },
+        {
+          "caller": "front",
+          "callee": "frame",
+          "lineNumber": 99
+        },
+        {
+          "caller": "front",
+          "callee": "[210, 390]\n          .map(\n            (x) => `<circle cx=\"${x}\" cy=\"260\" r=\"16\" fill=\"none\" stroke=\"${main}\" stroke-width=\"5\"/>\n<circle cx=\"${x}\" cy=\"310\" r=\"26\" fill=\"${main}\"/>\n<path d=\"M${x - 70} 470 Q${x} 330 ${x + 70} 470 Z\" fill=\"${main}\"/>\n<path d=\"M${x - 70} 470 Q${x} 490 ${x + 70} 470\" fill=\"none\" stroke=\"${accent}\" stroke-width=\"6\"/>\n${Array.from({ length: 9 }, (_, i) => `<circle cx=\"${x - 64 + i * 16}\" cy=\"${492 + (i % 2) * 6}\" r=\"5\" fill=\"#F4EFE3\"/>`).join('')}`\n          )\n          .join",
+          "lineNumber": 100
+        },
+        {
+          "caller": "front",
+          "callee": "[210, 390]\n          .map",
+          "lineNumber": 100
+        },
+        {
+          "caller": "front",
+          "callee": "Array.from({ length: 9 }, (_, i) => `<circle cx=\"${x - 64 + i * 16}\" cy=\"${492 + (i % 2) * 6}\" r=\"5\" fill=\"#F4EFE3\"/>`).join",
+          "lineNumber": 106
+        },
+        {
+          "caller": "front",
+          "callee": "Array.from",
+          "lineNumber": 106
+        },
+        {
+          "caller": "front",
+          "callee": "frame",
+          "lineNumber": 111
+        },
+        {
+          "caller": "front",
+          "callee": "frame",
+          "lineNumber": 117
+        },
+        {
+          "caller": "front",
+          "callee": "Array.from({ length: 30 }, (_, i) => `<circle cx=\"${190 + ((i * 47) % 220)}\" cy=\"${260 + ((i * 83) % 330)}\" r=\"3\" fill=\"${accent}\" opacity=\"0.8\"/>`).join",
+          "lineNumber": 120
+        },
+        {
+          "caller": "front",
+          "callee": "Array.from",
+          "lineNumber": 120
+        },
+        {
+          "caller": "front",
+          "callee": "frame",
+          "lineNumber": 124
+        },
+        {
+          "caller": "front",
+          "callee": "frame",
+          "lineNumber": 130
+        },
+        {
+          "caller": "front",
+          "callee": "frame",
+          "lineNumber": 138
+        },
+        {
+          "caller": "front",
+          "callee": "[190, 410]\n          .map(\n            (x) => `<path d=\"M${x - 70} 600 Q${x - 80} 380 ${x} 320 Q${x + 70} 380 ${x + 66} 600 Q${x} 640 ${x - 70} 600 Z\" fill=\"${main}\"/>\n<path d=\"M${x - 50} 480 Q${x} 440 ${x + 48} 480\" stroke=\"${accent}\" stroke-width=\"6\" fill=\"none\"/>\n${Array.from({ length: 6 }, (_, i) => `<circle cx=\"${x - 30 + i * 12}\" cy=\"${520 + (i % 2) * 14}\" r=\"4\" fill=\"${accent}\"/>`).join('')}`\n          )\n          .join",
+          "lineNumber": 139
+        },
+        {
+          "caller": "front",
+          "callee": "[190, 410]\n          .map",
+          "lineNumber": 139
+        },
+        {
+          "caller": "front",
+          "callee": "Array.from({ length: 6 }, (_, i) => `<circle cx=\"${x - 30 + i * 12}\" cy=\"${520 + (i % 2) * 14}\" r=\"4\" fill=\"${accent}\"/>`).join",
+          "lineNumber": 143
+        },
+        {
+          "caller": "front",
+          "callee": "Array.from",
+          "lineNumber": 143
+        },
+        {
+          "caller": "detail",
+          "callee": "Array.from({ length: 6 * 8 }, (_, i) => {\n    const x = 50 + (i % 6) * 100 + (Math.floor(i / 6) % 2) * 50;\n    const y = 50 + Math.floor(i / 6) * 100;\n    return `<g transform=\"translate(${x} ${y})\"><path d=\"M0 -26 Q22 -4 0 26 Q-22 -4 0 -26 Z\" fill=\"${accent}\"/><circle r=\"6\" fill=\"${main}\"/><circle r=\"2.5\" fill=\"${accent}\"/></g>`;\n  }).join",
+          "lineNumber": 152
+        },
+        {
+          "caller": "detail",
+          "callee": "Array.from",
+          "lineNumber": 152
+        },
+        {
+          "caller": "detail",
+          "callee": "Math.floor",
+          "lineNumber": 153
+        },
+        {
+          "caller": "detail",
+          "callee": "Math.floor",
+          "lineNumber": 154
+        },
+        {
+          "caller": "detail",
+          "callee": "Array.from({ length: 30 }, (_, i) => `<circle cx=\"${10 + i * 20}\" cy=\"${H - 60}\" r=\"6\" fill=\"${main}\"/>`).join",
+          "lineNumber": 160
+        },
+        {
+          "caller": "detail",
+          "callee": "Array.from",
+          "lineNumber": 160
+        },
+        {
+          "caller": "dataUri",
+          "callee": "Buffer.from(svg).toString",
+          "lineNumber": 165
+        },
+        {
+          "caller": "dataUri",
+          "callee": "Buffer.from",
+          "lineNumber": 165
+        },
+        {
+          "caller": "placeholderFront",
+          "callee": "dataUri",
+          "lineNumber": 167
+        },
+        {
+          "caller": "placeholderDetail",
+          "callee": "dataUri",
+          "lineNumber": 171
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 7,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/page.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 6,
+      "nonEmptyLines": 5,
+      "functions": [
+        {
+          "name": "RootPage",
+          "startLine": 4,
+          "endLine": 6,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "RootPage",
+          "line": 4,
+          "isDefault": true
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "RootPage",
+          "callee": "redirect",
+          "lineNumber": 5
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "tailwind.config.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 114,
+      "nonEmptyLines": 111,
+      "functions": [
+        {
+          "name": "v",
+          "startLine": 3,
+          "endLine": 3,
+          "params": [
+            "name"
+          ]
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+ "batchIndex": 18,
+ "files": [
+  {
+   "path": "docs/01-analysis/api-contract.md",
+   "language": "markdown",
+   "sizeLines": 327,
+   "fileCategory": "docs"
+  },
+  {
+   "path": "docs/01-analysis/booking-state-machine.md",
+   "language": "markdown",
+   "sizeLines": 108,
+   "fileCategory": "docs"
+  },
+  {
+   "path": "docs/01-analysis/open-questions.md",
+   "language": "markdown",
+   "sizeLines": 81,
+   "fileCategory": "docs"
+  },
+  {
+   "path": "docs/01-analysis/schema-gaps.md",
+   "language": "markdown",
+   "sizeLines": 186,
+   "fileCategory": "docs"
+  },
+  {
+   "path": "docs/01-analysis/screen-inventory.md",
+   "language": "markdown",
+   "sizeLines": 114,
+   "fileCategory": "docs"
+  }
+ ],
+ "batchImportData": {
+  "docs/01-analysis/api-contract.md": [],
+  "docs/01-analysis/booking-state-machine.md": [],
+  "docs/01-analysis/open-questions.md": [],
+  "docs/01-analysis/schema-gaps.md": [],
+  "docs/01-analysis/screen-inventory.md": []
+ },
+ "neighborMap": {}
+}

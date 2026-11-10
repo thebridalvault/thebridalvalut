@@ -1,0 +1,1259 @@
+{
+ "nodes": [
+  {
+   "id": "file:src/components/pos/RentalDatesModal.tsx",
+   "type": "file",
+   "name": "RentalDatesModal.tsx",
+   "filePath": "src/components/pos/RentalDatesModal.tsx",
+   "summary": "Modal for choosing rental start and end dates for a cart line, fetching product availability so booked and buffer (cleaning) days are blocked in the date range picker.",
+   "tags": [
+    "component",
+    "pos",
+    "rental",
+    "availability",
+    "modal"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/components/pos/RentalDatesModal.tsx:RentalDatesModal",
+   "type": "function",
+   "name": "RentalDatesModal",
+   "filePath": "src/components/pos/RentalDatesModal.tsx",
+   "lineRange": [
+    29,
+    36
+   ],
+   "summary": "Modal wrapper that opens the rental dates picker for a cart line.",
+   "tags": [
+    "component",
+    "modal",
+    "rental"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/pos/RentalDatesModal.tsx:DatesBody",
+   "type": "function",
+   "name": "DatesBody",
+   "filePath": "src/components/pos/RentalDatesModal.tsx",
+   "lineRange": [
+    38,
+    106
+   ],
+   "summary": "Loads product availability and lets staff pick a rental range that avoids booked and buffer days, optionally applying it to all lines.",
+   "tags": [
+    "component",
+    "availability",
+    "date-picker"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:src/components/pos/ScanField.tsx",
+   "type": "file",
+   "name": "ScanField.tsx",
+   "filePath": "src/components/pos/ScanField.tsx",
+   "summary": "The register's single scanner-and-search input that distinguishes fast keyboard-wedge scanner bursts from human typing, routes stray keystrokes into itself and shows animated status feedback.",
+   "tags": [
+    "component",
+    "pos",
+    "barcode-scanner",
+    "input",
+    "accessibility"
+   ],
+   "complexity": "complex",
+   "languageNotes": "Detects scanner input by inter-key timing (SCAN_GAP_MS) and uses a native value setter to sync React-controlled input state."
+  },
+  {
+   "id": "function:src/components/pos/ScanField.tsx:ScanField",
+   "type": "function",
+   "name": "ScanField",
+   "filePath": "src/components/pos/ScanField.tsx",
+   "lineRange": [
+    63,
+    222
+   ],
+   "summary": "Scanner-aware input that classifies key bursts as scans vs search text, captures global keystrokes and shows status feedback.",
+   "tags": [
+    "component",
+    "barcode-scanner",
+    "input"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:src/components/pos/ScanPanel.tsx",
+   "type": "file",
+   "name": "ScanPanel.tsx",
+   "filePath": "src/components/pos/ScanPanel.tsx",
+   "summary": "Register scan/search panel that looks up products by barcode or text, adds them to the cart with sound feedback, caches lookups for offline scans and recognises kiosk wishlist QR codes.",
+   "tags": [
+    "component",
+    "pos",
+    "barcode-scanner",
+    "search",
+    "offline"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:src/components/pos/ScanPanel.tsx:ScanPanel",
+   "type": "function",
+   "name": "ScanPanel",
+   "filePath": "src/components/pos/ScanPanel.tsx",
+   "lineRange": [
+    34,
+    248
+   ],
+   "summary": "Handles scans and searches, product lookup, add-to-cart with sounds, offline cached lookups and wishlist QR detection.",
+   "tags": [
+    "component",
+    "barcode-scanner",
+    "search"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:src/components/pos/ScanPanel.tsx:ResultCard",
+   "type": "function",
+   "name": "ResultCard",
+   "filePath": "src/components/pos/ScanPanel.tsx",
+   "lineRange": [
+    250,
+    289
+   ],
+   "summary": "Search result row showing a product's image, price and availability with an add action.",
+   "tags": [
+    "component",
+    "search-result"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:src/components/pos/queue-state.ts",
+   "type": "file",
+   "name": "queue-state.ts",
+   "filePath": "src/components/pos/queue-state.ts",
+   "summary": "Shared constants and a small Zustand store controlling the kiosk wishlist queue drawer's open state and refresh interval.",
+   "tags": [
+    "state-management",
+    "pos",
+    "kiosk",
+    "zustand"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/components/pos/useCart.ts",
+   "type": "file",
+   "name": "useCart.ts",
+   "filePath": "src/components/pos/useCart.ts",
+   "summary": "Cart hooks for live advisory availability checks across all lines, refreshing stale product data and computing cart totals via the shared pricing engine.",
+   "tags": [
+    "hook",
+    "pos",
+    "availability",
+    "pricing"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/components/pos/useCart.ts:useCartAvailability",
+   "type": "function",
+   "name": "useCartAvailability",
+   "filePath": "src/components/pos/useCart.ts",
+   "lineRange": [
+    31,
+    59
+   ],
+   "summary": "Runs one live availability check for the whole cart, refreshing periodically while rentals are present.",
+   "tags": [
+    "hook",
+    "availability"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/components/pos/useCart.ts:useFreshCartProducts",
+   "type": "function",
+   "name": "useFreshCartProducts",
+   "filePath": "src/components/pos/useCart.ts",
+   "lineRange": [
+    65,
+    72
+   ],
+   "summary": "Refreshes cached cart product data from the API on load.",
+   "tags": [
+    "hook",
+    "data-fetching"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/pos/useCart.ts:useCartTotals",
+   "type": "function",
+   "name": "useCartTotals",
+   "filePath": "src/components/pos/useCart.ts",
+   "lineRange": [
+    75,
+    84
+   ],
+   "summary": "Computes live cart totals via priceCart using store settings.",
+   "tags": [
+    "hook",
+    "pricing"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/components/pos/useOpenWishlist.tsx",
+   "type": "file",
+   "name": "useOpenWishlist.tsx",
+   "filePath": "src/components/pos/useOpenWishlist.tsx",
+   "summary": "Hook that loads a kiosk wishlist as the sale on the counter, confirming conflicts with earlier lists and holding any existing cart before replacing it.",
+   "tags": [
+    "hook",
+    "pos",
+    "wishlist",
+    "kiosk",
+    "workflow"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/components/pos/useOpenWishlist.tsx:useOpenWishlist",
+   "type": "function",
+   "name": "useOpenWishlist",
+   "filePath": "src/components/pos/useOpenWishlist.tsx",
+   "lineRange": [
+    39,
+    163
+   ],
+   "summary": "Loads a kiosk wishlist into the cart, confirming first-come conflicts and holding any existing sale.",
+   "tags": [
+    "hook",
+    "wishlist",
+    "workflow"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:src/components/print/Documents.tsx",
+   "type": "file",
+   "name": "Documents.tsx",
+   "filePath": "src/components/print/Documents.tsx",
+   "summary": "Printable customer documents (sale invoice, rental receipt and booking slip) rendered from order, booking and payment data with store-formatted money and dates.",
+   "tags": [
+    "component",
+    "printing",
+    "receipt",
+    "invoice"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/components/print/Documents.tsx:useFormat",
+   "type": "function",
+   "name": "useFormat",
+   "filePath": "src/components/print/Documents.tsx",
+   "lineRange": [
+    18,
+    23
+   ],
+   "summary": "Builds money, day and instant formatters from POS settings.",
+   "tags": [
+    "hook",
+    "formatting"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/print/Documents.tsx:Header",
+   "type": "function",
+   "name": "Header",
+   "filePath": "src/components/print/Documents.tsx",
+   "lineRange": [
+    25,
+    44
+   ],
+   "summary": "Document header with store details, document kind, number and timestamp.",
+   "tags": [
+    "component",
+    "printing"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/print/Documents.tsx:RentalLines",
+   "type": "function",
+   "name": "RentalLines",
+   "filePath": "src/components/print/Documents.tsx",
+   "lineRange": [
+    72,
+    99
+   ],
+   "summary": "Table of rental lines with dates and amounts.",
+   "tags": [
+    "component",
+    "printing",
+    "rental"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/print/Documents.tsx:bookingRows",
+   "type": "function",
+   "name": "bookingRows",
+   "filePath": "src/components/print/Documents.tsx",
+   "lineRange": [
+    102,
+    114
+   ],
+   "summary": "Builds summary rows for a booking's balance and deposit.",
+   "tags": [
+    "utility",
+    "printing"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/print/Documents.tsx:SaleInvoice",
+   "type": "function",
+   "name": "SaleInvoice",
+   "filePath": "src/components/print/Documents.tsx",
+   "lineRange": [
+    117,
+    154
+   ],
+   "summary": "Printable sale invoice for a paid order.",
+   "tags": [
+    "component",
+    "printing",
+    "invoice"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/components/print/Documents.tsx:RentalReceipt",
+   "type": "function",
+   "name": "RentalReceipt",
+   "filePath": "src/components/print/Documents.tsx",
+   "lineRange": [
+    157,
+    192
+   ],
+   "summary": "Printable receipt for one payment event on a rental booking.",
+   "tags": [
+    "component",
+    "printing",
+    "receipt"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/components/print/Documents.tsx:BookingSlip",
+   "type": "function",
+   "name": "BookingSlip",
+   "filePath": "src/components/print/Documents.tsx",
+   "lineRange": [
+    195,
+    209
+   ],
+   "summary": "Printable booking slip for a booking with nothing paid yet.",
+   "tags": [
+    "component",
+    "printing",
+    "booking"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/components/print/print.tsx",
+   "type": "file",
+   "name": "print.tsx",
+   "filePath": "src/components/print/print.tsx",
+   "summary": "Module-level helper that renders a document into a body-level print root and opens the browser print dialog.",
+   "tags": [
+    "utility",
+    "printing",
+    "dom"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/print/print.tsx:printDocument",
+   "type": "function",
+   "name": "printDocument",
+   "filePath": "src/components/print/print.tsx",
+   "lineRange": [
+    14,
+    35
+   ],
+   "summary": "Renders a React node into a shared print root and triggers window.print().",
+   "tags": [
+    "utility",
+    "printing"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/components/ui/Button.tsx",
+   "type": "file",
+   "name": "Button.tsx",
+   "filePath": "src/components/ui/Button.tsx",
+   "summary": "Shared design-system Button and ButtonLink with variant/size styles, Framer Motion hover/press effects, loading and success states and reduced-motion support.",
+   "tags": [
+    "component",
+    "ui",
+    "design-system",
+    "motion",
+    "button"
+   ],
+   "complexity": "complex",
+   "languageNotes": "Uses motion.create(Link) to animate Next.js links with the same variants as buttons."
+  },
+  {
+   "id": "function:src/components/ui/Button.tsx:rootVariants",
+   "type": "function",
+   "name": "rootVariants",
+   "filePath": "src/components/ui/Button.tsx",
+   "lineRange": [
+    63,
+    73
+   ],
+   "summary": "Builds Framer Motion variants for button hover lift and press.",
+   "tags": [
+    "utility",
+    "motion"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/ui/Button.tsx:DrawnCheck",
+   "type": "function",
+   "name": "DrawnCheck",
+   "filePath": "src/components/ui/Button.tsx",
+   "lineRange": [
+    85,
+    96
+   ],
+   "summary": "Animated drawn checkmark shown in the button's success state.",
+   "tags": [
+    "component",
+    "motion"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/ui/Button.tsx:Button",
+   "type": "function",
+   "name": "Button",
+   "filePath": "src/components/ui/Button.tsx",
+   "lineRange": [
+    98,
+    194
+   ],
+   "summary": "Design-system button with variants, sizes, icons, loading and success states and motion.",
+   "tags": [
+    "component",
+    "button",
+    "design-system"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:src/components/ui/Button.tsx:ButtonLink",
+   "type": "function",
+   "name": "ButtonLink",
+   "filePath": "src/components/ui/Button.tsx",
+   "lineRange": [
+    208,
+    250
+   ],
+   "summary": "Animated Next.js link styled like Button for navigation.",
+   "tags": [
+    "component",
+    "navigation",
+    "design-system"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:src/components/ui/Card.tsx",
+   "type": "file",
+   "name": "Card.tsx",
+   "filePath": "src/components/ui/Card.tsx",
+   "summary": "Card container and CardHeader primitives with optional motion presets for surfaces across the app.",
+   "tags": [
+    "component",
+    "ui",
+    "design-system",
+    "layout"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/components/ui/Card.tsx:Card",
+   "type": "function",
+   "name": "Card",
+   "filePath": "src/components/ui/Card.tsx",
+   "lineRange": [
+    27,
+    46
+   ],
+   "summary": "Card surface with optional motion entrance.",
+   "tags": [
+    "component",
+    "layout"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/ui/Card.tsx:CardHeader",
+   "type": "function",
+   "name": "CardHeader",
+   "filePath": "src/components/ui/Card.tsx",
+   "lineRange": [
+    48,
+    58
+   ],
+   "summary": "Card header with title, description and actions.",
+   "tags": [
+    "component",
+    "layout"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:src/components/pos/RentalDatesModal.tsx",
+   "target": "function:src/components/pos/RentalDatesModal.tsx:RentalDatesModal",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/pos/RentalDatesModal.tsx",
+   "target": "function:src/components/pos/RentalDatesModal.tsx:RentalDatesModal",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/pos/RentalDatesModal.tsx",
+   "target": "function:src/components/pos/RentalDatesModal.tsx:DatesBody",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/pos/RentalDatesModal.tsx",
+   "target": "file:src/components/pos/PosContext.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/RentalDatesModal.tsx",
+   "target": "file:src/components/ui/Alert.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/RentalDatesModal.tsx",
+   "target": "file:src/components/ui/Button.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/RentalDatesModal.tsx",
+   "target": "file:src/components/ui/Checkbox.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/RentalDatesModal.tsx",
+   "target": "file:src/components/ui/DateRangePicker.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/RentalDatesModal.tsx",
+   "target": "file:src/components/ui/Modal.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/RentalDatesModal.tsx",
+   "target": "file:src/components/ui/Skeleton.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/RentalDatesModal.tsx",
+   "target": "file:src/hooks/useQuery.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/RentalDatesModal.tsx",
+   "target": "file:src/lib/day.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/RentalDatesModal.tsx",
+   "target": "file:src/services/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/RentalDatesModal.tsx",
+   "target": "file:src/stores/usePosCart.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/ScanField.tsx",
+   "target": "function:src/components/pos/ScanField.tsx:ScanField",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/pos/ScanField.tsx",
+   "target": "function:src/components/pos/ScanField.tsx:ScanField",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/pos/ScanField.tsx",
+   "target": "file:src/components/ui/styles.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/ScanField.tsx",
+   "target": "file:src/lib/cn.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/ScanField.tsx",
+   "target": "file:src/lib/motion.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/ScanField.tsx",
+   "target": "file:src/stores/usePosCart.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/ScanPanel.tsx",
+   "target": "function:src/components/pos/ScanPanel.tsx:ScanPanel",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/pos/ScanPanel.tsx",
+   "target": "function:src/components/pos/ScanPanel.tsx:ScanPanel",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/pos/ScanPanel.tsx",
+   "target": "function:src/components/pos/ScanPanel.tsx:ResultCard",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/pos/ScanPanel.tsx",
+   "target": "file:src/components/pos/PosContext.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/ScanPanel.tsx",
+   "target": "file:src/components/pos/ScanField.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/ScanPanel.tsx",
+   "target": "file:src/components/ui/Alert.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/ScanPanel.tsx",
+   "target": "file:src/components/ui/Button.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/ScanPanel.tsx",
+   "target": "file:src/components/ui/EmptyState.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/ScanPanel.tsx",
+   "target": "file:src/components/ui/IconButton.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/ScanPanel.tsx",
+   "target": "file:src/components/ui/ProductImage.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/ScanPanel.tsx",
+   "target": "file:src/components/ui/Skeleton.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/ScanPanel.tsx",
+   "target": "file:src/components/ui/styles.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/ScanPanel.tsx",
+   "target": "file:src/hooks/useDebouncedValue.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/ScanPanel.tsx",
+   "target": "file:src/hooks/useOnline.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/ScanPanel.tsx",
+   "target": "file:src/hooks/useQuery.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/ScanPanel.tsx",
+   "target": "file:src/lib/cn.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/ScanPanel.tsx",
+   "target": "file:src/lib/scan-sound.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/ScanPanel.tsx",
+   "target": "file:src/services/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/ScanPanel.tsx",
+   "target": "file:src/stores/usePosCart.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/useCart.ts",
+   "target": "function:src/components/pos/useCart.ts:useCartAvailability",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/pos/useCart.ts",
+   "target": "function:src/components/pos/useCart.ts:useCartAvailability",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/pos/useCart.ts",
+   "target": "function:src/components/pos/useCart.ts:useFreshCartProducts",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/pos/useCart.ts",
+   "target": "function:src/components/pos/useCart.ts:useFreshCartProducts",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/pos/useCart.ts",
+   "target": "function:src/components/pos/useCart.ts:useCartTotals",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/pos/useCart.ts",
+   "target": "function:src/components/pos/useCart.ts:useCartTotals",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/pos/useCart.ts",
+   "target": "file:src/components/pos/PosContext.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/useCart.ts",
+   "target": "file:src/hooks/useOnline.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/useCart.ts",
+   "target": "file:src/hooks/useQuery.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/useCart.ts",
+   "target": "file:src/lib/pricing.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/useCart.ts",
+   "target": "file:src/services/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/useCart.ts",
+   "target": "file:src/stores/usePosCart.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/useCart.ts",
+   "target": "file:src/validators/booking.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/useOpenWishlist.tsx",
+   "target": "function:src/components/pos/useOpenWishlist.tsx:useOpenWishlist",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/pos/useOpenWishlist.tsx",
+   "target": "function:src/components/pos/useOpenWishlist.tsx:useOpenWishlist",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/pos/useOpenWishlist.tsx",
+   "target": "file:src/components/auth/SessionProvider.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/useOpenWishlist.tsx",
+   "target": "file:src/components/pos/queue-state.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/useOpenWishlist.tsx",
+   "target": "file:src/components/ui/ConfirmDialog.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/useOpenWishlist.tsx",
+   "target": "file:src/components/ui/Toast.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/useOpenWishlist.tsx",
+   "target": "file:src/hooks/useQuery.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/useOpenWishlist.tsx",
+   "target": "file:src/lib/customer-constants.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/useOpenWishlist.tsx",
+   "target": "file:src/lib/day.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/useOpenWishlist.tsx",
+   "target": "file:src/services/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/useOpenWishlist.tsx",
+   "target": "file:src/stores/usePosCart.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/print/Documents.tsx",
+   "target": "function:src/components/print/Documents.tsx:useFormat",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/print/Documents.tsx",
+   "target": "function:src/components/print/Documents.tsx:Header",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/print/Documents.tsx",
+   "target": "function:src/components/print/Documents.tsx:RentalLines",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/print/Documents.tsx",
+   "target": "function:src/components/print/Documents.tsx:bookingRows",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/print/Documents.tsx",
+   "target": "function:src/components/print/Documents.tsx:SaleInvoice",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/print/Documents.tsx",
+   "target": "function:src/components/print/Documents.tsx:SaleInvoice",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/print/Documents.tsx",
+   "target": "function:src/components/print/Documents.tsx:RentalReceipt",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/print/Documents.tsx",
+   "target": "function:src/components/print/Documents.tsx:RentalReceipt",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/print/Documents.tsx",
+   "target": "function:src/components/print/Documents.tsx:BookingSlip",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/print/Documents.tsx",
+   "target": "function:src/components/print/Documents.tsx:BookingSlip",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/print/Documents.tsx",
+   "target": "file:src/components/admin/DetailParts.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/print/Documents.tsx",
+   "target": "file:src/lib/booking-constants.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/print/Documents.tsx",
+   "target": "file:src/lib/day.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/print/Documents.tsx",
+   "target": "file:src/lib/money.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/print/Documents.tsx",
+   "target": "file:src/services/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/print/print.tsx",
+   "target": "function:src/components/print/print.tsx:printDocument",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/print/print.tsx",
+   "target": "function:src/components/print/print.tsx:printDocument",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/ui/Button.tsx",
+   "target": "function:src/components/ui/Button.tsx:rootVariants",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/ui/Button.tsx",
+   "target": "function:src/components/ui/Button.tsx:DrawnCheck",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/ui/Button.tsx",
+   "target": "function:src/components/ui/Button.tsx:Button",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/ui/Button.tsx",
+   "target": "function:src/components/ui/Button.tsx:Button",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/ui/Button.tsx",
+   "target": "function:src/components/ui/Button.tsx:ButtonLink",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/ui/Button.tsx",
+   "target": "function:src/components/ui/Button.tsx:ButtonLink",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/ui/Button.tsx",
+   "target": "file:src/lib/cn.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/ui/Button.tsx",
+   "target": "file:src/lib/motion.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/ui/Card.tsx",
+   "target": "function:src/components/ui/Card.tsx:Card",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/ui/Card.tsx",
+   "target": "function:src/components/ui/Card.tsx:Card",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/ui/Card.tsx",
+   "target": "function:src/components/ui/Card.tsx:CardHeader",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/ui/Card.tsx",
+   "target": "function:src/components/ui/Card.tsx:CardHeader",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/ui/Card.tsx",
+   "target": "file:src/lib/cn.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/ui/Card.tsx",
+   "target": "file:src/lib/motion.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "function:src/components/pos/ScanPanel.tsx:ScanPanel",
+   "target": "function:src/lib/scan-sound.ts:playScanSound",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/pos/ScanPanel.tsx:ScanPanel",
+   "target": "function:src/stores/usePosCart.ts:toCartProduct",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/pos/ScanPanel.tsx:ScanPanel",
+   "target": "function:src/hooks/useOnline.ts:useOnline",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/pos/useCart.ts:useCartTotals",
+   "target": "function:src/lib/pricing.ts:priceCart",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/pos/useCart.ts:useFreshCartProducts",
+   "target": "function:src/stores/usePosCart.ts:toCartProduct",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/pos/useOpenWishlist.tsx:useOpenWishlist",
+   "target": "function:src/stores/usePosCart.ts:toCartProduct",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/print/Documents.tsx:useFormat",
+   "target": "function:src/lib/money.ts:formatMoney",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/print/Documents.tsx:useFormat",
+   "target": "function:src/lib/day.ts:formatDayLabel",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/print/Documents.tsx:useFormat",
+   "target": "function:src/lib/day.ts:formatInstant",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/pos/RentalDatesModal.tsx:DatesBody",
+   "target": "function:src/lib/day.ts:addDays",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  }
+ ]
+}

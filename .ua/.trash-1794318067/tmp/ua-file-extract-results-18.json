@@ -1,0 +1,429 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 5,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 5,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 5
+    }
+  },
+  "results": [
+    {
+      "path": "docs/01-analysis/api-contract.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 327,
+      "nonEmptyLines": 298,
+      "sections": [
+        {
+          "heading": "API Contract (v0, mock-first)",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "1. Conventions",
+          "level": 2,
+          "line": 5
+        },
+        {
+          "heading": "Roles and account policy",
+          "level": 3,
+          "line": 21
+        },
+        {
+          "heading": "Shared primitives (proposed `src/validators/common.ts`)",
+          "level": 3,
+          "line": 34
+        },
+        {
+          "heading": "2. Error codes",
+          "level": 2,
+          "line": 43
+        },
+        {
+          "heading": "3. Endpoints",
+          "level": 2,
+          "line": 91
+        },
+        {
+          "heading": "3.1 Setup, auth, invites",
+          "level": 3,
+          "line": 95
+        },
+        {
+          "heading": "3.2 Users (staff management)",
+          "level": 3,
+          "line": 107
+        },
+        {
+          "heading": "3.3 Kiosk devices",
+          "level": 3,
+          "line": 116
+        },
+        {
+          "heading": "3.4 Products, barcodes, availability",
+          "level": 3,
+          "line": 124
+        },
+        {
+          "heading": "3.5 Customers",
+          "level": 3,
+          "line": 144
+        },
+        {
+          "heading": "3.6 Orders, checkout, payments",
+          "level": 3,
+          "line": 158
+        },
+        {
+          "heading": "3.7 Bookings",
+          "level": 3,
+          "line": 171
+        },
+        {
+          "heading": "3.8 Wishlists and kiosk",
+          "level": 3,
+          "line": 186
+        },
+        {
+          "heading": "3.9 Settings, dashboard, reports, audit, health",
+          "level": 3,
+          "line": 202
+        },
+        {
+          "heading": "4. Request schemas (Zod sketches)",
+          "level": 2,
+          "line": 214
+        },
+        {
+          "heading": "5. Response DTOs (shapes)",
+          "level": 2,
+          "line": 286
+        },
+        {
+          "heading": "6. Mock strategy",
+          "level": 2,
+          "line": 320
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 18
+      }
+    },
+    {
+      "path": "docs/01-analysis/booking-state-machine.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 108,
+      "nonEmptyLines": 91,
+      "sections": [
+        {
+          "heading": "Booking Status State Machine",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "1. Definitions",
+          "level": 2,
+          "line": 5
+        },
+        {
+          "heading": "2. Diagram",
+          "level": 2,
+          "line": 18
+        },
+        {
+          "heading": "3. Transition table",
+          "level": 2,
+          "line": 33
+        },
+        {
+          "heading": "4. Availability rules by status",
+          "level": 2,
+          "line": 52
+        },
+        {
+          "heading": "5. Money touchpoints by transition",
+          "level": 2,
+          "line": 62
+        },
+        {
+          "heading": "6. Invariants (test these in Phase 10)",
+          "level": 2,
+          "line": 74
+        },
+        {
+          "heading": "7. Edge cases (rules to implement and test)",
+          "level": 2,
+          "line": 81
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 8
+      }
+    },
+    {
+      "path": "docs/01-analysis/open-questions.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 81,
+      "nonEmptyLines": 72,
+      "sections": [
+        {
+          "heading": "Open Questions",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Blockers (inputs missing)",
+          "level": 2,
+          "line": 5
+        },
+        {
+          "heading": "Money and tax (nothing assumed, all configurable)",
+          "level": 2,
+          "line": 11
+        },
+        {
+          "heading": "Rental policy",
+          "level": 2,
+          "line": 24
+        },
+        {
+          "heading": "Roles and access",
+          "level": 2,
+          "line": 37
+        },
+        {
+          "heading": "Kiosk and wishlist",
+          "level": 2,
+          "line": 47
+        },
+        {
+          "heading": "Platform and hardware",
+          "level": 2,
+          "line": 56
+        },
+        {
+          "heading": "Product and catalogue",
+          "level": 2,
+          "line": 67
+        },
+        {
+          "heading": "Design",
+          "level": 2,
+          "line": 75
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 9
+      }
+    },
+    {
+      "path": "docs/01-analysis/schema-gaps.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 186,
+      "nonEmptyLines": 157,
+      "sections": [
+        {
+          "heading": "Schema Gaps and Risks",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "1. What the spec says exists",
+          "level": 2,
+          "line": 5
+        },
+        {
+          "heading": "2. Suspected gaps (from the brief)",
+          "level": 2,
+          "line": 17
+        },
+        {
+          "heading": "3. Additional gaps found",
+          "level": 2,
+          "line": 29
+        },
+        {
+          "heading": "4. Proposed entity sketches",
+          "level": 2,
+          "line": 46
+        },
+        {
+          "heading": "User (G1, G11)",
+          "level": 3,
+          "line": 50
+        },
+        {
+          "heading": "KioskDevice (G10)",
+          "level": 3,
+          "line": 62
+        },
+        {
+          "heading": "Wishlist (G2)",
+          "level": 3,
+          "line": 66
+        },
+        {
+          "heading": "Order (G8)",
+          "level": 3,
+          "line": 79
+        },
+        {
+          "heading": "Booking line additions (G13–G16)",
+          "level": 3,
+          "line": 93
+        },
+        {
+          "heading": "Payment (G3)",
+          "level": 3,
+          "line": 96
+        },
+        {
+          "heading": "ReturnRecord (G6)",
+          "level": 3,
+          "line": 108
+        },
+        {
+          "heading": "StoreSettings (G4), a single document",
+          "level": 3,
+          "line": 111
+        },
+        {
+          "heading": "Counter (G9)",
+          "level": 3,
+          "line": 115
+        },
+        {
+          "heading": "Receipt (Phase 8c, D-192)",
+          "level": 3,
+          "line": 118
+        },
+        {
+          "heading": "AuditLog (G5)",
+          "level": 3,
+          "line": 121
+        },
+        {
+          "heading": "5. Risks if the gaps stay open",
+          "level": 2,
+          "line": 125
+        },
+        {
+          "heading": "6. Re-check checklist (run when the Phase 1 code lands)",
+          "level": 2,
+          "line": 137
+        },
+        {
+          "heading": "7. Phase 3 notes (2026-11-09)",
+          "level": 2,
+          "line": 145
+        },
+        {
+          "heading": "8. Phase 7 notes (2026-11-09)",
+          "level": 2,
+          "line": 153
+        },
+        {
+          "heading": "9. Phase 8 notes (2026-11-10)",
+          "level": 2,
+          "line": 167
+        },
+        {
+          "heading": "10. Phase 8c notes (2026-11-10)",
+          "level": 2,
+          "line": 179
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 22
+      }
+    },
+    {
+      "path": "docs/01-analysis/screen-inventory.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 114,
+      "nonEmptyLines": 101,
+      "sections": [
+        {
+          "heading": "Screen Inventory",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "0. Route groups and middleware",
+          "level": 2,
+          "line": 5
+        },
+        {
+          "heading": "1. Shared components (built in Phase 2 unless noted)",
+          "level": 2,
+          "line": 33
+        },
+        {
+          "heading": "2. Inventory",
+          "level": 2,
+          "line": 50
+        },
+        {
+          "heading": "Auth and system",
+          "level": 3,
+          "line": 52
+        },
+        {
+          "heading": "Admin",
+          "level": 3,
+          "line": 64
+        },
+        {
+          "heading": "POS",
+          "level": 3,
+          "line": 83
+        },
+        {
+          "heading": "Kiosk",
+          "level": 3,
+          "line": 101
+        },
+        {
+          "heading": "3. Checks",
+          "level": 2,
+          "line": 111
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 9
+      }
+    }
+  ]
+}

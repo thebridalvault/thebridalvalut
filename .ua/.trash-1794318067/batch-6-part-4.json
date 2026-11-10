@@ -1,0 +1,116 @@
+{
+ "nodes": [
+  {
+   "id": "file:src/validators/category.ts",
+   "type": "file",
+   "name": "category.ts",
+   "filePath": "src/validators/category.ts",
+   "summary": "Zod schema for creating or renaming a product category.",
+   "tags": [
+    "validation",
+    "schema-definition",
+    "category"
+   ],
+   "complexity": "simple",
+   "languageNotes": "Uses z.infer to derive TypeScript request types from Zod schemas so client and server share one source of truth."
+  },
+  {
+   "id": "file:src/validators/common.ts",
+   "type": "file",
+   "name": "common.ts",
+   "filePath": "src/validators/common.ts",
+   "summary": "Shared Zod primitives: ObjectId, YYYY-MM-DD DateOnly, integer minor-unit Money, BasisPoints and page/pageSize pagination.",
+   "tags": [
+    "validation",
+    "utility",
+    "primitives",
+    "shared"
+   ],
+   "complexity": "simple",
+   "languageNotes": "Uses z.infer to derive TypeScript request types from Zod schemas so client and server share one source of truth."
+  },
+  {
+   "id": "file:src/validators/customer.ts",
+   "type": "file",
+   "name": "customer.ts",
+   "filePath": "src/validators/customer.ts",
+   "summary": "Zod schemas for customers: normalised phone, half-centimetre body measurements, and customer create/update payloads.",
+   "tags": [
+    "validation",
+    "schema-definition",
+    "customers"
+   ],
+   "complexity": "moderate",
+   "languageNotes": "Uses z.infer to derive TypeScript request types from Zod schemas so client and server share one source of truth."
+  },
+  {
+   "id": "file:src/validators/product.ts",
+   "type": "file",
+   "name": "product.ts",
+   "filePath": "src/validators/product.ts",
+   "summary": "Zod schemas and constants for products: statuses, tracking modes, rental price units, image limits, SKU/barcode patterns, create/update with cross-field rules, bulk actions and availability queries.",
+   "tags": [
+    "validation",
+    "schema-definition",
+    "products",
+    "constants"
+   ],
+   "complexity": "moderate",
+   "languageNotes": "Uses z.infer to derive TypeScript request types from Zod schemas so client and server share one source of truth."
+  },
+  {
+   "id": "file:src/validators/user.ts",
+   "type": "file",
+   "name": "user.ts",
+   "filePath": "src/validators/user.ts",
+   "summary": "Zod schemas and enums for staff accounts: roles, user statuses, invite, update and send-invite payloads.",
+   "tags": [
+    "validation",
+    "schema-definition",
+    "users",
+    "auth"
+   ],
+   "complexity": "simple",
+   "languageNotes": "Uses z.infer to derive TypeScript request types from Zod schemas so client and server share one source of truth."
+  },
+  {
+   "id": "function:src/validators/product.ts:productRules",
+   "type": "function",
+   "name": "productRules",
+   "filePath": "src/validators/product.ts",
+   "lineRange": [
+    78,
+    87
+   ],
+   "summary": "Cross-field product rules: rent or sale required, prices required per mode, unique items have stock 1.",
+   "tags": [
+    "validation",
+    "business-rules"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:src/validators/product.ts",
+   "target": "function:src/validators/product.ts:productRules",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1
+  },
+  {
+   "source": "file:src/validators/customer.ts",
+   "target": "file:src/validators/common.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/validators/product.ts",
+   "target": "file:src/validators/common.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  }
+ ]
+}

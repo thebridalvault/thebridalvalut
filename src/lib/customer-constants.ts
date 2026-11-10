@@ -1,0 +1,27 @@
+/* Customer constants shared by screens and validators. Zod-free (D-92). */
+
+/** One phone number, one customer (D-125): the last 10 digits, so a typed country code doesn't matter. */
+export const phoneKey = (s?: string) => (s ?? '').replace(/\D/g, '').slice(-10);
+
+export const MEASUREMENT_FIELDS = [
+  { key: 'bust', label: 'Bust' },
+  { key: 'waist', label: 'Waist' },
+  { key: 'hips', label: 'Hips' },
+  { key: 'height', label: 'Height' },
+] as const;
+export type MeasurementKey = (typeof MEASUREMENT_FIELDS)[number]['key'];
+
+/** Document types for ID proof uploads (D-153). Labels only; nothing is checked against them. */
+export const ID_PROOF_KINDS = ['government_id', 'passport', 'driving_licence', 'other'] as const;
+export type IdProofKind = (typeof ID_PROOF_KINDS)[number];
+
+export const ID_PROOF_LABEL: Record<IdProofKind, string> = {
+  government_id: 'Government photo ID',
+  passport: 'Passport',
+  driving_licence: 'Driving licence',
+  other: 'Other document',
+};
+
+/** ID proof files: images or PDF, up to 5 MB (D-153). */
+export const ID_PROOF_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'] as const;
+export const ID_PROOF_MAX_BYTES = 5 * 1024 * 1024;

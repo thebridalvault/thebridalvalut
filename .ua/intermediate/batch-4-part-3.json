@@ -1,0 +1,982 @@
+{
+ "nodes": [
+  {
+   "id": "file:src/services/errors.ts",
+   "type": "file",
+   "name": "errors.ts",
+   "filePath": "src/services/errors.ts",
+   "summary": "Defines the ApiError class and the ApiErrorCode union mirroring the API error envelope, plus helpers to detect specific error codes and turn any thrown value into a user-facing message.",
+   "tags": [
+    "error-handling",
+    "type-definition",
+    "api-client",
+    "service"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:src/services/http.ts",
+   "type": "file",
+   "name": "http.ts",
+   "filePath": "src/services/http.ts",
+   "summary": "Live JSON-over-fetch transport used only by services: builds query strings, attaches idempotency keys, and maps network failures and error envelopes to ApiError.",
+   "tags": [
+    "http-client",
+    "transport",
+    "api-client",
+    "error-handling"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:src/services/kiosk.ts",
+   "type": "file",
+   "name": "kiosk.ts",
+   "filePath": "src/services/kiosk.ts",
+   "summary": "Typed kiosk-side service for catalogue, facets, featured products, product detail, date availability and wishlist creation, scoped to the kiosk device cookie, with live and lazy mock implementations.",
+   "tags": [
+    "service",
+    "api-client",
+    "kiosk",
+    "mock-switch"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/services/lazy.ts",
+   "type": "file",
+   "name": "lazy.ts",
+   "filePath": "src/services/lazy.ts",
+   "summary": "Proxy-based helper that defers loading a service implementation chunk until its first method call, keeping mock fixtures and zod out of page bundles.",
+   "tags": [
+    "utility",
+    "code-splitting",
+    "proxy",
+    "performance"
+   ],
+   "complexity": "simple",
+   "languageNotes": "Uses a JavaScript Proxy so every property access returns a function that lazily resolves the real implementation via dynamic import()."
+  },
+  {
+   "id": "file:src/services/mock/availability-check.ts",
+   "type": "file",
+   "name": "availability-check.ts",
+   "filePath": "src/services/mock/availability-check.ts",
+   "summary": "Mock availability service that validates the request, then runs checkCart against the mock database's products and bookings.",
+   "tags": [
+    "mock",
+    "service",
+    "availability",
+    "validation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/services/mock/availability.ts",
+   "type": "file",
+   "name": "availability.ts",
+   "filePath": "src/services/mock/availability.ts",
+   "summary": "Pure availability maths for the mocks: window overlap, effective blocking windows (including overdue items), per-day free stock, double-booking detection and the full cart check for rental and sale lines.",
+   "tags": [
+    "mock",
+    "availability",
+    "double-booking",
+    "business-logic"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:src/services/mock/bookings.ts",
+   "type": "file",
+   "name": "bookings.ts",
+   "filePath": "src/services/mock/bookings.ts",
+   "summary": "In-browser mock of the bookings API implementing list/counts/detail and the full post-sale lifecycle (pickup, return, extend, cancel, complete) with contract error codes, idempotent replays, payments, receipts, fees and audit logging.",
+   "tags": [
+    "mock",
+    "service",
+    "booking-lifecycle",
+    "idempotency",
+    "audit"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:src/services/mock/categories.ts",
+   "type": "file",
+   "name": "categories.ts",
+   "filePath": "src/services/mock/categories.ts",
+   "summary": "Mock categories service with zod validation, admin-only writes, unique-name enforcement and in-use checks against the mock database.",
+   "tags": [
+    "mock",
+    "service",
+    "categories",
+    "validation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:src/services/errors.ts:ApiError",
+   "type": "class",
+   "name": "ApiError",
+   "filePath": "src/services/errors.ts",
+   "lineRange": [
+    49,
+    61
+   ],
+   "summary": "Error subclass carrying an API error code, HTTP status and details, thrown by every service.",
+   "tags": [
+    "error-handling",
+    "class",
+    "api-client"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/services/errors.ts:isApiError",
+   "type": "function",
+   "name": "isApiError",
+   "filePath": "src/services/errors.ts",
+   "lineRange": [
+    63,
+    65
+   ],
+   "summary": "Type guard checking a value is an ApiError, optionally with a specific code.",
+   "tags": [
+    "type-guard",
+    "error-handling",
+    "utility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/services/errors.ts:errorMessage",
+   "type": "function",
+   "name": "errorMessage",
+   "filePath": "src/services/errors.ts",
+   "lineRange": [
+    68,
+    71
+   ],
+   "summary": "Converts any thrown value into a user-facing error message.",
+   "tags": [
+    "error-handling",
+    "messages",
+    "utility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/services/http.ts:request",
+   "type": "function",
+   "name": "request",
+   "filePath": "src/services/http.ts",
+   "lineRange": [
+    26,
+    49
+   ],
+   "summary": "Performs a JSON fetch with query string, body and Idempotency-Key, mapping network failures and error envelopes to ApiError.",
+   "tags": [
+    "http-client",
+    "fetch",
+    "error-handling"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/services/lazy.ts:lazyService",
+   "type": "function",
+   "name": "lazyService",
+   "filePath": "src/services/lazy.ts",
+   "lineRange": [
+    6,
+    13
+   ],
+   "summary": "Wraps a dynamic import in a Proxy so the service implementation chunk loads on first method call.",
+   "tags": [
+    "code-splitting",
+    "proxy",
+    "lazy-loading"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/services/mock/availability.ts:overlaps",
+   "type": "function",
+   "name": "overlaps",
+   "filePath": "src/services/mock/availability.ts",
+   "lineRange": [
+    27,
+    28
+   ],
+   "summary": "Inclusive overlap test between two blocking windows, the hard double-booking rule.",
+   "tags": [
+    "overlap",
+    "double-booking",
+    "utility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/services/mock/availability.ts:effectiveWindow",
+   "type": "function",
+   "name": "effectiveWindow",
+   "filePath": "src/services/mock/availability.ts",
+   "lineRange": [
+    34,
+    40
+   ],
+   "summary": "Returns a line's effective blocking window, extending overdue picked-up items until today plus buffer.",
+   "tags": [
+    "availability",
+    "overdue",
+    "window"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/services/mock/availability.ts:freeByDay",
+   "type": "function",
+   "name": "freeByDay",
+   "filePath": "src/services/mock/availability.ts",
+   "lineRange": [
+    43,
+    53
+   ],
+   "summary": "Computes free units of a product for each day in a range from blocking bookings.",
+   "tags": [
+    "availability",
+    "computation",
+    "stock"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/services/mock/availability.ts:findDoubleBookings",
+   "type": "function",
+   "name": "findDoubleBookings",
+   "filePath": "src/services/mock/availability.ts",
+   "lineRange": [
+    56,
+    69
+   ],
+   "summary": "Scans all bookings for days where blocked quantity exceeds usable stock.",
+   "tags": [
+    "double-booking",
+    "invariant",
+    "validation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/services/mock/availability.ts:usedOn",
+   "type": "function",
+   "name": "usedOn",
+   "filePath": "src/services/mock/availability.ts",
+   "lineRange": [
+    72,
+    83
+   ],
+   "summary": "Counts units of a product used on a given day by blocking bookings.",
+   "tags": [
+    "availability",
+    "stock",
+    "computation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/services/mock/availability.ts:checkCart",
+   "type": "function",
+   "name": "checkCart",
+   "filePath": "src/services/mock/availability.ts",
+   "lineRange": [
+    120,
+    199
+   ],
+   "summary": "Checks every rental and sale line of a cart for conflicts, treating earlier lines as taken, and returns per-line status and conflicts.",
+   "tags": [
+    "availability",
+    "checkout",
+    "conflict-detection"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:src/services/mock/bookings.ts:filtered",
+   "type": "function",
+   "name": "filtered",
+   "filePath": "src/services/mock/bookings.ts",
+   "lineRange": [
+    62,
+    80
+   ],
+   "summary": "Filters mock booking summaries by status, due type, date overlap, product, customer, period and search text.",
+   "tags": [
+    "filtering",
+    "search",
+    "booking"
+   ],
+   "complexity": "moderate"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:src/services/errors.ts",
+   "target": "class:src/services/errors.ts:ApiError",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/services/errors.ts",
+   "target": "class:src/services/errors.ts:ApiError",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/errors.ts",
+   "target": "function:src/services/errors.ts:isApiError",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/services/errors.ts",
+   "target": "function:src/services/errors.ts:isApiError",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/errors.ts",
+   "target": "function:src/services/errors.ts:errorMessage",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/services/errors.ts",
+   "target": "function:src/services/errors.ts:errorMessage",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/http.ts",
+   "target": "function:src/services/http.ts:request",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/services/lazy.ts",
+   "target": "function:src/services/lazy.ts:lazyService",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/services/lazy.ts",
+   "target": "function:src/services/lazy.ts:lazyService",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/availability.ts",
+   "target": "function:src/services/mock/availability.ts:overlaps",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/services/mock/availability.ts",
+   "target": "function:src/services/mock/availability.ts:overlaps",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/availability.ts",
+   "target": "function:src/services/mock/availability.ts:effectiveWindow",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/services/mock/availability.ts",
+   "target": "function:src/services/mock/availability.ts:effectiveWindow",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/availability.ts",
+   "target": "function:src/services/mock/availability.ts:freeByDay",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/services/mock/availability.ts",
+   "target": "function:src/services/mock/availability.ts:freeByDay",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/availability.ts",
+   "target": "function:src/services/mock/availability.ts:findDoubleBookings",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/services/mock/availability.ts",
+   "target": "function:src/services/mock/availability.ts:findDoubleBookings",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/availability.ts",
+   "target": "function:src/services/mock/availability.ts:usedOn",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/services/mock/availability.ts",
+   "target": "function:src/services/mock/availability.ts:usedOn",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/availability.ts",
+   "target": "function:src/services/mock/availability.ts:checkCart",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/services/mock/availability.ts",
+   "target": "function:src/services/mock/availability.ts:checkCart",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/bookings.ts",
+   "target": "function:src/services/mock/bookings.ts:filtered",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/services/http.ts",
+   "target": "file:src/services/errors.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/kiosk.ts",
+   "target": "file:src/services/config.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/kiosk.ts",
+   "target": "file:src/services/http.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/kiosk.ts",
+   "target": "file:src/services/lazy.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/kiosk.ts",
+   "target": "file:src/services/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/kiosk.ts",
+   "target": "file:src/validators/kiosk.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/availability-check.ts",
+   "target": "file:src/services/availability.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/availability-check.ts",
+   "target": "file:src/services/mock/availability.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/availability-check.ts",
+   "target": "file:src/services/mock/db.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/availability-check.ts",
+   "target": "file:src/services/mock/scenario.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/availability-check.ts",
+   "target": "file:src/validators/booking.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/availability.ts",
+   "target": "file:src/lib/booking-status.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/availability.ts",
+   "target": "file:src/lib/day.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/availability.ts",
+   "target": "file:src/services/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/bookings.ts",
+   "target": "file:src/lib/booking-constants.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/bookings.ts",
+   "target": "file:src/lib/booking-status.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/bookings.ts",
+   "target": "file:src/lib/day.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/bookings.ts",
+   "target": "file:src/lib/pricing.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/bookings.ts",
+   "target": "file:src/lib/rental-fees.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/bookings.ts",
+   "target": "file:src/services/bookings.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/bookings.ts",
+   "target": "file:src/services/errors.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/bookings.ts",
+   "target": "file:src/services/mock/availability.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/bookings.ts",
+   "target": "file:src/services/mock/db.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/bookings.ts",
+   "target": "file:src/services/mock/fixtures.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/bookings.ts",
+   "target": "file:src/services/mock/scenario.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/bookings.ts",
+   "target": "file:src/services/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/bookings.ts",
+   "target": "file:src/validators/booking.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/categories.ts",
+   "target": "file:src/services/categories.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/categories.ts",
+   "target": "file:src/services/errors.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/categories.ts",
+   "target": "file:src/services/mock/db.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/categories.ts",
+   "target": "file:src/services/mock/fixtures.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/categories.ts",
+   "target": "file:src/services/mock/scenario.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/categories.ts",
+   "target": "file:src/services/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/categories.ts",
+   "target": "file:src/validators/category.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/availability-check.ts",
+   "target": "function:src/services/mock/availability.ts:checkCart",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/availability-check.ts",
+   "target": "function:src/services/mock/db.ts:mockDb",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/availability-check.ts",
+   "target": "function:src/services/mock/db.ts:parseInput",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/availability-check.ts",
+   "target": "function:src/services/mock/db.ts:currentActor",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/availability-check.ts",
+   "target": "function:src/services/mock/db.ts:checkProducts",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/availability-check.ts",
+   "target": "function:src/services/mock/scenario.ts:simulate",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/availability-check.ts",
+   "target": "function:src/services/mock/scenario.ts:clone",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/bookings.ts",
+   "target": "function:src/services/mock/availability.ts:checkCart",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/bookings.ts",
+   "target": "function:src/services/mock/availability.ts:effectiveWindow",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/bookings.ts",
+   "target": "function:src/lib/rental-fees.ts:lateFeeFor",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/bookings.ts",
+   "target": "function:src/lib/rental-fees.ts:extensionFeeFor",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/bookings.ts",
+   "target": "function:src/lib/rental-fees.ts:settleReturn",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/bookings.ts",
+   "target": "function:src/lib/rental-fees.ts:suggestDepositRefund",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/bookings.ts",
+   "target": "function:src/lib/pricing.ts:allocate",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/bookings.ts",
+   "target": "function:src/lib/day.ts:addDays",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/bookings.ts",
+   "target": "function:src/lib/day.ts:diffDays",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/bookings.ts",
+   "target": "function:src/lib/day.ts:toStoreDay",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/bookings.ts",
+   "target": "function:src/services/mock/db.ts:mockDb",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/bookings.ts",
+   "target": "function:src/services/mock/db.ts:audit",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/bookings.ts",
+   "target": "function:src/services/mock/db.ts:issueReceipt",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/bookings.ts",
+   "target": "function:src/services/mock/db.ts:autoComplete",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/bookings.ts",
+   "target": "function:src/services/mock/scenario.ts:simulate",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/bookings.ts",
+   "target": "function:src/services/mock/scenario.ts:paginate",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/categories.ts",
+   "target": "function:src/services/mock/db.ts:mockDb",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/categories.ts",
+   "target": "function:src/services/mock/db.ts:nextId",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/categories.ts",
+   "target": "function:src/services/mock/db.ts:requireAdmin",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/categories.ts",
+   "target": "function:src/services/mock/db.ts:notFound",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/categories.ts",
+   "target": "function:src/services/mock/scenario.ts:simulate",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/categories.ts",
+   "target": "function:src/services/mock/scenario.ts:isScenario",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/availability.ts:checkCart",
+   "target": "function:src/services/mock/availability.ts:effectiveWindow",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/availability.ts:checkCart",
+   "target": "function:src/services/mock/availability.ts:overlaps",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/availability.ts:freeByDay",
+   "target": "function:src/services/mock/availability.ts:effectiveWindow",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/availability.ts:freeByDay",
+   "target": "function:src/lib/day.ts:eachDay",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/availability.ts:usedOn",
+   "target": "function:src/services/mock/availability.ts:effectiveWindow",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/kiosk.ts",
+   "target": "file:src/services/mock/kiosk.ts",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "file:src/services/mock/availability.ts",
+   "target": "file:scripts/check-availability.ts",
+   "type": "tested_by",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "file:src/services/mock/bookings.ts",
+   "target": "file:scripts/check-bookings.ts",
+   "type": "tested_by",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "file:src/services/mock/availability.ts",
+   "target": "file:scripts/check-checkout.ts",
+   "type": "tested_by",
+   "direction": "forward",
+   "weight": 0.5
+  }
+ ]
+}

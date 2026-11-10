@@ -1,0 +1,49 @@
+{
+ "nodes": [
+  {
+   "id": "file:src/components/inventory/keys.ts",
+   "type": "file",
+   "name": "keys.ts",
+   "filePath": "src/components/inventory/keys.ts",
+   "summary": "Defines the shared SWR cache key builder for product queries so product screens share one request.",
+   "tags": [
+    "utility",
+    "cache",
+    "inventory"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/inventory/keys.ts:productKey",
+   "type": "function",
+   "name": "productKey",
+   "filePath": "src/components/inventory/keys.ts",
+   "lineRange": [
+    2,
+    2
+   ],
+   "summary": "Builds the SWR cache key for a product.",
+   "tags": [
+    "utility",
+    "cache"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:src/components/inventory/keys.ts",
+   "target": "function:src/components/inventory/keys.ts:productKey",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/inventory/keys.ts",
+   "target": "function:src/components/inventory/keys.ts:productKey",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  }
+ ]
+}

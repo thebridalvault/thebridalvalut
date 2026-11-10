@@ -1,0 +1,367 @@
+{
+ "nodes": [
+  {
+   "id": "file:src/services/mock/customers.ts",
+   "type": "file",
+   "name": "customers.ts",
+   "filePath": "src/services/mock/customers.ts",
+   "summary": "Mock CustomersService backed by the in-memory mock DB: search/filter listing, create/update with one-phone-per-customer enforcement, profile assembly with net spend, duplicate suggestions and audited ID-proof uploads.",
+   "tags": [
+    "mock",
+    "service",
+    "customers",
+    "in-memory",
+    "audit"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/services/mock/customers.ts:listItem",
+   "type": "function",
+   "name": "listItem",
+   "filePath": "src/services/mock/customers.ts",
+   "lineRange": [
+    23,
+    40
+   ],
+   "summary": "Maps a mock customer to a list row with upcoming/out bookings, balance due and deposit held.",
+   "tags": [
+    "mapper",
+    "customers",
+    "dto"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/services/mock/customers.ts:profile",
+   "type": "function",
+   "name": "profile",
+   "filePath": "src/services/mock/customers.ts",
+   "lineRange": [
+    42,
+    63
+   ],
+   "summary": "Builds the full customer profile: DTO, bookings, orders, measurements, ID proofs and net money taken.",
+   "tags": [
+    "mapper",
+    "customers",
+    "aggregation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/services/mock/dashboard.ts",
+   "type": "file",
+   "name": "dashboard.ts",
+   "filePath": "src/services/mock/dashboard.ts",
+   "summary": "Computes the admin/staff dashboard DTO in mock mode: today's pickups and returns, overdue items, collisions with later bookings and (for admins) revenue, then exposes it as the mock DashboardService.",
+   "tags": [
+    "mock",
+    "service",
+    "dashboard",
+    "aggregation",
+    "bookings"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/services/mock/dashboard.ts:computeDashboard",
+   "type": "function",
+   "name": "computeDashboard",
+   "filePath": "src/services/mock/dashboard.ts",
+   "lineRange": [
+    12,
+    98
+   ],
+   "summary": "Derives the dashboard DTO from the mock DB: due pickups/returns, overdue items, collisions with later bookings and admin-only revenue.",
+   "tags": [
+    "dashboard",
+    "aggregation",
+    "bookings"
+   ],
+   "complexity": "moderate"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:src/services/mock/customers.ts",
+   "target": "function:src/services/mock/customers.ts:listItem",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/services/mock/customers.ts",
+   "target": "function:src/services/mock/customers.ts:profile",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/services/mock/customers.ts",
+   "target": "file:src/lib/booking-constants.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/customers.ts",
+   "target": "file:src/lib/booking-status.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/customers.ts",
+   "target": "file:src/lib/customer-constants.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/customers.ts",
+   "target": "file:src/services/customers.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/customers.ts",
+   "target": "file:src/services/errors.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/customers.ts",
+   "target": "file:src/services/mock/db.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/customers.ts",
+   "target": "file:src/services/mock/fixtures.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/customers.ts",
+   "target": "file:src/services/mock/scenario.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/customers.ts",
+   "target": "file:src/services/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/customers.ts",
+   "target": "file:src/validators/customer.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/dashboard.ts",
+   "target": "function:src/services/mock/dashboard.ts:computeDashboard",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/services/mock/dashboard.ts",
+   "target": "function:src/services/mock/dashboard.ts:computeDashboard",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/dashboard.ts",
+   "target": "file:src/lib/booking-status.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/dashboard.ts",
+   "target": "file:src/lib/day.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/dashboard.ts",
+   "target": "file:src/services/dashboard.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/dashboard.ts",
+   "target": "file:src/services/mock/availability.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/dashboard.ts",
+   "target": "file:src/services/mock/db.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/dashboard.ts",
+   "target": "file:src/services/mock/reports.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/dashboard.ts",
+   "target": "file:src/services/mock/scenario.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/dashboard.ts",
+   "target": "file:src/services/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "function:src/services/mock/customers.ts:listItem",
+   "target": "function:src/services/mock/db.ts:bookingMoney",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/customers.ts:listItem",
+   "target": "function:src/services/mock/db.ts:customerDTO",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/customers.ts:listItem",
+   "target": "function:src/services/mock/db.ts:mockDb",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/customers.ts:listItem",
+   "target": "function:src/services/mock/db.ts:summarizeBooking",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/customers.ts:profile",
+   "target": "function:src/services/mock/db.ts:customerDTO",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/customers.ts:profile",
+   "target": "function:src/services/mock/db.ts:mockDb",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/customers.ts:profile",
+   "target": "function:src/services/mock/db.ts:userRef",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/customers.ts:profile",
+   "target": "function:src/services/mock/scenario.ts:clone",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/dashboard.ts:computeDashboard",
+   "target": "function:src/lib/day.ts:addDays",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/dashboard.ts:computeDashboard",
+   "target": "function:src/lib/day.ts:eachDay",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/dashboard.ts:computeDashboard",
+   "target": "function:src/services/mock/availability.ts:effectiveWindow",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/dashboard.ts:computeDashboard",
+   "target": "function:src/services/mock/availability.ts:freeByDay",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/dashboard.ts:computeDashboard",
+   "target": "function:src/services/mock/availability.ts:usedOn",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/dashboard.ts:computeDashboard",
+   "target": "function:src/services/mock/db.ts:bookingMoney",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/dashboard.ts:computeDashboard",
+   "target": "function:src/services/mock/db.ts:mockDb",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/dashboard.ts:computeDashboard",
+   "target": "function:src/services/mock/db.ts:summarizeBooking",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/dashboard.ts:computeDashboard",
+   "target": "function:src/services/mock/db.ts:weekStart",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/dashboard.ts:computeDashboard",
+   "target": "function:src/services/mock/reports.ts:revenueByDay",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  }
+ ]
+}

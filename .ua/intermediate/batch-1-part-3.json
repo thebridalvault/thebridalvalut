@@ -1,0 +1,1488 @@
+{
+ "nodes": [
+  {
+   "id": "file:src/components/auth/RequireRole.tsx",
+   "type": "file",
+   "name": "RequireRole.tsx",
+   "filePath": "src/components/auth/RequireRole.tsx",
+   "summary": "Layout-level role guard that renders children for permitted roles and a 403 panel with a link to the user's home otherwise; presentation only, the API enforces permissions.",
+   "tags": [
+    "component",
+    "auth",
+    "access-control",
+    "guard"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/auth/RequireRole.tsx:RequireRole",
+   "type": "function",
+   "name": "RequireRole",
+   "filePath": "src/components/auth/RequireRole.tsx",
+   "lineRange": [
+    16,
+    35
+   ],
+   "summary": "Renders children when the session role is allowed, otherwise a 403 panel linking to the role's home.",
+   "tags": [
+    "component",
+    "auth",
+    "guard"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/components/bookings/BookingHistory.tsx",
+   "type": "file",
+   "name": "BookingHistory.tsx",
+   "filePath": "src/components/bookings/BookingHistory.tsx",
+   "summary": "Renders a booking's audit trail as a human-readable status timeline (who did what and when).",
+   "tags": [
+    "component",
+    "bookings",
+    "audit-log",
+    "timeline"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/components/bookings/BookingHistory.tsx:describe",
+   "type": "function",
+   "name": "describe",
+   "filePath": "src/components/bookings/BookingHistory.tsx",
+   "lineRange": [
+    11,
+    47
+   ],
+   "summary": "Turns an audit entry into a readable sentence describing the action taken.",
+   "tags": [
+    "utility",
+    "audit-log",
+    "formatting"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/bookings/BookingHistory.tsx:BookingHistory",
+   "type": "function",
+   "name": "BookingHistory",
+   "filePath": "src/components/bookings/BookingHistory.tsx",
+   "lineRange": [
+    50,
+    71
+   ],
+   "summary": "Renders a booking's audit entries oldest-first as a status timeline.",
+   "tags": [
+    "component",
+    "timeline",
+    "bookings"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/components/bookings/BookingsCalendar.tsx",
+   "type": "file",
+   "name": "BookingsCalendar.tsx",
+   "filePath": "src/components/bookings/BookingsCalendar.tsx",
+   "summary": "Calendar (month/week) view of the bookings list showing pickups and returns per day, fetching all pages overlapping the visible range.",
+   "tags": [
+    "component",
+    "bookings",
+    "calendar",
+    "data-fetching"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/components/bookings/BookingsCalendar.tsx:byDay",
+   "type": "function",
+   "name": "byDay",
+   "filePath": "src/components/bookings/BookingsCalendar.tsx",
+   "lineRange": [
+    40,
+    53
+   ],
+   "summary": "Groups bookings into pickup and return events keyed by day.",
+   "tags": [
+    "utility",
+    "grouping",
+    "calendar"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/bookings/BookingsCalendar.tsx:BookingsCalendar",
+   "type": "function",
+   "name": "BookingsCalendar",
+   "filePath": "src/components/bookings/BookingsCalendar.tsx",
+   "lineRange": [
+    57,
+    165
+   ],
+   "summary": "Month/week calendar grid of booking pickups and returns with navigation and filter support.",
+   "tags": [
+    "component",
+    "calendar",
+    "bookings"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/components/bookings/BookingsCalendar.tsx:EventChip",
+   "type": "function",
+   "name": "EventChip",
+   "filePath": "src/components/bookings/BookingsCalendar.tsx",
+   "lineRange": [
+    167,
+    181
+   ],
+   "summary": "Compact chip for one pickup or return event in a calendar cell.",
+   "tags": [
+    "component",
+    "calendar",
+    "ui"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/bookings/BookingsCalendar.tsx:EventList",
+   "type": "function",
+   "name": "EventList",
+   "filePath": "src/components/bookings/BookingsCalendar.tsx",
+   "lineRange": [
+    183,
+    211
+   ],
+   "summary": "Lists a day's events, capping month cells with an 'N more' overflow.",
+   "tags": [
+    "component",
+    "calendar",
+    "list"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/components/bookings/BookingsTimeline.tsx",
+   "type": "file",
+   "name": "BookingsTimeline.tsx",
+   "filePath": "src/components/bookings/BookingsTimeline.tsx",
+   "summary": "Virtualised per-product timeline of blocking windows (rental plus cleaning buffer) built from blockedFrom/blockedUntil, highlighting days where demand exceeds stock.",
+   "tags": [
+    "component",
+    "bookings",
+    "availability",
+    "virtualization",
+    "timeline"
+   ],
+   "complexity": "complex",
+   "languageNotes": "Rows are virtualised so only visible products are in the DOM, keeping large inventories scrollable."
+  },
+  {
+   "id": "function:src/components/bookings/BookingsTimeline.tsx:calendarKey",
+   "type": "function",
+   "name": "calendarKey",
+   "filePath": "src/components/bookings/BookingsTimeline.tsx",
+   "lineRange": [
+    38,
+    38
+   ],
+   "summary": "Builds the SWR cache key for a timeline calendar window query.",
+   "tags": [
+    "utility",
+    "cache-key",
+    "swr"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/bookings/BookingsTimeline.tsx:buildRows",
+   "type": "function",
+   "name": "buildRows",
+   "filePath": "src/components/bookings/BookingsTimeline.tsx",
+   "lineRange": [
+    50,
+    83
+   ],
+   "summary": "Builds per-product rows, packing blocking windows into lanes and computing clash days where demand exceeds stock.",
+   "tags": [
+    "utility",
+    "availability",
+    "layout-algorithm"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/bookings/BookingsTimeline.tsx:firstVisible",
+   "type": "function",
+   "name": "firstVisible",
+   "filePath": "src/components/bookings/BookingsTimeline.tsx",
+   "lineRange": [
+    86,
+    95
+   ],
+   "summary": "Finds the first row index visible at the current scroll position for virtualisation.",
+   "tags": [
+    "utility",
+    "virtualization"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/bookings/BookingsTimeline.tsx:BookingsTimeline",
+   "type": "function",
+   "name": "BookingsTimeline",
+   "filePath": "src/components/bookings/BookingsTimeline.tsx",
+   "lineRange": [
+    97,
+    229
+   ],
+   "summary": "Fetches calendar windows for the span and renders a virtualised scrollable product timeline with filters.",
+   "tags": [
+    "component",
+    "timeline",
+    "virtualization"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/components/bookings/BookingsTimeline.tsx:TimelineRow",
+   "type": "function",
+   "name": "TimelineRow",
+   "filePath": "src/components/bookings/BookingsTimeline.tsx",
+   "lineRange": [
+    231,
+    262
+   ],
+   "summary": "Renders one product's lanes of booking bars and clash bands.",
+   "tags": [
+    "component",
+    "timeline",
+    "row"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/bookings/BookingsTimeline.tsx:Bar",
+   "type": "function",
+   "name": "Bar",
+   "filePath": "src/components/bookings/BookingsTimeline.tsx",
+   "lineRange": [
+    264,
+    307
+   ],
+   "summary": "Positions one blocking window bar, solid for the rental and hatched for the cleaning buffer, linking to the booking.",
+   "tags": [
+    "component",
+    "timeline",
+    "availability"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/bookings/BookingsTimeline.tsx:TimelineLegend",
+   "type": "function",
+   "name": "TimelineLegend",
+   "filePath": "src/components/bookings/BookingsTimeline.tsx",
+   "lineRange": [
+    309,
+    328
+   ],
+   "summary": "Legend explaining timeline statuses, buffer hatching and clash banding.",
+   "tags": [
+    "component",
+    "legend",
+    "accessibility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/components/bookings/views.ts",
+   "type": "file",
+   "name": "views.ts",
+   "filePath": "src/components/bookings/views.ts",
+   "summary": "Date-range helpers and constants for the bookings list views: view ids, calendar month/week ranges and timeline spans.",
+   "tags": [
+    "utility",
+    "bookings",
+    "date-math",
+    "constants"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/bookings/views.ts:calendarRange",
+   "type": "function",
+   "name": "calendarRange",
+   "filePath": "src/components/bookings/views.ts",
+   "lineRange": [
+    11,
+    20
+   ],
+   "summary": "Computes the Monday-aligned day range shown for a month or week calendar around an anchor day.",
+   "tags": [
+    "utility",
+    "date-math",
+    "calendar"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/bookings/views.ts:timelineFrom",
+   "type": "function",
+   "name": "timelineFrom",
+   "filePath": "src/components/bookings/views.ts",
+   "lineRange": [
+    26,
+    26
+   ],
+   "summary": "Returns the timeline start, two days before the anchor.",
+   "tags": [
+    "utility",
+    "date-math",
+    "timeline"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/components/customers/DuplicatesCard.tsx",
+   "type": "file",
+   "name": "DuplicatesCard.tsx",
+   "filePath": "src/components/customers/DuplicatesCard.tsx",
+   "summary": "Duplicate-customer suggestion card (D-156) listing customers sharing phone or email, with a side-by-side merge review modal (merge disabled until the endpoint exists).",
+   "tags": [
+    "component",
+    "customers",
+    "deduplication",
+    "modal"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/components/customers/DuplicatesCard.tsx:DuplicatesCard",
+   "type": "function",
+   "name": "DuplicatesCard",
+   "filePath": "src/components/customers/DuplicatesCard.tsx",
+   "lineRange": [
+    21,
+    57
+   ],
+   "summary": "Shows possible duplicate customers with Review and 'Not a duplicate' actions.",
+   "tags": [
+    "component",
+    "customers",
+    "deduplication"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/customers/DuplicatesCard.tsx:MergeReview",
+   "type": "function",
+   "name": "MergeReview",
+   "filePath": "src/components/customers/DuplicatesCard.tsx",
+   "lineRange": [
+    59,
+    126
+   ],
+   "summary": "Modal comparing two customer records side by side, with merge disabled until the endpoint exists.",
+   "tags": [
+    "component",
+    "modal",
+    "deduplication"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:src/components/customers/shared.ts",
+   "type": "file",
+   "name": "shared.ts",
+   "filePath": "src/components/customers/shared.ts",
+   "summary": "Customer cache helpers: the customer query key and post-change cache update/invalidation.",
+   "tags": [
+    "utility",
+    "cache",
+    "customers",
+    "swr"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/customers/shared.ts:customerKey",
+   "type": "function",
+   "name": "customerKey",
+   "filePath": "src/components/customers/shared.ts",
+   "lineRange": [
+    4,
+    4
+   ],
+   "summary": "Returns the SWR cache key for a customer profile.",
+   "tags": [
+    "utility",
+    "cache-key",
+    "customers"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/customers/shared.ts:afterCustomerChange",
+   "type": "function",
+   "name": "afterCustomerChange",
+   "filePath": "src/components/customers/shared.ts",
+   "lineRange": [
+    7,
+    10
+   ],
+   "summary": "Caches the fresh profile and invalidates customer lists, duplicates and booking caches.",
+   "tags": [
+    "utility",
+    "cache",
+    "invalidation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/components/pos/CartPanel.tsx",
+   "type": "file",
+   "name": "CartPanel.tsx",
+   "filePath": "src/components/pos/CartPanel.tsx",
+   "summary": "POS cart panel listing sale and rental lines with quantity steppers, rental date pickers, per-line availability/conflict status and hold/clear actions, animated with Framer Motion presets.",
+   "tags": [
+    "component",
+    "pos",
+    "cart",
+    "availability"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:src/components/pos/CartPanel.tsx:CartPanel",
+   "type": "function",
+   "name": "CartPanel",
+   "filePath": "src/components/pos/CartPanel.tsx",
+   "lineRange": [
+    33,
+    92
+   ],
+   "summary": "Cart section with line list, wishlist and held-cart indicators, totals and hold/clear actions.",
+   "tags": [
+    "component",
+    "pos",
+    "cart"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/components/pos/CartPanel.tsx:CartLineRow",
+   "type": "function",
+   "name": "CartLineRow",
+   "filePath": "src/components/pos/CartPanel.tsx",
+   "lineRange": [
+    104,
+    228
+   ],
+   "summary": "One cart line with image, mode toggle (sale/rental), quantity stepper, dates, price and remove action, animated on change.",
+   "tags": [
+    "component",
+    "pos",
+    "cart-line"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/components/pos/CartPanel.tsx:AvailabilityRow",
+   "type": "function",
+   "name": "AvailabilityRow",
+   "filePath": "src/components/pos/CartPanel.tsx",
+   "lineRange": [
+    230,
+    318
+   ],
+   "summary": "Shows a rental line's availability state (needs dates, checking, available, conflict, offline) with fixes like reducing quantity or moving dates.",
+   "tags": [
+    "component",
+    "availability",
+    "pos"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:src/components/pos/CheckoutPanel.tsx",
+   "type": "file",
+   "name": "CheckoutPanel.tsx",
+   "filePath": "src/components/pos/CheckoutPanel.tsx",
+   "summary": "POS checkout panel that collects split sale/rental tenders, deposit and terms acceptance, validates the payload with bookingCreateSchema and submits the order with an idempotency key, handling booking conflicts and stock errors.",
+   "tags": [
+    "component",
+    "pos",
+    "checkout",
+    "payments",
+    "validation"
+   ],
+   "complexity": "complex",
+   "languageNotes": "Uses forwardRef with an imperative handle so the register can drive focus and submission from keyboard shortcuts."
+  },
+  {
+   "id": "function:src/components/pos/CheckoutPanel.tsx:CheckoutPanel",
+   "type": "function",
+   "name": "CheckoutPanel",
+   "filePath": "src/components/pos/CheckoutPanel.tsx",
+   "lineRange": [
+    57,
+    418
+   ],
+   "summary": "Collects tenders for sale and rental bills, validates with bookingCreateSchema and creates the order via api.orders.create with an idempotency key.",
+   "tags": [
+    "component",
+    "checkout",
+    "payments"
+   ],
+   "complexity": "complex"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:src/components/auth/RequireRole.tsx",
+   "target": "function:src/components/auth/RequireRole.tsx:RequireRole",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/auth/RequireRole.tsx",
+   "target": "function:src/components/auth/RequireRole.tsx:RequireRole",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/auth/RequireRole.tsx",
+   "target": "file:src/components/auth/SessionProvider.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/auth/RequireRole.tsx",
+   "target": "file:src/components/ui/Button.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/auth/RequireRole.tsx",
+   "target": "file:src/components/ui/EmptyState.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/auth/RequireRole.tsx",
+   "target": "file:src/lib/auth/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/bookings/BookingHistory.tsx",
+   "target": "function:src/components/bookings/BookingHistory.tsx:describe",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/bookings/BookingHistory.tsx",
+   "target": "function:src/components/bookings/BookingHistory.tsx:BookingHistory",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/bookings/BookingHistory.tsx",
+   "target": "function:src/components/bookings/BookingHistory.tsx:BookingHistory",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/bookings/BookingHistory.tsx",
+   "target": "file:src/components/admin/DetailParts.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/bookings/BookingHistory.tsx",
+   "target": "file:src/components/settings/StoreProvider.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/bookings/BookingHistory.tsx",
+   "target": "file:src/lib/booking-constants.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/bookings/BookingHistory.tsx",
+   "target": "file:src/services/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/bookings/BookingsCalendar.tsx",
+   "target": "function:src/components/bookings/BookingsCalendar.tsx:byDay",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/bookings/BookingsCalendar.tsx",
+   "target": "function:src/components/bookings/BookingsCalendar.tsx:BookingsCalendar",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/bookings/BookingsCalendar.tsx",
+   "target": "function:src/components/bookings/BookingsCalendar.tsx:BookingsCalendar",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/bookings/BookingsCalendar.tsx",
+   "target": "function:src/components/bookings/BookingsCalendar.tsx:EventChip",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/bookings/BookingsCalendar.tsx",
+   "target": "function:src/components/bookings/BookingsCalendar.tsx:EventList",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/bookings/BookingsCalendar.tsx",
+   "target": "file:src/components/bookings/shared.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/bookings/BookingsCalendar.tsx",
+   "target": "file:src/components/bookings/views.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/bookings/BookingsCalendar.tsx",
+   "target": "file:src/components/settings/StoreProvider.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/bookings/BookingsCalendar.tsx",
+   "target": "file:src/components/ui/Button.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/bookings/BookingsCalendar.tsx",
+   "target": "file:src/components/ui/EmptyState.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/bookings/BookingsCalendar.tsx",
+   "target": "file:src/components/ui/Skeleton.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/bookings/BookingsCalendar.tsx",
+   "target": "file:src/components/ui/styles.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/bookings/BookingsCalendar.tsx",
+   "target": "file:src/hooks/useQuery.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/bookings/BookingsCalendar.tsx",
+   "target": "file:src/lib/booking-status.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/bookings/BookingsCalendar.tsx",
+   "target": "file:src/lib/cn.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/bookings/BookingsCalendar.tsx",
+   "target": "file:src/lib/day.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/bookings/BookingsCalendar.tsx",
+   "target": "file:src/services/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/bookings/BookingsTimeline.tsx",
+   "target": "function:src/components/bookings/BookingsTimeline.tsx:calendarKey",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/bookings/BookingsTimeline.tsx",
+   "target": "function:src/components/bookings/BookingsTimeline.tsx:calendarKey",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/bookings/BookingsTimeline.tsx",
+   "target": "function:src/components/bookings/BookingsTimeline.tsx:buildRows",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/bookings/BookingsTimeline.tsx",
+   "target": "function:src/components/bookings/BookingsTimeline.tsx:firstVisible",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/bookings/BookingsTimeline.tsx",
+   "target": "function:src/components/bookings/BookingsTimeline.tsx:BookingsTimeline",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/bookings/BookingsTimeline.tsx",
+   "target": "function:src/components/bookings/BookingsTimeline.tsx:BookingsTimeline",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/bookings/BookingsTimeline.tsx",
+   "target": "function:src/components/bookings/BookingsTimeline.tsx:TimelineRow",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/bookings/BookingsTimeline.tsx",
+   "target": "function:src/components/bookings/BookingsTimeline.tsx:Bar",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/bookings/BookingsTimeline.tsx",
+   "target": "function:src/components/bookings/BookingsTimeline.tsx:TimelineLegend",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/bookings/BookingsTimeline.tsx",
+   "target": "file:src/components/bookings/views.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/bookings/BookingsTimeline.tsx",
+   "target": "file:src/components/settings/StoreProvider.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/bookings/BookingsTimeline.tsx",
+   "target": "file:src/components/ui/Badge.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/bookings/BookingsTimeline.tsx",
+   "target": "file:src/components/ui/Button.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/bookings/BookingsTimeline.tsx",
+   "target": "file:src/components/ui/Checkbox.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/bookings/BookingsTimeline.tsx",
+   "target": "file:src/components/ui/EmptyState.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/bookings/BookingsTimeline.tsx",
+   "target": "file:src/components/ui/Skeleton.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/bookings/BookingsTimeline.tsx",
+   "target": "file:src/components/ui/StatusPill.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/bookings/BookingsTimeline.tsx",
+   "target": "file:src/components/ui/styles.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/bookings/BookingsTimeline.tsx",
+   "target": "file:src/hooks/useQuery.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/bookings/BookingsTimeline.tsx",
+   "target": "file:src/lib/availability-timeline.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/bookings/BookingsTimeline.tsx",
+   "target": "file:src/lib/booking-status.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/bookings/BookingsTimeline.tsx",
+   "target": "file:src/lib/cn.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/bookings/BookingsTimeline.tsx",
+   "target": "file:src/lib/day.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/bookings/BookingsTimeline.tsx",
+   "target": "file:src/services/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/bookings/views.ts",
+   "target": "function:src/components/bookings/views.ts:calendarRange",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/bookings/views.ts",
+   "target": "function:src/components/bookings/views.ts:calendarRange",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/bookings/views.ts",
+   "target": "function:src/components/bookings/views.ts:timelineFrom",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/bookings/views.ts",
+   "target": "function:src/components/bookings/views.ts:timelineFrom",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/bookings/views.ts",
+   "target": "file:src/lib/day.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/customers/DuplicatesCard.tsx",
+   "target": "function:src/components/customers/DuplicatesCard.tsx:DuplicatesCard",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/customers/DuplicatesCard.tsx",
+   "target": "function:src/components/customers/DuplicatesCard.tsx:DuplicatesCard",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/customers/DuplicatesCard.tsx",
+   "target": "function:src/components/customers/DuplicatesCard.tsx:MergeReview",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/customers/DuplicatesCard.tsx",
+   "target": "file:src/components/auth/SessionProvider.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/customers/DuplicatesCard.tsx",
+   "target": "file:src/components/ui/Button.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/customers/DuplicatesCard.tsx",
+   "target": "file:src/components/ui/Card.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/customers/DuplicatesCard.tsx",
+   "target": "file:src/components/ui/Modal.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/customers/DuplicatesCard.tsx",
+   "target": "file:src/hooks/useQuery.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/customers/DuplicatesCard.tsx",
+   "target": "file:src/services/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/customers/shared.ts",
+   "target": "function:src/components/customers/shared.ts:customerKey",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/customers/shared.ts",
+   "target": "function:src/components/customers/shared.ts:customerKey",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/customers/shared.ts",
+   "target": "function:src/components/customers/shared.ts:afterCustomerChange",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/customers/shared.ts",
+   "target": "function:src/components/customers/shared.ts:afterCustomerChange",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/customers/shared.ts",
+   "target": "file:src/hooks/useQuery.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/customers/shared.ts",
+   "target": "file:src/services/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/CartPanel.tsx",
+   "target": "function:src/components/pos/CartPanel.tsx:CartPanel",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/pos/CartPanel.tsx",
+   "target": "function:src/components/pos/CartPanel.tsx:CartPanel",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/pos/CartPanel.tsx",
+   "target": "function:src/components/pos/CartPanel.tsx:CartLineRow",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/pos/CartPanel.tsx",
+   "target": "function:src/components/pos/CartPanel.tsx:AvailabilityRow",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/pos/CartPanel.tsx",
+   "target": "file:src/components/pos/PosContext.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/CartPanel.tsx",
+   "target": "file:src/components/pos/useCart.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/CartPanel.tsx",
+   "target": "file:src/components/ui/Badge.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/CartPanel.tsx",
+   "target": "file:src/components/ui/Button.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/CartPanel.tsx",
+   "target": "file:src/components/ui/EmptyState.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/CartPanel.tsx",
+   "target": "file:src/components/ui/IconButton.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/CartPanel.tsx",
+   "target": "file:src/components/ui/ProductImage.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/CartPanel.tsx",
+   "target": "file:src/components/ui/SegmentedControl.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/CartPanel.tsx",
+   "target": "file:src/components/ui/Stepper.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/CartPanel.tsx",
+   "target": "file:src/components/ui/Toast.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/CartPanel.tsx",
+   "target": "file:src/lib/cn.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/CartPanel.tsx",
+   "target": "file:src/lib/day.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/CartPanel.tsx",
+   "target": "file:src/lib/motion.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/CartPanel.tsx",
+   "target": "file:src/lib/pricing.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/CartPanel.tsx",
+   "target": "file:src/services/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/CartPanel.tsx",
+   "target": "file:src/stores/usePosCart.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/CheckoutPanel.tsx",
+   "target": "function:src/components/pos/CheckoutPanel.tsx:CheckoutPanel",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/pos/CheckoutPanel.tsx",
+   "target": "function:src/components/pos/CheckoutPanel.tsx:CheckoutPanel",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/pos/CheckoutPanel.tsx",
+   "target": "file:src/components/pos/PaymentBlock.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/CheckoutPanel.tsx",
+   "target": "file:src/components/pos/PosContext.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/CheckoutPanel.tsx",
+   "target": "file:src/components/pos/useCart.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/CheckoutPanel.tsx",
+   "target": "file:src/components/ui/Alert.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/CheckoutPanel.tsx",
+   "target": "file:src/components/ui/Button.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/CheckoutPanel.tsx",
+   "target": "file:src/components/ui/Checkbox.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/CheckoutPanel.tsx",
+   "target": "file:src/components/ui/DecimalInput.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/CheckoutPanel.tsx",
+   "target": "file:src/components/ui/Modal.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/CheckoutPanel.tsx",
+   "target": "file:src/components/ui/SegmentedControl.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/CheckoutPanel.tsx",
+   "target": "file:src/components/ui/Switch.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/CheckoutPanel.tsx",
+   "target": "file:src/components/ui/Toast.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/CheckoutPanel.tsx",
+   "target": "file:src/hooks/useOnline.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/CheckoutPanel.tsx",
+   "target": "file:src/hooks/useQuery.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/CheckoutPanel.tsx",
+   "target": "file:src/lib/booking-constants.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/CheckoutPanel.tsx",
+   "target": "file:src/lib/cn.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/CheckoutPanel.tsx",
+   "target": "file:src/lib/pricing.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/CheckoutPanel.tsx",
+   "target": "file:src/services/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/CheckoutPanel.tsx",
+   "target": "file:src/stores/usePosCart.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/pos/CheckoutPanel.tsx",
+   "target": "file:src/validators/booking.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "function:src/components/customers/shared.ts:afterCustomerChange",
+   "target": "function:src/components/customers/shared.ts:customerKey",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/bookings/BookingsCalendar.tsx:BookingsCalendar",
+   "target": "function:src/components/bookings/views.ts:calendarRange",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/bookings/BookingsTimeline.tsx:BookingsTimeline",
+   "target": "function:src/components/bookings/views.ts:timelineFrom",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/bookings/BookingsTimeline.tsx:BookingsTimeline",
+   "target": "function:src/components/bookings/BookingsTimeline.tsx:buildRows",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/bookings/BookingHistory.tsx:BookingHistory",
+   "target": "function:src/components/bookings/BookingHistory.tsx:describe",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/pos/CartPanel.tsx:CartPanel",
+   "target": "function:src/components/pos/CartPanel.tsx:CartLineRow",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/pos/CartPanel.tsx:CartLineRow",
+   "target": "function:src/components/pos/CartPanel.tsx:AvailabilityRow",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/customers/DuplicatesCard.tsx:DuplicatesCard",
+   "target": "function:src/components/customers/DuplicatesCard.tsx:MergeReview",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/pos/CheckoutPanel.tsx:CheckoutPanel",
+   "target": "function:src/hooks/useQuery.ts:invalidate",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/customers/shared.ts:afterCustomerChange",
+   "target": "function:src/hooks/useQuery.ts:invalidate",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/customers/shared.ts:afterCustomerChange",
+   "target": "function:src/hooks/useQuery.ts:setQueryData",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/pos/CheckoutPanel.tsx:CheckoutPanel",
+   "target": "function:src/hooks/useOnline.ts:useOnline",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/auth/RequireRole.tsx:RequireRole",
+   "target": "function:src/components/auth/SessionProvider.tsx:useSession",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/pos/CartPanel.tsx:CartPanel",
+   "target": "function:src/stores/usePosCart.ts:usePosCart",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/pos/CheckoutPanel.tsx:CheckoutPanel",
+   "target": "function:src/stores/usePosCart.ts:usePosCart",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/pos/CheckoutPanel.tsx:CheckoutPanel",
+   "target": "function:src/components/pos/PosContext.tsx:usePos",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/pos/CartPanel.tsx:AvailabilityRow",
+   "target": "function:src/components/pos/PosContext.tsx:usePos",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/bookings/views.ts:calendarRange",
+   "target": "function:src/lib/day.ts:addDays",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/bookings/BookingsTimeline.tsx:buildRows",
+   "target": "function:src/lib/availability-timeline.ts:packLanes",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/customers/DuplicatesCard.tsx:MergeReview",
+   "target": "function:src/components/auth/SessionProvider.tsx:useSession",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  }
+ ]
+}

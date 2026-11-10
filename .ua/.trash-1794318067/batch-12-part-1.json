@@ -1,0 +1,941 @@
+{
+ "nodes": [
+  {
+   "id": "file:src/app/(auth)/accept-invite/[token]/AcceptInviteForm.tsx",
+   "type": "file",
+   "name": "AcceptInviteForm.tsx",
+   "filePath": "src/app/(auth)/accept-invite/[token]/AcceptInviteForm.tsx",
+   "summary": "Client form for accepting a staff invite: validates the invite token via the auth client, shows token problem states (expired, used, invalid, unreachable), then collects name and password to activate the account.",
+   "tags": [
+    "component",
+    "authentication",
+    "form",
+    "invite",
+    "client-component"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/app/(auth)/accept-invite/[token]/AcceptInviteForm.tsx:AcceptInviteForm",
+   "type": "function",
+   "name": "AcceptInviteForm",
+   "filePath": "src/app/(auth)/accept-invite/[token]/AcceptInviteForm.tsx",
+   "lineRange": [
+    28,
+    52
+   ],
+   "summary": "Loads and validates the invite token, rendering checking, problem or the invite form view with retry support.",
+   "tags": [
+    "component",
+    "authentication",
+    "token-validation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/app/(auth)/accept-invite/[token]/AcceptInviteForm.tsx:InviteForm",
+   "type": "function",
+   "name": "InviteForm",
+   "filePath": "src/app/(auth)/accept-invite/[token]/AcceptInviteForm.tsx",
+   "lineRange": [
+    54,
+    102
+   ],
+   "summary": "Collects name and new password for an invite, submits acceptance and redirects to the role home or reports token problems.",
+   "tags": [
+    "component",
+    "form",
+    "authentication"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/app/(auth)/accept-invite/[token]/page.tsx",
+   "type": "file",
+   "name": "page.tsx",
+   "filePath": "src/app/(auth)/accept-invite/[token]/page.tsx",
+   "summary": "Next.js server page for /accept-invite/[token] that reads the route token and dev ?state= param and renders AcceptInviteForm.",
+   "tags": [
+    "entry-point",
+    "page",
+    "authentication",
+    "routing"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/app/(auth)/accept-invite/[token]/page.tsx:AcceptInvitePage",
+   "type": "function",
+   "name": "AcceptInvitePage",
+   "filePath": "src/app/(auth)/accept-invite/[token]/page.tsx",
+   "lineRange": [
+    8,
+    17
+   ],
+   "summary": "Async server page that extracts the invite token and dev state and renders AcceptInviteForm.",
+   "tags": [
+    "page",
+    "entry-point",
+    "routing"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/app/(auth)/forgot-password/ForgotPasswordForm.tsx",
+   "type": "file",
+   "name": "ForgotPasswordForm.tsx",
+   "filePath": "src/app/(auth)/forgot-password/ForgotPasswordForm.tsx",
+   "summary": "Client forgot-password form that requests a reset link, shows an enumeration-safe 'check your email' confirmation with resend and rate-limit countdown, and exposes the mock reset link in dev.",
+   "tags": [
+    "component",
+    "authentication",
+    "form",
+    "password-reset",
+    "rate-limiting"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/app/(auth)/forgot-password/ForgotPasswordForm.tsx:ForgotPasswordForm",
+   "type": "function",
+   "name": "ForgotPasswordForm",
+   "filePath": "src/app/(auth)/forgot-password/ForgotPasswordForm.tsx",
+   "lineRange": [
+    29,
+    114
+   ],
+   "summary": "Requests a password reset link, handling rate limiting, resend and the enumeration-safe sent confirmation.",
+   "tags": [
+    "component",
+    "form",
+    "password-reset"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:src/app/(auth)/forgot-password/page.tsx",
+   "type": "file",
+   "name": "page.tsx",
+   "filePath": "src/app/(auth)/forgot-password/page.tsx",
+   "summary": "Next.js server page for /forgot-password that maps the dev ?state= param and renders ForgotPasswordForm.",
+   "tags": [
+    "entry-point",
+    "page",
+    "authentication",
+    "routing"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/app/(auth)/forgot-password/page.tsx:ForgotPasswordPage",
+   "type": "function",
+   "name": "ForgotPasswordPage",
+   "filePath": "src/app/(auth)/forgot-password/page.tsx",
+   "lineRange": [
+    8,
+    11
+   ],
+   "summary": "Async server page that resolves the dev state and renders ForgotPasswordForm.",
+   "tags": [
+    "page",
+    "entry-point",
+    "routing"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/app/(auth)/login/LoginForm.tsx",
+   "type": "file",
+   "name": "LoginForm.tsx",
+   "filePath": "src/app/(auth)/login/LoginForm.tsx",
+   "summary": "Client sign-in form with Zod-validated email/password, reason banners (session expired, signed out, password reset), lockout countdown on rate limiting, generic non-enumerating errors, role-based redirect and dev-only demo account shortcuts.",
+   "tags": [
+    "component",
+    "authentication",
+    "form",
+    "login",
+    "rate-limiting"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/app/(auth)/login/LoginForm.tsx:LoginForm",
+   "type": "function",
+   "name": "LoginForm",
+   "filePath": "src/app/(auth)/login/LoginForm.tsx",
+   "lineRange": [
+    44,
+    170
+   ],
+   "summary": "Sign-in form handling validation, rate-limit lockout, error banners, success pause and post-login redirect by role.",
+   "tags": [
+    "component",
+    "form",
+    "login"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:src/app/(auth)/login/page.tsx",
+   "type": "file",
+   "name": "page.tsx",
+   "filePath": "src/app/(auth)/login/page.tsx",
+   "summary": "Next.js server page for /login that parses next, reason, email and dev state search params and renders LoginForm.",
+   "tags": [
+    "entry-point",
+    "page",
+    "authentication",
+    "routing"
+   ],
+   "complexity": "simple",
+   "languageNotes": "Next.js 15 passes searchParams as a Promise, so the async server component awaits it before reading values."
+  },
+  {
+   "id": "function:src/app/(auth)/login/page.tsx:LoginPage",
+   "type": "function",
+   "name": "LoginPage",
+   "filePath": "src/app/(auth)/login/page.tsx",
+   "lineRange": [
+    10,
+    15
+   ],
+   "summary": "Async server page that parses search params (next, reason, email, state) and renders LoginForm.",
+   "tags": [
+    "page",
+    "entry-point",
+    "routing"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/app/(auth)/reset-password/[token]/ResetPasswordForm.tsx",
+   "type": "file",
+   "name": "ResetPasswordForm.tsx",
+   "filePath": "src/app/(auth)/reset-password/[token]/ResetPasswordForm.tsx",
+   "summary": "Client reset-password flow that verifies the reset token, shows token problem or success states, and renders a nested new-password form with a strength meter.",
+   "tags": [
+    "component",
+    "authentication",
+    "form",
+    "password-reset",
+    "client-component"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/app/(auth)/reset-password/[token]/ResetPasswordForm.tsx:ResetPasswordForm",
+   "type": "function",
+   "name": "ResetPasswordForm",
+   "filePath": "src/app/(auth)/reset-password/[token]/ResetPasswordForm.tsx",
+   "lineRange": [
+    28,
+    65
+   ],
+   "summary": "Verifies the reset token and switches between checking, problem, done and new-password views.",
+   "tags": [
+    "component",
+    "authentication",
+    "token-validation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/app/(auth)/reset-password/[token]/ResetPasswordForm.tsx:NewPasswordForm",
+   "type": "function",
+   "name": "NewPasswordForm",
+   "filePath": "src/app/(auth)/reset-password/[token]/ResetPasswordForm.tsx",
+   "lineRange": [
+    67,
+    107
+   ],
+   "summary": "Collects and confirms a new password with a strength meter, submits the reset and reports success or token problems.",
+   "tags": [
+    "component",
+    "form",
+    "password-reset"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:src/app/(auth)/accept-invite/[token]/AcceptInviteForm.tsx",
+   "target": "function:src/app/(auth)/accept-invite/[token]/AcceptInviteForm.tsx:AcceptInviteForm",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/(auth)/accept-invite/[token]/AcceptInviteForm.tsx",
+   "target": "function:src/app/(auth)/accept-invite/[token]/AcceptInviteForm.tsx:AcceptInviteForm",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/app/(auth)/accept-invite/[token]/AcceptInviteForm.tsx",
+   "target": "function:src/app/(auth)/accept-invite/[token]/AcceptInviteForm.tsx:InviteForm",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/(auth)/accept-invite/[token]/AcceptInviteForm.tsx",
+   "target": "file:src/app/(auth)/states.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/accept-invite/[token]/AcceptInviteForm.tsx",
+   "target": "file:src/components/auth/AuthCard.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/accept-invite/[token]/AcceptInviteForm.tsx",
+   "target": "file:src/components/auth/PasswordStrength.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/accept-invite/[token]/AcceptInviteForm.tsx",
+   "target": "file:src/components/auth/TokenStatus.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/accept-invite/[token]/AcceptInviteForm.tsx",
+   "target": "file:src/components/auth/useFormAlert.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/accept-invite/[token]/AcceptInviteForm.tsx",
+   "target": "file:src/components/ui/Alert.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/accept-invite/[token]/AcceptInviteForm.tsx",
+   "target": "file:src/components/ui/Button.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/accept-invite/[token]/AcceptInviteForm.tsx",
+   "target": "file:src/components/ui/FormField.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/accept-invite/[token]/AcceptInviteForm.tsx",
+   "target": "file:src/components/ui/Input.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/accept-invite/[token]/AcceptInviteForm.tsx",
+   "target": "file:src/components/ui/PasswordInput.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/accept-invite/[token]/AcceptInviteForm.tsx",
+   "target": "file:src/lib/auth/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/accept-invite/[token]/AcceptInviteForm.tsx",
+   "target": "file:src/validators/auth.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/accept-invite/[token]/page.tsx",
+   "target": "function:src/app/(auth)/accept-invite/[token]/page.tsx:AcceptInvitePage",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/(auth)/accept-invite/[token]/page.tsx",
+   "target": "function:src/app/(auth)/accept-invite/[token]/page.tsx:AcceptInvitePage",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/app/(auth)/accept-invite/[token]/page.tsx",
+   "target": "file:src/app/(auth)/accept-invite/[token]/AcceptInviteForm.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/accept-invite/[token]/page.tsx",
+   "target": "file:src/app/(auth)/states.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/accept-invite/[token]/page.tsx",
+   "target": "file:src/lib/dev-state.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/forgot-password/ForgotPasswordForm.tsx",
+   "target": "function:src/app/(auth)/forgot-password/ForgotPasswordForm.tsx:ForgotPasswordForm",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/(auth)/forgot-password/ForgotPasswordForm.tsx",
+   "target": "function:src/app/(auth)/forgot-password/ForgotPasswordForm.tsx:ForgotPasswordForm",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/app/(auth)/forgot-password/ForgotPasswordForm.tsx",
+   "target": "file:src/app/(auth)/states.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/forgot-password/ForgotPasswordForm.tsx",
+   "target": "file:src/components/auth/AuthCard.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/forgot-password/ForgotPasswordForm.tsx",
+   "target": "file:src/components/auth/useFormAlert.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/forgot-password/ForgotPasswordForm.tsx",
+   "target": "file:src/components/ui/Alert.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/forgot-password/ForgotPasswordForm.tsx",
+   "target": "file:src/components/ui/Button.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/forgot-password/ForgotPasswordForm.tsx",
+   "target": "file:src/components/ui/FormField.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/forgot-password/ForgotPasswordForm.tsx",
+   "target": "file:src/components/ui/Input.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/forgot-password/ForgotPasswordForm.tsx",
+   "target": "file:src/hooks/useCountdown.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/forgot-password/ForgotPasswordForm.tsx",
+   "target": "file:src/lib/auth/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/forgot-password/ForgotPasswordForm.tsx",
+   "target": "file:src/lib/auth/mock.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/forgot-password/ForgotPasswordForm.tsx",
+   "target": "file:src/validators/auth.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/forgot-password/page.tsx",
+   "target": "function:src/app/(auth)/forgot-password/page.tsx:ForgotPasswordPage",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/(auth)/forgot-password/page.tsx",
+   "target": "function:src/app/(auth)/forgot-password/page.tsx:ForgotPasswordPage",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/app/(auth)/forgot-password/page.tsx",
+   "target": "file:src/app/(auth)/forgot-password/ForgotPasswordForm.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/forgot-password/page.tsx",
+   "target": "file:src/app/(auth)/states.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/forgot-password/page.tsx",
+   "target": "file:src/lib/dev-state.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/login/LoginForm.tsx",
+   "target": "function:src/app/(auth)/login/LoginForm.tsx:LoginForm",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/(auth)/login/LoginForm.tsx",
+   "target": "function:src/app/(auth)/login/LoginForm.tsx:LoginForm",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/app/(auth)/login/LoginForm.tsx",
+   "target": "file:src/app/(auth)/states.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/login/LoginForm.tsx",
+   "target": "file:src/components/auth/AuthCard.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/login/LoginForm.tsx",
+   "target": "file:src/components/auth/useFormAlert.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/login/LoginForm.tsx",
+   "target": "file:src/components/ui/Alert.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/login/LoginForm.tsx",
+   "target": "file:src/components/ui/Button.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/login/LoginForm.tsx",
+   "target": "file:src/components/ui/FormField.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/login/LoginForm.tsx",
+   "target": "file:src/components/ui/Input.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/login/LoginForm.tsx",
+   "target": "file:src/components/ui/PasswordInput.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/login/LoginForm.tsx",
+   "target": "file:src/hooks/useCountdown.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/login/LoginForm.tsx",
+   "target": "file:src/lib/auth/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/login/LoginForm.tsx",
+   "target": "file:src/lib/auth/mock.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/login/LoginForm.tsx",
+   "target": "file:src/validators/auth.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/login/page.tsx",
+   "target": "function:src/app/(auth)/login/page.tsx:LoginPage",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/(auth)/login/page.tsx",
+   "target": "function:src/app/(auth)/login/page.tsx:LoginPage",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/app/(auth)/login/page.tsx",
+   "target": "file:src/app/(auth)/login/LoginForm.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/login/page.tsx",
+   "target": "file:src/app/(auth)/states.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/login/page.tsx",
+   "target": "file:src/lib/dev-state.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/reset-password/[token]/ResetPasswordForm.tsx",
+   "target": "function:src/app/(auth)/reset-password/[token]/ResetPasswordForm.tsx:ResetPasswordForm",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/(auth)/reset-password/[token]/ResetPasswordForm.tsx",
+   "target": "function:src/app/(auth)/reset-password/[token]/ResetPasswordForm.tsx:ResetPasswordForm",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/app/(auth)/reset-password/[token]/ResetPasswordForm.tsx",
+   "target": "function:src/app/(auth)/reset-password/[token]/ResetPasswordForm.tsx:NewPasswordForm",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/(auth)/reset-password/[token]/ResetPasswordForm.tsx",
+   "target": "file:src/app/(auth)/states.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/reset-password/[token]/ResetPasswordForm.tsx",
+   "target": "file:src/components/auth/AuthCard.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/reset-password/[token]/ResetPasswordForm.tsx",
+   "target": "file:src/components/auth/PasswordStrength.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/reset-password/[token]/ResetPasswordForm.tsx",
+   "target": "file:src/components/auth/TokenStatus.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/reset-password/[token]/ResetPasswordForm.tsx",
+   "target": "file:src/components/auth/useFormAlert.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/reset-password/[token]/ResetPasswordForm.tsx",
+   "target": "file:src/components/ui/Alert.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/reset-password/[token]/ResetPasswordForm.tsx",
+   "target": "file:src/components/ui/Button.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/reset-password/[token]/ResetPasswordForm.tsx",
+   "target": "file:src/components/ui/FormField.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/reset-password/[token]/ResetPasswordForm.tsx",
+   "target": "file:src/components/ui/Input.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/reset-password/[token]/ResetPasswordForm.tsx",
+   "target": "file:src/components/ui/PasswordInput.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/reset-password/[token]/ResetPasswordForm.tsx",
+   "target": "file:src/lib/auth/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/reset-password/[token]/ResetPasswordForm.tsx",
+   "target": "file:src/validators/auth.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "function:src/app/(auth)/accept-invite/[token]/page.tsx:AcceptInvitePage",
+   "target": "function:src/app/(auth)/accept-invite/[token]/AcceptInviteForm.tsx:AcceptInviteForm",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(auth)/accept-invite/[token]/page.tsx:AcceptInvitePage",
+   "target": "function:src/lib/dev-state.ts:devState",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(auth)/forgot-password/page.tsx:ForgotPasswordPage",
+   "target": "function:src/app/(auth)/forgot-password/ForgotPasswordForm.tsx:ForgotPasswordForm",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(auth)/forgot-password/page.tsx:ForgotPasswordPage",
+   "target": "function:src/lib/dev-state.ts:devState",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(auth)/login/page.tsx:LoginPage",
+   "target": "function:src/app/(auth)/login/LoginForm.tsx:LoginForm",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(auth)/login/page.tsx:LoginPage",
+   "target": "function:src/lib/dev-state.ts:devState",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(auth)/accept-invite/[token]/AcceptInviteForm.tsx:AcceptInviteForm",
+   "target": "function:src/app/(auth)/accept-invite/[token]/AcceptInviteForm.tsx:InviteForm",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(auth)/accept-invite/[token]/AcceptInviteForm.tsx:AcceptInviteForm",
+   "target": "function:src/components/auth/TokenStatus.tsx:TokenStatus",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(auth)/accept-invite/[token]/AcceptInviteForm.tsx:AcceptInviteForm",
+   "target": "function:src/components/auth/TokenStatus.tsx:TokenChecking",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(auth)/accept-invite/[token]/AcceptInviteForm.tsx:InviteForm",
+   "target": "function:src/components/auth/useFormAlert.ts:useFormAlert",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(auth)/accept-invite/[token]/AcceptInviteForm.tsx:InviteForm",
+   "target": "function:src/components/auth/AuthCard.tsx:AuthCard",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(auth)/accept-invite/[token]/AcceptInviteForm.tsx:InviteForm",
+   "target": "function:src/components/auth/PasswordStrength.tsx:PasswordStrength",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(auth)/reset-password/[token]/ResetPasswordForm.tsx:ResetPasswordForm",
+   "target": "function:src/app/(auth)/reset-password/[token]/ResetPasswordForm.tsx:NewPasswordForm",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(auth)/reset-password/[token]/ResetPasswordForm.tsx:ResetPasswordForm",
+   "target": "function:src/components/auth/TokenStatus.tsx:TokenStatus",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(auth)/reset-password/[token]/ResetPasswordForm.tsx:ResetPasswordForm",
+   "target": "function:src/components/auth/TokenStatus.tsx:TokenChecking",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(auth)/reset-password/[token]/ResetPasswordForm.tsx:ResetPasswordForm",
+   "target": "function:src/components/auth/AuthCard.tsx:AuthCard",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(auth)/reset-password/[token]/ResetPasswordForm.tsx:NewPasswordForm",
+   "target": "function:src/components/auth/useFormAlert.ts:useFormAlert",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(auth)/reset-password/[token]/ResetPasswordForm.tsx:NewPasswordForm",
+   "target": "function:src/components/auth/PasswordStrength.tsx:PasswordStrength",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(auth)/forgot-password/ForgotPasswordForm.tsx:ForgotPasswordForm",
+   "target": "function:src/components/auth/useFormAlert.ts:useFormAlert",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(auth)/forgot-password/ForgotPasswordForm.tsx:ForgotPasswordForm",
+   "target": "function:src/hooks/useCountdown.ts:useCountdown",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(auth)/forgot-password/ForgotPasswordForm.tsx:ForgotPasswordForm",
+   "target": "function:src/components/auth/AuthCard.tsx:AuthCard",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(auth)/login/LoginForm.tsx:LoginForm",
+   "target": "function:src/components/auth/useFormAlert.ts:useFormAlert",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(auth)/login/LoginForm.tsx:LoginForm",
+   "target": "function:src/hooks/useCountdown.ts:useCountdown",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(auth)/login/LoginForm.tsx:LoginForm",
+   "target": "function:src/components/auth/AuthCard.tsx:AuthCard",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(auth)/login/LoginForm.tsx:LoginForm",
+   "target": "function:src/lib/auth/index.ts:postLoginPath",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  }
+ ]
+}

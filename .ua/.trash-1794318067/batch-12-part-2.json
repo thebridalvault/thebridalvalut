@@ -1,0 +1,551 @@
+{
+ "nodes": [
+  {
+   "id": "file:src/app/(auth)/reset-password/[token]/page.tsx",
+   "type": "file",
+   "name": "page.tsx",
+   "filePath": "src/app/(auth)/reset-password/[token]/page.tsx",
+   "summary": "Next.js server page for /reset-password/[token] that passes the route token and dev state into ResetPasswordForm.",
+   "tags": [
+    "entry-point",
+    "page",
+    "authentication",
+    "routing"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/app/(auth)/reset-password/[token]/page.tsx:ResetPasswordPage",
+   "type": "function",
+   "name": "ResetPasswordPage",
+   "filePath": "src/app/(auth)/reset-password/[token]/page.tsx",
+   "lineRange": [
+    8,
+    17
+   ],
+   "summary": "Async server page that extracts the reset token and dev state and renders ResetPasswordForm.",
+   "tags": [
+    "page",
+    "entry-point",
+    "routing"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/app/(auth)/setup/SetupForm.tsx",
+   "type": "file",
+   "name": "SetupForm.tsx",
+   "filePath": "src/app/(auth)/setup/SetupForm.tsx",
+   "summary": "First-run store setup form that checks whether setup is still needed, then creates the store and first admin account with a setup code, handling invalid-code and already-set-up states.",
+   "tags": [
+    "component",
+    "authentication",
+    "form",
+    "onboarding",
+    "setup"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/app/(auth)/setup/SetupForm.tsx:SetupForm",
+   "type": "function",
+   "name": "SetupForm",
+   "filePath": "src/app/(auth)/setup/SetupForm.tsx",
+   "lineRange": [
+    26,
+    130
+   ],
+   "summary": "Checks setup availability, then submits store name, setup code and first admin credentials, redirecting to the admin home.",
+   "tags": [
+    "component",
+    "form",
+    "onboarding"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:src/app/(auth)/setup/page.tsx",
+   "type": "file",
+   "name": "page.tsx",
+   "filePath": "src/app/(auth)/setup/page.tsx",
+   "summary": "Next.js server page for /setup that maps the dev ?state= param and renders SetupForm.",
+   "tags": [
+    "entry-point",
+    "page",
+    "authentication",
+    "routing"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/app/(auth)/setup/page.tsx:SetupPage",
+   "type": "function",
+   "name": "SetupPage",
+   "filePath": "src/app/(auth)/setup/page.tsx",
+   "lineRange": [
+    8,
+    11
+   ],
+   "summary": "Async server page that resolves the dev state and renders SetupForm.",
+   "tags": [
+    "page",
+    "entry-point",
+    "routing"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/app/(auth)/signup/page.tsx",
+   "type": "file",
+   "name": "page.tsx",
+   "filePath": "src/app/(auth)/signup/page.tsx",
+   "summary": "Static informational page explaining that accounts are invitation-only (no public sign-up) with three steps to get access and links to sign in or setup.",
+   "tags": [
+    "page",
+    "authentication",
+    "documentation",
+    "static-content"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/app/(auth)/signup/page.tsx:SignupPage",
+   "type": "function",
+   "name": "SignupPage",
+   "filePath": "src/app/(auth)/signup/page.tsx",
+   "lineRange": [
+    15,
+    51
+   ],
+   "summary": "Renders the invitation-only explainer with numbered access steps inside AuthCard.",
+   "tags": [
+    "page",
+    "static-content",
+    "authentication"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/app/(auth)/states.ts",
+   "type": "file",
+   "name": "states.ts",
+   "filePath": "src/app/(auth)/states.ts",
+   "summary": "Shared constant tuples and derived types for login reasons and dev-only ?state= values for each auth screen, kept out of client modules so server pages can import them.",
+   "tags": [
+    "constants",
+    "type-definition",
+    "authentication",
+    "dev-tooling"
+   ],
+   "complexity": "simple",
+   "languageNotes": "Uses `as const` tuples with `(typeof X)[number]` to derive string-literal union types from a single runtime source."
+  },
+  {
+   "id": "file:src/app/(auth)/unauthorized/Unauthorized.tsx",
+   "type": "file",
+   "name": "Unauthorized.tsx",
+   "filePath": "src/app/(auth)/unauthorized/Unauthorized.tsx",
+   "summary": "Client 403 screen shown when a signed-in user hits another role's area, offering a link to their role home and a sign-out-and-switch-account action.",
+   "tags": [
+    "component",
+    "authentication",
+    "authorization",
+    "error-state"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/app/(auth)/unauthorized/Unauthorized.tsx:Unauthorized",
+   "type": "function",
+   "name": "Unauthorized",
+   "filePath": "src/app/(auth)/unauthorized/Unauthorized.tsx",
+   "lineRange": [
+    13,
+    48
+   ],
+   "summary": "403 card that shows the current role and offers navigation home or signing in as another user.",
+   "tags": [
+    "component",
+    "authorization",
+    "error-state"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/app/(auth)/unauthorized/page.tsx",
+   "type": "file",
+   "name": "page.tsx",
+   "filePath": "src/app/(auth)/unauthorized/page.tsx",
+   "summary": "Next.js page for /unauthorized that renders the Unauthorized component.",
+   "tags": [
+    "entry-point",
+    "page",
+    "authorization",
+    "routing"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/app/(auth)/unauthorized/page.tsx:UnauthorizedPage",
+   "type": "function",
+   "name": "UnauthorizedPage",
+   "filePath": "src/app/(auth)/unauthorized/page.tsx",
+   "lineRange": [
+    6,
+    10
+   ],
+   "summary": "Page component that renders the Unauthorized screen.",
+   "tags": [
+    "page",
+    "entry-point",
+    "routing"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:src/app/(auth)/reset-password/[token]/page.tsx",
+   "target": "function:src/app/(auth)/reset-password/[token]/page.tsx:ResetPasswordPage",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/(auth)/reset-password/[token]/page.tsx",
+   "target": "function:src/app/(auth)/reset-password/[token]/page.tsx:ResetPasswordPage",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/app/(auth)/reset-password/[token]/page.tsx",
+   "target": "file:src/app/(auth)/reset-password/[token]/ResetPasswordForm.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/reset-password/[token]/page.tsx",
+   "target": "file:src/app/(auth)/states.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/reset-password/[token]/page.tsx",
+   "target": "file:src/lib/dev-state.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/setup/SetupForm.tsx",
+   "target": "function:src/app/(auth)/setup/SetupForm.tsx:SetupForm",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/(auth)/setup/SetupForm.tsx",
+   "target": "function:src/app/(auth)/setup/SetupForm.tsx:SetupForm",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/app/(auth)/setup/SetupForm.tsx",
+   "target": "file:src/app/(auth)/states.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/setup/SetupForm.tsx",
+   "target": "file:src/components/auth/AuthCard.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/setup/SetupForm.tsx",
+   "target": "file:src/components/auth/PasswordStrength.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/setup/SetupForm.tsx",
+   "target": "file:src/components/auth/TokenStatus.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/setup/SetupForm.tsx",
+   "target": "file:src/components/auth/useFormAlert.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/setup/SetupForm.tsx",
+   "target": "file:src/components/ui/Alert.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/setup/SetupForm.tsx",
+   "target": "file:src/components/ui/Button.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/setup/SetupForm.tsx",
+   "target": "file:src/components/ui/FormField.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/setup/SetupForm.tsx",
+   "target": "file:src/components/ui/Input.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/setup/SetupForm.tsx",
+   "target": "file:src/components/ui/PasswordInput.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/setup/SetupForm.tsx",
+   "target": "file:src/lib/auth/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/setup/SetupForm.tsx",
+   "target": "file:src/validators/auth.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/setup/page.tsx",
+   "target": "function:src/app/(auth)/setup/page.tsx:SetupPage",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/(auth)/setup/page.tsx",
+   "target": "function:src/app/(auth)/setup/page.tsx:SetupPage",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/app/(auth)/setup/page.tsx",
+   "target": "file:src/app/(auth)/setup/SetupForm.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/setup/page.tsx",
+   "target": "file:src/app/(auth)/states.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/setup/page.tsx",
+   "target": "file:src/lib/dev-state.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/signup/page.tsx",
+   "target": "function:src/app/(auth)/signup/page.tsx:SignupPage",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/(auth)/signup/page.tsx",
+   "target": "function:src/app/(auth)/signup/page.tsx:SignupPage",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/app/(auth)/signup/page.tsx",
+   "target": "file:src/components/auth/AuthCard.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/unauthorized/Unauthorized.tsx",
+   "target": "function:src/app/(auth)/unauthorized/Unauthorized.tsx:Unauthorized",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/(auth)/unauthorized/Unauthorized.tsx",
+   "target": "function:src/app/(auth)/unauthorized/Unauthorized.tsx:Unauthorized",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/app/(auth)/unauthorized/Unauthorized.tsx",
+   "target": "file:src/components/auth/AuthCard.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/unauthorized/Unauthorized.tsx",
+   "target": "file:src/components/auth/SessionProvider.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/unauthorized/Unauthorized.tsx",
+   "target": "file:src/components/ui/Button.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/unauthorized/Unauthorized.tsx",
+   "target": "file:src/lib/auth/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(auth)/unauthorized/page.tsx",
+   "target": "function:src/app/(auth)/unauthorized/page.tsx:UnauthorizedPage",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/(auth)/unauthorized/page.tsx",
+   "target": "function:src/app/(auth)/unauthorized/page.tsx:UnauthorizedPage",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/app/(auth)/unauthorized/page.tsx",
+   "target": "file:src/app/(auth)/unauthorized/Unauthorized.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "function:src/app/(auth)/reset-password/[token]/page.tsx:ResetPasswordPage",
+   "target": "function:src/app/(auth)/reset-password/[token]/ResetPasswordForm.tsx:ResetPasswordForm",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(auth)/reset-password/[token]/page.tsx:ResetPasswordPage",
+   "target": "function:src/lib/dev-state.ts:devState",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(auth)/setup/page.tsx:SetupPage",
+   "target": "function:src/app/(auth)/setup/SetupForm.tsx:SetupForm",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(auth)/setup/page.tsx:SetupPage",
+   "target": "function:src/lib/dev-state.ts:devState",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(auth)/unauthorized/page.tsx:UnauthorizedPage",
+   "target": "function:src/app/(auth)/unauthorized/Unauthorized.tsx:Unauthorized",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(auth)/setup/SetupForm.tsx:SetupForm",
+   "target": "function:src/components/auth/useFormAlert.ts:useFormAlert",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(auth)/setup/SetupForm.tsx:SetupForm",
+   "target": "function:src/components/auth/TokenStatus.tsx:TokenStatus",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(auth)/setup/SetupForm.tsx:SetupForm",
+   "target": "function:src/components/auth/TokenStatus.tsx:TokenChecking",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(auth)/setup/SetupForm.tsx:SetupForm",
+   "target": "function:src/components/auth/AuthCard.tsx:AuthCard",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(auth)/setup/SetupForm.tsx:SetupForm",
+   "target": "function:src/components/auth/PasswordStrength.tsx:PasswordStrength",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(auth)/signup/page.tsx:SignupPage",
+   "target": "function:src/components/auth/AuthCard.tsx:AuthCard",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(auth)/unauthorized/Unauthorized.tsx:Unauthorized",
+   "target": "function:src/components/auth/AuthCard.tsx:AuthCard",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(auth)/unauthorized/Unauthorized.tsx:Unauthorized",
+   "target": "function:src/components/auth/SessionProvider.tsx:useSession",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  }
+ ]
+}

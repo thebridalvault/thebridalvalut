@@ -1,0 +1,104 @@
+Found 54 batch files (19 logical batches, 12 multi-part):
+  batch-1-part-1.json: 15 nodes, 91 edges
+  batch-1-part-2.json: 14 nodes, 40 edges
+  batch-1-part-3.json: 19 nodes, 67 edges
+  batch-1-part-4.json: 28 nodes, 97 edges
+  batch-1-part-5.json: 9 nodes, 64 edges
+  batch-2-part-1.json: 31 nodes, 163 edges
+  batch-2-part-2.json: 33 nodes, 104 edges
+  batch-2-part-3.json: 36 nodes, 72 edges
+  batch-3-part-1.json: 6 nodes, 69 edges
+  batch-3-part-2.json: 6 nodes, 55 edges
+  batch-3-part-3.json: 4 nodes, 26 edges
+  batch-3-part-4.json: 4 nodes, 28 edges
+  batch-3-part-5.json: 5 nodes, 21 edges
+  batch-3-part-6.json: 6 nodes, 27 edges
+  batch-3-part-7.json: 5 nodes, 28 edges
+  batch-3-part-8.json: 7 nodes, 63 edges
+  batch-3-part-9.json: 5 nodes, 68 edges
+  batch-3-part-10.json: 7 nodes, 60 edges
+  batch-3-part-11.json: 14 nodes, 69 edges
+  batch-3-part-12.json: 5 nodes, 24 edges
+  batch-3-part-13.json: 11 nodes, 67 edges
+  batch-3-part-14.json: 2 nodes, 2 edges
+  batch-4-part-1.json: 27 nodes, 102 edges
+  batch-4-part-2.json: 34 nodes, 99 edges
+  batch-4-part-3.json: 25 nodes, 87 edges
+  batch-5-part-1.json: 35 nodes, 111 edges
+  batch-5-part-2.json: 28 nodes, 54 edges
+  batch-6-part-1.json: 52 nodes, 288 edges
+  batch-6-part-2.json: 24 nodes, 119 edges
+  batch-6-part-3.json: 13 nodes, 52 edges
+  batch-6-part-4.json: 6 nodes, 3 edges
+  batch-7-part-1.json: 23 nodes, 135 edges
+  batch-7-part-2.json: 17 nodes, 76 edges
+  batch-7-part-3.json: 21 nodes, 53 edges
+  batch-8-part-1.json: 12 nodes, 25 edges
+  batch-8-part-2.json: 14 nodes, 43 edges
+  batch-8-part-3.json: 16 nodes, 98 edges
+  batch-8-part-4.json: 18 nodes, 91 edges
+  batch-9-part-1.json: 29 nodes, 111 edges
+  batch-9-part-2.json: 25 nodes, 68 edges
+  batch-10-part-1.json: 37 nodes, 136 edges
+  batch-10-part-2.json: 24 nodes, 59 edges
+  batch-11-part-1.json: 23 nodes, 140 edges
+  batch-11-part-2.json: 28 nodes, 68 edges
+  batch-12-part-1.json: 16 nodes, 97 edges
+  batch-12-part-2.json: 13 nodes, 49 edges
+  batch-12-part-3.json: 11 nodes, 34 edges
+  batch-13.json: 47 nodes, 106 edges
+  batch-14.json: 39 nodes, 105 edges
+  batch-15.json: 35 nodes, 102 edges
+  batch-16.json: 1 nodes, 5 edges
+  batch-17.json: 4 nodes, 30 edges
+  batch-18.json: 5 nodes, 40 edges
+  batch-19.json: 36 nodes, 45 edges
+
+Input: 1010 nodes, 3936 edges
+
+Fixed (8 corrections):
+     8 × tested_by edges dropped (orphan endpoint or test↔test / prod↔prod pair)
+
+Could not fix (35 issues — needs agent review):
+  - Edge function:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx:BookingDetail → function:src/services/index.ts:errorMessage (calls): dropped, missing target 'function:src/services/index.ts:errorMessage'
+  - Edge function:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx:BookingDetail → function:src/services/index.ts:isApiError (calls): dropped, missing target 'function:src/services/index.ts:isApiError'
+  - Edge function:src/app/(admin)/admin/bookings/[id]/BookingDetail.tsx:NotesCard → function:src/services/index.ts:errorMessage (calls): dropped, missing target 'function:src/services/index.ts:errorMessage'
+  - Edge function:src/app/(admin)/admin/inventory/labels/Labels.tsx:Labels → function:src/services/index.ts:errorMessage (calls): dropped, missing target 'function:src/services/index.ts:errorMessage'
+  - Edge function:src/app/(admin)/admin/staff/InviteModal.tsx:InviteModal → function:src/services/index.ts:errorMessage (calls): dropped, missing target 'function:src/services/index.ts:errorMessage'
+  - Edge function:src/app/(admin)/admin/staff/InviteModal.tsx:InviteModal → function:src/services/index.ts:isApiError (calls): dropped, missing target 'function:src/services/index.ts:isApiError'
+  - Edge function:src/components/bookings/ActionDialogs.tsx:CancelDialog → function:src/services/index.ts:errorMessage (calls): dropped, missing target 'function:src/services/index.ts:errorMessage'
+  - Edge function:src/components/bookings/ActionDialogs.tsx:CancelDialog → function:src/services/index.ts:isApiError (calls): dropped, missing target 'function:src/services/index.ts:isApiError'
+  - Edge function:src/components/bookings/ActionDialogs.tsx:CompleteDialog → function:src/services/index.ts:errorMessage (calls): dropped, missing target 'function:src/services/index.ts:errorMessage'
+  - Edge function:src/components/bookings/ActionDialogs.tsx:PaymentDialog → function:src/services/index.ts:errorMessage (calls): dropped, missing target 'function:src/services/index.ts:errorMessage'
+  - Edge function:src/components/bookings/ActionDialogs.tsx:PaymentDialog → function:src/services/index.ts:isApiError (calls): dropped, missing target 'function:src/services/index.ts:isApiError'
+  - Edge function:src/components/bookings/ActionDialogs.tsx:RefundDialog → function:src/services/index.ts:errorMessage (calls): dropped, missing target 'function:src/services/index.ts:errorMessage'
+  - Edge function:src/components/bookings/ActionDialogs.tsx:RefundDialog → function:src/services/index.ts:isApiError (calls): dropped, missing target 'function:src/services/index.ts:isApiError'
+  - Edge function:src/components/bookings/ExtendDialog.tsx:ExtendDialog → function:src/services/index.ts:errorMessage (calls): dropped, missing target 'function:src/services/index.ts:errorMessage'
+  - Edge function:src/components/bookings/ExtendDialog.tsx:ExtendDialog → function:src/services/index.ts:isApiError (calls): dropped, missing target 'function:src/services/index.ts:isApiError'
+  - Edge function:src/components/bookings/PickupDialog.tsx:PickupDialog → function:src/services/index.ts:errorMessage (calls): dropped, missing target 'function:src/services/index.ts:errorMessage'
+  - Edge function:src/components/bookings/PickupDialog.tsx:PickupDialog → function:src/services/index.ts:isApiError (calls): dropped, missing target 'function:src/services/index.ts:isApiError'
+  - Edge function:src/components/bookings/ReturnDialog.tsx:ReturnDialog → function:src/services/index.ts:errorMessage (calls): dropped, missing target 'function:src/services/index.ts:errorMessage'
+  - Edge function:src/components/bookings/ReturnDialog.tsx:ReturnDialog → function:src/services/index.ts:isApiError (calls): dropped, missing target 'function:src/services/index.ts:isApiError'
+  - Edge function:src/components/bookings/fields.tsx:PhotoPicker → function:src/services/index.ts:errorMessage (calls): dropped, missing target 'function:src/services/index.ts:errorMessage'
+  - Edge function:src/components/customers/ProfileCards.tsx:ContactCard → function:src/services/index.ts:errorMessage (calls): dropped, missing target 'function:src/services/index.ts:errorMessage'
+  - Edge function:src/components/customers/ProfileCards.tsx:ContactCard → function:src/services/index.ts:isApiError (calls): dropped, missing target 'function:src/services/index.ts:isApiError'
+  - Edge function:src/components/customers/ProfileCards.tsx:MeasurementsCard → function:src/services/index.ts:errorMessage (calls): dropped, missing target 'function:src/services/index.ts:errorMessage'
+  - Edge function:src/components/customers/ProfileCards.tsx:IdProofsCard → function:src/services/index.ts:errorMessage (calls): dropped, missing target 'function:src/services/index.ts:errorMessage'
+  - Edge function:src/components/customers/ProfileCards.tsx:CustomerNotesCard → function:src/services/index.ts:errorMessage (calls): dropped, missing target 'function:src/services/index.ts:errorMessage'
+  - Edge function:src/components/inventory/ImageUploader.tsx:ImageUploader → function:src/services/index.ts:errorMessage (calls): dropped, missing target 'function:src/services/index.ts:errorMessage'
+  - Edge function:src/components/inventory/ImageUploader.tsx:ImageUploader → function:src/services/index.ts:isApiError (calls): dropped, missing target 'function:src/services/index.ts:isApiError'
+  - Edge function:src/components/inventory/ProductActions.tsx:useActivateProducts → function:src/services/index.ts:errorMessage (calls): dropped, missing target 'function:src/services/index.ts:errorMessage'
+  - Edge function:src/components/inventory/ProductActions.tsx:DeactivateDialog → function:src/services/index.ts:errorMessage (calls): dropped, missing target 'function:src/services/index.ts:errorMessage'
+  - Edge function:src/components/inventory/ProductActions.tsx:DeactivateDialog → function:src/services/index.ts:isApiError (calls): dropped, missing target 'function:src/services/index.ts:isApiError'
+  - Edge function:src/components/inventory/ProductActions.tsx:CategoryDialog → function:src/services/index.ts:errorMessage (calls): dropped, missing target 'function:src/services/index.ts:errorMessage'
+  - Edge function:src/components/inventory/ProductForm.tsx:ProductForm → function:src/services/index.ts:errorMessage (calls): dropped, missing target 'function:src/services/index.ts:errorMessage'
+  - Edge function:src/components/inventory/ProductForm.tsx:ProductForm → function:src/services/index.ts:isApiError (calls): dropped, missing target 'function:src/services/index.ts:isApiError'
+  - Edge function:src/components/pos/KioskQueueButton.tsx:KioskQueueButton → function:src/components/pos/queue-state.ts:useKioskQueueDrawer (calls): dropped, missing target 'function:src/components/pos/queue-state.ts:useKioskQueueDrawer'
+  - Edge function:src/app/(auth)/login/LoginForm.tsx:LoginForm → function:src/lib/auth/index.ts:postLoginPath (calls): dropped, missing target 'function:src/lib/auth/index.ts:postLoginPath'
+
+Output: 1010 nodes, 3893 edges
+
+Imports edge recovery:
+  Recovered 0 `imports` edges from importMap (366 entries scanned)
+
+Written to /Users/anandpc/Desktop/thebridalvalut-project/.ua/intermediate/assembled-graph.json (1294 KB)

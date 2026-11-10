@@ -1,0 +1,656 @@
+{
+ "nodes": [
+  {
+   "id": "file:src/components/inventory/ProductActions.tsx",
+   "type": "file",
+   "name": "ProductActions.tsx",
+   "filePath": "src/components/inventory/ProductActions.tsx",
+   "summary": "Bulk product actions: activate hook, deactivate dialog that handles PRODUCTS_HAVE_BOOKINGS confirmation (E19), category change dialog, and a cache refresh helper for affected views.",
+   "tags": [
+    "component",
+    "inventory",
+    "dialog",
+    "hook",
+    "bulk-action"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/components/inventory/ProductActions.tsx:refreshProducts",
+   "type": "function",
+   "name": "refreshProducts",
+   "filePath": "src/components/inventory/ProductActions.tsx",
+   "lineRange": [
+    23,
+    30
+   ],
+   "summary": "Invalidates product caches and every view a status or category change touches.",
+   "tags": [
+    "cache",
+    "invalidation",
+    "utility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/inventory/ProductActions.tsx:useActivateProducts",
+   "type": "function",
+   "name": "useActivateProducts",
+   "filePath": "src/components/inventory/ProductActions.tsx",
+   "lineRange": [
+    39,
+    52
+   ],
+   "summary": "Hook that activates products without confirmation and reports the result.",
+   "tags": [
+    "hook",
+    "bulk-action"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/inventory/ProductActions.tsx:DeactivateDialog",
+   "type": "function",
+   "name": "DeactivateDialog",
+   "filePath": "src/components/inventory/ProductActions.tsx",
+   "lineRange": [
+    59,
+    132
+   ],
+   "summary": "Confirms deactivation, listing products with upcoming bookings when the server objects.",
+   "tags": [
+    "component",
+    "dialog",
+    "bulk-action"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/components/inventory/ProductActions.tsx:CategoryDialog",
+   "type": "function",
+   "name": "CategoryDialog",
+   "filePath": "src/components/inventory/ProductActions.tsx",
+   "lineRange": [
+    134,
+    193
+   ],
+   "summary": "Moves selected products to another category.",
+   "tags": [
+    "component",
+    "dialog",
+    "bulk-action"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:src/components/inventory/ProductForm.tsx",
+   "type": "file",
+   "name": "ProductForm.tsx",
+   "filePath": "src/components/inventory/ProductForm.tsx",
+   "summary": "Sectioned create/edit product form (AD-03/AD-04) with images, pricing, rental fields, barcode scan checks, tags and status, pinned to the opened version to surface STALE_VERSION conflicts.",
+   "tags": [
+    "component",
+    "inventory",
+    "form",
+    "validation",
+    "optimistic-concurrency"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:src/components/inventory/ProductForm.tsx:TagsInput",
+   "type": "function",
+   "name": "TagsInput",
+   "filePath": "src/components/inventory/ProductForm.tsx",
+   "lineRange": [
+    38,
+    61
+   ],
+   "summary": "Comma-separated tags input that keeps raw text while reporting the parsed list.",
+   "tags": [
+    "component",
+    "form",
+    "tags"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/inventory/ProductForm.tsx:toPayload",
+   "type": "function",
+   "name": "toPayload",
+   "filePath": "src/components/inventory/ProductForm.tsx",
+   "lineRange": [
+    90,
+    103
+   ],
+   "summary": "Converts form values to an API payload, dropping inapplicable rental fields and empty text.",
+   "tags": [
+    "serialization",
+    "utility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/inventory/ProductForm.tsx:ProductForm",
+   "type": "function",
+   "name": "ProductForm",
+   "filePath": "src/components/inventory/ProductForm.tsx",
+   "lineRange": [
+    126,
+    600
+   ],
+   "summary": "Create/edit product form with version pinning, barcode checks, images and save handling.",
+   "tags": [
+    "component",
+    "form",
+    "validation"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:src/components/inventory/ProductForm.tsx:Section",
+   "type": "function",
+   "name": "Section",
+   "filePath": "src/components/inventory/ProductForm.tsx",
+   "lineRange": [
+    609,
+    621
+   ],
+   "summary": "Collapsible titled form section showing its error count.",
+   "tags": [
+    "component",
+    "layout",
+    "form"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/inventory/ProductForm.tsx:FieldError",
+   "type": "function",
+   "name": "FieldError",
+   "filePath": "src/components/inventory/ProductForm.tsx",
+   "lineRange": [
+    623,
+    633
+   ],
+   "summary": "Inline error message for a form field.",
+   "tags": [
+    "component",
+    "validation",
+    "form"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:src/components/inventory/ProductActions.tsx",
+   "target": "file:src/components/inventory/keys.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ProductActions.tsx",
+   "target": "file:src/components/ui/Alert.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ProductActions.tsx",
+   "target": "file:src/components/ui/Button.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ProductActions.tsx",
+   "target": "file:src/components/ui/FormField.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ProductActions.tsx",
+   "target": "file:src/components/ui/Modal.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ProductActions.tsx",
+   "target": "file:src/components/ui/Select.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ProductActions.tsx",
+   "target": "file:src/components/ui/Toast.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ProductActions.tsx",
+   "target": "file:src/hooks/useQuery.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ProductActions.tsx",
+   "target": "file:src/services/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ProductActions.tsx",
+   "target": "function:src/components/inventory/ProductActions.tsx:refreshProducts",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/inventory/ProductActions.tsx",
+   "target": "function:src/components/inventory/ProductActions.tsx:refreshProducts",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/inventory/ProductActions.tsx",
+   "target": "function:src/components/inventory/ProductActions.tsx:useActivateProducts",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/inventory/ProductActions.tsx",
+   "target": "function:src/components/inventory/ProductActions.tsx:useActivateProducts",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/inventory/ProductActions.tsx",
+   "target": "function:src/components/inventory/ProductActions.tsx:DeactivateDialog",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/inventory/ProductActions.tsx",
+   "target": "function:src/components/inventory/ProductActions.tsx:DeactivateDialog",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/inventory/ProductActions.tsx",
+   "target": "function:src/components/inventory/ProductActions.tsx:CategoryDialog",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/inventory/ProductActions.tsx",
+   "target": "function:src/components/inventory/ProductActions.tsx:CategoryDialog",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/inventory/ProductForm.tsx",
+   "target": "file:src/components/admin/UnsavedChangesGuard.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ProductForm.tsx",
+   "target": "file:src/components/inventory/ImageUploader.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ProductForm.tsx",
+   "target": "file:src/components/inventory/LazyBarcodePreview.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ProductForm.tsx",
+   "target": "file:src/components/inventory/keys.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ProductForm.tsx",
+   "target": "file:src/components/inventory/product-status.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ProductForm.tsx",
+   "target": "file:src/components/ui/Alert.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ProductForm.tsx",
+   "target": "file:src/components/ui/Button.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ProductForm.tsx",
+   "target": "file:src/components/ui/Card.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ProductForm.tsx",
+   "target": "file:src/components/ui/Checkbox.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ProductForm.tsx",
+   "target": "file:src/components/ui/DecimalInput.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ProductForm.tsx",
+   "target": "file:src/components/ui/FormField.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ProductForm.tsx",
+   "target": "file:src/components/ui/Input.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ProductForm.tsx",
+   "target": "file:src/components/ui/RadioGroup.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ProductForm.tsx",
+   "target": "file:src/components/ui/Select.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ProductForm.tsx",
+   "target": "file:src/components/ui/Stepper.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ProductForm.tsx",
+   "target": "file:src/components/ui/Switch.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ProductForm.tsx",
+   "target": "file:src/components/ui/Textarea.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ProductForm.tsx",
+   "target": "file:src/components/ui/Toast.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ProductForm.tsx",
+   "target": "file:src/components/ui/styles.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ProductForm.tsx",
+   "target": "file:src/hooks/useOnline.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ProductForm.tsx",
+   "target": "file:src/hooks/useQuery.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ProductForm.tsx",
+   "target": "file:src/lib/cn.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ProductForm.tsx",
+   "target": "file:src/lib/money.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ProductForm.tsx",
+   "target": "file:src/services/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ProductForm.tsx",
+   "target": "file:src/validators/product.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ProductForm.tsx",
+   "target": "function:src/components/inventory/ProductForm.tsx:TagsInput",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/inventory/ProductForm.tsx",
+   "target": "function:src/components/inventory/ProductForm.tsx:toPayload",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/inventory/ProductForm.tsx",
+   "target": "function:src/components/inventory/ProductForm.tsx:ProductForm",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/inventory/ProductForm.tsx",
+   "target": "function:src/components/inventory/ProductForm.tsx:ProductForm",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/inventory/ProductForm.tsx",
+   "target": "function:src/components/inventory/ProductForm.tsx:Section",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/inventory/ProductForm.tsx",
+   "target": "function:src/components/inventory/ProductForm.tsx:FieldError",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "function:src/components/inventory/ProductActions.tsx:refreshProducts",
+   "target": "function:src/hooks/useQuery.ts:invalidate",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/inventory/ProductActions.tsx:refreshProducts",
+   "target": "function:src/components/inventory/keys.ts:productKey",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/inventory/ProductActions.tsx:useActivateProducts",
+   "target": "function:src/services/index.ts:errorMessage",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/inventory/ProductActions.tsx:DeactivateDialog",
+   "target": "function:src/services/index.ts:errorMessage",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/inventory/ProductActions.tsx:DeactivateDialog",
+   "target": "function:src/services/index.ts:isApiError",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/inventory/ProductActions.tsx:CategoryDialog",
+   "target": "function:src/services/index.ts:errorMessage",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/inventory/ProductForm.tsx:ProductForm",
+   "target": "function:src/components/admin/UnsavedChangesGuard.tsx:UnsavedChangesGuard",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/inventory/ProductForm.tsx:ProductForm",
+   "target": "function:src/hooks/useOnline.ts:useOnline",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/inventory/ProductForm.tsx:ProductForm",
+   "target": "function:src/hooks/useQuery.ts:invalidate",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/inventory/ProductForm.tsx:ProductForm",
+   "target": "function:src/hooks/useQuery.ts:setQueryData",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/inventory/ProductForm.tsx:ProductForm",
+   "target": "function:src/hooks/useQuery.ts:useQuery",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/inventory/ProductForm.tsx:ProductForm",
+   "target": "function:src/lib/cn.ts:cn",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/inventory/ProductForm.tsx:ProductForm",
+   "target": "function:src/lib/money.ts:formatMoney",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/inventory/ProductForm.tsx:ProductForm",
+   "target": "function:src/services/index.ts:errorMessage",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/inventory/ProductForm.tsx:ProductForm",
+   "target": "function:src/services/index.ts:isApiError",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/inventory/ProductForm.tsx:ProductForm",
+   "target": "function:src/components/inventory/ImageUploader.tsx:ImageUploader",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/inventory/ProductForm.tsx:ProductForm",
+   "target": "function:src/components/inventory/keys.ts:productKey",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/inventory/ProductForm.tsx:ProductForm",
+   "target": "function:src/components/inventory/LazyBarcodePreview.tsx:LazyBarcodePreview",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/inventory/ProductForm.tsx:ProductForm",
+   "target": "function:src/components/inventory/product-status.tsx:ProductStatusBadge",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  }
+ ]
+}

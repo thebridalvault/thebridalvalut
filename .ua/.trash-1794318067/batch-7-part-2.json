@@ -1,0 +1,810 @@
+{
+ "nodes": [
+  {
+   "id": "file:src/app/(pos)/layout.tsx",
+   "type": "file",
+   "name": "layout.tsx",
+   "filePath": "src/app/(pos)/layout.tsx",
+   "summary": "Route-group layout for the staff POS that wraps pages in the PosShell without page transitions, so motion never delays input.",
+   "tags": [
+    "layout",
+    "pos",
+    "entry-point",
+    "shell"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/app/(pos)/layout.tsx:PosLayout",
+   "type": "function",
+   "name": "PosLayout",
+   "filePath": "src/app/(pos)/layout.tsx",
+   "lineRange": [
+    5,
+    7
+   ],
+   "summary": "Wraps POS children in PosShell.",
+   "tags": [
+    "layout",
+    "pos",
+    "shell"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/app/dev/design-system/Buttons.tsx",
+   "type": "file",
+   "name": "Buttons.tsx",
+   "filePath": "src/app/dev/design-system/Buttons.tsx",
+   "summary": "Design-system showcase sections for Button and IconButton variants and states, plus a motion showcase demonstrating button loading/success states, modal, drawer and toast presets.",
+   "tags": [
+    "design-system",
+    "showcase",
+    "buttons",
+    "motion",
+    "dev-tool"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/app/dev/design-system/Buttons.tsx:Buttons",
+   "type": "function",
+   "name": "Buttons",
+   "filePath": "src/app/dev/design-system/Buttons.tsx",
+   "lineRange": [
+    19,
+    77
+   ],
+   "summary": "Showcase section for Button variants, icons and IconButton.",
+   "tags": [
+    "design-system",
+    "buttons",
+    "showcase"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/app/dev/design-system/Buttons.tsx:MotionShowcase",
+   "type": "function",
+   "name": "MotionShowcase",
+   "filePath": "src/app/dev/design-system/Buttons.tsx",
+   "lineRange": [
+    81,
+    172
+   ],
+   "summary": "Showcase section demonstrating motion presets on buttons and overlays.",
+   "tags": [
+    "design-system",
+    "motion",
+    "showcase"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:src/app/dev/design-system/Data.tsx",
+   "type": "file",
+   "name": "Data.tsx",
+   "filePath": "src/app/dev/design-system/Data.tsx",
+   "summary": "Design-system showcase for data components: a sortable, searchable DataTable demo and a DateRangePicker that blocks days overlapping demo rentals plus buffer.",
+   "tags": [
+    "design-system",
+    "showcase",
+    "data-table",
+    "date-picker",
+    "dev-tool"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/app/dev/design-system/Data.tsx:Data",
+   "type": "function",
+   "name": "Data",
+   "filePath": "src/app/dev/design-system/Data.tsx",
+   "lineRange": [
+    68,
+    117
+   ],
+   "summary": "Showcase section for DataTable and DateRangePicker with demo data.",
+   "tags": [
+    "design-system",
+    "data-table",
+    "showcase"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:src/app/dev/design-system/DesignSystem.tsx",
+   "type": "file",
+   "name": "DesignSystem.tsx",
+   "filePath": "src/app/dev/design-system/DesignSystem.tsx",
+   "summary": "Root client component of the /dev/design-system page that composes all showcase sections with density and reduced-motion toggles and a toast provider.",
+   "tags": [
+    "design-system",
+    "dev-tool",
+    "component",
+    "entry-point"
+   ],
+   "complexity": "moderate",
+   "languageNotes": "A nested Framer Motion MotionConfig overrides the root MotionProvider to simulate the OS reduced-motion setting."
+  },
+  {
+   "id": "function:src/app/dev/design-system/DesignSystem.tsx:DesignSystem",
+   "type": "function",
+   "name": "DesignSystem",
+   "filePath": "src/app/dev/design-system/DesignSystem.tsx",
+   "lineRange": [
+    37,
+    93
+   ],
+   "summary": "Composes all design-system sections with density and reduced-motion toggles.",
+   "tags": [
+    "design-system",
+    "component",
+    "dev-tool"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:src/app/dev/design-system/Display.tsx",
+   "type": "file",
+   "name": "Display.tsx",
+   "filePath": "src/app/dev/design-system/Display.tsx",
+   "summary": "Design-system showcase for display components: Tabs, StatusPill per booking status, Alert tones, Badge, Money, Card, ImageGallery, Skeleton and EmptyState.",
+   "tags": [
+    "design-system",
+    "showcase",
+    "display",
+    "dev-tool",
+    "accessibility"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/app/dev/design-system/Display.tsx:Display",
+   "type": "function",
+   "name": "Display",
+   "filePath": "src/app/dev/design-system/Display.tsx",
+   "lineRange": [
+    35,
+    158
+   ],
+   "summary": "Showcase section for display components and status indicators.",
+   "tags": [
+    "design-system",
+    "display",
+    "showcase"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:src/app/dev/design-system/Foundations.tsx",
+   "type": "file",
+   "name": "Foundations.tsx",
+   "filePath": "src/app/dev/design-system/Foundations.tsx",
+   "summary": "Design-system foundations section rendering colour tokens with live CSS values, typography, radius, elevation, density and motion tokens.",
+   "tags": [
+    "design-system",
+    "design-tokens",
+    "showcase",
+    "dev-tool",
+    "typography"
+   ],
+   "complexity": "moderate",
+   "languageNotes": "Uses useSyncExternalStore with a no-op subscribe to read CSS custom properties client-side without SSR mismatches."
+  },
+  {
+   "id": "function:src/app/dev/design-system/Foundations.tsx:Foundations",
+   "type": "function",
+   "name": "Foundations",
+   "filePath": "src/app/dev/design-system/Foundations.tsx",
+   "lineRange": [
+    87,
+    191
+   ],
+   "summary": "Showcase section for colour, type, radius, elevation, density and motion tokens.",
+   "tags": [
+    "design-system",
+    "design-tokens",
+    "showcase"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:src/app/dev/design-system/Overlays.tsx",
+   "type": "file",
+   "name": "Overlays.tsx",
+   "filePath": "src/app/dev/design-system/Overlays.tsx",
+   "summary": "Design-system showcase for overlay components: Modal, non-dismissible Modal, Drawer, ConfirmDialog variants and Toast tones.",
+   "tags": [
+    "design-system",
+    "showcase",
+    "overlays",
+    "dev-tool",
+    "accessibility"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/app/dev/design-system/Overlays.tsx:Overlays",
+   "type": "function",
+   "name": "Overlays",
+   "filePath": "src/app/dev/design-system/Overlays.tsx",
+   "lineRange": [
+    20,
+    102
+   ],
+   "summary": "Showcase section for modals, drawers, confirm dialogs and toasts.",
+   "tags": [
+    "design-system",
+    "overlays",
+    "showcase"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:src/app/dev/design-system/page.tsx",
+   "type": "file",
+   "name": "page.tsx",
+   "filePath": "src/app/dev/design-system/page.tsx",
+   "summary": "Next.js route page for /dev/design-system (no-index) rendering the DesignSystem showcase.",
+   "tags": [
+    "entry-point",
+    "route",
+    "design-system",
+    "dev-tool"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/app/dev/design-system/page.tsx:DesignSystemPage",
+   "type": "function",
+   "name": "DesignSystemPage",
+   "filePath": "src/app/dev/design-system/page.tsx",
+   "lineRange": [
+    7,
+    10
+   ],
+   "summary": "Route component rendering the DesignSystem showcase.",
+   "tags": [
+    "route",
+    "page",
+    "dev-tool"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:src/app/(pos)/layout.tsx",
+   "target": "function:src/app/(pos)/layout.tsx:PosLayout",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/(pos)/layout.tsx",
+   "target": "function:src/app/(pos)/layout.tsx:PosLayout",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/app/(pos)/layout.tsx",
+   "target": "file:src/components/shells/PosShell.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/dev/design-system/Buttons.tsx",
+   "target": "function:src/app/dev/design-system/Buttons.tsx:Buttons",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/dev/design-system/Buttons.tsx",
+   "target": "function:src/app/dev/design-system/Buttons.tsx:Buttons",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/app/dev/design-system/Buttons.tsx",
+   "target": "function:src/app/dev/design-system/Buttons.tsx:MotionShowcase",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/dev/design-system/Buttons.tsx",
+   "target": "function:src/app/dev/design-system/Buttons.tsx:MotionShowcase",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/app/dev/design-system/Buttons.tsx",
+   "target": "file:src/app/dev/design-system/parts.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/dev/design-system/Buttons.tsx",
+   "target": "file:src/components/ui/Button.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/dev/design-system/Buttons.tsx",
+   "target": "file:src/components/ui/Drawer.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/dev/design-system/Buttons.tsx",
+   "target": "file:src/components/ui/IconButton.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/dev/design-system/Buttons.tsx",
+   "target": "file:src/components/ui/Modal.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/dev/design-system/Buttons.tsx",
+   "target": "file:src/components/ui/Toast.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/dev/design-system/Buttons.tsx",
+   "target": "file:src/lib/cn.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/dev/design-system/Buttons.tsx",
+   "target": "file:src/lib/motion.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/dev/design-system/Data.tsx",
+   "target": "function:src/app/dev/design-system/Data.tsx:Data",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/dev/design-system/Data.tsx",
+   "target": "function:src/app/dev/design-system/Data.tsx:Data",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/app/dev/design-system/Data.tsx",
+   "target": "file:src/app/dev/design-system/parts.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/dev/design-system/Data.tsx",
+   "target": "file:src/components/ui/Button.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/dev/design-system/Data.tsx",
+   "target": "file:src/components/ui/DataTable.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/dev/design-system/Data.tsx",
+   "target": "file:src/components/ui/DateRangePicker.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/dev/design-system/Data.tsx",
+   "target": "file:src/components/ui/Money.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/dev/design-system/Data.tsx",
+   "target": "file:src/components/ui/StatusPill.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/dev/design-system/Data.tsx",
+   "target": "file:src/components/ui/Tabs.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/dev/design-system/Data.tsx",
+   "target": "file:src/components/ui/Toast.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/dev/design-system/Data.tsx",
+   "target": "file:src/lib/booking-status.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/dev/design-system/Data.tsx",
+   "target": "file:src/lib/day.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/dev/design-system/DesignSystem.tsx",
+   "target": "function:src/app/dev/design-system/DesignSystem.tsx:DesignSystem",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/dev/design-system/DesignSystem.tsx",
+   "target": "function:src/app/dev/design-system/DesignSystem.tsx:DesignSystem",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/app/dev/design-system/DesignSystem.tsx",
+   "target": "file:src/app/dev/design-system/Buttons.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/dev/design-system/DesignSystem.tsx",
+   "target": "file:src/app/dev/design-system/Data.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/dev/design-system/DesignSystem.tsx",
+   "target": "file:src/app/dev/design-system/Display.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/dev/design-system/DesignSystem.tsx",
+   "target": "file:src/app/dev/design-system/Forms.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/dev/design-system/DesignSystem.tsx",
+   "target": "file:src/app/dev/design-system/Foundations.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/dev/design-system/DesignSystem.tsx",
+   "target": "file:src/app/dev/design-system/Overlays.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/dev/design-system/DesignSystem.tsx",
+   "target": "file:src/components/shells/Brand.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/dev/design-system/DesignSystem.tsx",
+   "target": "file:src/components/shells/SkipLink.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/dev/design-system/DesignSystem.tsx",
+   "target": "file:src/components/ui/RadioGroup.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/dev/design-system/DesignSystem.tsx",
+   "target": "file:src/components/ui/Switch.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/dev/design-system/DesignSystem.tsx",
+   "target": "file:src/components/ui/Toast.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/dev/design-system/DesignSystem.tsx",
+   "target": "file:src/components/ui/styles.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/dev/design-system/DesignSystem.tsx",
+   "target": "file:src/lib/cn.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/dev/design-system/DesignSystem.tsx",
+   "target": "file:src/lib/motion.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/dev/design-system/Display.tsx",
+   "target": "function:src/app/dev/design-system/Display.tsx:Display",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/dev/design-system/Display.tsx",
+   "target": "function:src/app/dev/design-system/Display.tsx:Display",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/app/dev/design-system/Display.tsx",
+   "target": "file:src/app/dev/design-system/parts.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/dev/design-system/Display.tsx",
+   "target": "file:src/components/ui/Alert.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/dev/design-system/Display.tsx",
+   "target": "file:src/components/ui/Badge.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/dev/design-system/Display.tsx",
+   "target": "file:src/components/ui/Button.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/dev/design-system/Display.tsx",
+   "target": "file:src/components/ui/Card.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/dev/design-system/Display.tsx",
+   "target": "file:src/components/ui/EmptyState.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/dev/design-system/Display.tsx",
+   "target": "file:src/components/ui/ImageGallery.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/dev/design-system/Display.tsx",
+   "target": "file:src/components/ui/Money.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/dev/design-system/Display.tsx",
+   "target": "file:src/components/ui/Skeleton.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/dev/design-system/Display.tsx",
+   "target": "file:src/components/ui/StatusPill.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/dev/design-system/Display.tsx",
+   "target": "file:src/components/ui/Tabs.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/dev/design-system/Display.tsx",
+   "target": "file:src/lib/booking-status.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/dev/design-system/Foundations.tsx",
+   "target": "function:src/app/dev/design-system/Foundations.tsx:Foundations",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/dev/design-system/Foundations.tsx",
+   "target": "function:src/app/dev/design-system/Foundations.tsx:Foundations",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/app/dev/design-system/Foundations.tsx",
+   "target": "file:src/app/dev/design-system/parts.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/dev/design-system/Foundations.tsx",
+   "target": "file:src/lib/cn.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/dev/design-system/Foundations.tsx",
+   "target": "file:src/lib/motion.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/dev/design-system/Overlays.tsx",
+   "target": "function:src/app/dev/design-system/Overlays.tsx:Overlays",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/dev/design-system/Overlays.tsx",
+   "target": "function:src/app/dev/design-system/Overlays.tsx:Overlays",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/app/dev/design-system/Overlays.tsx",
+   "target": "file:src/app/dev/design-system/parts.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/dev/design-system/Overlays.tsx",
+   "target": "file:src/components/ui/Button.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/dev/design-system/Overlays.tsx",
+   "target": "file:src/components/ui/ConfirmDialog.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/dev/design-system/Overlays.tsx",
+   "target": "file:src/components/ui/Drawer.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/dev/design-system/Overlays.tsx",
+   "target": "file:src/components/ui/FormField.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/dev/design-system/Overlays.tsx",
+   "target": "file:src/components/ui/Input.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/dev/design-system/Overlays.tsx",
+   "target": "file:src/components/ui/Modal.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/dev/design-system/Overlays.tsx",
+   "target": "file:src/components/ui/Toast.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/dev/design-system/page.tsx",
+   "target": "function:src/app/dev/design-system/page.tsx:DesignSystemPage",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/dev/design-system/page.tsx",
+   "target": "function:src/app/dev/design-system/page.tsx:DesignSystemPage",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/app/dev/design-system/page.tsx",
+   "target": "file:src/app/dev/design-system/DesignSystem.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "function:src/app/dev/design-system/page.tsx:DesignSystemPage",
+   "target": "function:src/app/dev/design-system/DesignSystem.tsx:DesignSystem",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  }
+ ]
+}

@@ -1,0 +1,1159 @@
+{
+ "nodes": [
+  {
+   "id": "file:scripts/check-availability.ts",
+   "type": "file",
+   "name": "check-availability.ts",
+   "filePath": "scripts/check-availability.ts",
+   "summary": "Verification script that brute-forces product availability day by day over the mock seed and checks the availability-timeline maths (splitWindow, dayStates, lanes, month segments) against the no-double-booking hard rule; exits 1 on any mismatch.",
+   "tags": [
+    "test",
+    "verification-script",
+    "availability",
+    "double-booking"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:scripts/check-bookings.ts",
+   "type": "file",
+   "name": "check-bookings.ts",
+   "filePath": "scripts/check-bookings.ts",
+   "summary": "End-to-end verification script for after-the-sale rules: rental fee maths, the booking action matrix, and the mock booking handlers through pickup, return, extend, cancel and complete, including idempotent replays, receipts and audit invariants.",
+   "tags": [
+    "test",
+    "verification-script",
+    "booking-lifecycle",
+    "idempotency",
+    "rental-fees"
+   ],
+   "complexity": "complex",
+   "languageNotes": "Runs mock handlers under Node by stubbing a minimal `document` cookie so mock auth works outside the browser."
+  },
+  {
+   "id": "function:scripts/check-bookings.ts:run",
+   "type": "function",
+   "name": "run",
+   "filePath": "scripts/check-bookings.ts",
+   "lineRange": [
+    97,
+    234
+   ],
+   "summary": "Drives the mock bookings API through a full reserved to completed lifecycle on seed data, asserting guards, payments, receipts, extension conflicts, partial late returns and post-run invariants.",
+   "tags": [
+    "test",
+    "booking-lifecycle",
+    "integration"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:scripts/check-checkout.ts",
+   "type": "file",
+   "name": "check-checkout.ts",
+   "filePath": "scripts/check-checkout.ts",
+   "summary": "Randomised verification script that checks the mock cart availability check (checkCart) against a brute-force stock count, verifies pricing invariants, and exercises the mock checkout on mixed sale and rental carts.",
+   "tags": [
+    "test",
+    "verification-script",
+    "checkout",
+    "availability",
+    "property-testing"
+   ],
+   "complexity": "complex",
+   "languageNotes": "Uses a seeded linear congruential generator so random carts are reproducible across runs."
+  },
+  {
+   "id": "function:scripts/check-checkout.ts:heldOn",
+   "type": "function",
+   "name": "heldOn",
+   "filePath": "scripts/check-checkout.ts",
+   "lineRange": [
+    31,
+    47
+   ],
+   "summary": "Brute-force count of units of a product held on a given day by blocking bookings plus already-accepted cart lines, including overdue windows.",
+   "tags": [
+    "test",
+    "availability",
+    "brute-force"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:scripts/check-checkout.ts:mixedCarts",
+   "type": "function",
+   "name": "mixedCarts",
+   "filePath": "scripts/check-checkout.ts",
+   "lineRange": [
+    161,
+    229
+   ],
+   "summary": "Checks the mock checkout on mixed sale and rental carts: two orders with separate numbers and receipts only when the rental takes money.",
+   "tags": [
+    "test",
+    "checkout",
+    "integration"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:src/components/inventory/AvailabilityTimeline.tsx",
+   "type": "file",
+   "name": "AvailabilityTimeline.tsx",
+   "filePath": "src/components/inventory/AvailabilityTimeline.tsx",
+   "summary": "Admin inventory Availability tab component that renders a seven-month per-product timeline of free, partly booked, booked and cleaning days, with blocking-window bars packed into lanes that open the related booking.",
+   "tags": [
+    "component",
+    "availability",
+    "timeline",
+    "admin",
+    "client-component"
+   ],
+   "complexity": "complex",
+   "languageNotes": "Client component using useQuery with a range-scoped cache key and useMemo to derive day states and lane layout from API windows."
+  },
+  {
+   "id": "function:src/components/inventory/AvailabilityTimeline.tsx:timelineRange",
+   "type": "function",
+   "name": "timelineRange",
+   "filePath": "src/components/inventory/AvailabilityTimeline.tsx",
+   "lineRange": [
+    21,
+    25
+   ],
+   "summary": "Computes the timeline date range from the start of the current month through the end of the seventh month.",
+   "tags": [
+    "utility",
+    "date-range",
+    "availability"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/inventory/AvailabilityTimeline.tsx:availabilityKey",
+   "type": "function",
+   "name": "availabilityKey",
+   "filePath": "src/components/inventory/AvailabilityTimeline.tsx",
+   "lineRange": [
+    27,
+    27
+   ],
+   "summary": "Builds the SWR cache key for a product availability range so writes can invalidate it.",
+   "tags": [
+    "cache-key",
+    "utility",
+    "availability"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/inventory/AvailabilityTimeline.tsx:AvailabilityTimeline",
+   "type": "function",
+   "name": "AvailabilityTimeline",
+   "filePath": "src/components/inventory/AvailabilityTimeline.tsx",
+   "lineRange": [
+    47,
+    197
+   ],
+   "summary": "React component that loads a product availability range and renders month rows of day cells plus clickable rental and cleaning bars, with loading, error and empty states.",
+   "tags": [
+    "component",
+    "availability",
+    "timeline",
+    "accessibility"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:src/components/inventory/AvailabilityTimeline.tsx:TimelineLegend",
+   "type": "function",
+   "name": "TimelineLegend",
+   "filePath": "src/components/inventory/AvailabilityTimeline.tsx",
+   "lineRange": [
+    209,
+    240
+   ],
+   "summary": "Renders the colour and pattern legend for the availability timeline, including the partly-booked swatch for quantity items.",
+   "tags": [
+    "component",
+    "legend",
+    "accessibility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/lib/availability-timeline.ts",
+   "type": "file",
+   "name": "availability-timeline.ts",
+   "filePath": "src/lib/availability-timeline.ts",
+   "summary": "Pure, client-safe maths for the product availability timeline: splits blocking windows into rental and cleaning parts, computes per-day states, packs windows into lanes and clips them to month grid segments.",
+   "tags": [
+    "utility",
+    "availability",
+    "timeline",
+    "pure-functions"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/lib/availability-timeline.ts:splitWindow",
+   "type": "function",
+   "name": "splitWindow",
+   "filePath": "src/lib/availability-timeline.ts",
+   "lineRange": [
+    19,
+    26
+   ],
+   "summary": "Splits a blocking window into its inclusive rented range and its trailing cleaning-buffer range.",
+   "tags": [
+    "utility",
+    "availability",
+    "buffer"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/lib/availability-timeline.ts:covers",
+   "type": "function",
+   "name": "covers",
+   "filePath": "src/lib/availability-timeline.ts",
+   "lineRange": [
+    28,
+    28
+   ],
+   "summary": "Returns whether a blocking window covers a given ISO day using the inclusive overlap rule.",
+   "tags": [
+    "utility",
+    "availability",
+    "predicate"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/lib/availability-timeline.ts:dayStates",
+   "type": "function",
+   "name": "dayStates",
+   "filePath": "src/lib/availability-timeline.ts",
+   "lineRange": [
+    37,
+    56
+   ],
+   "summary": "Computes free, partial, booked, cleaning or unavailable state and free-unit count for each day from windows and usable quantity.",
+   "tags": [
+    "utility",
+    "availability",
+    "calendar"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/lib/availability-timeline.ts:packLanes",
+   "type": "function",
+   "name": "packLanes",
+   "filePath": "src/lib/availability-timeline.ts",
+   "lineRange": [
+    59,
+    67
+   ],
+   "summary": "Greedily packs windows into non-overlapping lanes ordered by earliest start for bar layout.",
+   "tags": [
+    "utility",
+    "layout",
+    "algorithm"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/lib/availability-timeline.ts:monthSegments",
+   "type": "function",
+   "name": "monthSegments",
+   "filePath": "src/lib/availability-timeline.ts",
+   "lineRange": [
+    81,
+    105
+   ],
+   "summary": "Clips windows to one month and returns grid columns plus rented and cleaning day counts and continuation flags.",
+   "tags": [
+    "utility",
+    "timeline",
+    "calendar"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/lib/availability-timeline.ts:summarize",
+   "type": "function",
+   "name": "summarize",
+   "filePath": "src/lib/availability-timeline.ts",
+   "lineRange": [
+    108,
+    112
+   ],
+   "summary": "Counts how many days fall into each day state for a month text summary.",
+   "tags": [
+    "utility",
+    "aggregation",
+    "accessibility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/lib/booking-actions.ts",
+   "type": "file",
+   "name": "booking-actions.ts",
+   "filePath": "src/lib/booking-actions.ts",
+   "summary": "Single pure decision matrix for which booking actions (pickup, return, complete, extend, cancel, notes, payment, refund) are allowed now and why not, shared by detail screens and mock handlers.",
+   "tags": [
+    "business-rules",
+    "state-machine",
+    "booking",
+    "validation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/lib/booking-actions.ts:earliestPickup",
+   "type": "function",
+   "name": "earliestPickup",
+   "filePath": "src/lib/booking-actions.ts",
+   "lineRange": [
+    51,
+    51
+   ],
+   "summary": "Returns the earliest permitted pickup day given the start date and early-pickup allowance.",
+   "tags": [
+    "booking",
+    "date-math",
+    "business-rules"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/lib/booking-actions.ts:bookingActionState",
+   "type": "function",
+   "name": "bookingActionState",
+   "filePath": "src/lib/booking-actions.ts",
+   "lineRange": [
+    53,
+    90
+   ],
+   "summary": "Evaluates whether a booking action is allowed for the current status, role, dates, balance and connectivity, returning a human-readable reason when not.",
+   "tags": [
+    "state-machine",
+    "business-rules",
+    "authorization"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/lib/booking-actions.ts:completesEarly",
+   "type": "function",
+   "name": "completesEarly",
+   "filePath": "src/lib/booking-actions.ts",
+   "lineRange": [
+    93,
+    93
+   ],
+   "summary": "Returns true when marking a booking cleaned now would free cleaning days early (needs audit and reason).",
+   "tags": [
+    "booking",
+    "business-rules",
+    "predicate"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/lib/booking-constants.ts",
+   "type": "file",
+   "name": "booking-constants.ts",
+   "filePath": "src/lib/booking-constants.ts",
+   "summary": "Zod-free booking action constants shared by screens and validators: return conditions, cancel reasons with labels, the deposit-offset payment method and balance-due wording.",
+   "tags": [
+    "constants",
+    "booking",
+    "type-definition",
+    "labels"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/lib/booking-constants.ts:balanceDueWhen",
+   "type": "function",
+   "name": "balanceDueWhen",
+   "filePath": "src/lib/booking-constants.ts",
+   "lineRange": [
+    34,
+    34
+   ],
+   "summary": "Returns the consistent wording for when a rental balance is due based on the store full-payment-at-pickup setting.",
+   "tags": [
+    "booking",
+    "copy",
+    "store-settings"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/lib/booking-status.ts",
+   "type": "file",
+   "name": "booking-status.ts",
+   "filePath": "src/lib/booking-status.ts",
+   "summary": "Booking status constants for the UI: the ordered status list, the statuses that block availability (reserved, picked_up, returned) and display labels.",
+   "tags": [
+    "constants",
+    "booking",
+    "status",
+    "type-definition"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/lib/customer-constants.ts",
+   "type": "file",
+   "name": "customer-constants.ts",
+   "filePath": "src/lib/customer-constants.ts",
+   "summary": "Zod-free customer constants: phone normalisation key, measurement fields, ID proof document kinds, labels, accepted MIME types and size limit.",
+   "tags": [
+    "constants",
+    "customer",
+    "type-definition",
+    "validation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/lib/customer-constants.ts:phoneKey",
+   "type": "function",
+   "name": "phoneKey",
+   "filePath": "src/lib/customer-constants.ts",
+   "lineRange": [
+    4,
+    4
+   ],
+   "summary": "Normalises a phone number to its last 10 digits so duplicate detection ignores country codes.",
+   "tags": [
+    "customer",
+    "normalization",
+    "utility"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:scripts/check-bookings.ts",
+   "target": "function:scripts/check-bookings.ts:run",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:scripts/check-checkout.ts",
+   "target": "function:scripts/check-checkout.ts:heldOn",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:scripts/check-checkout.ts",
+   "target": "function:scripts/check-checkout.ts:mixedCarts",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/inventory/AvailabilityTimeline.tsx",
+   "target": "function:src/components/inventory/AvailabilityTimeline.tsx:timelineRange",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/inventory/AvailabilityTimeline.tsx",
+   "target": "function:src/components/inventory/AvailabilityTimeline.tsx:timelineRange",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/inventory/AvailabilityTimeline.tsx",
+   "target": "function:src/components/inventory/AvailabilityTimeline.tsx:availabilityKey",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/inventory/AvailabilityTimeline.tsx",
+   "target": "function:src/components/inventory/AvailabilityTimeline.tsx:availabilityKey",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/inventory/AvailabilityTimeline.tsx",
+   "target": "function:src/components/inventory/AvailabilityTimeline.tsx:AvailabilityTimeline",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/inventory/AvailabilityTimeline.tsx",
+   "target": "function:src/components/inventory/AvailabilityTimeline.tsx:AvailabilityTimeline",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/inventory/AvailabilityTimeline.tsx",
+   "target": "function:src/components/inventory/AvailabilityTimeline.tsx:TimelineLegend",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/lib/availability-timeline.ts",
+   "target": "function:src/lib/availability-timeline.ts:splitWindow",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/lib/availability-timeline.ts",
+   "target": "function:src/lib/availability-timeline.ts:splitWindow",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/lib/availability-timeline.ts",
+   "target": "function:src/lib/availability-timeline.ts:covers",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/lib/availability-timeline.ts",
+   "target": "function:src/lib/availability-timeline.ts:covers",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/lib/availability-timeline.ts",
+   "target": "function:src/lib/availability-timeline.ts:dayStates",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/lib/availability-timeline.ts",
+   "target": "function:src/lib/availability-timeline.ts:dayStates",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/lib/availability-timeline.ts",
+   "target": "function:src/lib/availability-timeline.ts:packLanes",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/lib/availability-timeline.ts",
+   "target": "function:src/lib/availability-timeline.ts:packLanes",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/lib/availability-timeline.ts",
+   "target": "function:src/lib/availability-timeline.ts:monthSegments",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/lib/availability-timeline.ts",
+   "target": "function:src/lib/availability-timeline.ts:monthSegments",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/lib/availability-timeline.ts",
+   "target": "function:src/lib/availability-timeline.ts:summarize",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/lib/availability-timeline.ts",
+   "target": "function:src/lib/availability-timeline.ts:summarize",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/lib/booking-actions.ts",
+   "target": "function:src/lib/booking-actions.ts:earliestPickup",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/lib/booking-actions.ts",
+   "target": "function:src/lib/booking-actions.ts:earliestPickup",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/lib/booking-actions.ts",
+   "target": "function:src/lib/booking-actions.ts:bookingActionState",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/lib/booking-actions.ts",
+   "target": "function:src/lib/booking-actions.ts:bookingActionState",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/lib/booking-actions.ts",
+   "target": "function:src/lib/booking-actions.ts:completesEarly",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/lib/booking-actions.ts",
+   "target": "function:src/lib/booking-actions.ts:completesEarly",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/lib/booking-constants.ts",
+   "target": "function:src/lib/booking-constants.ts:balanceDueWhen",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/lib/booking-constants.ts",
+   "target": "function:src/lib/booking-constants.ts:balanceDueWhen",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/lib/customer-constants.ts",
+   "target": "function:src/lib/customer-constants.ts:phoneKey",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/lib/customer-constants.ts",
+   "target": "function:src/lib/customer-constants.ts:phoneKey",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:scripts/check-availability.ts",
+   "target": "file:src/lib/availability-timeline.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:scripts/check-availability.ts",
+   "target": "file:src/lib/booking-status.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:scripts/check-availability.ts",
+   "target": "file:src/lib/day.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:scripts/check-availability.ts",
+   "target": "file:src/services/mock/availability.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:scripts/check-availability.ts",
+   "target": "file:src/services/mock/fixtures.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:scripts/check-bookings.ts",
+   "target": "file:src/lib/auth/mock-cookie.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:scripts/check-bookings.ts",
+   "target": "file:src/lib/booking-actions.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:scripts/check-bookings.ts",
+   "target": "file:src/lib/booking-status.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:scripts/check-bookings.ts",
+   "target": "file:src/lib/day.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:scripts/check-bookings.ts",
+   "target": "file:src/lib/rental-fees.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:scripts/check-bookings.ts",
+   "target": "file:src/services/errors.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:scripts/check-checkout.ts",
+   "target": "file:src/lib/auth/mock-cookie.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:scripts/check-checkout.ts",
+   "target": "file:src/lib/booking-status.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:scripts/check-checkout.ts",
+   "target": "file:src/lib/day.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:scripts/check-checkout.ts",
+   "target": "file:src/lib/pricing.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:scripts/check-checkout.ts",
+   "target": "file:src/services/errors.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:scripts/check-checkout.ts",
+   "target": "file:src/services/mock/availability.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:scripts/check-checkout.ts",
+   "target": "file:src/services/mock/fixtures.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/AvailabilityTimeline.tsx",
+   "target": "file:src/components/settings/StoreProvider.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/AvailabilityTimeline.tsx",
+   "target": "file:src/components/ui/Alert.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/AvailabilityTimeline.tsx",
+   "target": "file:src/components/ui/Button.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/AvailabilityTimeline.tsx",
+   "target": "file:src/components/ui/EmptyState.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/AvailabilityTimeline.tsx",
+   "target": "file:src/components/ui/Skeleton.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/AvailabilityTimeline.tsx",
+   "target": "file:src/components/ui/styles.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/AvailabilityTimeline.tsx",
+   "target": "file:src/hooks/useQuery.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/AvailabilityTimeline.tsx",
+   "target": "file:src/lib/availability-timeline.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/AvailabilityTimeline.tsx",
+   "target": "file:src/lib/booking-status.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/AvailabilityTimeline.tsx",
+   "target": "file:src/lib/cn.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/AvailabilityTimeline.tsx",
+   "target": "file:src/lib/day.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/AvailabilityTimeline.tsx",
+   "target": "file:src/services/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/lib/availability-timeline.ts",
+   "target": "file:src/lib/day.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/lib/booking-actions.ts",
+   "target": "file:src/lib/booking-status.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/lib/booking-actions.ts",
+   "target": "file:src/lib/day.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "function:src/components/inventory/AvailabilityTimeline.tsx:AvailabilityTimeline",
+   "target": "function:src/lib/availability-timeline.ts:dayStates",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/inventory/AvailabilityTimeline.tsx:AvailabilityTimeline",
+   "target": "function:src/lib/availability-timeline.ts:packLanes",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/inventory/AvailabilityTimeline.tsx:AvailabilityTimeline",
+   "target": "function:src/lib/availability-timeline.ts:monthSegments",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/inventory/AvailabilityTimeline.tsx:AvailabilityTimeline",
+   "target": "function:src/lib/availability-timeline.ts:splitWindow",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/inventory/AvailabilityTimeline.tsx:AvailabilityTimeline",
+   "target": "function:src/lib/availability-timeline.ts:summarize",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/inventory/AvailabilityTimeline.tsx:AvailabilityTimeline",
+   "target": "function:src/components/inventory/AvailabilityTimeline.tsx:timelineRange",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/inventory/AvailabilityTimeline.tsx:AvailabilityTimeline",
+   "target": "function:src/components/inventory/AvailabilityTimeline.tsx:availabilityKey",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/inventory/AvailabilityTimeline.tsx:AvailabilityTimeline",
+   "target": "function:src/lib/day.ts:eachDay",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/inventory/AvailabilityTimeline.tsx:AvailabilityTimeline",
+   "target": "function:src/hooks/useQuery.ts:useQuery",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/inventory/AvailabilityTimeline.tsx:AvailabilityTimeline",
+   "target": "function:src/components/settings/StoreProvider.tsx:useStore",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/inventory/AvailabilityTimeline.tsx:timelineRange",
+   "target": "function:src/lib/day.ts:addMonths",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/inventory/AvailabilityTimeline.tsx:timelineRange",
+   "target": "function:src/lib/day.ts:addDays",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/inventory/AvailabilityTimeline.tsx:timelineRange",
+   "target": "function:src/lib/day.ts:daysInMonth",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/lib/availability-timeline.ts:splitWindow",
+   "target": "function:src/lib/day.ts:addDays",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/lib/availability-timeline.ts:dayStates",
+   "target": "function:src/lib/availability-timeline.ts:splitWindow",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/lib/availability-timeline.ts:dayStates",
+   "target": "function:src/lib/availability-timeline.ts:covers",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/lib/availability-timeline.ts:monthSegments",
+   "target": "function:src/lib/availability-timeline.ts:splitWindow",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/lib/availability-timeline.ts:monthSegments",
+   "target": "function:src/lib/day.ts:diffDays",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/lib/booking-actions.ts:earliestPickup",
+   "target": "function:src/lib/day.ts:addDays",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/lib/booking-actions.ts:bookingActionState",
+   "target": "function:src/lib/booking-actions.ts:earliestPickup",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:scripts/check-bookings.ts:run",
+   "target": "function:src/services/mock/availability.ts:findDoubleBookings",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:scripts/check-bookings.ts:run",
+   "target": "function:src/services/mock/bookings.ts:mockBookings",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:scripts/check-bookings.ts:run",
+   "target": "function:src/lib/day.ts:addDays",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:scripts/check-bookings.ts:run",
+   "target": "function:src/services/errors.ts:isApiError",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:scripts/check-checkout.ts:heldOn",
+   "target": "function:src/services/mock/availability.ts:effectiveWindow",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:scripts/check-checkout.ts:heldOn",
+   "target": "function:src/lib/day.ts:addDays",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:scripts/check-checkout.ts:mixedCarts",
+   "target": "function:src/lib/day.ts:addDays",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:scripts/check-checkout.ts:mixedCarts",
+   "target": "function:src/lib/auth/mock-cookie.ts:encodeSession",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:scripts/check-bookings.ts",
+   "target": "file:src/services/mock/bookings.ts",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "file:scripts/check-bookings.ts",
+   "target": "file:src/services/mock/db.ts",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "file:scripts/check-bookings.ts",
+   "target": "file:src/services/mock/fixtures.ts",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "file:scripts/check-bookings.ts",
+   "target": "file:src/services/mock/availability.ts",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "file:scripts/check-checkout.ts",
+   "target": "file:src/services/mock/orders.ts",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "file:scripts/check-checkout.ts",
+   "target": "file:src/services/mock/db.ts",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "file:src/lib/availability-timeline.ts",
+   "target": "file:scripts/check-availability.ts",
+   "type": "tested_by",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "file:src/lib/booking-actions.ts",
+   "target": "file:scripts/check-bookings.ts",
+   "type": "tested_by",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "file:scripts/check-checkout.ts",
+   "target": "file:src/lib/pricing.ts",
+   "type": "tested_by",
+   "direction": "forward",
+   "weight": 0.5
+  }
+ ]
+}

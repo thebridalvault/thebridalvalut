@@ -1,0 +1,1218 @@
+{
+ "nodes": [
+  {
+   "id": "file:src/services/mock/products.ts",
+   "type": "file",
+   "name": "products.ts",
+   "filePath": "src/services/mock/products.ts",
+   "summary": "Mock ProductsService for inventory: filtered/paginated listing with date-availability filtering, CRUD with unique SKU/barcode checks and booking-safety guards, bulk actions, barcode lookup, facets, per-day availability and simulated image upload with progress.",
+   "tags": [
+    "mock",
+    "service",
+    "inventory",
+    "products"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:src/services/mock/reports.ts",
+   "type": "file",
+   "name": "reports.ts",
+   "filePath": "src/services/mock/reports.ts",
+   "summary": "Mock ReportsService computing a daily revenue report (sales vs rentals and fees, net of refunds, excluding held deposits) from mock payments.",
+   "tags": [
+    "mock",
+    "service",
+    "reports",
+    "analytics"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/services/mock/scenario.ts",
+   "type": "file",
+   "name": "scenario.ts",
+   "filePath": "src/services/mock/scenario.ts",
+   "summary": "Mock behaviour switches read from the ?scenario= URL parameter (slow, error, offline, empty, conflict, bulk) plus shared latency/failure simulation, pagination and deep-clone helpers for mock services.",
+   "tags": [
+    "mock",
+    "utility",
+    "testing",
+    "simulation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/services/mock/settings.ts",
+   "type": "file",
+   "name": "settings.ts",
+   "filePath": "src/services/mock/settings.ts",
+   "summary": "Mock SettingsService returning and updating store settings with optimistic version checks, plus public and POS-scoped settings subsets.",
+   "tags": [
+    "mock",
+    "service",
+    "settings",
+    "configuration"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:src/services/mock/users.ts",
+   "type": "file",
+   "name": "users.ts",
+   "filePath": "src/services/mock/users.ts",
+   "summary": "Mock UsersService for admin user management: listing, invites with expiring links, role/status updates guarded against removing the last admin or self-changes, and invite rotation/revocation.",
+   "tags": [
+    "mock",
+    "service",
+    "users",
+    "auth"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:src/services/mock/wishlists.ts",
+   "type": "file",
+   "name": "wishlists.ts",
+   "filePath": "src/services/mock/wishlists.ts",
+   "summary": "Mock WishlistsService for the POS wishlist queue; lists live in the dev server memory shared between kiosk and POS, with product availability joined from the tab mock DB, plus claim, dismiss and mark-ordered helpers.",
+   "tags": [
+    "mock",
+    "service",
+    "wishlists",
+    "pos"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:src/services/orders.ts",
+   "type": "file",
+   "name": "orders.ts",
+   "filePath": "src/services/orders.ts",
+   "summary": "Typed OrdersService contract and client (checkout with Idempotency-Key, list, get, email receipt, payments, refunds) that switches between live HTTP calls and a lazily loaded mock by API_MODE.",
+   "tags": [
+    "api-client",
+    "service",
+    "orders",
+    "checkout"
+   ],
+   "complexity": "simple",
+   "languageNotes": "Dynamic import inside lazyService keeps mock code out of the live bundle."
+  },
+  {
+   "id": "function:src/services/mock/products.ts:assertStockCoversBookings",
+   "type": "function",
+   "name": "assertStockCoversBookings",
+   "filePath": "src/services/mock/products.ts",
+   "lineRange": [
+    71,
+    84
+   ],
+   "summary": "Rejects a stock reduction when future blocking bookings would exceed the new usable quantity on any day.",
+   "tags": [
+    "validation",
+    "inventory",
+    "booking"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/services/mock/products.ts:fakeUpload",
+   "type": "function",
+   "name": "fakeUpload",
+   "filePath": "src/services/mock/products.ts",
+   "lineRange": [
+    97,
+    118
+   ],
+   "summary": "Simulates an image upload with progress callbacks and abort support.",
+   "tags": [
+    "mock",
+    "upload",
+    "simulation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/services/mock/products.ts:mockProducts",
+   "type": "function",
+   "name": "mockProducts",
+   "filePath": "src/services/mock/products.ts",
+   "lineRange": [
+    120,
+    260
+   ],
+   "summary": "Mock ProductsService object implementing list, get, create, update, bulk, byBarcode, facets, availability and uploadImage.",
+   "tags": [
+    "mock",
+    "service",
+    "inventory"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:src/services/mock/reports.ts:revenueByDay",
+   "type": "function",
+   "name": "revenueByDay",
+   "filePath": "src/services/mock/reports.ts",
+   "lineRange": [
+    12,
+    32
+   ],
+   "summary": "Buckets mock payments into daily sales and rental revenue, subtracting refunds and excluding deposits.",
+   "tags": [
+    "reports",
+    "analytics",
+    "money"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/services/mock/reports.ts:mockReports",
+   "type": "function",
+   "name": "mockReports",
+   "filePath": "src/services/mock/reports.ts",
+   "lineRange": [
+    34,
+    46
+   ],
+   "summary": "Mock ReportsService resolving a date range or N-day window and returning revenueByDay.",
+   "tags": [
+    "mock",
+    "service",
+    "reports"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/services/mock/scenario.ts:scenarios",
+   "type": "function",
+   "name": "scenarios",
+   "filePath": "src/services/mock/scenario.ts",
+   "lineRange": [
+    15,
+    19
+   ],
+   "summary": "Parses active mock scenarios from the page URL.",
+   "tags": [
+    "mock",
+    "utility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/services/mock/scenario.ts:isScenario",
+   "type": "function",
+   "name": "isScenario",
+   "filePath": "src/services/mock/scenario.ts",
+   "lineRange": [
+    21,
+    21
+   ],
+   "summary": "Checks whether a given mock scenario is active.",
+   "tags": [
+    "mock",
+    "utility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/services/mock/scenario.ts:simulate",
+   "type": "function",
+   "name": "simulate",
+   "filePath": "src/services/mock/scenario.ts",
+   "lineRange": [
+    24,
+    32
+   ],
+   "summary": "Adds simulated latency and throws NETWORK or INTERNAL errors per active scenario.",
+   "tags": [
+    "mock",
+    "simulation",
+    "latency"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/services/mock/scenario.ts:paginate",
+   "type": "function",
+   "name": "paginate",
+   "filePath": "src/services/mock/scenario.ts",
+   "lineRange": [
+    34,
+    40
+   ],
+   "summary": "Paginates rows into a Paged result, returning empty under the empty scenario.",
+   "tags": [
+    "pagination",
+    "utility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/services/mock/scenario.ts:clone",
+   "type": "function",
+   "name": "clone",
+   "filePath": "src/services/mock/scenario.ts",
+   "lineRange": [
+    42,
+    42
+   ],
+   "summary": "Deep-clones a value with structuredClone so callers cannot mutate the mock DB.",
+   "tags": [
+    "utility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/services/mock/settings.ts:mockSettings",
+   "type": "function",
+   "name": "mockSettings",
+   "filePath": "src/services/mock/settings.ts",
+   "lineRange": [
+    7,
+    78
+   ],
+   "summary": "Mock SettingsService object implementing get, versioned update, getPublic and getPos.",
+   "tags": [
+    "mock",
+    "service",
+    "settings"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/services/mock/users.ts:mockUsers",
+   "type": "function",
+   "name": "mockUsers",
+   "filePath": "src/services/mock/users.ts",
+   "lineRange": [
+    34,
+    100
+   ],
+   "summary": "Mock UsersService object implementing list, create (invite), update with last-admin guard, sendInvite and revokeInvite.",
+   "tags": [
+    "mock",
+    "service",
+    "users"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/services/mock/wishlists.ts:queueEntry",
+   "type": "function",
+   "name": "queueEntry",
+   "filePath": "src/services/mock/wishlists.ts",
+   "lineRange": [
+    42,
+    56
+   ],
+   "summary": "Builds a POS wishlist queue entry with preview images and contested items.",
+   "tags": [
+    "serialization",
+    "wishlists"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/services/mock/wishlists.ts:markWishlistOrdered",
+   "type": "function",
+   "name": "markWishlistOrdered",
+   "filePath": "src/services/mock/wishlists.ts",
+   "lineRange": [
+    59,
+    61
+   ],
+   "summary": "Tells the dev wishlist store that a wishlist was turned into an order.",
+   "tags": [
+    "wishlists",
+    "mock"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/services/mock/wishlists.ts:createMockWishlist",
+   "type": "function",
+   "name": "createMockWishlist",
+   "filePath": "src/services/mock/wishlists.ts",
+   "lineRange": [
+    64,
+    66
+   ],
+   "summary": "Creates a wishlist in the dev server store (used by the mock kiosk).",
+   "tags": [
+    "wishlists",
+    "mock"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/services/mock/wishlists.ts:mockWishlists",
+   "type": "function",
+   "name": "mockWishlists",
+   "filePath": "src/services/mock/wishlists.ts",
+   "lineRange": [
+    68,
+    100
+   ],
+   "summary": "Mock WishlistsService object implementing queue, get, claim and dismiss.",
+   "tags": [
+    "mock",
+    "service",
+    "wishlists"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/services/orders.ts:orders",
+   "type": "function",
+   "name": "orders",
+   "filePath": "src/services/orders.ts",
+   "lineRange": [
+    51,
+    51
+   ],
+   "summary": "Exported OrdersService: live HTTP client or lazily loaded mockOrders depending on API_MODE.",
+   "tags": [
+    "api-client",
+    "service"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:src/services/mock/products.ts",
+   "target": "function:src/services/mock/products.ts:assertStockCoversBookings",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1
+  },
+  {
+   "source": "file:src/services/mock/products.ts",
+   "target": "function:src/services/mock/products.ts:fakeUpload",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1
+  },
+  {
+   "source": "file:src/services/mock/products.ts",
+   "target": "function:src/services/mock/products.ts:mockProducts",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1
+  },
+  {
+   "source": "file:src/services/mock/products.ts",
+   "target": "function:src/services/mock/products.ts:mockProducts",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/reports.ts",
+   "target": "function:src/services/mock/reports.ts:revenueByDay",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1
+  },
+  {
+   "source": "file:src/services/mock/reports.ts",
+   "target": "function:src/services/mock/reports.ts:revenueByDay",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/reports.ts",
+   "target": "function:src/services/mock/reports.ts:mockReports",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1
+  },
+  {
+   "source": "file:src/services/mock/reports.ts",
+   "target": "function:src/services/mock/reports.ts:mockReports",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/scenario.ts",
+   "target": "function:src/services/mock/scenario.ts:scenarios",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1
+  },
+  {
+   "source": "file:src/services/mock/scenario.ts",
+   "target": "function:src/services/mock/scenario.ts:scenarios",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/scenario.ts",
+   "target": "function:src/services/mock/scenario.ts:isScenario",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1
+  },
+  {
+   "source": "file:src/services/mock/scenario.ts",
+   "target": "function:src/services/mock/scenario.ts:isScenario",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/scenario.ts",
+   "target": "function:src/services/mock/scenario.ts:simulate",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1
+  },
+  {
+   "source": "file:src/services/mock/scenario.ts",
+   "target": "function:src/services/mock/scenario.ts:simulate",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/scenario.ts",
+   "target": "function:src/services/mock/scenario.ts:paginate",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1
+  },
+  {
+   "source": "file:src/services/mock/scenario.ts",
+   "target": "function:src/services/mock/scenario.ts:paginate",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/scenario.ts",
+   "target": "function:src/services/mock/scenario.ts:clone",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1
+  },
+  {
+   "source": "file:src/services/mock/scenario.ts",
+   "target": "function:src/services/mock/scenario.ts:clone",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/settings.ts",
+   "target": "function:src/services/mock/settings.ts:mockSettings",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1
+  },
+  {
+   "source": "file:src/services/mock/settings.ts",
+   "target": "function:src/services/mock/settings.ts:mockSettings",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/users.ts",
+   "target": "function:src/services/mock/users.ts:mockUsers",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1
+  },
+  {
+   "source": "file:src/services/mock/users.ts",
+   "target": "function:src/services/mock/users.ts:mockUsers",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/wishlists.ts",
+   "target": "function:src/services/mock/wishlists.ts:queueEntry",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1
+  },
+  {
+   "source": "file:src/services/mock/wishlists.ts",
+   "target": "function:src/services/mock/wishlists.ts:markWishlistOrdered",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1
+  },
+  {
+   "source": "file:src/services/mock/wishlists.ts",
+   "target": "function:src/services/mock/wishlists.ts:markWishlistOrdered",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/wishlists.ts",
+   "target": "function:src/services/mock/wishlists.ts:createMockWishlist",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1
+  },
+  {
+   "source": "file:src/services/mock/wishlists.ts",
+   "target": "function:src/services/mock/wishlists.ts:createMockWishlist",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/wishlists.ts",
+   "target": "function:src/services/mock/wishlists.ts:mockWishlists",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1
+  },
+  {
+   "source": "file:src/services/mock/wishlists.ts",
+   "target": "function:src/services/mock/wishlists.ts:mockWishlists",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/orders.ts",
+   "target": "function:src/services/orders.ts:orders",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1
+  },
+  {
+   "source": "file:src/services/orders.ts",
+   "target": "function:src/services/orders.ts:orders",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/products.ts",
+   "target": "file:src/lib/booking-status.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/products.ts",
+   "target": "file:src/lib/day.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/products.ts",
+   "target": "file:src/services/errors.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/products.ts",
+   "target": "file:src/services/mock/availability.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/products.ts",
+   "target": "file:src/services/mock/db.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/products.ts",
+   "target": "file:src/services/mock/scenario.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/products.ts",
+   "target": "file:src/services/products.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/products.ts",
+   "target": "file:src/services/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/products.ts",
+   "target": "file:src/validators/product.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/reports.ts",
+   "target": "file:src/lib/day.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/reports.ts",
+   "target": "file:src/services/errors.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/reports.ts",
+   "target": "file:src/services/mock/db.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/reports.ts",
+   "target": "file:src/services/mock/fixtures.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/reports.ts",
+   "target": "file:src/services/mock/scenario.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/reports.ts",
+   "target": "file:src/services/reports.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/reports.ts",
+   "target": "file:src/services/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/scenario.ts",
+   "target": "file:src/services/errors.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/settings.ts",
+   "target": "file:src/services/errors.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/settings.ts",
+   "target": "file:src/services/mock/db.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/settings.ts",
+   "target": "file:src/services/mock/scenario.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/settings.ts",
+   "target": "file:src/services/settings.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/settings.ts",
+   "target": "file:src/validators/settings.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/users.ts",
+   "target": "file:src/services/errors.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/users.ts",
+   "target": "file:src/services/mock/db.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/users.ts",
+   "target": "file:src/services/mock/fixtures.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/users.ts",
+   "target": "file:src/services/mock/scenario.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/users.ts",
+   "target": "file:src/services/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/users.ts",
+   "target": "file:src/services/users.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/users.ts",
+   "target": "file:src/validators/user.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/wishlists.ts",
+   "target": "file:src/lib/dev-wishlist-store.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/wishlists.ts",
+   "target": "file:src/services/errors.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/wishlists.ts",
+   "target": "file:src/services/http.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/wishlists.ts",
+   "target": "file:src/services/mock/db.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/wishlists.ts",
+   "target": "file:src/services/mock/image-placeholders.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/wishlists.ts",
+   "target": "file:src/services/mock/scenario.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/wishlists.ts",
+   "target": "file:src/services/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/wishlists.ts",
+   "target": "file:src/services/wishlists.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/wishlists.ts",
+   "target": "file:src/validators/booking.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/wishlists.ts",
+   "target": "file:src/validators/kiosk.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/orders.ts",
+   "target": "file:src/lib/day.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/orders.ts",
+   "target": "file:src/services/config.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/orders.ts",
+   "target": "file:src/services/http.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/orders.ts",
+   "target": "file:src/services/lazy.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/orders.ts",
+   "target": "file:src/services/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/orders.ts",
+   "target": "file:src/validators/booking.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/orders.ts",
+   "target": "file:src/services/mock/orders.ts",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "function:src/services/mock/products.ts:assertStockCoversBookings",
+   "target": "function:src/services/mock/db.ts:mockDb",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/products.ts:assertStockCoversBookings",
+   "target": "function:src/lib/day.ts:eachDay",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/products.ts:fakeUpload",
+   "target": "function:src/services/mock/scenario.ts:isScenario",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/products.ts:mockProducts",
+   "target": "function:src/services/mock/scenario.ts:simulate",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/products.ts:mockProducts",
+   "target": "function:src/services/mock/db.ts:mockDb",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/products.ts:mockProducts",
+   "target": "function:src/services/mock/db.ts:matches",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/products.ts:mockProducts",
+   "target": "function:src/services/mock/scenario.ts:paginate",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/products.ts:mockProducts",
+   "target": "function:src/services/mock/db.ts:requireAdmin",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/products.ts:mockProducts",
+   "target": "function:src/services/mock/scenario.ts:isScenario",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/products.ts:mockProducts",
+   "target": "function:src/services/mock/db.ts:nextId",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/products.ts:mockProducts",
+   "target": "function:src/services/mock/products.ts:assertStockCoversBookings",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/products.ts:mockProducts",
+   "target": "function:src/services/mock/db.ts:notFound",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/products.ts:mockProducts",
+   "target": "function:src/services/mock/availability.ts:effectiveWindow",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/products.ts:mockProducts",
+   "target": "function:src/services/mock/availability.ts:freeByDay",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/products.ts:mockProducts",
+   "target": "function:src/services/mock/products.ts:fakeUpload",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/reports.ts:revenueByDay",
+   "target": "function:src/services/mock/db.ts:mockDb",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/reports.ts:revenueByDay",
+   "target": "function:src/lib/day.ts:eachDay",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/reports.ts:revenueByDay",
+   "target": "function:src/services/mock/scenario.ts:isScenario",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/reports.ts:revenueByDay",
+   "target": "function:src/lib/day.ts:toStoreDay",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/reports.ts:mockReports",
+   "target": "function:src/services/mock/scenario.ts:simulate",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/reports.ts:mockReports",
+   "target": "function:src/services/mock/db.ts:requireAdmin",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/reports.ts:mockReports",
+   "target": "function:src/services/mock/db.ts:mockDb",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/reports.ts:mockReports",
+   "target": "function:src/lib/day.ts:addDays",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/reports.ts:mockReports",
+   "target": "function:src/services/mock/reports.ts:revenueByDay",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/scenario.ts:isScenario",
+   "target": "function:src/services/mock/scenario.ts:scenarios",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/scenario.ts:simulate",
+   "target": "function:src/services/mock/scenario.ts:scenarios",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/scenario.ts:paginate",
+   "target": "function:src/services/mock/scenario.ts:isScenario",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/settings.ts:mockSettings",
+   "target": "function:src/services/mock/scenario.ts:simulate",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/settings.ts:mockSettings",
+   "target": "function:src/services/mock/db.ts:requireAdmin",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/settings.ts:mockSettings",
+   "target": "function:src/services/mock/db.ts:mockDb",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/settings.ts:mockSettings",
+   "target": "function:src/services/mock/scenario.ts:clone",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/settings.ts:mockSettings",
+   "target": "function:src/services/mock/scenario.ts:isScenario",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/settings.ts:mockSettings",
+   "target": "function:src/services/mock/db.ts:currentActor",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/users.ts:mockUsers",
+   "target": "function:src/services/mock/scenario.ts:simulate",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/users.ts:mockUsers",
+   "target": "function:src/services/mock/db.ts:requireAdmin",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/users.ts:mockUsers",
+   "target": "function:src/services/mock/db.ts:mockDb",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/users.ts:mockUsers",
+   "target": "function:src/services/mock/scenario.ts:paginate",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/users.ts:mockUsers",
+   "target": "function:src/services/mock/db.ts:nextId",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/users.ts:mockUsers",
+   "target": "function:src/services/mock/scenario.ts:isScenario",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/wishlists.ts:mockWishlists",
+   "target": "function:src/services/mock/scenario.ts:simulate",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/wishlists.ts:mockWishlists",
+   "target": "function:src/services/mock/db.ts:currentActor",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/wishlists.ts:mockWishlists",
+   "target": "function:src/services/mock/scenario.ts:clone",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  }
+ ]
+}

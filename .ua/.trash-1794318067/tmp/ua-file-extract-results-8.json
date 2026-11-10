@@ -1,0 +1,2938 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 23,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 23,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 23,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "src/app/(admin)/template.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 13,
+      "nonEmptyLines": 11,
+      "functions": [
+        {
+          "name": "AdminTemplate",
+          "startLine": 7,
+          "endLine": 13,
+          "params": [
+            "{ children }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "AdminTemplate",
+          "line": 7,
+          "isDefault": true
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/(auth)/layout.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 6,
+      "nonEmptyLines": 5,
+      "functions": [
+        {
+          "name": "AuthLayout",
+          "startLine": 4,
+          "endLine": 6,
+          "params": [
+            "{ children }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "AuthLayout",
+          "line": 4,
+          "isDefault": true
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/(kiosk)/kiosk/(browse)/catalogue/page.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 9,
+      "nonEmptyLines": 7,
+      "functions": [
+        {
+          "name": "KioskCataloguePage",
+          "startLine": 7,
+          "endLine": 9,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "metadata",
+          "line": 4,
+          "isDefault": false
+        },
+        {
+          "name": "KioskCataloguePage",
+          "line": 7,
+          "isDefault": true
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 2,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/(kiosk)/kiosk/(browse)/layout.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 8,
+      "nonEmptyLines": 7,
+      "functions": [
+        {
+          "name": "KioskBrowseLayout",
+          "startLine": 6,
+          "endLine": 8,
+          "params": [
+            "{ children }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "KioskBrowseLayout",
+          "line": 6,
+          "isDefault": true
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/(kiosk)/kiosk/(browse)/wishlist/[code]/page.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 10,
+      "nonEmptyLines": 8,
+      "functions": [
+        {
+          "name": "KioskHandoffPage",
+          "startLine": 7,
+          "endLine": 10,
+          "params": [
+            "{ params }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "metadata",
+          "line": 4,
+          "isDefault": false
+        },
+        {
+          "name": "KioskHandoffPage",
+          "line": 7,
+          "isDefault": true
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 2,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/(kiosk)/kiosk/loading.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 10,
+      "nonEmptyLines": 9,
+      "functions": [
+        {
+          "name": "Loading",
+          "startLine": 4,
+          "endLine": 10,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Loading",
+          "line": 4,
+          "isDefault": true
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/(kiosk)/kiosk/page.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 9,
+      "nonEmptyLines": 7,
+      "functions": [
+        {
+          "name": "KioskWelcomePage",
+          "startLine": 7,
+          "endLine": 9,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "metadata",
+          "line": 4,
+          "isDefault": false
+        },
+        {
+          "name": "KioskWelcomePage",
+          "line": 7,
+          "isDefault": true
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 2,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/(kiosk)/kiosk/pair/page.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 20,
+      "nonEmptyLines": 18,
+      "functions": [
+        {
+          "name": "KioskPairPage",
+          "startLine": 8,
+          "endLine": 20,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "metadata",
+          "line": 5,
+          "isDefault": false
+        },
+        {
+          "name": "KioskPairPage",
+          "line": 8,
+          "isDefault": true
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 2,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/(kiosk)/layout.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 15,
+      "nonEmptyLines": 13,
+      "functions": [
+        {
+          "name": "KioskLayout",
+          "startLine": 9,
+          "endLine": 15,
+          "params": [
+            "{ children }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "viewport",
+          "line": 7,
+          "isDefault": false
+        },
+        {
+          "name": "KioskLayout",
+          "line": 9,
+          "isDefault": true
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 2,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/(kiosk)/template.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 14,
+      "nonEmptyLines": 12,
+      "functions": [
+        {
+          "name": "KioskTemplate",
+          "startLine": 7,
+          "endLine": 14,
+          "params": [
+            "{ children }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "KioskTemplate",
+          "line": 7,
+          "isDefault": true
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/admin/RevenueChart.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 167,
+      "nonEmptyLines": 157,
+      "functions": [
+        {
+          "name": "bucket",
+          "startLine": 34,
+          "endLine": 53,
+          "params": [
+            "rows",
+            "day"
+          ]
+        },
+        {
+          "name": "TooltipBody",
+          "startLine": 55,
+          "endLine": 71,
+          "params": [
+            "{ active, payload, money }"
+          ]
+        },
+        {
+          "name": "RevenueChart",
+          "startLine": 73,
+          "endLine": 166,
+          "params": [
+            "{ rows, refreshing }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "RevenueChart",
+          "line": 73,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "bucket",
+          "callee": "rows.map",
+          "lineNumber": 37
+        },
+        {
+          "caller": "bucket",
+          "callee": "day",
+          "lineNumber": 37
+        },
+        {
+          "caller": "bucket",
+          "callee": "day",
+          "lineNumber": 37
+        },
+        {
+          "caller": "bucket",
+          "callee": "rows.slice",
+          "lineNumber": 41
+        },
+        {
+          "caller": "bucket",
+          "callee": "out.push",
+          "lineNumber": 44
+        },
+        {
+          "caller": "bucket",
+          "callee": "day",
+          "lineNumber": 46
+        },
+        {
+          "caller": "bucket",
+          "callee": "day",
+          "lineNumber": 47
+        },
+        {
+          "caller": "bucket",
+          "callee": "day",
+          "lineNumber": 47
+        },
+        {
+          "caller": "bucket",
+          "callee": "chunk.reduce",
+          "lineNumber": 48
+        },
+        {
+          "caller": "bucket",
+          "callee": "chunk.reduce",
+          "lineNumber": 49
+        },
+        {
+          "caller": "TooltipBody",
+          "callee": "money",
+          "lineNumber": 61
+        },
+        {
+          "caller": "TooltipBody",
+          "callee": "SERIES.map",
+          "lineNumber": 62
+        },
+        {
+          "caller": "TooltipBody",
+          "callee": "money",
+          "lineNumber": 65
+        },
+        {
+          "caller": "RevenueChart",
+          "callee": "useStore",
+          "lineNumber": 74
+        },
+        {
+          "caller": "RevenueChart",
+          "callee": "useState",
+          "lineNumber": 75
+        },
+        {
+          "caller": "RevenueChart",
+          "callee": "useMemo",
+          "lineNumber": 76
+        },
+        {
+          "caller": "RevenueChart",
+          "callee": "bucket",
+          "lineNumber": 76
+        },
+        {
+          "caller": "RevenueChart",
+          "callee": "useMemo",
+          "lineNumber": 79
+        },
+        {
+          "caller": "RevenueChart",
+          "callee": "points.reduce",
+          "lineNumber": 83
+        },
+        {
+          "caller": "RevenueChart",
+          "callee": "SERIES.map",
+          "lineNumber": 89
+        },
+        {
+          "caller": "RevenueChart",
+          "callee": "setAsTable",
+          "lineNumber": 96
+        },
+        {
+          "caller": "RevenueChart",
+          "callee": "SERIES.map",
+          "lineNumber": 108
+        },
+        {
+          "caller": "RevenueChart",
+          "callee": "points.map",
+          "lineNumber": 115
+        },
+        {
+          "caller": "RevenueChart",
+          "callee": "money",
+          "lineNumber": 118
+        },
+        {
+          "caller": "RevenueChart",
+          "callee": "money",
+          "lineNumber": 119
+        },
+        {
+          "caller": "RevenueChart",
+          "callee": "money",
+          "lineNumber": 120
+        },
+        {
+          "caller": "RevenueChart",
+          "callee": "compact.format",
+          "lineNumber": 145
+        },
+        {
+          "caller": "RevenueChart",
+          "callee": "money",
+          "lineNumber": 156
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 1,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/kiosk/AttractScreen.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 128,
+      "nonEmptyLines": 117,
+      "functions": [
+        {
+          "name": "AttractScreen",
+          "startLine": 25,
+          "endLine": 128,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "AttractScreen",
+          "line": 25,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "AttractScreen",
+          "callee": "useRouter",
+          "lineNumber": 26
+        },
+        {
+          "caller": "AttractScreen",
+          "callee": "useReducedMotion",
+          "lineNumber": 27
+        },
+        {
+          "caller": "AttractScreen",
+          "callee": "useOnline",
+          "lineNumber": 28
+        },
+        {
+          "caller": "AttractScreen",
+          "callee": "useQuery",
+          "lineNumber": 29
+        },
+        {
+          "caller": "AttractScreen",
+          "callee": "api.kiosk.featured",
+          "lineNumber": 29
+        },
+        {
+          "caller": "AttractScreen",
+          "callee": "(featured.data?.items ?? []).filter",
+          "lineNumber": 30
+        },
+        {
+          "caller": "AttractScreen",
+          "callee": "useState",
+          "lineNumber": 31
+        },
+        {
+          "caller": "AttractScreen",
+          "callee": "useEffect",
+          "lineNumber": 34
+        },
+        {
+          "caller": "AttractScreen",
+          "callee": "prefetchCatalogue",
+          "lineNumber": 36
+        },
+        {
+          "caller": "AttractScreen",
+          "callee": "router.prefetch",
+          "lineNumber": 37
+        },
+        {
+          "caller": "AttractScreen",
+          "callee": "import",
+          "lineNumber": 38
+        },
+        {
+          "caller": "AttractScreen",
+          "callee": "useKioskWishlist.getState().reset",
+          "lineNumber": 40
+        },
+        {
+          "caller": "AttractScreen",
+          "callee": "useKioskWishlist.getState",
+          "lineNumber": 40
+        },
+        {
+          "caller": "AttractScreen",
+          "callee": "useEffect",
+          "lineNumber": 43
+        },
+        {
+          "caller": "AttractScreen",
+          "callee": "window.setInterval",
+          "lineNumber": 45
+        },
+        {
+          "caller": "AttractScreen",
+          "callee": "setSlide",
+          "lineNumber": 45
+        },
+        {
+          "caller": "AttractScreen",
+          "callee": "window.clearInterval",
+          "lineNumber": 46
+        },
+        {
+          "caller": "begin",
+          "callee": "router.push",
+          "lineNumber": 49
+        }
+      ],
+      "metrics": {
+        "importCount": 8,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/kiosk/Catalogue.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 270,
+      "nonEmptyLines": 251,
+      "functions": [
+        {
+          "name": "CatalogueSkeleton",
+          "startLine": 35,
+          "endLine": 46,
+          "params": []
+        },
+        {
+          "name": "SortDialog",
+          "startLine": 48,
+          "endLine": 72,
+          "params": [
+            "{ open, onOpenChange, value, onChange, showPrices }"
+          ]
+        },
+        {
+          "name": "Catalogue",
+          "startLine": 75,
+          "endLine": 269,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "CatalogueSkeleton",
+          "line": 35,
+          "isDefault": false
+        },
+        {
+          "name": "Catalogue",
+          "line": 75,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "CatalogueSkeleton",
+          "callee": "Array.from",
+          "lineNumber": 38
+        },
+        {
+          "caller": "SortDialog",
+          "callee": "KIOSK_SORTS.filter",
+          "lineNumber": 49
+        },
+        {
+          "caller": "SortDialog",
+          "callee": "s.startsWith",
+          "lineNumber": 49
+        },
+        {
+          "caller": "SortDialog",
+          "callee": "options.map",
+          "lineNumber": 53
+        },
+        {
+          "caller": "SortDialog",
+          "callee": "onChange",
+          "lineNumber": 60
+        },
+        {
+          "caller": "SortDialog",
+          "callee": "onOpenChange",
+          "lineNumber": 61
+        },
+        {
+          "caller": "SortDialog",
+          "callee": "cn",
+          "lineNumber": 63
+        },
+        {
+          "caller": "Catalogue",
+          "callee": "useKiosk",
+          "lineNumber": 76
+        },
+        {
+          "caller": "Catalogue",
+          "callee": "useOnline",
+          "lineNumber": 77
+        },
+        {
+          "caller": "Catalogue",
+          "callee": "useState",
+          "lineNumber": 78
+        },
+        {
+          "caller": "Catalogue",
+          "callee": "useState",
+          "lineNumber": 79
+        },
+        {
+          "caller": "Catalogue",
+          "callee": "useDebouncedValue",
+          "lineNumber": 80
+        },
+        {
+          "caller": "Catalogue",
+          "callee": "search.trim",
+          "lineNumber": 80
+        },
+        {
+          "caller": "Catalogue",
+          "callee": "toQuery",
+          "lineNumber": 81
+        },
+        {
+          "caller": "Catalogue",
+          "callee": "useInfiniteList",
+          "lineNumber": 82
+        },
+        {
+          "caller": "Catalogue",
+          "callee": "useQuery",
+          "lineNumber": 83
+        },
+        {
+          "caller": "Catalogue",
+          "callee": "api.kiosk.facets",
+          "lineNumber": 83
+        },
+        {
+          "caller": "Catalogue",
+          "callee": "useState",
+          "lineNumber": 84
+        },
+        {
+          "caller": "Catalogue",
+          "callee": "useState",
+          "lineNumber": 85
+        },
+        {
+          "caller": "Catalogue",
+          "callee": "useState",
+          "lineNumber": 86
+        },
+        {
+          "caller": "Catalogue",
+          "callee": "useState",
+          "lineNumber": 87
+        },
+        {
+          "caller": "Catalogue",
+          "callee": "useRef",
+          "lineNumber": 88
+        },
+        {
+          "caller": "Catalogue",
+          "callee": "useEffect",
+          "lineNumber": 91
+        },
+        {
+          "caller": "Catalogue",
+          "callee": "markRevealed",
+          "lineNumber": 92
+        },
+        {
+          "caller": "Catalogue",
+          "callee": "useEffect",
+          "lineNumber": 97
+        },
+        {
+          "caller": "Catalogue",
+          "callee": "entries.some",
+          "lineNumber": 100
+        },
+        {
+          "caller": "Catalogue",
+          "callee": "loadMore",
+          "lineNumber": 100
+        },
+        {
+          "caller": "Catalogue",
+          "callee": "io.observe",
+          "lineNumber": 101
+        },
+        {
+          "caller": "Catalogue",
+          "callee": "io.disconnect",
+          "lineNumber": 102
+        },
+        {
+          "caller": "Catalogue",
+          "callee": "useCallback",
+          "lineNumber": 105
+        },
+        {
+          "caller": "Catalogue",
+          "callee": "setQueryData",
+          "lineNumber": 107
+        },
+        {
+          "caller": "Catalogue",
+          "callee": "kioskKeys.product",
+          "lineNumber": 107
+        },
+        {
+          "caller": "Catalogue",
+          "callee": "setOpenProduct",
+          "lineNumber": 108
+        },
+        {
+          "caller": "Catalogue",
+          "callee": "useCallback",
+          "lineNumber": 110
+        },
+        {
+          "caller": "Catalogue",
+          "callee": "ProductDetail.preload",
+          "lineNumber": 110
+        },
+        {
+          "caller": "set",
+          "callee": "setFilters",
+          "lineNumber": 112
+        },
+        {
+          "caller": "clearAll",
+          "callee": "setFilters",
+          "lineNumber": 114
+        },
+        {
+          "caller": "clearAll",
+          "callee": "setSearch",
+          "lineNumber": 115
+        },
+        {
+          "caller": "Catalogue",
+          "callee": "filters.colours.map",
+          "lineNumber": 119
+        },
+        {
+          "caller": "Catalogue",
+          "callee": "set",
+          "lineNumber": 119
+        },
+        {
+          "caller": "Catalogue",
+          "callee": "filters.colours.filter",
+          "lineNumber": 119
+        },
+        {
+          "caller": "Catalogue",
+          "callee": "filters.sizes.map",
+          "lineNumber": 120
+        },
+        {
+          "caller": "Catalogue",
+          "callee": "set",
+          "lineNumber": 120
+        },
+        {
+          "caller": "Catalogue",
+          "callee": "filters.sizes.filter",
+          "lineNumber": 120
+        },
+        {
+          "caller": "Catalogue",
+          "callee": "filters.tags.map",
+          "lineNumber": 121
+        },
+        {
+          "caller": "Catalogue",
+          "callee": "set",
+          "lineNumber": 121
+        },
+        {
+          "caller": "Catalogue",
+          "callee": "filters.tags.filter",
+          "lineNumber": 121
+        },
+        {
+          "caller": "Catalogue",
+          "callee": "bandLabel",
+          "lineNumber": 122
+        },
+        {
+          "caller": "Catalogue",
+          "callee": "set",
+          "lineNumber": 122
+        },
+        {
+          "caller": "Catalogue",
+          "callee": "Boolean",
+          "lineNumber": 124
+        },
+        {
+          "caller": "Catalogue",
+          "callee": "drawerCount",
+          "lineNumber": 125
+        },
+        {
+          "caller": "Catalogue",
+          "callee": "errorMessage",
+          "lineNumber": 139
+        },
+        {
+          "caller": "Catalogue",
+          "callee": "cn",
+          "lineNumber": 159
+        },
+        {
+          "caller": "Catalogue",
+          "callee": "list.items.map",
+          "lineNumber": 161
+        },
+        {
+          "caller": "Catalogue",
+          "callee": "setSearch",
+          "lineNumber": 203
+        },
+        {
+          "caller": "Catalogue",
+          "callee": "e.currentTarget.blur",
+          "lineNumber": 205
+        },
+        {
+          "caller": "Catalogue",
+          "callee": "setSearch",
+          "lineNumber": 207
+        },
+        {
+          "caller": "Catalogue",
+          "callee": "setFiltersOpen",
+          "lineNumber": 211
+        },
+        {
+          "caller": "Catalogue",
+          "callee": "FilterDrawer.preload",
+          "lineNumber": 211
+        },
+        {
+          "caller": "Catalogue",
+          "callee": "setSortOpen",
+          "lineNumber": 214
+        },
+        {
+          "caller": "Catalogue",
+          "callee": "set",
+          "lineNumber": 221
+        },
+        {
+          "caller": "Catalogue",
+          "callee": "categories.map",
+          "lineNumber": 224
+        },
+        {
+          "caller": "Catalogue",
+          "callee": "set",
+          "lineNumber": 225
+        },
+        {
+          "caller": "Catalogue",
+          "callee": "set",
+          "lineNumber": 230
+        },
+        {
+          "caller": "Catalogue",
+          "callee": "set",
+          "lineNumber": 233
+        },
+        {
+          "caller": "Catalogue",
+          "callee": "active.map",
+          "lineNumber": 242
+        },
+        {
+          "caller": "Catalogue",
+          "callee": "setFilters",
+          "lineNumber": 263
+        },
+        {
+          "caller": "Catalogue",
+          "callee": "set",
+          "lineNumber": 265
+        },
+        {
+          "caller": "Catalogue",
+          "callee": "setOpenProduct",
+          "lineNumber": 266
+        }
+      ],
+      "metrics": {
+        "importCount": 22,
+        "exportCount": 2,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/kiosk/Chip.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 41,
+      "nonEmptyLines": 38,
+      "functions": [
+        {
+          "name": "Chip",
+          "startLine": 20,
+          "endLine": 41,
+          "params": [
+            "{ children, selected = false, onClick, removable, className }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "Chip",
+          "line": 20,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "Chip",
+          "callee": "cn",
+          "lineNumber": 28
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/kiosk/DateCheck.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 145,
+      "nonEmptyLines": 136,
+      "functions": [
+        {
+          "name": "DateCheck",
+          "startLine": 24,
+          "endLine": 145,
+          "params": [
+            "{ productId, productName }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "DateCheck",
+          "line": 24,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "DateCheck",
+          "callee": "useKiosk",
+          "lineNumber": 25
+        },
+        {
+          "caller": "DateCheck",
+          "callee": "useOnline",
+          "lineNumber": 26
+        },
+        {
+          "caller": "DateCheck",
+          "callee": "useKioskWishlist",
+          "lineNumber": 27
+        },
+        {
+          "caller": "DateCheck",
+          "callee": "useState",
+          "lineNumber": 28
+        },
+        {
+          "caller": "DateCheck",
+          "callee": "useState",
+          "lineNumber": 29
+        },
+        {
+          "caller": "DateCheck",
+          "callee": "useState",
+          "lineNumber": 30
+        },
+        {
+          "caller": "DateCheck",
+          "callee": "useQuery",
+          "lineNumber": 31
+        },
+        {
+          "caller": "DateCheck",
+          "callee": "kioskKeys.availability",
+          "lineNumber": 31
+        },
+        {
+          "caller": "DateCheck",
+          "callee": "api.kiosk.availability",
+          "lineNumber": 31
+        },
+        {
+          "caller": "DateCheck",
+          "callee": "diffDays",
+          "lineNumber": 34
+        },
+        {
+          "caller": "DateCheck",
+          "callee": "day",
+          "lineNumber": 35
+        },
+        {
+          "caller": "DateCheck",
+          "callee": "day",
+          "lineNumber": 35
+        },
+        {
+          "caller": "DateCheck",
+          "callee": "day",
+          "lineNumber": 35
+        },
+        {
+          "caller": "openPicker",
+          "callee": "setDraft",
+          "lineNumber": 39
+        },
+        {
+          "caller": "openPicker",
+          "callee": "setPicking",
+          "lineNumber": 40
+        },
+        {
+          "caller": "DateCheck",
+          "callee": "errorMessage",
+          "lineNumber": 83
+        },
+        {
+          "caller": "DateCheck",
+          "callee": "setPicking",
+          "lineNumber": 101
+        },
+        {
+          "caller": "DateCheck",
+          "callee": "setRange",
+          "lineNumber": 109
+        },
+        {
+          "caller": "DateCheck",
+          "callee": "setPicking",
+          "lineNumber": 110
+        },
+        {
+          "caller": "DateCheck",
+          "callee": "addDays",
+          "lineNumber": 124
+        },
+        {
+          "caller": "DateCheck",
+          "callee": "day",
+          "lineNumber": 132
+        },
+        {
+          "caller": "DateCheck",
+          "callee": "day",
+          "lineNumber": 132
+        },
+        {
+          "caller": "DateCheck",
+          "callee": "diffDays",
+          "lineNumber": 132
+        }
+      ],
+      "metrics": {
+        "importCount": 12,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/kiosk/DemoPairButton.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 28,
+      "nonEmptyLines": 26,
+      "functions": [
+        {
+          "name": "DemoPairButton",
+          "startLine": 11,
+          "endLine": 28,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "DemoPairButton",
+          "line": 11,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "DemoPairButton",
+          "callee": "window.location.assign",
+          "lineNumber": 22
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/kiosk/FilterDrawer.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 118,
+      "nonEmptyLines": 112,
+      "functions": [
+        {
+          "name": "Group",
+          "startLine": 14,
+          "endLine": 26,
+          "params": [
+            "{ title, children }"
+          ]
+        },
+        {
+          "name": "Body",
+          "startLine": 39,
+          "endLine": 109,
+          "params": [
+            "{ value, q, facets, onApply, onOpenChange }"
+          ]
+        },
+        {
+          "name": "FilterDrawer",
+          "startLine": 112,
+          "endLine": 118,
+          "params": [
+            "{ open, onOpenChange, ...rest }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "FilterDrawer",
+          "line": 112,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "Group",
+          "callee": "useId",
+          "lineNumber": 15
+        },
+        {
+          "caller": "Body",
+          "callee": "useKiosk",
+          "lineNumber": 40
+        },
+        {
+          "caller": "Body",
+          "callee": "useState",
+          "lineNumber": 41
+        },
+        {
+          "caller": "Body",
+          "callee": "toQuery",
+          "lineNumber": 42
+        },
+        {
+          "caller": "Body",
+          "callee": "useQuery",
+          "lineNumber": 43
+        },
+        {
+          "caller": "Body",
+          "callee": "pagedKey",
+          "lineNumber": 43
+        },
+        {
+          "caller": "Body",
+          "callee": "api.kiosk.catalogue",
+          "lineNumber": 43
+        },
+        {
+          "caller": "Body",
+          "callee": "priceBands",
+          "lineNumber": 45
+        },
+        {
+          "caller": "set",
+          "callee": "setDraft",
+          "lineNumber": 46
+        },
+        {
+          "caller": "Body",
+          "callee": "facets.tags.map",
+          "lineNumber": 54
+        },
+        {
+          "caller": "Body",
+          "callee": "draft.tags.includes",
+          "lineNumber": 55
+        },
+        {
+          "caller": "Body",
+          "callee": "set",
+          "lineNumber": 55
+        },
+        {
+          "caller": "Body",
+          "callee": "toggleIn",
+          "lineNumber": 55
+        },
+        {
+          "caller": "Body",
+          "callee": "facets.colours.map",
+          "lineNumber": 63
+        },
+        {
+          "caller": "Body",
+          "callee": "draft.colours.includes",
+          "lineNumber": 64
+        },
+        {
+          "caller": "Body",
+          "callee": "set",
+          "lineNumber": 64
+        },
+        {
+          "caller": "Body",
+          "callee": "toggleIn",
+          "lineNumber": 64
+        },
+        {
+          "caller": "Body",
+          "callee": "facets.sizes.map",
+          "lineNumber": 72
+        },
+        {
+          "caller": "Body",
+          "callee": "draft.sizes.includes",
+          "lineNumber": 73
+        },
+        {
+          "caller": "Body",
+          "callee": "set",
+          "lineNumber": 73
+        },
+        {
+          "caller": "Body",
+          "callee": "toggleIn",
+          "lineNumber": 73
+        },
+        {
+          "caller": "Body",
+          "callee": "bands.map",
+          "lineNumber": 81
+        },
+        {
+          "caller": "Body",
+          "callee": "sameBand",
+          "lineNumber": 82
+        },
+        {
+          "caller": "Body",
+          "callee": "set",
+          "lineNumber": 82
+        },
+        {
+          "caller": "Body",
+          "callee": "sameBand",
+          "lineNumber": 82
+        },
+        {
+          "caller": "Body",
+          "callee": "bandLabel",
+          "lineNumber": 83
+        },
+        {
+          "caller": "Body",
+          "callee": "setDraft",
+          "lineNumber": 91
+        },
+        {
+          "caller": "Body",
+          "callee": "onApply",
+          "lineNumber": 100
+        },
+        {
+          "caller": "Body",
+          "callee": "onOpenChange",
+          "lineNumber": 101
+        }
+      ],
+      "metrics": {
+        "importCount": 9,
+        "exportCount": 1,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/kiosk/Handoff.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 101,
+      "nonEmptyLines": 93,
+      "functions": [
+        {
+          "name": "DrawnCheck",
+          "startLine": 17,
+          "endLine": 24,
+          "params": []
+        },
+        {
+          "name": "Handoff",
+          "startLine": 31,
+          "endLine": 101,
+          "params": [
+            "{ code: raw }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "Handoff",
+          "line": 31,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "Handoff",
+          "callee": "useRouter",
+          "lineNumber": 32
+        },
+        {
+          "caller": "Handoff",
+          "callee": "useKiosk",
+          "lineNumber": 33
+        },
+        {
+          "caller": "Handoff",
+          "callee": "useKioskWishlistHydrated",
+          "lineNumber": 34
+        },
+        {
+          "caller": "Handoff",
+          "callee": "useKioskWishlist",
+          "lineNumber": 35
+        },
+        {
+          "caller": "Handoff",
+          "callee": "useNow",
+          "lineNumber": 36
+        },
+        {
+          "caller": "Handoff",
+          "callee": "raw.toUpperCase",
+          "lineNumber": 37
+        },
+        {
+          "caller": "Handoff",
+          "callee": "WISHLIST_CODE_PATTERN.test",
+          "lineNumber": 39
+        },
+        {
+          "caller": "Handoff",
+          "callee": "router.replace",
+          "lineNumber": 46
+        },
+        {
+          "caller": "Handoff",
+          "callee": "Date.parse",
+          "lineNumber": 53
+        },
+        {
+          "caller": "Handoff",
+          "callee": "formatInstant",
+          "lineNumber": 54
+        },
+        {
+          "caller": "Handoff",
+          "callee": "code.split('').join",
+          "lineNumber": 72
+        },
+        {
+          "caller": "Handoff",
+          "callee": "code.split",
+          "lineNumber": 72
+        },
+        {
+          "caller": "Handoff",
+          "callee": "code.split('').map",
+          "lineNumber": 73
+        },
+        {
+          "caller": "Handoff",
+          "callee": "code.split",
+          "lineNumber": 73
+        },
+        {
+          "caller": "Handoff",
+          "callee": "router.push",
+          "lineNumber": 88
+        }
+      ],
+      "metrics": {
+        "importCount": 9,
+        "exportCount": 1,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/kiosk/HeartButton.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 164,
+      "nonEmptyLines": 155,
+      "functions": [
+        {
+          "name": "useToggle",
+          "startLine": 20,
+          "endLine": 34,
+          "params": [
+            "product"
+          ]
+        },
+        {
+          "name": "HeartIcon",
+          "startLine": 36,
+          "endLine": 42,
+          "params": [
+            "{ on, pop, className }"
+          ]
+        },
+        {
+          "name": "useModeLabel",
+          "startLine": 45,
+          "endLine": 53,
+          "params": [
+            "product"
+          ]
+        },
+        {
+          "name": "ModeChooser",
+          "startLine": 56,
+          "endLine": 69,
+          "params": [
+            "{ product, open, onOpenChange, onChoose }"
+          ]
+        },
+        {
+          "name": "CardHeart",
+          "startLine": 72,
+          "endLine": 108,
+          "params": [
+            "{ product, className }"
+          ]
+        },
+        {
+          "name": "WishButton",
+          "startLine": 111,
+          "endLine": 164,
+          "params": [
+            "{ product }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "MODE_WORD",
+          "line": 17,
+          "isDefault": false
+        },
+        {
+          "name": "CardHeart",
+          "line": 72,
+          "isDefault": false
+        },
+        {
+          "name": "WishButton",
+          "line": 111,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "useToggle",
+          "callee": "useKiosk",
+          "lineNumber": 21
+        },
+        {
+          "caller": "useToggle",
+          "callee": "useIsWished",
+          "lineNumber": 22
+        },
+        {
+          "caller": "useToggle",
+          "callee": "useKioskWishlist",
+          "lineNumber": 23
+        },
+        {
+          "caller": "useToggle",
+          "callee": "s.items.find",
+          "lineNumber": 23
+        },
+        {
+          "caller": "useToggle",
+          "callee": "useKioskWishlist",
+          "lineNumber": 24
+        },
+        {
+          "caller": "useToggle",
+          "callee": "useKioskWishlist",
+          "lineNumber": 25
+        },
+        {
+          "caller": "useToggle",
+          "callee": "useAnimationControls",
+          "lineNumber": 26
+        },
+        {
+          "caller": "onToggle",
+          "callee": "announce",
+          "lineNumber": 28
+        },
+        {
+          "caller": "onToggle",
+          "callee": "toggle",
+          "lineNumber": 29
+        },
+        {
+          "caller": "onToggle",
+          "callee": "pop.start",
+          "lineNumber": 30
+        },
+        {
+          "caller": "onToggle",
+          "callee": "announce",
+          "lineNumber": 31
+        },
+        {
+          "caller": "HeartIcon",
+          "callee": "cn",
+          "lineNumber": 39
+        },
+        {
+          "caller": "useModeLabel",
+          "callee": "useKiosk",
+          "lineNumber": 46
+        },
+        {
+          "caller": "useModeLabel",
+          "callee": "priceLines",
+          "lineNumber": 47
+        },
+        {
+          "caller": "useModeLabel",
+          "callee": "prices.find",
+          "lineNumber": 49
+        },
+        {
+          "caller": "useModeLabel",
+          "callee": "money",
+          "lineNumber": 51
+        },
+        {
+          "caller": "ModeChooser",
+          "callee": "useModeLabel",
+          "lineNumber": 57
+        },
+        {
+          "caller": "ModeChooser",
+          "callee": "(['rent', 'sale'] as const).map",
+          "lineNumber": 61
+        },
+        {
+          "caller": "ModeChooser",
+          "callee": "onChoose",
+          "lineNumber": 62
+        },
+        {
+          "caller": "ModeChooser",
+          "callee": "label",
+          "lineNumber": 63
+        },
+        {
+          "caller": "CardHeart",
+          "callee": "useToggle",
+          "lineNumber": 73
+        },
+        {
+          "caller": "CardHeart",
+          "callee": "useState",
+          "lineNumber": 74
+        },
+        {
+          "caller": "CardHeart",
+          "callee": "e.stopPropagation",
+          "lineNumber": 83
+        },
+        {
+          "caller": "CardHeart",
+          "callee": "needsModeChoice",
+          "lineNumber": 84
+        },
+        {
+          "caller": "CardHeart",
+          "callee": "setChoosing",
+          "lineNumber": 84
+        },
+        {
+          "caller": "CardHeart",
+          "callee": "onToggle",
+          "lineNumber": 85
+        },
+        {
+          "caller": "CardHeart",
+          "callee": "e.stopPropagation",
+          "lineNumber": 88
+        },
+        {
+          "caller": "CardHeart",
+          "callee": "cn",
+          "lineNumber": 91
+        },
+        {
+          "caller": "CardHeart",
+          "callee": "needsModeChoice",
+          "lineNumber": 95
+        },
+        {
+          "caller": "CardHeart",
+          "callee": "setChoosing",
+          "lineNumber": 101
+        },
+        {
+          "caller": "CardHeart",
+          "callee": "onToggle",
+          "lineNumber": 102
+        },
+        {
+          "caller": "WishButton",
+          "callee": "useToggle",
+          "lineNumber": 112
+        },
+        {
+          "caller": "WishButton",
+          "callee": "useKioskWishlist",
+          "lineNumber": 113
+        },
+        {
+          "caller": "WishButton",
+          "callee": "useModeLabel",
+          "lineNumber": 114
+        },
+        {
+          "caller": "WishButton",
+          "callee": "needsModeChoice",
+          "lineNumber": 115
+        },
+        {
+          "caller": "WishButton",
+          "callee": "onToggle",
+          "lineNumber": 120
+        },
+        {
+          "caller": "WishButton",
+          "callee": "setMode",
+          "lineNumber": 124
+        },
+        {
+          "caller": "WishButton",
+          "callee": "(['rent', 'sale'] as const).map",
+          "lineNumber": 134
+        },
+        {
+          "caller": "WishButton",
+          "callee": "onToggle",
+          "lineNumber": 143
+        },
+        {
+          "caller": "WishButton",
+          "callee": "label",
+          "lineNumber": 145
+        },
+        {
+          "caller": "WishButton",
+          "callee": "onToggle",
+          "lineNumber": 159
+        }
+      ],
+      "metrics": {
+        "importCount": 10,
+        "exportCount": 3,
+        "functionCount": 6,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/kiosk/KioskGallery.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 273,
+      "nonEmptyLines": 251,
+      "functions": [
+        {
+          "name": "clamp",
+          "startLine": 36,
+          "endLine": 36,
+          "params": [
+            "v",
+            "lo",
+            "hi"
+          ]
+        },
+        {
+          "name": "dist",
+          "startLine": 37,
+          "endLine": 37,
+          "params": [
+            "a",
+            "b"
+          ]
+        },
+        {
+          "name": "KioskGallery",
+          "startLine": 39,
+          "endLine": 273,
+          "params": [
+            "{ images, label }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "KioskGallery",
+          "line": 39,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "clamp",
+          "callee": "Math.min",
+          "lineNumber": 36
+        },
+        {
+          "caller": "clamp",
+          "callee": "Math.max",
+          "lineNumber": 36
+        },
+        {
+          "caller": "dist",
+          "callee": "Math.hypot",
+          "lineNumber": 37
+        },
+        {
+          "caller": "KioskGallery",
+          "callee": "useReducedMotion",
+          "lineNumber": 40
+        },
+        {
+          "caller": "KioskGallery",
+          "callee": "useState",
+          "lineNumber": 41
+        },
+        {
+          "caller": "KioskGallery",
+          "callee": "useState",
+          "lineNumber": 42
+        },
+        {
+          "caller": "KioskGallery",
+          "callee": "useRef",
+          "lineNumber": 43
+        },
+        {
+          "caller": "KioskGallery",
+          "callee": "useMotionValue",
+          "lineNumber": 44
+        },
+        {
+          "caller": "KioskGallery",
+          "callee": "useMotionValue",
+          "lineNumber": 45
+        },
+        {
+          "caller": "KioskGallery",
+          "callee": "useMotionValue",
+          "lineNumber": 46
+        },
+        {
+          "caller": "KioskGallery",
+          "callee": "useMotionValue",
+          "lineNumber": 47
+        },
+        {
+          "caller": "KioskGallery",
+          "callee": "useRef",
+          "lineNumber": 48
+        },
+        {
+          "caller": "KioskGallery",
+          "callee": "useRef",
+          "lineNumber": 49
+        },
+        {
+          "caller": "KioskGallery",
+          "callee": "useRef",
+          "lineNumber": 50
+        },
+        {
+          "caller": "box",
+          "callee": "viewport.current?.getBoundingClientRect",
+          "lineNumber": 54
+        },
+        {
+          "caller": "settle",
+          "callee": "value.set",
+          "lineNumber": 57
+        },
+        {
+          "caller": "settle",
+          "callee": "animate",
+          "lineNumber": 57
+        },
+        {
+          "caller": "clampPan",
+          "callee": "box",
+          "lineNumber": 60
+        },
+        {
+          "caller": "clampPan",
+          "callee": "clamp",
+          "lineNumber": 61
+        },
+        {
+          "caller": "clampPan",
+          "callee": "clamp",
+          "lineNumber": 61
+        },
+        {
+          "caller": "setPan",
+          "callee": "clampPan",
+          "lineNumber": 64
+        },
+        {
+          "caller": "setPan",
+          "callee": "panX.set",
+          "lineNumber": 65
+        },
+        {
+          "caller": "setPan",
+          "callee": "panY.set",
+          "lineNumber": 66
+        },
+        {
+          "caller": "zoomTo",
+          "callee": "clampPan",
+          "lineNumber": 71
+        },
+        {
+          "caller": "zoomTo",
+          "callee": "settle",
+          "lineNumber": 72
+        },
+        {
+          "caller": "zoomTo",
+          "callee": "settle",
+          "lineNumber": 73
+        },
+        {
+          "caller": "zoomTo",
+          "callee": "settle",
+          "lineNumber": 74
+        },
+        {
+          "caller": "zoomTo",
+          "callee": "setZoomed",
+          "lineNumber": 75
+        },
+        {
+          "caller": "resetZoomNow",
+          "callee": "scale.set",
+          "lineNumber": 79
+        },
+        {
+          "caller": "resetZoomNow",
+          "callee": "panX.set",
+          "lineNumber": 80
+        },
+        {
+          "caller": "resetZoomNow",
+          "callee": "panY.set",
+          "lineNumber": 81
+        },
+        {
+          "caller": "resetZoomNow",
+          "callee": "setZoomed",
+          "lineNumber": 82
+        },
+        {
+          "caller": "go",
+          "callee": "resetZoomNow",
+          "lineNumber": 86
+        },
+        {
+          "caller": "go",
+          "callee": "setIndex",
+          "lineNumber": 87
+        },
+        {
+          "caller": "KioskGallery",
+          "callee": "useEffect",
+          "lineNumber": 91
+        },
+        {
+          "caller": "KioskGallery",
+          "callee": "settle",
+          "lineNumber": 92
+        },
+        {
+          "caller": "KioskGallery",
+          "callee": "box",
+          "lineNumber": 92
+        },
+        {
+          "caller": "KioskGallery",
+          "callee": "track.set",
+          "lineNumber": 95
+        },
+        {
+          "caller": "KioskGallery",
+          "callee": "box",
+          "lineNumber": 95
+        },
+        {
+          "caller": "KioskGallery",
+          "callee": "ro.observe",
+          "lineNumber": 96
+        },
+        {
+          "caller": "KioskGallery",
+          "callee": "ro.disconnect",
+          "lineNumber": 97
+        },
+        {
+          "caller": "onPointerDown",
+          "callee": "e.currentTarget.setPointerCapture",
+          "lineNumber": 103
+        },
+        {
+          "caller": "onPointerDown",
+          "callee": "pointers.current.set",
+          "lineNumber": 104
+        },
+        {
+          "caller": "onPointerDown",
+          "callee": "pointers.current.values",
+          "lineNumber": 105
+        },
+        {
+          "caller": "onPointerDown",
+          "callee": "box",
+          "lineNumber": 107
+        },
+        {
+          "caller": "onPointerDown",
+          "callee": "scale.get",
+          "lineNumber": 109
+        },
+        {
+          "caller": "onPointerDown",
+          "callee": "dist",
+          "lineNumber": 111
+        },
+        {
+          "caller": "onPointerDown",
+          "callee": "panX.get",
+          "lineNumber": 111
+        },
+        {
+          "caller": "onPointerDown",
+          "callee": "panY.get",
+          "lineNumber": 111
+        },
+        {
+          "caller": "onPointerDown",
+          "callee": "track.set",
+          "lineNumber": 112
+        },
+        {
+          "caller": "onPointerDown",
+          "callee": "box",
+          "lineNumber": 112
+        },
+        {
+          "caller": "onPointerDown",
+          "callee": "scale.get",
+          "lineNumber": 115
+        },
+        {
+          "caller": "onPointerDown",
+          "callee": "panX.get",
+          "lineNumber": 115
+        },
+        {
+          "caller": "onPointerDown",
+          "callee": "panY.get",
+          "lineNumber": 115
+        },
+        {
+          "caller": "onPointerDown",
+          "callee": "box",
+          "lineNumber": 115
+        },
+        {
+          "caller": "onPointerMove",
+          "callee": "pointers.current.has",
+          "lineNumber": 120
+        },
+        {
+          "caller": "onPointerMove",
+          "callee": "pointers.current.set",
+          "lineNumber": 121
+        },
+        {
+          "caller": "onPointerMove",
+          "callee": "pointers.current.values",
+          "lineNumber": 125
+        },
+        {
+          "caller": "onPointerMove",
+          "callee": "box",
+          "lineNumber": 127
+        },
+        {
+          "caller": "onPointerMove",
+          "callee": "clamp",
+          "lineNumber": 128
+        },
+        {
+          "caller": "onPointerMove",
+          "callee": "dist",
+          "lineNumber": 128
+        },
+        {
+          "caller": "onPointerMove",
+          "callee": "scale.set",
+          "lineNumber": 130
+        },
+        {
+          "caller": "onPointerMove",
+          "callee": "setPan",
+          "lineNumber": 131
+        },
+        {
+          "caller": "onPointerMove",
+          "callee": "Math.hypot",
+          "lineNumber": 133
+        },
+        {
+          "caller": "onPointerMove",
+          "callee": "setPan",
+          "lineNumber": 134
+        },
+        {
+          "caller": "onPointerMove",
+          "callee": "scale.get",
+          "lineNumber": 134
+        },
+        {
+          "caller": "onPointerMove",
+          "callee": "Math.max",
+          "lineNumber": 138
+        },
+        {
+          "caller": "onPointerMove",
+          "callee": "Math.abs",
+          "lineNumber": 138
+        },
+        {
+          "caller": "onPointerMove",
+          "callee": "Math.abs",
+          "lineNumber": 138
+        },
+        {
+          "caller": "onPointerMove",
+          "callee": "Math.abs",
+          "lineNumber": 138
+        },
+        {
+          "caller": "onPointerMove",
+          "callee": "Math.abs",
+          "lineNumber": 138
+        },
+        {
+          "caller": "onPointerMove",
+          "callee": "track.set",
+          "lineNumber": 141
+        },
+        {
+          "caller": "onPointerUp",
+          "callee": "pointers.current.delete",
+          "lineNumber": 150
+        },
+        {
+          "caller": "onPointerUp",
+          "callee": "pointers.current.values",
+          "lineNumber": 152
+        },
+        {
+          "caller": "onPointerUp",
+          "callee": "scale.get",
+          "lineNumber": 156
+        },
+        {
+          "caller": "onPointerUp",
+          "callee": "panX.get",
+          "lineNumber": 158
+        },
+        {
+          "caller": "onPointerUp",
+          "callee": "panY.get",
+          "lineNumber": 158
+        },
+        {
+          "caller": "onPointerUp",
+          "callee": "scale.get",
+          "lineNumber": 163
+        },
+        {
+          "caller": "onPointerUp",
+          "callee": "zoomTo",
+          "lineNumber": 163
+        },
+        {
+          "caller": "onPointerUp",
+          "callee": "setZoomed",
+          "lineNumber": 164
+        },
+        {
+          "caller": "onPointerUp",
+          "callee": "box",
+          "lineNumber": 174
+        },
+        {
+          "caller": "onPointerUp",
+          "callee": "setIndex",
+          "lineNumber": 176
+        },
+        {
+          "caller": "onPointerUp",
+          "callee": "setIndex",
+          "lineNumber": 177
+        },
+        {
+          "caller": "onPointerUp",
+          "callee": "settle",
+          "lineNumber": 178
+        },
+        {
+          "caller": "onPointerUp",
+          "callee": "box",
+          "lineNumber": 185
+        },
+        {
+          "caller": "onPointerUp",
+          "callee": "scale.get",
+          "lineNumber": 186
+        },
+        {
+          "caller": "onPointerUp",
+          "callee": "zoomTo",
+          "lineNumber": 186
+        },
+        {
+          "caller": "onPointerUp",
+          "callee": "zoomTo",
+          "lineNumber": 187
+        },
+        {
+          "caller": "onKeyDown",
+          "callee": "go",
+          "lineNumber": 194
+        },
+        {
+          "caller": "onKeyDown",
+          "callee": "go",
+          "lineNumber": 195
+        },
+        {
+          "caller": "onKeyDown",
+          "callee": "e.preventDefault",
+          "lineNumber": 197
+        },
+        {
+          "caller": "KioskGallery",
+          "callee": "cn",
+          "lineNumber": 222
+        },
+        {
+          "caller": "KioskGallery",
+          "callee": "images.map",
+          "lineNumber": 225
+        },
+        {
+          "caller": "KioskGallery",
+          "callee": "go",
+          "lineNumber": 245
+        },
+        {
+          "caller": "KioskGallery",
+          "callee": "e.stopPropagation",
+          "lineNumber": 245
+        },
+        {
+          "caller": "KioskGallery",
+          "callee": "go",
+          "lineNumber": 246
+        },
+        {
+          "caller": "KioskGallery",
+          "callee": "e.stopPropagation",
+          "lineNumber": 246
+        },
+        {
+          "caller": "KioskGallery",
+          "callee": "images.map",
+          "lineNumber": 256
+        },
+        {
+          "caller": "KioskGallery",
+          "callee": "go",
+          "lineNumber": 260
+        },
+        {
+          "caller": "KioskGallery",
+          "callee": "cn",
+          "lineNumber": 263
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 1,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/kiosk/KioskSession.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 170,
+      "nonEmptyLines": 153,
+      "functions": [
+        {
+          "name": "useKiosk",
+          "startLine": 43,
+          "endLine": 47,
+          "params": []
+        },
+        {
+          "name": "useLockdown",
+          "startLine": 50,
+          "endLine": 75,
+          "params": []
+        },
+        {
+          "name": "useIdle",
+          "startLine": 80,
+          "endLine": 101,
+          "params": [
+            "enabled",
+            "seconds"
+          ]
+        },
+        {
+          "name": "KioskSession",
+          "startLine": 103,
+          "endLine": 170,
+          "params": [
+            "{ children }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "useKiosk",
+          "line": 43,
+          "isDefault": false
+        },
+        {
+          "name": "KioskSession",
+          "line": 103,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "useKiosk",
+          "callee": "useContext",
+          "lineNumber": 44
+        },
+        {
+          "caller": "useLockdown",
+          "callee": "useEffect",
+          "lineNumber": 51
+        },
+        {
+          "caller": "useLockdown",
+          "callee": "root.classList.add",
+          "lineNumber": 54
+        },
+        {
+          "caller": "prevent",
+          "callee": "e.preventDefault",
+          "lineNumber": 55
+        },
+        {
+          "caller": "onTouchMove",
+          "callee": "e.preventDefault",
+          "lineNumber": 58
+        },
+        {
+          "caller": "onSelectStart",
+          "callee": "e.target.closest",
+          "lineNumber": 59
+        },
+        {
+          "caller": "onSelectStart",
+          "callee": "e.preventDefault",
+          "lineNumber": 59
+        },
+        {
+          "caller": "useLockdown",
+          "callee": "document.addEventListener",
+          "lineNumber": 60
+        },
+        {
+          "caller": "useLockdown",
+          "callee": "document.addEventListener",
+          "lineNumber": 61
+        },
+        {
+          "caller": "useLockdown",
+          "callee": "document.addEventListener",
+          "lineNumber": 62
+        },
+        {
+          "caller": "useLockdown",
+          "callee": "document.addEventListener",
+          "lineNumber": 63
+        },
+        {
+          "caller": "useLockdown",
+          "callee": "document.addEventListener",
+          "lineNumber": 64
+        },
+        {
+          "caller": "useLockdown",
+          "callee": "root.classList.remove",
+          "lineNumber": 67
+        },
+        {
+          "caller": "useLockdown",
+          "callee": "document.removeEventListener",
+          "lineNumber": 68
+        },
+        {
+          "caller": "useLockdown",
+          "callee": "document.removeEventListener",
+          "lineNumber": 69
+        },
+        {
+          "caller": "useLockdown",
+          "callee": "document.removeEventListener",
+          "lineNumber": 70
+        },
+        {
+          "caller": "useLockdown",
+          "callee": "document.removeEventListener",
+          "lineNumber": 71
+        },
+        {
+          "caller": "useLockdown",
+          "callee": "document.removeEventListener",
+          "lineNumber": 72
+        },
+        {
+          "caller": "useIdle",
+          "callee": "useState",
+          "lineNumber": 81
+        },
+        {
+          "caller": "useIdle",
+          "callee": "useRef",
+          "lineNumber": 82
+        },
+        {
+          "caller": "useIdle",
+          "callee": "useEffect",
+          "lineNumber": 83
+        },
+        {
+          "caller": "useIdle",
+          "callee": "Date.now",
+          "lineNumber": 85
+        },
+        {
+          "caller": "bump",
+          "callee": "Date.now",
+          "lineNumber": 87
+        },
+        {
+          "caller": "useIdle",
+          "callee": "window.addEventListener",
+          "lineNumber": 89
+        },
+        {
+          "caller": "useIdle",
+          "callee": "window.setInterval",
+          "lineNumber": 90
+        },
+        {
+          "caller": "useIdle",
+          "callee": "Date.now",
+          "lineNumber": 90
+        },
+        {
+          "caller": "useIdle",
+          "callee": "setIdle",
+          "lineNumber": 90
+        },
+        {
+          "caller": "useIdle",
+          "callee": "window.removeEventListener",
+          "lineNumber": 92
+        },
+        {
+          "caller": "useIdle",
+          "callee": "window.clearInterval",
+          "lineNumber": 93
+        },
+        {
+          "caller": "useIdle",
+          "callee": "useCallback",
+          "lineNumber": 96
+        },
+        {
+          "caller": "useIdle",
+          "callee": "Date.now",
+          "lineNumber": 97
+        },
+        {
+          "caller": "useIdle",
+          "callee": "setIdle",
+          "lineNumber": 98
+        },
+        {
+          "caller": "KioskSession",
+          "callee": "useRouter",
+          "lineNumber": 104
+        },
+        {
+          "caller": "KioskSession",
+          "callee": "usePathname",
+          "lineNumber": 105
+        },
+        {
+          "caller": "KioskSession",
+          "callee": "useSWRConfig",
+          "lineNumber": 106
+        },
+        {
+          "caller": "KioskSession",
+          "callee": "useQuery",
+          "lineNumber": 107
+        },
+        {
+          "caller": "KioskSession",
+          "callee": "api.kiosk.settings",
+          "lineNumber": 107
+        },
+        {
+          "caller": "KioskSession",
+          "callee": "useStoreToday",
+          "lineNumber": 108
+        },
+        {
+          "caller": "KioskSession",
+          "callee": "useState",
+          "lineNumber": 109
+        },
+        {
+          "caller": "KioskSession",
+          "callee": "useState",
+          "lineNumber": 110
+        },
+        {
+          "caller": "KioskSession",
+          "callee": "useLockdown",
+          "lineNumber": 112
+        },
+        {
+          "caller": "KioskSession",
+          "callee": "useEffect",
+          "lineNumber": 114
+        },
+        {
+          "caller": "KioskSession",
+          "callee": "useKioskWishlist.persist.rehydrate",
+          "lineNumber": 115
+        },
+        {
+          "caller": "KioskSession",
+          "callee": "window.setTimeout",
+          "lineNumber": 117
+        },
+        {
+          "caller": "KioskSession",
+          "callee": "WishlistDrawer.preload",
+          "lineNumber": 117
+        },
+        {
+          "caller": "KioskSession",
+          "callee": "window.clearTimeout",
+          "lineNumber": 118
+        },
+        {
+          "caller": "KioskSession",
+          "callee": "useCallback",
+          "lineNumber": 121
+        },
+        {
+          "caller": "KioskSession",
+          "callee": "setWishlistOpen",
+          "lineNumber": 122
+        },
+        {
+          "caller": "KioskSession",
+          "callee": "useKioskWishlist.getState().reset",
+          "lineNumber": 123
+        },
+        {
+          "caller": "KioskSession",
+          "callee": "useKioskWishlist.getState",
+          "lineNumber": 123
+        },
+        {
+          "caller": "KioskSession",
+          "callee": "resetReveal",
+          "lineNumber": 124
+        },
+        {
+          "caller": "KioskSession",
+          "callee": "mutate",
+          "lineNumber": 126
+        },
+        {
+          "caller": "KioskSession",
+          "callee": "key.startsWith",
+          "lineNumber": 126
+        },
+        {
+          "caller": "KioskSession",
+          "callee": "router.replace",
+          "lineNumber": 127
+        },
+        {
+          "caller": "KioskSession",
+          "callee": "pathname.startsWith",
+          "lineNumber": 131
+        },
+        {
+          "caller": "KioskSession",
+          "callee": "useIdle",
+          "lineNumber": 132
+        },
+        {
+          "caller": "KioskSession",
+          "callee": "useCallback",
+          "lineNumber": 134
+        },
+        {
+          "caller": "KioskSession",
+          "callee": "setMessage",
+          "lineNumber": 136
+        },
+        {
+          "caller": "KioskSession",
+          "callee": "useMemo",
+          "lineNumber": 139
+        },
+        {
+          "caller": "KioskSession",
+          "callee": "formatMoney",
+          "lineNumber": 144
+        },
+        {
+          "caller": "KioskSession",
+          "callee": "formatDayLabel",
+          "lineNumber": 145
+        },
+        {
+          "caller": "KioskSession",
+          "callee": "setWishlistOpen",
+          "lineNumber": 146
+        },
+        {
+          "caller": "KioskSession",
+          "callee": "resume",
+          "lineNumber": 160
+        },
+        {
+          "caller": "KioskSession",
+          "callee": "resetSession",
+          "lineNumber": 161
+        },
+        {
+          "caller": "KioskSession",
+          "callee": "useKioskWishlist.getState().reset",
+          "lineNumber": 164
+        },
+        {
+          "caller": "KioskSession",
+          "callee": "useKioskWishlist.getState",
+          "lineNumber": 164
+        }
+      ],
+      "metrics": {
+        "importCount": 11,
+        "exportCount": 2,
+        "functionCount": 4,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/kiosk/ProductCard.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 80,
+      "nonEmptyLines": 76,
+      "exports": [
+        {
+          "name": "ProductCard",
+          "line": 27,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 8,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/kiosk/ProductDetail.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 163,
+      "nonEmptyLines": 151,
+      "functions": [
+        {
+          "name": "Details",
+          "startLine": 20,
+          "endLine": 84,
+          "params": [
+            "{ product }"
+          ]
+        },
+        {
+          "name": "Body",
+          "startLine": 86,
+          "endLine": 141,
+          "params": [
+            "{ id, onClose }"
+          ]
+        },
+        {
+          "name": "ProductDetail",
+          "startLine": 147,
+          "endLine": 163,
+          "params": [
+            "{ id, onClose }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "ProductDetail",
+          "line": 147,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "Details",
+          "callee": "useKiosk",
+          "lineNumber": 21
+        },
+        {
+          "caller": "Details",
+          "callee": "priceLines",
+          "lineNumber": 22
+        },
+        {
+          "caller": "Details",
+          "callee": "[\n    { label: 'Colour', value: product.colour },\n    { label: 'Size', value: product.size },\n    { label: 'Category', value: product.categoryName },\n  ].filter",
+          "lineNumber": 23
+        },
+        {
+          "caller": "Details",
+          "callee": "Boolean",
+          "lineNumber": 27
+        },
+        {
+          "caller": "Details",
+          "callee": "modeLabel",
+          "lineNumber": 33
+        },
+        {
+          "caller": "Details",
+          "callee": "prices.map",
+          "lineNumber": 40
+        },
+        {
+          "caller": "Details",
+          "callee": "money",
+          "lineNumber": 44
+        },
+        {
+          "caller": "Details",
+          "callee": "facts.map",
+          "lineNumber": 60
+        },
+        {
+          "caller": "Details",
+          "callee": "product.tags.map",
+          "lineNumber": 70
+        },
+        {
+          "caller": "Body",
+          "callee": "useOnline",
+          "lineNumber": 87
+        },
+        {
+          "caller": "Body",
+          "callee": "useQuery",
+          "lineNumber": 88
+        },
+        {
+          "caller": "Body",
+          "callee": "kioskKeys.product",
+          "lineNumber": 88
+        },
+        {
+          "caller": "Body",
+          "callee": "api.kiosk.product",
+          "lineNumber": 88
+        },
+        {
+          "caller": "Body",
+          "callee": "isApiError",
+          "lineNumber": 89
+        },
+        {
+          "caller": "Body",
+          "callee": "errorMessage",
+          "lineNumber": 124
+        },
+        {
+          "caller": "ProductDetail",
+          "callee": "onClose",
+          "lineNumber": 149
+        }
+      ],
+      "metrics": {
+        "importCount": 13,
+        "exportCount": 1,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    }
+  ]
+}

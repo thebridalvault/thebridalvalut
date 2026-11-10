@@ -1,0 +1,1302 @@
+{
+ "nodes": [
+  {
+   "id": "file:src/services/mock/db.ts",
+   "type": "file",
+   "name": "db.ts",
+   "filePath": "src/services/mock/db.ts",
+   "summary": "Lazily seeded in-memory store shared by every mock service, plus the derived helpers they all use: id and document-number issuing, actor/role checks, Zod input parsing, booking and order money summaries, DTO mappers, audit logging and collision detection.",
+   "tags": [
+    "mock",
+    "data-store",
+    "utility",
+    "serialization",
+    "singleton"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:src/services/mock/db.ts:mockDb",
+   "type": "function",
+   "name": "mockDb",
+   "filePath": "src/services/mock/db.ts",
+   "lineRange": [
+    21,
+    26
+   ],
+   "summary": "Returns the singleton in-memory DB, seeding it on first use and rolling 'today' forward to the store-local day.",
+   "tags": [
+    "singleton",
+    "data-store",
+    "mock"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/services/mock/db.ts:resetMockDb",
+   "type": "function",
+   "name": "resetMockDb",
+   "filePath": "src/services/mock/db.ts",
+   "lineRange": [
+    28,
+    30
+   ],
+   "summary": "Clears the in-memory DB so the next access re-seeds it.",
+   "tags": [
+    "reset",
+    "mock",
+    "testing"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/services/mock/db.ts:nextId",
+   "type": "function",
+   "name": "nextId",
+   "filePath": "src/services/mock/db.ts",
+   "lineRange": [
+    32,
+    36
+   ],
+   "summary": "Issues the next deterministic ObjectId-like id for a given entity kind.",
+   "tags": [
+    "id-generation",
+    "utility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/services/mock/db.ts:issueNumber",
+   "type": "function",
+   "name": "issueNumber",
+   "filePath": "src/services/mock/db.ts",
+   "lineRange": [
+    43,
+    57
+   ],
+   "summary": "Issues the next document number in a series (invoice, booking, receipt) like an atomic counter increment.",
+   "tags": [
+    "document-number",
+    "counter",
+    "utility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/services/mock/db.ts:issueReceipt",
+   "type": "function",
+   "name": "issueReceipt",
+   "filePath": "src/services/mock/db.ts",
+   "lineRange": [
+    63,
+    70
+   ],
+   "summary": "Creates and stores a receipt record with a freshly issued receipt number.",
+   "tags": [
+    "receipt",
+    "factory",
+    "payments"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/services/mock/db.ts:receiptDTO",
+   "type": "function",
+   "name": "receiptDTO",
+   "filePath": "src/services/mock/db.ts",
+   "lineRange": [
+    72,
+    77
+   ],
+   "summary": "Maps a stored receipt to its ReceiptDTO.",
+   "tags": [
+    "mapper",
+    "dto",
+    "receipt"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/services/mock/db.ts:currentActor",
+   "type": "function",
+   "name": "currentActor",
+   "filePath": "src/services/mock/db.ts",
+   "lineRange": [
+    80,
+    84
+   ],
+   "summary": "Resolves the signed-in user from mock auth, throwing when unauthenticated.",
+   "tags": [
+    "auth",
+    "utility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/services/mock/db.ts:requireAdmin",
+   "type": "function",
+   "name": "requireAdmin",
+   "filePath": "src/services/mock/db.ts",
+   "lineRange": [
+    86,
+    90
+   ],
+   "summary": "Asserts the current actor is an admin, throwing a FORBIDDEN ApiError otherwise.",
+   "tags": [
+    "auth",
+    "authorization",
+    "guard"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/services/mock/db.ts:parseInput",
+   "type": "function",
+   "name": "parseInput",
+   "filePath": "src/services/mock/db.ts",
+   "lineRange": [
+    93,
+    97
+   ],
+   "summary": "Validates input against a Zod schema and converts failures into a VALIDATION ApiError.",
+   "tags": [
+    "validation",
+    "zod",
+    "error-handling"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/services/mock/db.ts:notFound",
+   "type": "function",
+   "name": "notFound",
+   "filePath": "src/services/mock/db.ts",
+   "lineRange": [
+    99,
+    99
+   ],
+   "summary": "Builds a NOT_FOUND ApiError for a missing entity.",
+   "tags": [
+    "error-handling",
+    "utility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/services/mock/db.ts:bookingMoney",
+   "type": "function",
+   "name": "bookingMoney",
+   "filePath": "src/services/mock/db.ts",
+   "lineRange": [
+    110,
+    126
+   ],
+   "summary": "Computes a booking's charges, paid amount, balance due and deposit held from its payments.",
+   "tags": [
+    "money",
+    "bookings",
+    "calculation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/services/mock/db.ts:openEnd",
+   "type": "function",
+   "name": "openEnd",
+   "filePath": "src/services/mock/db.ts",
+   "lineRange": [
+    129,
+    133
+   ],
+   "summary": "Returns the effective end day of a booking that is still open, accounting for overdue returns.",
+   "tags": [
+    "bookings",
+    "dates"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/services/mock/db.ts:summarizeBooking",
+   "type": "function",
+   "name": "summarizeBooking",
+   "filePath": "src/services/mock/db.ts",
+   "lineRange": [
+    135,
+    160
+   ],
+   "summary": "Builds a BookingSummary with customer, line counts, money totals and overdue flags.",
+   "tags": [
+    "mapper",
+    "bookings",
+    "dto"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/services/mock/db.ts:userRef",
+   "type": "function",
+   "name": "userRef",
+   "filePath": "src/services/mock/db.ts",
+   "lineRange": [
+    162,
+    162
+   ],
+   "summary": "Maps a user id to a compact user reference.",
+   "tags": [
+    "mapper",
+    "users"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/services/mock/db.ts:customerDTO",
+   "type": "function",
+   "name": "customerDTO",
+   "filePath": "src/services/mock/db.ts",
+   "lineRange": [
+    164,
+    167
+   ],
+   "summary": "Maps a mock customer to its public CustomerDTO.",
+   "tags": [
+    "mapper",
+    "customers",
+    "dto"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/services/mock/db.ts:bookingDetail",
+   "type": "function",
+   "name": "bookingDetail",
+   "filePath": "src/services/mock/db.ts",
+   "lineRange": [
+    169,
+    189
+   ],
+   "summary": "Builds the full BookingDTO with lines, payments, pickups, returns, extensions and cancellation.",
+   "tags": [
+    "mapper",
+    "bookings",
+    "dto"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/services/mock/db.ts:auditDTO",
+   "type": "function",
+   "name": "auditDTO",
+   "filePath": "src/services/mock/db.ts",
+   "lineRange": [
+    195,
+    198
+   ],
+   "summary": "Maps an audit row to its AuditDTO.",
+   "tags": [
+    "mapper",
+    "audit",
+    "dto"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/services/mock/db.ts:audit",
+   "type": "function",
+   "name": "audit",
+   "filePath": "src/services/mock/db.ts",
+   "lineRange": [
+    201,
+    203
+   ],
+   "summary": "Appends an audit log entry for an action performed by the current actor.",
+   "tags": [
+    "audit",
+    "logging"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/services/mock/db.ts:collisionsFor",
+   "type": "function",
+   "name": "collisionsFor",
+   "filePath": "src/services/mock/db.ts",
+   "lineRange": [
+    209,
+    233
+   ],
+   "summary": "Finds later bookings that a late or damaged return now collides with because a unit will not be back in time.",
+   "tags": [
+    "availability",
+    "collision-detection",
+    "bookings"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/services/mock/db.ts:returnDTO",
+   "type": "function",
+   "name": "returnDTO",
+   "filePath": "src/services/mock/db.ts",
+   "lineRange": [
+    235,
+    238
+   ],
+   "summary": "Maps a stored return record to its ReturnRecordDTO.",
+   "tags": [
+    "mapper",
+    "returns",
+    "dto"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/services/mock/db.ts:bookingResponse",
+   "type": "function",
+   "name": "bookingResponse",
+   "filePath": "src/services/mock/db.ts",
+   "lineRange": [
+    241,
+    252
+   ],
+   "summary": "Builds the booking detail response with summary, collisions and audit trail.",
+   "tags": [
+    "mapper",
+    "bookings",
+    "api-response"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/services/mock/db.ts:autoComplete",
+   "type": "function",
+   "name": "autoComplete",
+   "filePath": "src/services/mock/db.ts",
+   "lineRange": [
+    255,
+    262
+   ],
+   "summary": "Moves a returned booking to completed once nothing is owed and the deposit is settled.",
+   "tags": [
+    "bookings",
+    "state-machine"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/services/mock/db.ts:paymentDTO",
+   "type": "function",
+   "name": "paymentDTO",
+   "filePath": "src/services/mock/db.ts",
+   "lineRange": [
+    264,
+    267
+   ],
+   "summary": "Maps a stored payment to its PaymentDTO.",
+   "tags": [
+    "mapper",
+    "payments",
+    "dto"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/services/mock/db.ts:orderMoney",
+   "type": "function",
+   "name": "orderMoney",
+   "filePath": "src/services/mock/db.ts",
+   "lineRange": [
+    269,
+    285
+   ],
+   "summary": "Computes an order's total, paid and balance, delegating rental orders to their booking's money.",
+   "tags": [
+    "money",
+    "orders",
+    "calculation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/services/mock/db.ts:summarizeOrder",
+   "type": "function",
+   "name": "summarizeOrder",
+   "filePath": "src/services/mock/db.ts",
+   "lineRange": [
+    287,
+    302
+   ],
+   "summary": "Builds an OrderSummary row with customer, kind, status and money totals.",
+   "tags": [
+    "mapper",
+    "orders",
+    "dto"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/services/mock/db.ts:orderDetail",
+   "type": "function",
+   "name": "orderDetail",
+   "filePath": "src/services/mock/db.ts",
+   "lineRange": [
+    304,
+    325
+   ],
+   "summary": "Builds the full OrderDTO with lines, payments, receipts and linked booking.",
+   "tags": [
+    "mapper",
+    "orders",
+    "dto"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/services/mock/db.ts:checkProducts",
+   "type": "function",
+   "name": "checkProducts",
+   "filePath": "src/services/mock/db.ts",
+   "lineRange": [
+    328,
+    331
+   ],
+   "summary": "Maps product ids to the CartCheckProduct shape used by availability checks.",
+   "tags": [
+    "availability",
+    "utility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/services/mock/db.ts:weekStart",
+   "type": "function",
+   "name": "weekStart",
+   "filePath": "src/services/mock/db.ts",
+   "lineRange": [
+    334,
+    337
+   ],
+   "summary": "Returns the Monday that starts the week of a given day.",
+   "tags": [
+    "dates",
+    "utility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/services/mock/db.ts:matches",
+   "type": "function",
+   "name": "matches",
+   "filePath": "src/services/mock/db.ts",
+   "lineRange": [
+    340,
+    349
+   ],
+   "summary": "Case-insensitive substring search across several text fields.",
+   "tags": [
+    "search",
+    "utility"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:src/services/mock/db.ts",
+   "target": "function:src/services/mock/db.ts:mockDb",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/services/mock/db.ts",
+   "target": "function:src/services/mock/db.ts:mockDb",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/db.ts",
+   "target": "function:src/services/mock/db.ts:resetMockDb",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/services/mock/db.ts",
+   "target": "function:src/services/mock/db.ts:resetMockDb",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/db.ts",
+   "target": "function:src/services/mock/db.ts:nextId",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/services/mock/db.ts",
+   "target": "function:src/services/mock/db.ts:nextId",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/db.ts",
+   "target": "function:src/services/mock/db.ts:issueNumber",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/services/mock/db.ts",
+   "target": "function:src/services/mock/db.ts:issueNumber",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/db.ts",
+   "target": "function:src/services/mock/db.ts:issueReceipt",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/services/mock/db.ts",
+   "target": "function:src/services/mock/db.ts:issueReceipt",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/db.ts",
+   "target": "function:src/services/mock/db.ts:receiptDTO",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/services/mock/db.ts",
+   "target": "function:src/services/mock/db.ts:receiptDTO",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/db.ts",
+   "target": "function:src/services/mock/db.ts:currentActor",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/services/mock/db.ts",
+   "target": "function:src/services/mock/db.ts:currentActor",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/db.ts",
+   "target": "function:src/services/mock/db.ts:requireAdmin",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/services/mock/db.ts",
+   "target": "function:src/services/mock/db.ts:requireAdmin",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/db.ts",
+   "target": "function:src/services/mock/db.ts:parseInput",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/services/mock/db.ts",
+   "target": "function:src/services/mock/db.ts:parseInput",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/db.ts",
+   "target": "function:src/services/mock/db.ts:notFound",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/services/mock/db.ts",
+   "target": "function:src/services/mock/db.ts:notFound",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/db.ts",
+   "target": "function:src/services/mock/db.ts:bookingMoney",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/services/mock/db.ts",
+   "target": "function:src/services/mock/db.ts:bookingMoney",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/db.ts",
+   "target": "function:src/services/mock/db.ts:openEnd",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/services/mock/db.ts",
+   "target": "function:src/services/mock/db.ts:openEnd",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/db.ts",
+   "target": "function:src/services/mock/db.ts:summarizeBooking",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/services/mock/db.ts",
+   "target": "function:src/services/mock/db.ts:summarizeBooking",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/db.ts",
+   "target": "function:src/services/mock/db.ts:userRef",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/services/mock/db.ts",
+   "target": "function:src/services/mock/db.ts:userRef",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/db.ts",
+   "target": "function:src/services/mock/db.ts:customerDTO",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/services/mock/db.ts",
+   "target": "function:src/services/mock/db.ts:customerDTO",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/db.ts",
+   "target": "function:src/services/mock/db.ts:bookingDetail",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/services/mock/db.ts",
+   "target": "function:src/services/mock/db.ts:bookingDetail",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/db.ts",
+   "target": "function:src/services/mock/db.ts:auditDTO",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/services/mock/db.ts",
+   "target": "function:src/services/mock/db.ts:auditDTO",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/db.ts",
+   "target": "function:src/services/mock/db.ts:audit",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/services/mock/db.ts",
+   "target": "function:src/services/mock/db.ts:audit",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/db.ts",
+   "target": "function:src/services/mock/db.ts:collisionsFor",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/services/mock/db.ts",
+   "target": "function:src/services/mock/db.ts:collisionsFor",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/db.ts",
+   "target": "function:src/services/mock/db.ts:returnDTO",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/services/mock/db.ts",
+   "target": "function:src/services/mock/db.ts:returnDTO",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/db.ts",
+   "target": "function:src/services/mock/db.ts:bookingResponse",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/services/mock/db.ts",
+   "target": "function:src/services/mock/db.ts:bookingResponse",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/db.ts",
+   "target": "function:src/services/mock/db.ts:autoComplete",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/services/mock/db.ts",
+   "target": "function:src/services/mock/db.ts:autoComplete",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/db.ts",
+   "target": "function:src/services/mock/db.ts:paymentDTO",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/services/mock/db.ts",
+   "target": "function:src/services/mock/db.ts:paymentDTO",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/db.ts",
+   "target": "function:src/services/mock/db.ts:orderMoney",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/services/mock/db.ts",
+   "target": "function:src/services/mock/db.ts:summarizeOrder",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/services/mock/db.ts",
+   "target": "function:src/services/mock/db.ts:summarizeOrder",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/db.ts",
+   "target": "function:src/services/mock/db.ts:orderDetail",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/services/mock/db.ts",
+   "target": "function:src/services/mock/db.ts:orderDetail",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/db.ts",
+   "target": "function:src/services/mock/db.ts:checkProducts",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/services/mock/db.ts",
+   "target": "function:src/services/mock/db.ts:checkProducts",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/db.ts",
+   "target": "function:src/services/mock/db.ts:weekStart",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/services/mock/db.ts",
+   "target": "function:src/services/mock/db.ts:weekStart",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/db.ts",
+   "target": "function:src/services/mock/db.ts:matches",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/services/mock/db.ts",
+   "target": "function:src/services/mock/db.ts:matches",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/db.ts",
+   "target": "file:src/lib/auth/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/db.ts",
+   "target": "file:src/lib/booking-constants.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/db.ts",
+   "target": "file:src/lib/booking-status.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/db.ts",
+   "target": "file:src/lib/day.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/db.ts",
+   "target": "file:src/lib/doc-numbers.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/db.ts",
+   "target": "file:src/services/errors.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/db.ts",
+   "target": "file:src/services/mock/availability.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/db.ts",
+   "target": "file:src/services/mock/fixtures.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/db.ts",
+   "target": "file:src/services/mock/scenario.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/db.ts",
+   "target": "file:src/services/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "function:src/services/mock/db.ts:audit",
+   "target": "function:src/services/mock/db.ts:mockDb",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/db.ts:auditDTO",
+   "target": "function:src/services/mock/db.ts:userRef",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/db.ts:autoComplete",
+   "target": "function:src/services/mock/db.ts:audit",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/db.ts:bookingDetail",
+   "target": "function:src/services/mock/db.ts:bookingMoney",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/db.ts:bookingDetail",
+   "target": "function:src/services/mock/db.ts:customerDTO",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/db.ts:bookingDetail",
+   "target": "function:src/services/mock/db.ts:mockDb",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/db.ts:bookingDetail",
+   "target": "function:src/services/mock/db.ts:userRef",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/db.ts:bookingMoney",
+   "target": "function:src/services/mock/db.ts:mockDb",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/db.ts:bookingResponse",
+   "target": "function:src/services/mock/db.ts:bookingDetail",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/db.ts:bookingResponse",
+   "target": "function:src/services/mock/db.ts:collisionsFor",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/db.ts:bookingResponse",
+   "target": "function:src/services/mock/db.ts:mockDb",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/db.ts:checkProducts",
+   "target": "function:src/services/mock/db.ts:mockDb",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/db.ts:collisionsFor",
+   "target": "function:src/lib/day.ts:eachDay",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/db.ts:collisionsFor",
+   "target": "function:src/services/mock/availability.ts:effectiveWindow",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/db.ts:collisionsFor",
+   "target": "function:src/services/mock/availability.ts:usedOn",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/db.ts:collisionsFor",
+   "target": "function:src/services/mock/db.ts:mockDb",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/db.ts:collisionsFor",
+   "target": "function:src/services/mock/db.ts:summarizeBooking",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/db.ts:issueNumber",
+   "target": "function:src/lib/doc-numbers.ts:docNumber",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/db.ts:issueNumber",
+   "target": "function:src/services/mock/db.ts:mockDb",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/db.ts:issueReceipt",
+   "target": "function:src/services/mock/db.ts:issueNumber",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/db.ts:issueReceipt",
+   "target": "function:src/services/mock/db.ts:mockDb",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/db.ts:issueReceipt",
+   "target": "function:src/services/mock/db.ts:nextId",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/db.ts:issueReceipt",
+   "target": "function:src/services/mock/db.ts:receiptDTO",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/db.ts:mockDb",
+   "target": "function:src/lib/day.ts:toStoreDay",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/db.ts:mockDb",
+   "target": "function:src/services/mock/fixtures.ts:buildSeed",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/db.ts:mockDb",
+   "target": "function:src/services/mock/scenario.ts:isScenario",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/db.ts:nextId",
+   "target": "function:src/services/mock/db.ts:mockDb",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/db.ts:nextId",
+   "target": "function:src/services/mock/fixtures.ts:oid",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/db.ts:orderDetail",
+   "target": "function:src/services/mock/db.ts:customerDTO",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/db.ts:orderDetail",
+   "target": "function:src/services/mock/db.ts:mockDb",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/db.ts:orderDetail",
+   "target": "function:src/services/mock/db.ts:orderMoney",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/db.ts:orderMoney",
+   "target": "function:src/services/mock/db.ts:bookingMoney",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/db.ts:orderMoney",
+   "target": "function:src/services/mock/db.ts:mockDb",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/db.ts:paymentDTO",
+   "target": "function:src/services/mock/db.ts:mockDb",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/db.ts:paymentDTO",
+   "target": "function:src/services/mock/db.ts:userRef",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/db.ts:receiptDTO",
+   "target": "function:src/services/mock/db.ts:mockDb",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/db.ts:receiptDTO",
+   "target": "function:src/services/mock/db.ts:userRef",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/db.ts:requireAdmin",
+   "target": "function:src/services/mock/db.ts:currentActor",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/db.ts:returnDTO",
+   "target": "function:src/services/mock/db.ts:userRef",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/db.ts:summarizeBooking",
+   "target": "function:src/lib/day.ts:diffDays",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/db.ts:summarizeBooking",
+   "target": "function:src/services/mock/db.ts:bookingMoney",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/db.ts:summarizeBooking",
+   "target": "function:src/services/mock/db.ts:mockDb",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/db.ts:summarizeBooking",
+   "target": "function:src/services/mock/db.ts:openEnd",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/db.ts:summarizeOrder",
+   "target": "function:src/services/mock/db.ts:mockDb",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/db.ts:summarizeOrder",
+   "target": "function:src/services/mock/db.ts:orderMoney",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/db.ts:userRef",
+   "target": "function:src/services/mock/db.ts:mockDb",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/services/mock/db.ts:weekStart",
+   "target": "function:src/lib/day.ts:addDays",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  }
+ ]
+}

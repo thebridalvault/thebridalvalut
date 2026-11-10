@@ -1,0 +1,603 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 14,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 14,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 14,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "src/app/(admin)/admin/bookings/[id]/loading.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 5,
+      "nonEmptyLines": 4,
+      "functions": [
+        {
+          "name": "Loading",
+          "startLine": 3,
+          "endLine": 5,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Loading",
+          "line": 3,
+          "isDefault": true
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/(admin)/admin/bookings/loading.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 5,
+      "nonEmptyLines": 4,
+      "functions": [
+        {
+          "name": "Loading",
+          "startLine": 3,
+          "endLine": 5,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Loading",
+          "line": 3,
+          "isDefault": true
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/(admin)/admin/customers/[id]/loading.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 5,
+      "nonEmptyLines": 4,
+      "functions": [
+        {
+          "name": "Loading",
+          "startLine": 3,
+          "endLine": 5,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Loading",
+          "line": 3,
+          "isDefault": true
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/(admin)/admin/customers/loading.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 5,
+      "nonEmptyLines": 4,
+      "functions": [
+        {
+          "name": "Loading",
+          "startLine": 3,
+          "endLine": 5,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Loading",
+          "line": 3,
+          "isDefault": true
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/(admin)/admin/inventory/[id]/edit/loading.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 5,
+      "nonEmptyLines": 4,
+      "functions": [
+        {
+          "name": "Loading",
+          "startLine": 3,
+          "endLine": 5,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Loading",
+          "line": 3,
+          "isDefault": true
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/(admin)/admin/inventory/[id]/loading.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 5,
+      "nonEmptyLines": 4,
+      "functions": [
+        {
+          "name": "Loading",
+          "startLine": 3,
+          "endLine": 5,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Loading",
+          "line": 3,
+          "isDefault": true
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/(admin)/admin/inventory/labels/loading.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 5,
+      "nonEmptyLines": 4,
+      "functions": [
+        {
+          "name": "Loading",
+          "startLine": 3,
+          "endLine": 5,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Loading",
+          "line": 3,
+          "isDefault": true
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/(admin)/admin/inventory/loading.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 5,
+      "nonEmptyLines": 4,
+      "functions": [
+        {
+          "name": "Loading",
+          "startLine": 3,
+          "endLine": 5,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Loading",
+          "line": 3,
+          "isDefault": true
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/(admin)/admin/inventory/new/loading.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 5,
+      "nonEmptyLines": 4,
+      "functions": [
+        {
+          "name": "Loading",
+          "startLine": 3,
+          "endLine": 5,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Loading",
+          "line": 3,
+          "isDefault": true
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/(admin)/admin/loading.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 5,
+      "nonEmptyLines": 4,
+      "functions": [
+        {
+          "name": "Loading",
+          "startLine": 3,
+          "endLine": 5,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Loading",
+          "line": 3,
+          "isDefault": true
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/(admin)/admin/reports/loading.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 5,
+      "nonEmptyLines": 4,
+      "functions": [
+        {
+          "name": "Loading",
+          "startLine": 3,
+          "endLine": 5,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Loading",
+          "line": 3,
+          "isDefault": true
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/(admin)/admin/settings/loading.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 5,
+      "nonEmptyLines": 4,
+      "functions": [
+        {
+          "name": "Loading",
+          "startLine": 3,
+          "endLine": 5,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Loading",
+          "line": 3,
+          "isDefault": true
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/(admin)/admin/staff/loading.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 5,
+      "nonEmptyLines": 4,
+      "functions": [
+        {
+          "name": "Loading",
+          "startLine": 3,
+          "endLine": 5,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Loading",
+          "line": 3,
+          "isDefault": true
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/admin/PageSkeletons.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 268,
+      "nonEmptyLines": 253,
+      "functions": [
+        {
+          "name": "Header",
+          "startLine": 10,
+          "endLine": 26,
+          "params": [
+            "{ title, actions = 0 }"
+          ]
+        },
+        {
+          "name": "Busy",
+          "startLine": 28,
+          "endLine": 34,
+          "params": [
+            "{ label, children }"
+          ]
+        },
+        {
+          "name": "TableSkeleton",
+          "startLine": 36,
+          "endLine": 50,
+          "params": [
+            "{ rows = 8 }"
+          ]
+        },
+        {
+          "name": "TablePageSkeleton",
+          "startLine": 52,
+          "endLine": 67,
+          "params": [
+            "{ title, filters = 2, actions = 0 }"
+          ]
+        },
+        {
+          "name": "KpiGrid",
+          "startLine": 69,
+          "endLine": 81,
+          "params": [
+            "{ count }"
+          ]
+        },
+        {
+          "name": "DashboardSkeleton",
+          "startLine": 83,
+          "endLine": 106,
+          "params": []
+        },
+        {
+          "name": "ReportsSkeleton",
+          "startLine": 108,
+          "endLine": 121,
+          "params": []
+        },
+        {
+          "name": "SettingsSkeleton",
+          "startLine": 123,
+          "endLine": 135,
+          "params": []
+        },
+        {
+          "name": "Crumb",
+          "startLine": 137,
+          "endLine": 139,
+          "params": []
+        },
+        {
+          "name": "ProductFormSkeleton",
+          "startLine": 142,
+          "endLine": 171,
+          "params": [
+            "{ title }"
+          ]
+        },
+        {
+          "name": "ProductDetailSkeleton",
+          "startLine": 174,
+          "endLine": 199,
+          "params": []
+        },
+        {
+          "name": "LabelsSkeleton",
+          "startLine": 202,
+          "endLine": 217,
+          "params": []
+        },
+        {
+          "name": "BookingDetailSkeleton",
+          "startLine": 220,
+          "endLine": 240,
+          "params": []
+        },
+        {
+          "name": "CustomerProfileSkeleton",
+          "startLine": 243,
+          "endLine": 268,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "TableSkeleton",
+          "line": 36,
+          "isDefault": false
+        },
+        {
+          "name": "TablePageSkeleton",
+          "line": 52,
+          "isDefault": false
+        },
+        {
+          "name": "DashboardSkeleton",
+          "line": 83,
+          "isDefault": false
+        },
+        {
+          "name": "ReportsSkeleton",
+          "line": 108,
+          "isDefault": false
+        },
+        {
+          "name": "SettingsSkeleton",
+          "line": 123,
+          "isDefault": false
+        },
+        {
+          "name": "ProductFormSkeleton",
+          "line": 142,
+          "isDefault": false
+        },
+        {
+          "name": "ProductDetailSkeleton",
+          "line": 174,
+          "isDefault": false
+        },
+        {
+          "name": "LabelsSkeleton",
+          "line": 202,
+          "isDefault": false
+        },
+        {
+          "name": "BookingDetailSkeleton",
+          "line": 220,
+          "isDefault": false
+        },
+        {
+          "name": "CustomerProfileSkeleton",
+          "line": 243,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "Header",
+          "callee": "Array.from",
+          "lineNumber": 19
+        },
+        {
+          "caller": "TableSkeleton",
+          "callee": "Array.from",
+          "lineNumber": 40
+        },
+        {
+          "caller": "TablePageSkeleton",
+          "callee": "Array.from",
+          "lineNumber": 57
+        },
+        {
+          "caller": "KpiGrid",
+          "callee": "Array.from",
+          "lineNumber": 72
+        },
+        {
+          "caller": "SettingsSkeleton",
+          "callee": "[0, 1, 2, 3].map",
+          "lineNumber": 129
+        },
+        {
+          "caller": "ProductFormSkeleton",
+          "callee": "Array.from",
+          "lineNumber": 149
+        },
+        {
+          "caller": "ProductFormSkeleton",
+          "callee": "[4, 2, 3, 2].map",
+          "lineNumber": 154
+        },
+        {
+          "caller": "ProductFormSkeleton",
+          "callee": "Array.from",
+          "lineNumber": 158
+        },
+        {
+          "caller": "ProductDetailSkeleton",
+          "callee": "Array.from",
+          "lineNumber": 192
+        },
+        {
+          "caller": "LabelsSkeleton",
+          "callee": "Array.from",
+          "lineNumber": 209
+        },
+        {
+          "caller": "CustomerProfileSkeleton",
+          "callee": "Array.from",
+          "lineNumber": 252
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 10,
+        "functionCount": 14,
+        "classCount": 0
+      }
+    }
+  ]
+}

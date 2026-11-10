@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800">
+  <rect width="600" height="800" fill="#F6F6F6"/>
+  <path d="M300 170c-22 0-38 18-38 40s16 40 38 40 38-18 38-40-16-40-38-40zm-46 96c-10 60-34 120-34 160 0 30 24 40 40 46l-110 238h300L340 472c16-6 40-16 40-46 0-40-24-100-34-160z" fill="#0A0A0A" opacity="0.14"/>
+  <text x="48" y="728" font-family="Georgia, serif" font-size="40" font-style="italic" fill="#0A0A0A">Ivory lace</text>
+  <text x="48" y="96" font-family="Helvetica, Arial, sans-serif" font-size="18" letter-spacing="4" fill="#0A0A0A" opacity="0.7">LOOK 01</text>
+</svg>

@@ -1,0 +1,940 @@
+{
+ "nodes": [
+  {
+   "id": "file:src/components/kiosk/HeartButton.tsx",
+   "type": "file",
+   "name": "HeartButton.tsx",
+   "filePath": "src/components/kiosk/HeartButton.tsx",
+   "summary": "Wishlist heart controls for the kiosk: a round card heart and a detail-page 'Add to wishlist' button, with a mode chooser for pieces offered for both rent and sale (D-185) and pop animation.",
+   "tags": [
+    "component",
+    "kiosk",
+    "wishlist",
+    "hook",
+    "animation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/components/kiosk/HeartButton.tsx:useToggle",
+   "type": "function",
+   "name": "useToggle",
+   "filePath": "src/components/kiosk/HeartButton.tsx",
+   "lineRange": [
+    20,
+    34
+   ],
+   "summary": "Hook that adds or removes a product from the kiosk wishlist in a mode, pops the heart and announces the change.",
+   "tags": [
+    "hook",
+    "wishlist",
+    "state"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/kiosk/HeartButton.tsx:ModeChooser",
+   "type": "function",
+   "name": "ModeChooser",
+   "filePath": "src/components/kiosk/HeartButton.tsx",
+   "lineRange": [
+    56,
+    69
+   ],
+   "summary": "Modal asking whether to rent or buy a piece offered both ways before adding it.",
+   "tags": [
+    "component",
+    "modal",
+    "wishlist"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/kiosk/HeartButton.tsx:CardHeart",
+   "type": "function",
+   "name": "CardHeart",
+   "filePath": "src/components/kiosk/HeartButton.tsx",
+   "lineRange": [
+    72,
+    108
+   ],
+   "summary": "Round 56px heart toggle on catalogue cards that stops the card's own press handler.",
+   "tags": [
+    "component",
+    "wishlist",
+    "button"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/components/kiosk/HeartButton.tsx:WishButton",
+   "type": "function",
+   "name": "WishButton",
+   "filePath": "src/components/kiosk/HeartButton.tsx",
+   "lineRange": [
+    111,
+    164
+   ],
+   "summary": "Product-detail add-to-wishlist button(s), showing one choice per offered mode.",
+   "tags": [
+    "component",
+    "wishlist",
+    "button"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:src/components/kiosk/KioskGallery.tsx",
+   "type": "file",
+   "name": "KioskGallery.tsx",
+   "filePath": "src/components/kiosk/KioskGallery.tsx",
+   "summary": "Touch photo gallery for kiosk product detail with swipe paging, pinch and double-tap zoom, and pan, all driven by motion values to avoid re-renders; honours reduced motion.",
+   "tags": [
+    "component",
+    "kiosk",
+    "gallery",
+    "gesture",
+    "touch"
+   ],
+   "complexity": "complex",
+   "languageNotes": "Gesture handling writes Framer Motion values directly from pointer events with axis locking, edge resistance and flick detection."
+  },
+  {
+   "id": "function:src/components/kiosk/KioskGallery.tsx:KioskGallery",
+   "type": "function",
+   "name": "KioskGallery",
+   "filePath": "src/components/kiosk/KioskGallery.tsx",
+   "lineRange": [
+    39,
+    273
+   ],
+   "summary": "Gesture-driven image carousel with swipe, pinch/double-tap zoom, pan, keyboard navigation and dot indicators.",
+   "tags": [
+    "component",
+    "gallery",
+    "gesture"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:src/components/kiosk/KioskSession.tsx",
+   "type": "file",
+   "name": "KioskSession.tsx",
+   "filePath": "src/components/kiosk/KioskSession.tsx",
+   "summary": "Kiosk session provider and useKiosk hook: loads kiosk settings, exposes money/date formatting, announcements and the wishlist drawer, locks the tablet down, and resets the customer session on idle timeout.",
+   "tags": [
+    "provider",
+    "kiosk",
+    "context",
+    "hook",
+    "session"
+   ],
+   "complexity": "moderate",
+   "languageNotes": "React context plus custom hooks (useLockdown, useIdle) that attach document-level listeners with cleanup; idle detection polls a ref to avoid per-touch re-renders."
+  },
+  {
+   "id": "function:src/components/kiosk/KioskSession.tsx:useKiosk",
+   "type": "function",
+   "name": "useKiosk",
+   "filePath": "src/components/kiosk/KioskSession.tsx",
+   "lineRange": [
+    43,
+    47
+   ],
+   "summary": "Hook returning the kiosk context, throwing if used outside KioskSession.",
+   "tags": [
+    "hook",
+    "context",
+    "kiosk"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/kiosk/KioskSession.tsx:useLockdown",
+   "type": "function",
+   "name": "useLockdown",
+   "filePath": "src/components/kiosk/KioskSession.tsx",
+   "lineRange": [
+    50,
+    75
+   ],
+   "summary": "Effect hook that sets comfortable density and blocks zoom, context menus, drag and text selection while the kiosk is mounted.",
+   "tags": [
+    "hook",
+    "kiosk",
+    "lockdown"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/kiosk/KioskSession.tsx:useIdle",
+   "type": "function",
+   "name": "useIdle",
+   "filePath": "src/components/kiosk/KioskSession.tsx",
+   "lineRange": [
+    80,
+    101
+   ],
+   "summary": "Hook that flags inactivity after a number of seconds using passive activity listeners and a one-second interval.",
+   "tags": [
+    "hook",
+    "idle-timeout",
+    "kiosk"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/kiosk/KioskSession.tsx:KioskSession",
+   "type": "function",
+   "name": "KioskSession",
+   "filePath": "src/components/kiosk/KioskSession.tsx",
+   "lineRange": [
+    103,
+    170
+   ],
+   "summary": "Context provider wiring settings, formatting, announcements, wishlist drawer, idle warning, staff exit and session reset.",
+   "tags": [
+    "provider",
+    "context",
+    "session"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:src/components/kiosk/ProductCard.tsx",
+   "type": "file",
+   "name": "ProductCard.tsx",
+   "filePath": "src/components/kiosk/ProductCard.tsx",
+   "summary": "Memoised kiosk catalogue card with large lazy photo, category/mode eyebrow, formatted price lines and a wishlist heart; the whole card opens the product.",
+   "tags": [
+    "component",
+    "kiosk",
+    "catalogue",
+    "card",
+    "memo"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/components/kiosk/ProductCard.tsx:ProductCard",
+   "type": "function",
+   "name": "ProductCard",
+   "filePath": "src/components/kiosk/ProductCard.tsx",
+   "lineRange": [
+    27,
+    80
+   ],
+   "summary": "Memoised catalogue card button that opens the product and preloads detail code on pointer down.",
+   "tags": [
+    "component",
+    "card",
+    "memo"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:src/components/kiosk/ProductDetail.tsx",
+   "type": "file",
+   "name": "ProductDetail.tsx",
+   "filePath": "src/components/kiosk/ProductDetail.tsx",
+   "summary": "Kiosk K-04 product detail as a full-screen layer over the catalogue: gallery, details, prices, date check and wishlist actions, rendering instantly from cached card data then refreshing.",
+   "tags": [
+    "component",
+    "kiosk",
+    "product-detail",
+    "overlay"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/components/kiosk/ProductDetail.tsx:Details",
+   "type": "function",
+   "name": "Details",
+   "filePath": "src/components/kiosk/ProductDetail.tsx",
+   "lineRange": [
+    20,
+    84
+   ],
+   "summary": "Renders product name, category, prices, description and attributes alongside wishlist and date-check actions.",
+   "tags": [
+    "component",
+    "product-detail",
+    "kiosk"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/components/kiosk/ProductDetail.tsx:Body",
+   "type": "function",
+   "name": "Body",
+   "filePath": "src/components/kiosk/ProductDetail.tsx",
+   "lineRange": [
+    86,
+    141
+   ],
+   "summary": "Loads the product by id and renders gallery plus Details, or loading/error/empty states.",
+   "tags": [
+    "component",
+    "data-fetching",
+    "product-detail"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/components/kiosk/ProductDetail.tsx:ProductDetail",
+   "type": "function",
+   "name": "ProductDetail",
+   "filePath": "src/components/kiosk/ProductDetail.tsx",
+   "lineRange": [
+    147,
+    163
+   ],
+   "summary": "Full-screen animated overlay hosting the product detail Body over the catalogue.",
+   "tags": [
+    "component",
+    "overlay",
+    "product-detail"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:src/components/kiosk/HeartButton.tsx",
+   "target": "function:src/components/kiosk/HeartButton.tsx:useToggle",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/kiosk/HeartButton.tsx",
+   "target": "function:src/components/kiosk/HeartButton.tsx:ModeChooser",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/kiosk/HeartButton.tsx",
+   "target": "function:src/components/kiosk/HeartButton.tsx:CardHeart",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/kiosk/HeartButton.tsx",
+   "target": "function:src/components/kiosk/HeartButton.tsx:CardHeart",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/kiosk/HeartButton.tsx",
+   "target": "function:src/components/kiosk/HeartButton.tsx:WishButton",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/kiosk/HeartButton.tsx",
+   "target": "function:src/components/kiosk/HeartButton.tsx:WishButton",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/kiosk/HeartButton.tsx",
+   "target": "file:src/components/kiosk/KioskSession.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/kiosk/HeartButton.tsx",
+   "target": "file:src/components/kiosk/data.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/kiosk/HeartButton.tsx",
+   "target": "file:src/components/ui/Button.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/kiosk/HeartButton.tsx",
+   "target": "file:src/components/ui/Modal.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/kiosk/HeartButton.tsx",
+   "target": "file:src/components/ui/styles.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/kiosk/HeartButton.tsx",
+   "target": "file:src/lib/cn.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/kiosk/HeartButton.tsx",
+   "target": "file:src/lib/motion.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/kiosk/HeartButton.tsx",
+   "target": "file:src/services/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/kiosk/HeartButton.tsx",
+   "target": "file:src/stores/useKioskWishlist.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/kiosk/HeartButton.tsx",
+   "target": "file:src/validators/kiosk.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/kiosk/KioskGallery.tsx",
+   "target": "function:src/components/kiosk/KioskGallery.tsx:KioskGallery",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/kiosk/KioskGallery.tsx",
+   "target": "function:src/components/kiosk/KioskGallery.tsx:KioskGallery",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/kiosk/KioskGallery.tsx",
+   "target": "file:src/components/ui/IconButton.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/kiosk/KioskGallery.tsx",
+   "target": "file:src/components/ui/styles.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/kiosk/KioskGallery.tsx",
+   "target": "file:src/lib/cn.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/kiosk/KioskGallery.tsx",
+   "target": "file:src/lib/motion.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/kiosk/KioskGallery.tsx",
+   "target": "file:src/services/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/kiosk/KioskSession.tsx",
+   "target": "function:src/components/kiosk/KioskSession.tsx:useKiosk",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/kiosk/KioskSession.tsx",
+   "target": "function:src/components/kiosk/KioskSession.tsx:useKiosk",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/kiosk/KioskSession.tsx",
+   "target": "function:src/components/kiosk/KioskSession.tsx:useLockdown",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/kiosk/KioskSession.tsx",
+   "target": "function:src/components/kiosk/KioskSession.tsx:useIdle",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/kiosk/KioskSession.tsx",
+   "target": "function:src/components/kiosk/KioskSession.tsx:KioskSession",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/kiosk/KioskSession.tsx",
+   "target": "function:src/components/kiosk/KioskSession.tsx:KioskSession",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/kiosk/KioskSession.tsx",
+   "target": "file:src/components/kiosk/IdleWarning.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/kiosk/KioskSession.tsx",
+   "target": "file:src/components/kiosk/StaffExit.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/kiosk/KioskSession.tsx",
+   "target": "file:src/components/kiosk/data.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/kiosk/KioskSession.tsx",
+   "target": "file:src/components/kiosk/reveal.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/kiosk/KioskSession.tsx",
+   "target": "file:src/components/lazy.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/kiosk/KioskSession.tsx",
+   "target": "file:src/hooks/useQuery.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/kiosk/KioskSession.tsx",
+   "target": "file:src/hooks/useStoreToday.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/kiosk/KioskSession.tsx",
+   "target": "file:src/lib/day.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/kiosk/KioskSession.tsx",
+   "target": "file:src/lib/money.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/kiosk/KioskSession.tsx",
+   "target": "file:src/services/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/kiosk/KioskSession.tsx",
+   "target": "file:src/stores/useKioskWishlist.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/kiosk/ProductCard.tsx",
+   "target": "function:src/components/kiosk/ProductCard.tsx:ProductCard",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/kiosk/ProductCard.tsx",
+   "target": "function:src/components/kiosk/ProductCard.tsx:ProductCard",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/kiosk/ProductCard.tsx",
+   "target": "file:src/components/kiosk/HeartButton.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/kiosk/ProductCard.tsx",
+   "target": "file:src/components/kiosk/KioskSession.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/kiosk/ProductCard.tsx",
+   "target": "file:src/components/kiosk/data.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/kiosk/ProductCard.tsx",
+   "target": "file:src/components/ui/ProductImage.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/kiosk/ProductCard.tsx",
+   "target": "file:src/components/ui/styles.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/kiosk/ProductCard.tsx",
+   "target": "file:src/lib/cn.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/kiosk/ProductCard.tsx",
+   "target": "file:src/lib/motion.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/kiosk/ProductCard.tsx",
+   "target": "file:src/services/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/kiosk/ProductDetail.tsx",
+   "target": "function:src/components/kiosk/ProductDetail.tsx:Details",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/kiosk/ProductDetail.tsx",
+   "target": "function:src/components/kiosk/ProductDetail.tsx:Body",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/kiosk/ProductDetail.tsx",
+   "target": "function:src/components/kiosk/ProductDetail.tsx:ProductDetail",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/kiosk/ProductDetail.tsx",
+   "target": "function:src/components/kiosk/ProductDetail.tsx:ProductDetail",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/kiosk/ProductDetail.tsx",
+   "target": "file:src/components/kiosk/DateCheck.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/kiosk/ProductDetail.tsx",
+   "target": "file:src/components/kiosk/HeartButton.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/kiosk/ProductDetail.tsx",
+   "target": "file:src/components/kiosk/KioskGallery.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/kiosk/ProductDetail.tsx",
+   "target": "file:src/components/kiosk/KioskSession.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/kiosk/ProductDetail.tsx",
+   "target": "file:src/components/kiosk/WishlistButton.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/kiosk/ProductDetail.tsx",
+   "target": "file:src/components/kiosk/data.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/kiosk/ProductDetail.tsx",
+   "target": "file:src/components/ui/Button.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/kiosk/ProductDetail.tsx",
+   "target": "file:src/components/ui/EmptyState.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/kiosk/ProductDetail.tsx",
+   "target": "file:src/components/ui/Skeleton.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/kiosk/ProductDetail.tsx",
+   "target": "file:src/hooks/useOnline.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/kiosk/ProductDetail.tsx",
+   "target": "file:src/hooks/useQuery.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/kiosk/ProductDetail.tsx",
+   "target": "file:src/lib/motion.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/kiosk/ProductDetail.tsx",
+   "target": "file:src/services/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "function:src/components/kiosk/HeartButton.tsx:useToggle",
+   "target": "function:src/components/kiosk/KioskSession.tsx:useKiosk",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/kiosk/HeartButton.tsx:useToggle",
+   "target": "function:src/stores/useKioskWishlist.ts:useKioskWishlist",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/kiosk/HeartButton.tsx:CardHeart",
+   "target": "function:src/components/kiosk/HeartButton.tsx:useToggle",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/kiosk/HeartButton.tsx:WishButton",
+   "target": "function:src/components/kiosk/HeartButton.tsx:useToggle",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/kiosk/HeartButton.tsx:WishButton",
+   "target": "function:src/components/kiosk/HeartButton.tsx:ModeChooser",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/kiosk/HeartButton.tsx:CardHeart",
+   "target": "function:src/components/kiosk/HeartButton.tsx:ModeChooser",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/kiosk/KioskSession.tsx:KioskSession",
+   "target": "function:src/components/kiosk/KioskSession.tsx:useLockdown",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/kiosk/KioskSession.tsx:KioskSession",
+   "target": "function:src/components/kiosk/KioskSession.tsx:useIdle",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/kiosk/KioskSession.tsx:KioskSession",
+   "target": "function:src/hooks/useStoreToday.ts:useStoreToday",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/kiosk/KioskSession.tsx:KioskSession",
+   "target": "function:src/components/kiosk/IdleWarning.tsx:IdleWarning",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/kiosk/KioskSession.tsx:KioskSession",
+   "target": "function:src/components/kiosk/StaffExit.tsx:StaffExit",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/kiosk/KioskSession.tsx:KioskSession",
+   "target": "function:src/components/kiosk/reveal.ts:resetReveal",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/kiosk/KioskSession.tsx:KioskSession",
+   "target": "function:src/lib/money.ts:formatMoney",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/kiosk/ProductCard.tsx:ProductCard",
+   "target": "function:src/components/kiosk/HeartButton.tsx:CardHeart",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/kiosk/ProductCard.tsx:ProductCard",
+   "target": "function:src/components/kiosk/KioskSession.tsx:useKiosk",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/kiosk/ProductCard.tsx:ProductCard",
+   "target": "function:src/components/ui/ProductImage.tsx:ProductImage",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/kiosk/ProductCard.tsx:ProductCard",
+   "target": "function:src/components/kiosk/data.ts:priceLines",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/kiosk/ProductDetail.tsx:Details",
+   "target": "function:src/components/kiosk/DateCheck.tsx:DateCheck",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/kiosk/ProductDetail.tsx:Details",
+   "target": "function:src/components/kiosk/HeartButton.tsx:WishButton",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/kiosk/ProductDetail.tsx:Body",
+   "target": "function:src/components/kiosk/KioskGallery.tsx:KioskGallery",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/kiosk/ProductDetail.tsx:Body",
+   "target": "function:src/components/kiosk/ProductDetail.tsx:Details",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/kiosk/ProductDetail.tsx:ProductDetail",
+   "target": "function:src/components/kiosk/ProductDetail.tsx:Body",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/kiosk/ProductDetail.tsx:Details",
+   "target": "function:src/components/kiosk/KioskSession.tsx:useKiosk",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/kiosk/KioskSession.tsx",
+   "target": "file:src/components/kiosk/WishlistDrawer.tsx",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  }
+ ]
+}

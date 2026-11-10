@@ -1,0 +1,813 @@
+{
+ "nodes": [
+  {
+   "id": "file:src/components/ui/Money.tsx",
+   "type": "file",
+   "name": "Money.tsx",
+   "filePath": "src/components/ui/Money.tsx",
+   "summary": "Renders an integer minor-unit amount as formatted currency with tabular numbers using formatMoney.",
+   "tags": [
+    "component",
+    "money",
+    "formatting"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/components/ui/RadioGroup.tsx",
+   "type": "file",
+   "name": "RadioGroup.tsx",
+   "filePath": "src/components/ui/RadioGroup.tsx",
+   "summary": "Generic, typed radio group control with roving keyboard selection, option descriptions and animated selection indicator.",
+   "tags": [
+    "component",
+    "ui-primitive",
+    "form-control",
+    "accessibility"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:src/components/ui/Select.tsx",
+   "type": "file",
+   "name": "Select.tsx",
+   "filePath": "src/components/ui/Select.tsx",
+   "summary": "Native select primitive styled with shared control styles and wired to FormField context for accessible labelling.",
+   "tags": [
+    "component",
+    "ui-primitive",
+    "form-control"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/components/ui/Stepper.tsx",
+   "type": "file",
+   "name": "Stepper.tsx",
+   "filePath": "src/components/ui/Stepper.tsx",
+   "summary": "Numeric quantity stepper with plus/minus IconButtons, clamped min/max, keyboard support and draft text editing (used for label copies and cart quantity).",
+   "tags": [
+    "component",
+    "ui-primitive",
+    "form-control",
+    "pos"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:src/components/ui/Switch.tsx",
+   "type": "file",
+   "name": "Switch.tsx",
+   "filePath": "src/components/ui/Switch.tsx",
+   "summary": "Accessible toggle switch button with label, description and on/off text so state never relies on colour or position alone.",
+   "tags": [
+    "component",
+    "ui-primitive",
+    "form-control",
+    "accessibility"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:src/components/ui/Textarea.tsx",
+   "type": "file",
+   "name": "Textarea.tsx",
+   "filePath": "src/components/ui/Textarea.tsx",
+   "summary": "Multiline text input primitive sharing control styles and FormField accessibility wiring.",
+   "tags": [
+    "component",
+    "ui-primitive",
+    "form-control"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/components/ui/Toast.tsx",
+   "type": "file",
+   "name": "Toast.tsx",
+   "filePath": "src/components/ui/Toast.tsx",
+   "summary": "Toast notification system: a context provider managing a queue of toasts with tones, auto-dismiss timing (errors persist), optional actions and animated cards, accessed via useToast.",
+   "tags": [
+    "context-provider",
+    "hook",
+    "feedback",
+    "notifications",
+    "motion"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:src/hooks/useIdempotencyKey.ts",
+   "type": "file",
+   "name": "useIdempotencyKey.ts",
+   "filePath": "src/hooks/useIdempotencyKey.ts",
+   "summary": "React hook that issues one Idempotency-Key per money-action attempt, reused across retries and reset after success or input change.",
+   "tags": [
+    "hook",
+    "idempotency",
+    "payments",
+    "utility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/lib/cn.ts",
+   "type": "file",
+   "name": "cn.ts",
+   "filePath": "src/lib/cn.ts",
+   "summary": "Tiny className composition helper combining conditional class values with Tailwind class merging.",
+   "tags": [
+    "utility",
+    "styling",
+    "tailwind"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/lib/email-templates.ts",
+   "type": "file",
+   "name": "email-templates.ts",
+   "filePath": "src/lib/email-templates.ts",
+   "summary": "Catalogue of transactional email templates the system sends (invoice, booking confirmation, cancellation, staff invite, password reset) with audience and trigger descriptions.",
+   "tags": [
+    "constants",
+    "email",
+    "configuration"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/lib/labels.ts",
+   "type": "file",
+   "name": "labels.ts",
+   "filePath": "src/lib/labels.ts",
+   "summary": "Printable barcode label sheet layouts and pagination helpers that lay labels onto pages, supporting skipped positions on part-used sheets.",
+   "tags": [
+    "utility",
+    "printing",
+    "labels",
+    "barcode"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:src/lib/money.ts",
+   "type": "file",
+   "name": "money.ts",
+   "filePath": "src/lib/money.ts",
+   "summary": "Currency formatting for integer minor-unit money using cached Intl.NumberFormat instances, with an option to drop zero minor digits for the kiosk.",
+   "tags": [
+    "utility",
+    "money",
+    "formatting",
+    "i18n"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/validators/settings.ts",
+   "type": "file",
+   "name": "settings.ts",
+   "filePath": "src/validators/settings.ts",
+   "summary": "Zod schemas for StoreSettings sections (profile, rental rules, tax and currency, invoice, email, kiosk) plus the full settings document and PATCH update schema with inferred types.",
+   "tags": [
+    "validation",
+    "schema-definition",
+    "settings",
+    "type-definition"
+   ],
+   "complexity": "moderate",
+   "languageNotes": "Composes sections with Zod extend/omit/partial and .shape to derive read and update schemas from one source."
+  },
+  {
+   "id": "function:src/components/ui/Money.tsx:Money",
+   "type": "function",
+   "name": "Money",
+   "filePath": "src/components/ui/Money.tsx",
+   "lineRange": [
+    16,
+    18
+   ],
+   "summary": "Renders formatted currency from integer minor units in a tabular span.",
+   "tags": [
+    "component",
+    "money",
+    "formatting"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/ui/RadioGroup.tsx:RadioGroup",
+   "type": "function",
+   "name": "RadioGroup",
+   "filePath": "src/components/ui/RadioGroup.tsx",
+   "lineRange": [
+    30,
+    106
+   ],
+   "summary": "Generic radio group with arrow-key navigation, descriptions, error text and animated selected dot.",
+   "tags": [
+    "component",
+    "form-control",
+    "keyboard"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/components/ui/Select.tsx:Select",
+   "type": "function",
+   "name": "Select",
+   "filePath": "src/components/ui/Select.tsx",
+   "lineRange": [
+    23,
+    45
+   ],
+   "summary": "forwardRef native select rendering options with shared control styles and FormField wiring.",
+   "tags": [
+    "component",
+    "form-control"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/ui/Stepper.tsx:Stepper",
+   "type": "function",
+   "name": "Stepper",
+   "filePath": "src/components/ui/Stepper.tsx",
+   "lineRange": [
+    24,
+    74
+   ],
+   "summary": "Quantity stepper clamping values to min/max with increment buttons, arrow keys and editable draft text.",
+   "tags": [
+    "component",
+    "form-control",
+    "keyboard"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/components/ui/Switch.tsx:Switch",
+   "type": "function",
+   "name": "Switch",
+   "filePath": "src/components/ui/Switch.tsx",
+   "lineRange": [
+    22,
+    81
+   ],
+   "summary": "forwardRef role=\"switch\" button with label, description and explicit on/off text.",
+   "tags": [
+    "component",
+    "form-control",
+    "accessibility"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/components/ui/Textarea.tsx:Textarea",
+   "type": "function",
+   "name": "Textarea",
+   "filePath": "src/components/ui/Textarea.tsx",
+   "lineRange": [
+    12,
+    18
+   ],
+   "summary": "forwardRef textarea using shared control styles and useFormField.",
+   "tags": [
+    "component",
+    "form-control"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/ui/Toast.tsx:useToast",
+   "type": "function",
+   "name": "useToast",
+   "filePath": "src/components/ui/Toast.tsx",
+   "lineRange": [
+    32,
+    36
+   ],
+   "summary": "Returns the toast API (toast, dismiss) from context, throwing outside a ToastProvider.",
+   "tags": [
+    "hook",
+    "notifications"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/ui/Toast.tsx:ToastProvider",
+   "type": "function",
+   "name": "ToastProvider",
+   "filePath": "src/components/ui/Toast.tsx",
+   "lineRange": [
+    48,
+    85
+   ],
+   "summary": "Holds the toast queue, assigns ids, handles dismissal and renders an aria-live region of animated toasts.",
+   "tags": [
+    "context-provider",
+    "notifications",
+    "state-management"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/components/ui/Toast.tsx:ToastCard",
+   "type": "function",
+   "name": "ToastCard",
+   "filePath": "src/components/ui/Toast.tsx",
+   "lineRange": [
+    87,
+    136
+   ],
+   "summary": "Single toast card with tone icon, title, description, optional action and auto-dismiss timer.",
+   "tags": [
+    "component",
+    "notifications",
+    "motion"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/hooks/useIdempotencyKey.ts:useIdempotencyKey",
+   "type": "function",
+   "name": "useIdempotencyKey",
+   "filePath": "src/hooks/useIdempotencyKey.ts",
+   "lineRange": [
+    12,
+    19
+   ],
+   "summary": "Provides get() returning a stable per-attempt UUID and reset() to start a new attempt.",
+   "tags": [
+    "hook",
+    "idempotency",
+    "payments"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/lib/cn.ts:cn",
+   "type": "function",
+   "name": "cn",
+   "filePath": "src/lib/cn.ts",
+   "lineRange": [
+    5,
+    7
+   ],
+   "summary": "Joins conditional class names and merges conflicting Tailwind classes.",
+   "tags": [
+    "utility",
+    "styling"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/lib/labels.ts:perPage",
+   "type": "function",
+   "name": "perPage",
+   "filePath": "src/lib/labels.ts",
+   "lineRange": [
+    44,
+    44
+   ],
+   "summary": "Returns the number of labels per sheet for a layout (cols x rows).",
+   "tags": [
+    "utility",
+    "labels"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/lib/labels.ts:paginateLabels",
+   "type": "function",
+   "name": "paginateLabels",
+   "filePath": "src/lib/labels.ts",
+   "lineRange": [
+    50,
+    57
+   ],
+   "summary": "Splits labels into pages for a layout, leaving skipped leading slots empty for part-used sheets.",
+   "tags": [
+    "utility",
+    "labels",
+    "pagination"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/lib/money.ts:formatter",
+   "type": "function",
+   "name": "formatter",
+   "filePath": "src/lib/money.ts",
+   "lineRange": [
+    14,
+    27
+   ],
+   "summary": "Returns a cached Intl.NumberFormat for a currency, locale and fraction-digit combination.",
+   "tags": [
+    "utility",
+    "caching",
+    "i18n"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/lib/money.ts:formatMoney",
+   "type": "function",
+   "name": "formatMoney",
+   "filePath": "src/lib/money.ts",
+   "lineRange": [
+    30,
+    34
+   ],
+   "summary": "Formats integer minor units as currency, rejecting non-integers and optionally dropping zero minor digits.",
+   "tags": [
+    "utility",
+    "money",
+    "formatting"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:src/components/ui/Money.tsx",
+   "target": "file:src/lib/cn.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/ui/Money.tsx",
+   "target": "file:src/lib/money.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/ui/RadioGroup.tsx",
+   "target": "file:src/lib/cn.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/ui/RadioGroup.tsx",
+   "target": "file:src/lib/motion.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/ui/Select.tsx",
+   "target": "file:src/components/ui/FormField.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/ui/Select.tsx",
+   "target": "file:src/components/ui/styles.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/ui/Select.tsx",
+   "target": "file:src/lib/cn.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/ui/Stepper.tsx",
+   "target": "file:src/components/ui/IconButton.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/ui/Stepper.tsx",
+   "target": "file:src/components/ui/styles.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/ui/Stepper.tsx",
+   "target": "file:src/lib/cn.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/ui/Switch.tsx",
+   "target": "file:src/components/ui/styles.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/ui/Switch.tsx",
+   "target": "file:src/lib/cn.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/ui/Switch.tsx",
+   "target": "file:src/lib/motion.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/ui/Textarea.tsx",
+   "target": "file:src/components/ui/FormField.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/ui/Textarea.tsx",
+   "target": "file:src/components/ui/styles.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/ui/Textarea.tsx",
+   "target": "file:src/lib/cn.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/ui/Toast.tsx",
+   "target": "file:src/components/ui/IconButton.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/ui/Toast.tsx",
+   "target": "file:src/lib/cn.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/ui/Toast.tsx",
+   "target": "file:src/lib/motion.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/validators/settings.ts",
+   "target": "file:src/validators/common.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/ui/Money.tsx",
+   "target": "function:src/components/ui/Money.tsx:Money",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/ui/Money.tsx",
+   "target": "function:src/components/ui/Money.tsx:Money",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/ui/RadioGroup.tsx",
+   "target": "function:src/components/ui/RadioGroup.tsx:RadioGroup",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/ui/RadioGroup.tsx",
+   "target": "function:src/components/ui/RadioGroup.tsx:RadioGroup",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/ui/Select.tsx",
+   "target": "function:src/components/ui/Select.tsx:Select",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/ui/Select.tsx",
+   "target": "function:src/components/ui/Select.tsx:Select",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/ui/Stepper.tsx",
+   "target": "function:src/components/ui/Stepper.tsx:Stepper",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/ui/Stepper.tsx",
+   "target": "function:src/components/ui/Stepper.tsx:Stepper",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/ui/Switch.tsx",
+   "target": "function:src/components/ui/Switch.tsx:Switch",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/ui/Switch.tsx",
+   "target": "function:src/components/ui/Switch.tsx:Switch",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/ui/Textarea.tsx",
+   "target": "function:src/components/ui/Textarea.tsx:Textarea",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/ui/Textarea.tsx",
+   "target": "function:src/components/ui/Textarea.tsx:Textarea",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/ui/Toast.tsx",
+   "target": "function:src/components/ui/Toast.tsx:useToast",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/ui/Toast.tsx",
+   "target": "function:src/components/ui/Toast.tsx:useToast",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/ui/Toast.tsx",
+   "target": "function:src/components/ui/Toast.tsx:ToastProvider",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/ui/Toast.tsx",
+   "target": "function:src/components/ui/Toast.tsx:ToastProvider",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/ui/Toast.tsx",
+   "target": "function:src/components/ui/Toast.tsx:ToastCard",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/hooks/useIdempotencyKey.ts",
+   "target": "function:src/hooks/useIdempotencyKey.ts:useIdempotencyKey",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/hooks/useIdempotencyKey.ts",
+   "target": "function:src/hooks/useIdempotencyKey.ts:useIdempotencyKey",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/lib/cn.ts",
+   "target": "function:src/lib/cn.ts:cn",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/lib/cn.ts",
+   "target": "function:src/lib/cn.ts:cn",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/lib/labels.ts",
+   "target": "function:src/lib/labels.ts:perPage",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/lib/labels.ts",
+   "target": "function:src/lib/labels.ts:perPage",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/lib/labels.ts",
+   "target": "function:src/lib/labels.ts:paginateLabels",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/lib/labels.ts",
+   "target": "function:src/lib/labels.ts:paginateLabels",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/lib/money.ts",
+   "target": "function:src/lib/money.ts:formatter",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/lib/money.ts",
+   "target": "function:src/lib/money.ts:formatMoney",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/lib/money.ts",
+   "target": "function:src/lib/money.ts:formatMoney",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/ui/Money.tsx:Money",
+   "target": "function:src/lib/money.ts:formatMoney",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/ui/Select.tsx:Select",
+   "target": "function:src/components/ui/FormField.tsx:useFormField",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/ui/Textarea.tsx:Textarea",
+   "target": "function:src/components/ui/FormField.tsx:useFormField",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/ui/Toast.tsx:ToastProvider",
+   "target": "function:src/components/ui/Toast.tsx:ToastCard",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/lib/money.ts:formatMoney",
+   "target": "function:src/lib/money.ts:formatter",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/lib/labels.ts:paginateLabels",
+   "target": "function:src/lib/labels.ts:perPage",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  }
+ ]
+}

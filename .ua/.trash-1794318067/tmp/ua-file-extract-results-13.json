@@ -1,0 +1,2207 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 19,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 19,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 19,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "src/components/auth/SessionProvider.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 86,
+      "nonEmptyLines": 73,
+      "functions": [
+        {
+          "name": "SessionProvider",
+          "startLine": 28,
+          "endLine": 80,
+          "params": [
+            "{ children }"
+          ]
+        },
+        {
+          "name": "useSession",
+          "startLine": 82,
+          "endLine": 86,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "SessionProvider",
+          "line": 28,
+          "isDefault": false
+        },
+        {
+          "name": "useSession",
+          "line": 82,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "SessionProvider",
+          "callee": "useState",
+          "lineNumber": 29
+        },
+        {
+          "caller": "SessionProvider",
+          "callee": "useState",
+          "lineNumber": 30
+        },
+        {
+          "caller": "SessionProvider",
+          "callee": "useState",
+          "lineNumber": 31
+        },
+        {
+          "caller": "SessionProvider",
+          "callee": "useRef",
+          "lineNumber": 32
+        },
+        {
+          "caller": "SessionProvider",
+          "callee": "useRef",
+          "lineNumber": 33
+        },
+        {
+          "caller": "SessionProvider",
+          "callee": "useCallback",
+          "lineNumber": 35
+        },
+        {
+          "caller": "SessionProvider",
+          "callee": "setExpired",
+          "lineNumber": 38
+        },
+        {
+          "caller": "SessionProvider",
+          "callee": "setExpired",
+          "lineNumber": 40
+        },
+        {
+          "caller": "SessionProvider",
+          "callee": "setSession",
+          "lineNumber": 42
+        },
+        {
+          "caller": "SessionProvider",
+          "callee": "setStatus",
+          "lineNumber": 43
+        },
+        {
+          "caller": "SessionProvider",
+          "callee": "useCallback",
+          "lineNumber": 46
+        },
+        {
+          "caller": "SessionProvider",
+          "callee": "auth.getSession().catch(() => null).then",
+          "lineNumber": 46
+        },
+        {
+          "caller": "SessionProvider",
+          "callee": "auth.getSession().catch",
+          "lineNumber": 46
+        },
+        {
+          "caller": "SessionProvider",
+          "callee": "auth.getSession",
+          "lineNumber": 46
+        },
+        {
+          "caller": "SessionProvider",
+          "callee": "useCallback",
+          "lineNumber": 48
+        },
+        {
+          "caller": "SessionProvider",
+          "callee": "auth.signOut",
+          "lineNumber": 50
+        },
+        {
+          "caller": "SessionProvider",
+          "callee": "setSession",
+          "lineNumber": 52
+        },
+        {
+          "caller": "SessionProvider",
+          "callee": "setStatus",
+          "lineNumber": 53
+        },
+        {
+          "caller": "SessionProvider",
+          "callee": "useEffect",
+          "lineNumber": 56
+        },
+        {
+          "caller": "SessionProvider",
+          "callee": "auth.getSession().catch(() => null).then",
+          "lineNumber": 57
+        },
+        {
+          "caller": "SessionProvider",
+          "callee": "auth.getSession().catch",
+          "lineNumber": 57
+        },
+        {
+          "caller": "SessionProvider",
+          "callee": "auth.getSession",
+          "lineNumber": 57
+        },
+        {
+          "caller": "SessionProvider",
+          "callee": "window.setInterval",
+          "lineNumber": 58
+        },
+        {
+          "caller": "onFocus",
+          "callee": "refresh",
+          "lineNumber": 59
+        },
+        {
+          "caller": "SessionProvider",
+          "callee": "window.addEventListener",
+          "lineNumber": 60
+        },
+        {
+          "caller": "SessionProvider",
+          "callee": "window.clearInterval",
+          "lineNumber": 62
+        },
+        {
+          "caller": "SessionProvider",
+          "callee": "window.removeEventListener",
+          "lineNumber": 63
+        },
+        {
+          "caller": "SessionProvider",
+          "callee": "usePathname",
+          "lineNumber": 68
+        },
+        {
+          "caller": "SessionProvider",
+          "callee": "useEffect",
+          "lineNumber": 69
+        },
+        {
+          "caller": "SessionProvider",
+          "callee": "auth.getSession().catch(() => null).then",
+          "lineNumber": 70
+        },
+        {
+          "caller": "SessionProvider",
+          "callee": "auth.getSession().catch",
+          "lineNumber": 70
+        },
+        {
+          "caller": "SessionProvider",
+          "callee": "auth.getSession",
+          "lineNumber": 70
+        },
+        {
+          "caller": "SessionProvider",
+          "callee": "useDevLocationState",
+          "lineNumber": 74
+        },
+        {
+          "caller": "SessionProvider",
+          "callee": "useMemo",
+          "lineNumber": 75
+        },
+        {
+          "caller": "useSession",
+          "callee": "useContext",
+          "lineNumber": 83
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 2,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/auth/TokenStatus.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 71,
+      "nonEmptyLines": 65,
+      "functions": [
+        {
+          "name": "TokenStatus",
+          "startLine": 36,
+          "endLine": 59,
+          "params": [
+            "{ purpose, problem, onRetry }"
+          ]
+        },
+        {
+          "name": "TokenChecking",
+          "startLine": 62,
+          "endLine": 71,
+          "params": [
+            "{ label }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "TokenStatus",
+          "line": 36,
+          "isDefault": false
+        },
+        {
+          "name": "TokenChecking",
+          "line": 62,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 2,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/auth/useFormAlert.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 35,
+      "nonEmptyLines": 28,
+      "functions": [
+        {
+          "name": "useFormAlert",
+          "startLine": 18,
+          "endLine": 30,
+          "params": [
+            "initial"
+          ]
+        },
+        {
+          "name": "sleep",
+          "startLine": 32,
+          "endLine": 32,
+          "params": [
+            "ms"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "useFormAlert",
+          "line": 18,
+          "isDefault": false
+        },
+        {
+          "name": "sleep",
+          "line": 32,
+          "isDefault": false
+        },
+        {
+          "name": "SUCCESS_PAUSE_MS",
+          "line": 35,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "useFormAlert",
+          "callee": "useState",
+          "lineNumber": 19
+        },
+        {
+          "caller": "useFormAlert",
+          "callee": "useRef",
+          "lineNumber": 20
+        },
+        {
+          "caller": "useFormAlert",
+          "callee": "useAnimationControls",
+          "lineNumber": 21
+        },
+        {
+          "caller": "useFormAlert",
+          "callee": "useEffect",
+          "lineNumber": 23
+        },
+        {
+          "caller": "useFormAlert",
+          "callee": "alertRef.current?.focus",
+          "lineNumber": 25
+        },
+        {
+          "caller": "useFormAlert",
+          "callee": "formControls.start",
+          "lineNumber": 26
+        },
+        {
+          "caller": "sleep",
+          "callee": "setTimeout",
+          "lineNumber": 32
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 3,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/dev/DevStateSwitcher.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 179,
+      "nonEmptyLines": 169,
+      "functions": [
+        {
+          "name": "DevStateSwitcher",
+          "startLine": 104,
+          "endLine": 179,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "DevStateSwitcher",
+          "line": 104,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "DevStateSwitcher",
+          "callee": "useState",
+          "lineNumber": 105
+        },
+        {
+          "caller": "DevStateSwitcher",
+          "callee": "useState",
+          "lineNumber": 106
+        },
+        {
+          "caller": "DevStateSwitcher",
+          "callee": "useSession",
+          "lineNumber": 107
+        },
+        {
+          "caller": "DevStateSwitcher",
+          "callee": "useRouter",
+          "lineNumber": 108
+        },
+        {
+          "caller": "toggle",
+          "callee": "pinned.filter",
+          "lineNumber": 111
+        },
+        {
+          "caller": "toggle",
+          "callee": "setPinned",
+          "lineNumber": 112
+        },
+        {
+          "caller": "toggle",
+          "callee": "pinMockFlags",
+          "lineNumber": 113
+        },
+        {
+          "caller": "DevStateSwitcher",
+          "callee": "setOpen",
+          "lineNumber": 120
+        },
+        {
+          "caller": "DevStateSwitcher",
+          "callee": "mockControls.expireSession",
+          "lineNumber": 132
+        },
+        {
+          "caller": "DevStateSwitcher",
+          "callee": "refresh",
+          "lineNumber": 132
+        },
+        {
+          "caller": "DevStateSwitcher",
+          "callee": "setOpen",
+          "lineNumber": 132
+        },
+        {
+          "caller": "DevStateSwitcher",
+          "callee": "mockControls.reset",
+          "lineNumber": 135
+        },
+        {
+          "caller": "DevStateSwitcher",
+          "callee": "(await import('@/services/mock/db')).resetMockDb",
+          "lineNumber": 135
+        },
+        {
+          "caller": "DevStateSwitcher",
+          "callee": "import",
+          "lineNumber": 135
+        },
+        {
+          "caller": "DevStateSwitcher",
+          "callee": "router.refresh",
+          "lineNumber": 135
+        },
+        {
+          "caller": "DevStateSwitcher",
+          "callee": "FLAGS.map",
+          "lineNumber": 155
+        },
+        {
+          "caller": "DevStateSwitcher",
+          "callee": "pinned.includes",
+          "lineNumber": 156
+        },
+        {
+          "caller": "DevStateSwitcher",
+          "callee": "toggle",
+          "lineNumber": 156
+        },
+        {
+          "caller": "DevStateSwitcher",
+          "callee": "STATES.map",
+          "lineNumber": 161
+        },
+        {
+          "caller": "DevStateSwitcher",
+          "callee": "group.links.map",
+          "lineNumber": 165
+        },
+        {
+          "caller": "DevStateSwitcher",
+          "callee": "setOpen",
+          "lineNumber": 167
+        }
+      ],
+      "metrics": {
+        "importCount": 6,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/dev/DevTools.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 10,
+      "nonEmptyLines": 7,
+      "functions": [
+        {
+          "name": "DevTools",
+          "startLine": 8,
+          "endLine": 10,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "DevTools",
+          "line": 8,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/kiosk/IdleWarning.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 84,
+      "nonEmptyLines": 78,
+      "functions": [
+        {
+          "name": "Countdown",
+          "startLine": 14,
+          "endLine": 45,
+          "params": [
+            "{ onTimeout }"
+          ]
+        },
+        {
+          "name": "IdleWarning",
+          "startLine": 55,
+          "endLine": 84,
+          "params": [
+            "{ open, onStay, onTimeout }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "IDLE_WARNING_SECONDS",
+          "line": 10,
+          "isDefault": false
+        },
+        {
+          "name": "IdleWarning",
+          "line": 55,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "Countdown",
+          "callee": "useState",
+          "lineNumber": 15
+        },
+        {
+          "caller": "Countdown",
+          "callee": "useCountdown",
+          "lineNumber": 16
+        },
+        {
+          "caller": "Countdown",
+          "callee": "useEffect",
+          "lineNumber": 17
+        },
+        {
+          "caller": "Countdown",
+          "callee": "onTimeout",
+          "lineNumber": 18
+        },
+        {
+          "caller": "IdleWarning",
+          "callee": "useRef",
+          "lineNumber": 56
+        },
+        {
+          "caller": "IdleWarning",
+          "callee": "e.preventDefault",
+          "lineNumber": 62
+        },
+        {
+          "caller": "IdleWarning",
+          "callee": "stay.current?.focus",
+          "lineNumber": 63
+        },
+        {
+          "caller": "IdleWarning",
+          "callee": "onStay",
+          "lineNumber": 65
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 2,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/ui/PasswordInput.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 33,
+      "nonEmptyLines": 30,
+      "exports": [
+        {
+          "name": "PasswordInput",
+          "line": 11,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/hooks/useCountdown.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 27,
+      "nonEmptyLines": 23,
+      "functions": [
+        {
+          "name": "useCountdown",
+          "startLine": 13,
+          "endLine": 23,
+          "params": [
+            "lock"
+          ]
+        },
+        {
+          "name": "formatCountdown",
+          "startLine": 25,
+          "endLine": 27,
+          "params": [
+            "sec"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "useCountdown",
+          "line": 13,
+          "isDefault": false
+        },
+        {
+          "name": "formatCountdown",
+          "line": 25,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "useCountdown",
+          "callee": "useState",
+          "lineNumber": 14
+        },
+        {
+          "caller": "useCountdown",
+          "callee": "useEffect",
+          "lineNumber": 15
+        },
+        {
+          "caller": "useCountdown",
+          "callee": "Date.now",
+          "lineNumber": 17
+        },
+        {
+          "caller": "useCountdown",
+          "callee": "window.setInterval",
+          "lineNumber": 18
+        },
+        {
+          "caller": "useCountdown",
+          "callee": "setTick",
+          "lineNumber": 18
+        },
+        {
+          "caller": "useCountdown",
+          "callee": "Math.max",
+          "lineNumber": 18
+        },
+        {
+          "caller": "useCountdown",
+          "callee": "Math.ceil",
+          "lineNumber": 18
+        },
+        {
+          "caller": "useCountdown",
+          "callee": "Date.now",
+          "lineNumber": 18
+        },
+        {
+          "caller": "useCountdown",
+          "callee": "window.clearInterval",
+          "lineNumber": 19
+        },
+        {
+          "caller": "formatCountdown",
+          "callee": "Math.floor",
+          "lineNumber": 26
+        },
+        {
+          "caller": "formatCountdown",
+          "callee": "String(sec % 60).padStart",
+          "lineNumber": 26
+        },
+        {
+          "caller": "formatCountdown",
+          "callee": "String",
+          "lineNumber": 26
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 2,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/hooks/useDevLocationState.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 15,
+      "nonEmptyLines": 12,
+      "functions": [
+        {
+          "name": "noSubscribe",
+          "startLine": 6,
+          "endLine": 6,
+          "params": []
+        },
+        {
+          "name": "useDevLocationState",
+          "startLine": 9,
+          "endLine": 15,
+          "params": [
+            "allowed"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "useDevLocationState",
+          "line": 9,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "useDevLocationState",
+          "callee": "useSyncExternalStore",
+          "lineNumber": 10
+        },
+        {
+          "caller": "useDevLocationState",
+          "callee": "devStateFromLocation",
+          "lineNumber": 12
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/auth/index.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 12,
+      "nonEmptyLines": 9,
+      "exports": [
+        {
+          "name": "AUTH_MODE",
+          "line": 5,
+          "isDefault": false
+        },
+        {
+          "name": "auth",
+          "line": 9,
+          "isDefault": false
+        },
+        {
+          "name": "ROLE_HOME",
+          "line": 12,
+          "isDefault": false
+        },
+        {
+          "name": "postLoginPath",
+          "line": 12,
+          "isDefault": false
+        },
+        {
+          "name": "roleCanAccess",
+          "line": 12,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 5,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/auth/live.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 19,
+      "nonEmptyLines": 17,
+      "functions": [
+        {
+          "name": "notWired",
+          "startLine": 7,
+          "endLine": 7,
+          "params": [
+            "fn"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "liveAuth",
+          "line": 9,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "notWired",
+          "callee": "Promise.reject",
+          "lineNumber": 7
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/auth/mock-cookie.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 26,
+      "nonEmptyLines": 22,
+      "functions": [
+        {
+          "name": "encodeSession",
+          "startLine": 10,
+          "endLine": 12,
+          "params": [
+            "session"
+          ]
+        },
+        {
+          "name": "decodeSession",
+          "startLine": 14,
+          "endLine": 22,
+          "params": [
+            "value"
+          ]
+        },
+        {
+          "name": "isExpired",
+          "startLine": 24,
+          "endLine": 26,
+          "params": [
+            "session",
+            "now"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "MOCK_SESSION_COOKIE",
+          "line": 8,
+          "isDefault": false
+        },
+        {
+          "name": "encodeSession",
+          "line": 10,
+          "isDefault": false
+        },
+        {
+          "name": "decodeSession",
+          "line": 14,
+          "isDefault": false
+        },
+        {
+          "name": "isExpired",
+          "line": 24,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "encodeSession",
+          "callee": "btoa",
+          "lineNumber": 11
+        },
+        {
+          "caller": "encodeSession",
+          "callee": "encodeURIComponent",
+          "lineNumber": 11
+        },
+        {
+          "caller": "encodeSession",
+          "callee": "JSON.stringify",
+          "lineNumber": 11
+        },
+        {
+          "caller": "decodeSession",
+          "callee": "JSON.parse",
+          "lineNumber": 17
+        },
+        {
+          "caller": "decodeSession",
+          "callee": "decodeURIComponent",
+          "lineNumber": 17
+        },
+        {
+          "caller": "decodeSession",
+          "callee": "atob",
+          "lineNumber": 17
+        },
+        {
+          "caller": "isExpired",
+          "callee": "Date.now",
+          "lineNumber": 24
+        },
+        {
+          "caller": "isExpired",
+          "callee": "Date.parse",
+          "lineNumber": 25
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 4,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/auth/mock.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 283,
+      "nonEmptyLines": 246,
+      "functions": [
+        {
+          "name": "seed",
+          "startLine": 52,
+          "endLine": 70,
+          "params": []
+        },
+        {
+          "name": "mockFlags",
+          "startLine": 80,
+          "endLine": 90,
+          "params": []
+        },
+        {
+          "name": "pinnedMockFlags",
+          "startLine": 92,
+          "endLine": 98,
+          "params": []
+        },
+        {
+          "name": "pinMockFlags",
+          "startLine": 100,
+          "endLine": 106,
+          "params": [
+            "flags"
+          ]
+        },
+        {
+          "name": "simulate",
+          "startLine": 108,
+          "endLine": 114,
+          "params": []
+        },
+        {
+          "name": "fail",
+          "startLine": 116,
+          "endLine": 116,
+          "params": [
+            "code",
+            "message",
+            "extra"
+          ]
+        },
+        {
+          "name": "okResult",
+          "startLine": 117,
+          "endLine": 117,
+          "params": [
+            "data"
+          ]
+        },
+        {
+          "name": "writeSession",
+          "startLine": 121,
+          "endLine": 125,
+          "params": [
+            "user",
+            "expires"
+          ]
+        },
+        {
+          "name": "readSession",
+          "startLine": 127,
+          "endLine": 130,
+          "params": []
+        },
+        {
+          "name": "startSession",
+          "startLine": 132,
+          "endLine": 134,
+          "params": [
+            "user"
+          ]
+        },
+        {
+          "name": "invalid",
+          "startLine": 138,
+          "endLine": 140,
+          "params": [
+            "issues"
+          ]
+        },
+        {
+          "name": "lookupToken",
+          "startLine": 142,
+          "endLine": 148,
+          "params": [
+            "token",
+            "purpose"
+          ]
+        },
+        {
+          "name": "toInfo",
+          "startLine": 150,
+          "endLine": 150,
+          "params": [
+            "t"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "MOCK_PASSWORD",
+          "line": 30,
+          "isDefault": false
+        },
+        {
+          "name": "MOCK_SETUP_TOKEN",
+          "line": 31,
+          "isDefault": false
+        },
+        {
+          "name": "LOCKOUT",
+          "line": 49,
+          "isDefault": false
+        },
+        {
+          "name": "mockFlags",
+          "line": 80,
+          "isDefault": false
+        },
+        {
+          "name": "pinnedMockFlags",
+          "line": 92,
+          "isDefault": false
+        },
+        {
+          "name": "pinMockFlags",
+          "line": 100,
+          "isDefault": false
+        },
+        {
+          "name": "mockAuth",
+          "line": 154,
+          "isDefault": false
+        },
+        {
+          "name": "mockControls",
+          "line": 273,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "seed",
+          "callee": "Date.now",
+          "lineNumber": 60
+        },
+        {
+          "caller": "mockFlags",
+          "callee": "new URLSearchParams(window.location.search).get('mock')?.split",
+          "lineNumber": 82
+        },
+        {
+          "caller": "mockFlags",
+          "callee": "new URLSearchParams(window.location.search).get",
+          "lineNumber": 82
+        },
+        {
+          "caller": "mockFlags",
+          "callee": "JSON.parse",
+          "lineNumber": 85
+        },
+        {
+          "caller": "mockFlags",
+          "callee": "sessionStorage.getItem",
+          "lineNumber": 85
+        },
+        {
+          "caller": "mockFlags",
+          "callee": "[...fromUrl, ...pinned].map((f) => f.trim()).filter",
+          "lineNumber": 89
+        },
+        {
+          "caller": "mockFlags",
+          "callee": "[...fromUrl, ...pinned].map",
+          "lineNumber": 89
+        },
+        {
+          "caller": "mockFlags",
+          "callee": "f.trim",
+          "lineNumber": 89
+        },
+        {
+          "caller": "pinnedMockFlags",
+          "callee": "JSON.parse",
+          "lineNumber": 94
+        },
+        {
+          "caller": "pinnedMockFlags",
+          "callee": "sessionStorage.getItem",
+          "lineNumber": 94
+        },
+        {
+          "caller": "pinMockFlags",
+          "callee": "sessionStorage.setItem",
+          "lineNumber": 102
+        },
+        {
+          "caller": "pinMockFlags",
+          "callee": "JSON.stringify",
+          "lineNumber": 102
+        },
+        {
+          "caller": "simulate",
+          "callee": "mockFlags",
+          "lineNumber": 109
+        },
+        {
+          "caller": "simulate",
+          "callee": "setTimeout",
+          "lineNumber": 110
+        },
+        {
+          "caller": "simulate",
+          "callee": "flags.has",
+          "lineNumber": 110
+        },
+        {
+          "caller": "simulate",
+          "callee": "flags.has",
+          "lineNumber": 111
+        },
+        {
+          "caller": "simulate",
+          "callee": "flags.has",
+          "lineNumber": 112
+        },
+        {
+          "caller": "writeSession",
+          "callee": "expires.toISOString",
+          "lineNumber": 122
+        },
+        {
+          "caller": "writeSession",
+          "callee": "encodeSession",
+          "lineNumber": 123
+        },
+        {
+          "caller": "readSession",
+          "callee": "document.cookie.split('; ').find",
+          "lineNumber": 128
+        },
+        {
+          "caller": "readSession",
+          "callee": "document.cookie.split",
+          "lineNumber": 128
+        },
+        {
+          "caller": "readSession",
+          "callee": "c.startsWith",
+          "lineNumber": 128
+        },
+        {
+          "caller": "readSession",
+          "callee": "decodeSession",
+          "lineNumber": 129
+        },
+        {
+          "caller": "readSession",
+          "callee": "raw?.slice",
+          "lineNumber": 129
+        },
+        {
+          "caller": "startSession",
+          "callee": "writeSession",
+          "lineNumber": 133
+        },
+        {
+          "caller": "startSession",
+          "callee": "Date.now",
+          "lineNumber": 133
+        },
+        {
+          "caller": "invalid",
+          "callee": "fail",
+          "lineNumber": 139
+        },
+        {
+          "caller": "lookupToken",
+          "callee": "db.tokens.get",
+          "lineNumber": 143
+        },
+        {
+          "caller": "lookupToken",
+          "callee": "fail",
+          "lineNumber": 144
+        },
+        {
+          "caller": "lookupToken",
+          "callee": "fail",
+          "lineNumber": 145
+        },
+        {
+          "caller": "lookupToken",
+          "callee": "Date.now",
+          "lineNumber": 146
+        },
+        {
+          "caller": "lookupToken",
+          "callee": "fail",
+          "lineNumber": 146
+        },
+        {
+          "caller": "lookupToken",
+          "callee": "okResult",
+          "lineNumber": 147
+        },
+        {
+          "caller": "toInfo",
+          "callee": "new Date(t.expiresAt).toISOString",
+          "lineNumber": 150
+        },
+        {
+          "caller": "getSession",
+          "callee": "readSession",
+          "lineNumber": 156
+        },
+        {
+          "caller": "getSession",
+          "callee": "isExpired",
+          "lineNumber": 157
+        },
+        {
+          "caller": "signIn",
+          "callee": "simulate",
+          "lineNumber": 161
+        },
+        {
+          "caller": "signIn",
+          "callee": "loginSchema.safeParse",
+          "lineNumber": 163
+        },
+        {
+          "caller": "signIn",
+          "callee": "invalid",
+          "lineNumber": 164
+        },
+        {
+          "caller": "signIn",
+          "callee": "Date.now",
+          "lineNumber": 167
+        },
+        {
+          "caller": "signIn",
+          "callee": "db.attempts.get",
+          "lineNumber": 168
+        },
+        {
+          "caller": "signIn",
+          "callee": "fail",
+          "lineNumber": 171
+        },
+        {
+          "caller": "signIn",
+          "callee": "Math.ceil",
+          "lineNumber": 171
+        },
+        {
+          "caller": "signIn",
+          "callee": "db.users.find",
+          "lineNumber": 174
+        },
+        {
+          "caller": "signIn",
+          "callee": "db.attempts.delete",
+          "lineNumber": 176
+        },
+        {
+          "caller": "signIn",
+          "callee": "okResult",
+          "lineNumber": 177
+        },
+        {
+          "caller": "signIn",
+          "callee": "startSession",
+          "lineNumber": 177
+        },
+        {
+          "caller": "signIn",
+          "callee": "db.attempts.set",
+          "lineNumber": 183
+        },
+        {
+          "caller": "signIn",
+          "callee": "fail",
+          "lineNumber": 184
+        },
+        {
+          "caller": "signIn",
+          "callee": "fail",
+          "lineNumber": 185
+        },
+        {
+          "caller": "getSetupStatus",
+          "callee": "simulate",
+          "lineNumber": 193
+        },
+        {
+          "caller": "getSetupStatus",
+          "callee": "okResult",
+          "lineNumber": 195
+        },
+        {
+          "caller": "getSetupStatus",
+          "callee": "mockFlags().has",
+          "lineNumber": 195
+        },
+        {
+          "caller": "getSetupStatus",
+          "callee": "mockFlags",
+          "lineNumber": 195
+        },
+        {
+          "caller": "setup",
+          "callee": "simulate",
+          "lineNumber": 199
+        },
+        {
+          "caller": "setup",
+          "callee": "mockFlags().has",
+          "lineNumber": 201
+        },
+        {
+          "caller": "setup",
+          "callee": "mockFlags",
+          "lineNumber": 201
+        },
+        {
+          "caller": "setup",
+          "callee": "fail",
+          "lineNumber": 201
+        },
+        {
+          "caller": "setup",
+          "callee": "setupSchema.safeParse",
+          "lineNumber": 202
+        },
+        {
+          "caller": "setup",
+          "callee": "invalid",
+          "lineNumber": 203
+        },
+        {
+          "caller": "setup",
+          "callee": "fail",
+          "lineNumber": 204
+        },
+        {
+          "caller": "setup",
+          "callee": "Date.now",
+          "lineNumber": 205
+        },
+        {
+          "caller": "setup",
+          "callee": "db.users.push",
+          "lineNumber": 206
+        },
+        {
+          "caller": "setup",
+          "callee": "okResult",
+          "lineNumber": 208
+        },
+        {
+          "caller": "setup",
+          "callee": "startSession",
+          "lineNumber": 208
+        },
+        {
+          "caller": "getToken",
+          "callee": "simulate",
+          "lineNumber": 212
+        },
+        {
+          "caller": "getToken",
+          "callee": "lookupToken",
+          "lineNumber": 214
+        },
+        {
+          "caller": "getToken",
+          "callee": "okResult",
+          "lineNumber": 215
+        },
+        {
+          "caller": "getToken",
+          "callee": "toInfo",
+          "lineNumber": 215
+        },
+        {
+          "caller": "acceptInvite",
+          "callee": "simulate",
+          "lineNumber": 219
+        },
+        {
+          "caller": "acceptInvite",
+          "callee": "lookupToken",
+          "lineNumber": 221
+        },
+        {
+          "caller": "acceptInvite",
+          "callee": "acceptInviteSchema.safeParse",
+          "lineNumber": 223
+        },
+        {
+          "caller": "acceptInvite",
+          "callee": "invalid",
+          "lineNumber": 224
+        },
+        {
+          "caller": "acceptInvite",
+          "callee": "db.users.find",
+          "lineNumber": 225
+        },
+        {
+          "caller": "acceptInvite",
+          "callee": "Date.now",
+          "lineNumber": 227
+        },
+        {
+          "caller": "acceptInvite",
+          "callee": "db.users.push",
+          "lineNumber": 228
+        },
+        {
+          "caller": "acceptInvite",
+          "callee": "Object.assign",
+          "lineNumber": 230
+        },
+        {
+          "caller": "acceptInvite",
+          "callee": "Date.now",
+          "lineNumber": 231
+        },
+        {
+          "caller": "acceptInvite",
+          "callee": "okResult",
+          "lineNumber": 232
+        },
+        {
+          "caller": "acceptInvite",
+          "callee": "startSession",
+          "lineNumber": 232
+        },
+        {
+          "caller": "requestReset",
+          "callee": "simulate",
+          "lineNumber": 236
+        },
+        {
+          "caller": "requestReset",
+          "callee": "forgotPasswordSchema.safeParse",
+          "lineNumber": 238
+        },
+        {
+          "caller": "requestReset",
+          "callee": "invalid",
+          "lineNumber": 239
+        },
+        {
+          "caller": "requestReset",
+          "callee": "Date.now",
+          "lineNumber": 241
+        },
+        {
+          "caller": "requestReset",
+          "callee": "(db.resets.get(email) ?? []).filter",
+          "lineNumber": 242
+        },
+        {
+          "caller": "requestReset",
+          "callee": "db.resets.get",
+          "lineNumber": 242
+        },
+        {
+          "caller": "requestReset",
+          "callee": "fail",
+          "lineNumber": 244
+        },
+        {
+          "caller": "requestReset",
+          "callee": "Math.ceil",
+          "lineNumber": 244
+        },
+        {
+          "caller": "requestReset",
+          "callee": "db.resets.set",
+          "lineNumber": 246
+        },
+        {
+          "caller": "requestReset",
+          "callee": "db.users.find",
+          "lineNumber": 247
+        },
+        {
+          "caller": "requestReset",
+          "callee": "Math.random().toString(36).slice",
+          "lineNumber": 249
+        },
+        {
+          "caller": "requestReset",
+          "callee": "Math.random().toString",
+          "lineNumber": 249
+        },
+        {
+          "caller": "requestReset",
+          "callee": "Math.random",
+          "lineNumber": 249
+        },
+        {
+          "caller": "requestReset",
+          "callee": "db.tokens.set",
+          "lineNumber": 250
+        },
+        {
+          "caller": "requestReset",
+          "callee": "okResult",
+          "lineNumber": 253
+        },
+        {
+          "caller": "resetPassword",
+          "callee": "simulate",
+          "lineNumber": 257
+        },
+        {
+          "caller": "resetPassword",
+          "callee": "lookupToken",
+          "lineNumber": 259
+        },
+        {
+          "caller": "resetPassword",
+          "callee": "resetPasswordSchema.safeParse",
+          "lineNumber": 261
+        },
+        {
+          "caller": "resetPassword",
+          "callee": "invalid",
+          "lineNumber": 262
+        },
+        {
+          "caller": "resetPassword",
+          "callee": "db.users.find",
+          "lineNumber": 263
+        },
+        {
+          "caller": "resetPassword",
+          "callee": "Date.now",
+          "lineNumber": 265
+        },
+        {
+          "caller": "resetPassword",
+          "callee": "db.attempts.delete",
+          "lineNumber": 266
+        },
+        {
+          "caller": "resetPassword",
+          "callee": "okResult",
+          "lineNumber": 267
+        },
+        {
+          "caller": "expireSession",
+          "callee": "readSession",
+          "lineNumber": 276
+        },
+        {
+          "caller": "expireSession",
+          "callee": "writeSession",
+          "lineNumber": 277
+        },
+        {
+          "caller": "expireSession",
+          "callee": "Date.now",
+          "lineNumber": 277
+        },
+        {
+          "caller": "reset",
+          "callee": "seed",
+          "lineNumber": 281
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 8,
+        "functionCount": 13,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/auth/redirect.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 29,
+      "nonEmptyLines": 23,
+      "functions": [
+        {
+          "name": "under",
+          "startLine": 5,
+          "endLine": 5,
+          "params": [
+            "path",
+            "base"
+          ]
+        },
+        {
+          "name": "roleCanAccess",
+          "startLine": 11,
+          "endLine": 14,
+          "params": [
+            "role",
+            "path"
+          ]
+        },
+        {
+          "name": "postLoginPath",
+          "startLine": 20,
+          "endLine": 27,
+          "params": [
+            "role",
+            "next"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "ROLE_HOME",
+          "line": 3,
+          "isDefault": false
+        },
+        {
+          "name": "STAFF_ADMIN_PATHS",
+          "line": 8,
+          "isDefault": false
+        },
+        {
+          "name": "roleCanAccess",
+          "line": 11,
+          "isDefault": false
+        },
+        {
+          "name": "postLoginPath",
+          "line": 20,
+          "isDefault": false
+        },
+        {
+          "name": "AUTH_PATHS",
+          "line": 29,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "under",
+          "callee": "path.startsWith",
+          "lineNumber": 5
+        },
+        {
+          "caller": "roleCanAccess",
+          "callee": "under",
+          "lineNumber": 12
+        },
+        {
+          "caller": "roleCanAccess",
+          "callee": "STAFF_ADMIN_PATHS.some",
+          "lineNumber": 12
+        },
+        {
+          "caller": "roleCanAccess",
+          "callee": "under",
+          "lineNumber": 12
+        },
+        {
+          "caller": "postLoginPath",
+          "callee": "next.startsWith",
+          "lineNumber": 21
+        },
+        {
+          "caller": "postLoginPath",
+          "callee": "next.startsWith",
+          "lineNumber": 21
+        },
+        {
+          "caller": "postLoginPath",
+          "callee": "next.startsWith",
+          "lineNumber": 21
+        },
+        {
+          "caller": "postLoginPath",
+          "callee": "next.split",
+          "lineNumber": 22
+        },
+        {
+          "caller": "postLoginPath",
+          "callee": "AUTH_PATHS.some",
+          "lineNumber": 23
+        },
+        {
+          "caller": "postLoginPath",
+          "callee": "path.startsWith",
+          "lineNumber": 23
+        },
+        {
+          "caller": "postLoginPath",
+          "callee": "roleCanAccess",
+          "lineNumber": 24
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 5,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/auth/types.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 70,
+      "nonEmptyLines": 61,
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/dev-state.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 16,
+      "nonEmptyLines": 14,
+      "functions": [
+        {
+          "name": "devState",
+          "startLine": 5,
+          "endLine": 9,
+          "params": [
+            "value",
+            "allowed"
+          ]
+        },
+        {
+          "name": "devStateFromLocation",
+          "startLine": 12,
+          "endLine": 15,
+          "params": [
+            "allowed"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "devState",
+          "line": 5,
+          "isDefault": false
+        },
+        {
+          "name": "devStateFromLocation",
+          "line": 12,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "devState",
+          "callee": "Array.isArray",
+          "lineNumber": 7
+        },
+        {
+          "caller": "devState",
+          "callee": "allowed.includes",
+          "lineNumber": 8
+        },
+        {
+          "caller": "devStateFromLocation",
+          "callee": "devState",
+          "lineNumber": 14
+        },
+        {
+          "caller": "devStateFromLocation",
+          "callee": "new URLSearchParams(window.location.search).get",
+          "lineNumber": 14
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 2,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/proxy.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 68,
+      "nonEmptyLines": 56,
+      "functions": [
+        {
+          "name": "readSession",
+          "startLine": 20,
+          "endLine": 28,
+          "params": [
+            "req"
+          ]
+        },
+        {
+          "name": "under",
+          "startLine": 30,
+          "endLine": 30,
+          "params": [
+            "path",
+            "base"
+          ]
+        },
+        {
+          "name": "toLogin",
+          "startLine": 32,
+          "endLine": 37,
+          "params": [
+            "req",
+            "expired"
+          ]
+        },
+        {
+          "name": "proxy",
+          "startLine": 39,
+          "endLine": 64,
+          "params": [
+            "req"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "proxy",
+          "line": 39,
+          "isDefault": false
+        },
+        {
+          "name": "config",
+          "line": 66,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "readSession",
+          "callee": "decodeSession",
+          "lineNumber": 25
+        },
+        {
+          "caller": "readSession",
+          "callee": "req.cookies.get",
+          "lineNumber": 25
+        },
+        {
+          "caller": "readSession",
+          "callee": "isExpired",
+          "lineNumber": 27
+        },
+        {
+          "caller": "under",
+          "callee": "path.startsWith",
+          "lineNumber": 30
+        },
+        {
+          "caller": "toLogin",
+          "callee": "url.searchParams.set",
+          "lineNumber": 34
+        },
+        {
+          "caller": "toLogin",
+          "callee": "url.searchParams.set",
+          "lineNumber": 35
+        },
+        {
+          "caller": "toLogin",
+          "callee": "NextResponse.redirect",
+          "lineNumber": 36
+        },
+        {
+          "caller": "proxy",
+          "callee": "readSession",
+          "lineNumber": 41
+        },
+        {
+          "caller": "proxy",
+          "callee": "under",
+          "lineNumber": 44
+        },
+        {
+          "caller": "proxy",
+          "callee": "under",
+          "lineNumber": 44
+        },
+        {
+          "caller": "proxy",
+          "callee": "req.cookies.has",
+          "lineNumber": 45
+        },
+        {
+          "caller": "proxy",
+          "callee": "NextResponse.next",
+          "lineNumber": 45
+        },
+        {
+          "caller": "proxy",
+          "callee": "NextResponse.redirect",
+          "lineNumber": 46
+        },
+        {
+          "caller": "proxy",
+          "callee": "under",
+          "lineNumber": 49
+        },
+        {
+          "caller": "proxy",
+          "callee": "under",
+          "lineNumber": 49
+        },
+        {
+          "caller": "proxy",
+          "callee": "toLogin",
+          "lineNumber": 50
+        },
+        {
+          "caller": "proxy",
+          "callee": "roleCanAccess",
+          "lineNumber": 51
+        },
+        {
+          "caller": "proxy",
+          "callee": "url.searchParams.set",
+          "lineNumber": 53
+        },
+        {
+          "caller": "proxy",
+          "callee": "NextResponse.redirect",
+          "lineNumber": 54
+        },
+        {
+          "caller": "proxy",
+          "callee": "NextResponse.next",
+          "lineNumber": 56
+        },
+        {
+          "caller": "proxy",
+          "callee": "SIGNED_OUT_ONLY.some",
+          "lineNumber": 59
+        },
+        {
+          "caller": "proxy",
+          "callee": "under",
+          "lineNumber": 59
+        },
+        {
+          "caller": "proxy",
+          "callee": "NextResponse.redirect",
+          "lineNumber": 60
+        },
+        {
+          "caller": "proxy",
+          "callee": "NextResponse.next",
+          "lineNumber": 63
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 2,
+        "functionCount": 4,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/validators/auth.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 61,
+      "nonEmptyLines": 51,
+      "functions": [
+        {
+          "name": "confirmMatches",
+          "startLine": 20,
+          "endLine": 20,
+          "params": [
+            "v"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "newPassword",
+          "line": 12,
+          "isDefault": false
+        },
+        {
+          "name": "loginSchema",
+          "line": 23,
+          "isDefault": false
+        },
+        {
+          "name": "setupSchema",
+          "line": 28,
+          "isDefault": false
+        },
+        {
+          "name": "acceptInviteSchema",
+          "line": 40,
+          "isDefault": false
+        },
+        {
+          "name": "forgotPasswordSchema",
+          "line": 48,
+          "isDefault": false
+        },
+        {
+          "name": "resetPasswordSchema",
+          "line": 50,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 6,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/validators/password.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 68,
+      "nonEmptyLines": 60,
+      "functions": [
+        {
+          "name": "isCommonPassword",
+          "startLine": 28,
+          "endLine": 33,
+          "params": [
+            "pw"
+          ]
+        },
+        {
+          "name": "passwordStrength",
+          "startLine": 54,
+          "endLine": 60,
+          "params": [
+            "pw"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "PASSWORD_MIN",
+          "line": 6,
+          "isDefault": false
+        },
+        {
+          "name": "PASSWORD_MAX",
+          "line": 7,
+          "isDefault": false
+        },
+        {
+          "name": "isCommonPassword",
+          "line": 28,
+          "isDefault": false
+        },
+        {
+          "name": "PASSWORD_RULES",
+          "line": 41,
+          "isDefault": false
+        },
+        {
+          "name": "passwordStrength",
+          "line": 54,
+          "isDefault": false
+        },
+        {
+          "name": "STRENGTH_LABEL",
+          "line": 62,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "isCommonPassword",
+          "callee": "pw.toLowerCase",
+          "lineNumber": 29
+        },
+        {
+          "caller": "isCommonPassword",
+          "callee": "COMMON.has",
+          "lineNumber": 30
+        },
+        {
+          "caller": "isCommonPassword",
+          "callee": "lower.replace",
+          "lineNumber": 31
+        },
+        {
+          "caller": "isCommonPassword",
+          "callee": "BASE_WORDS.has",
+          "lineNumber": 32
+        },
+        {
+          "caller": "passwordStrength",
+          "callee": "PASSWORD_RULES.filter",
+          "lineNumber": 56
+        },
+        {
+          "caller": "passwordStrength",
+          "callee": "r.test",
+          "lineNumber": 56
+        },
+        {
+          "caller": "passwordStrength",
+          "callee": "[/[a-z]/, /[A-Z]/, /\\d/, /[^A-Za-z0-9]/].filter",
+          "lineNumber": 58
+        },
+        {
+          "caller": "passwordStrength",
+          "callee": "re.test",
+          "lineNumber": 58
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 6,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    }
+  ]
+}

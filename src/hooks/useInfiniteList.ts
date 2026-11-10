@@ -1,0 +1,41 @@
+'use client';
+
+import { useCallback } from 'react';
+import useSWRInfinite from 'swr/infinite';
+import type { Paged } from '@/services';
+import { pagedKey } from './usePagedList';
+
+/**
+ * A server-paged list shown as one growing list (kiosk catalogue, D-172). Same SWR cache and
+ * page keys as usePagedList; `loadMore()` fetches the next page. When the filters change, the
+ * old items stay on screen (`stale`, dim them) until page 1 of the new filters lands.
+ */
+export function useInfiniteList<T, F extends object>(name: string, filters: F, fetcher: (args: F & { page: number; pageSize: number }) => Promise<Paged<T>>, pageSize = 24) {
+  const getKey = (index: number, previous: Paged<T> | null) => (previous && previous.page * previous.pageSize >= previous.total ? null : pagedKey(name, filters, index + 1, pageSize));
+  const { data, error, size, setSize, isLoading, isValidating, mutate } = useSWRInfinite<Paged<T>>(
+    getKey,
+    // The page number is the second-to-last segment of the key.
+    (key: string) => fetcher({ ...filters, page: Number(key.split(':').at(-2)), pageSize }),
+    { revalidateFirstPage: false }
+  );
+  const total = data?.[0]?.total ?? 0;
+  const items = data?.flatMap((p) => p.items) ?? [];
+  const hasMore = items.length < total;
+  const loadingMore = !isLoading && size > (data?.length ?? 0);
+  const loadMore = useCallback(() => {
+    if (!isValidating && hasMore) void setSize((s) => s + 1);
+  }, [hasMore, isValidating, setSize]);
+  return {
+    items,
+    total,
+    error,
+    hasMore,
+    loadMore,
+    loadingMore,
+    /** Nothing to show yet: first load. */
+    pending: isLoading && data === undefined,
+    /** Showing the previous filters' items while the new ones load. */
+    stale: isLoading && data !== undefined,
+    reload: () => void mutate(),
+  };
+}

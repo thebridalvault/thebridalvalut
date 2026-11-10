@@ -1,0 +1,1326 @@
+{
+ "nodes": [
+  {
+   "id": "file:src/app/(admin)/admin/bookings/BookingsList.tsx",
+   "type": "file",
+   "name": "BookingsList.tsx",
+   "filePath": "src/app/(admin)/admin/bookings/BookingsList.tsx",
+   "summary": "Admin bookings list screen (AD) with status tabs and counts, date presets, search, URL-synced filters, and switchable list, calendar and timeline views backed by a paged bookings query.",
+   "tags": [
+    "component",
+    "admin",
+    "bookings",
+    "data-table",
+    "url-state"
+   ],
+   "complexity": "complex",
+   "languageNotes": "Lazy calendar/timeline views are preloaded on pointer/focus intent, and filters live in the URL via replaceState so reloads keep them."
+  },
+  {
+   "id": "function:src/app/(admin)/admin/bookings/BookingsList.tsx:presetRange",
+   "type": "function",
+   "name": "presetRange",
+   "filePath": "src/app/(admin)/admin/bookings/BookingsList.tsx",
+   "lineRange": [
+    64,
+    81
+   ],
+   "summary": "Maps a date preset (today, week, next7, month, custom) to the store-day range it covers.",
+   "tags": [
+    "utility",
+    "dates",
+    "filtering"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/app/(admin)/admin/bookings/BookingsList.tsx:BookingsList",
+   "type": "function",
+   "name": "BookingsList",
+   "filePath": "src/app/(admin)/admin/bookings/BookingsList.tsx",
+   "lineRange": [
+    89,
+    306
+   ],
+   "summary": "Main bookings list component combining status tabs, filters, URL sync and list/calendar/timeline views.",
+   "tags": [
+    "component",
+    "admin",
+    "bookings"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:src/app/(admin)/admin/bookings/BookingsList.tsx:DatesDialog",
+   "type": "function",
+   "name": "DatesDialog",
+   "filePath": "src/app/(admin)/admin/bookings/BookingsList.tsx",
+   "lineRange": [
+    308,
+    330
+   ],
+   "summary": "Modal for choosing a custom date range to filter bookings.",
+   "tags": [
+    "component",
+    "modal",
+    "dates"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/app/(admin)/admin/customers/CustomersList.tsx",
+   "type": "file",
+   "name": "CustomersList.tsx",
+   "filePath": "src/app/(admin)/admin/customers/CustomersList.tsx",
+   "summary": "Admin customers list with debounced search and a segment filter, paging customers through usePagedList and navigating to the customer detail on row click.",
+   "tags": [
+    "component",
+    "admin",
+    "customers",
+    "data-table",
+    "search"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/app/(admin)/admin/customers/CustomersList.tsx:CustomersList",
+   "type": "function",
+   "name": "CustomersList",
+   "filePath": "src/app/(admin)/admin/customers/CustomersList.tsx",
+   "lineRange": [
+    27,
+    117
+   ],
+   "summary": "Customers list with search, filter and paged DataTable linking to customer details.",
+   "tags": [
+    "component",
+    "admin",
+    "customers"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:src/app/(admin)/admin/inventory/InventoryList.tsx",
+   "type": "file",
+   "name": "InventoryList.tsx",
+   "filePath": "src/app/(admin)/admin/inventory/InventoryList.tsx",
+   "summary": "Admin inventory browser (AD-02) showing products as a dense table or photo grid, with category/mode/status/size/colour and availability-window filters, bulk selection and product actions.",
+   "tags": [
+    "component",
+    "admin",
+    "inventory",
+    "data-table",
+    "filtering"
+   ],
+   "complexity": "complex",
+   "languageNotes": "Exports inventoryQuery so the server page and prefetch build the same SWR cache key as the client list."
+  },
+  {
+   "id": "function:src/app/(admin)/admin/inventory/InventoryList.tsx:inventoryQuery",
+   "type": "function",
+   "name": "inventoryQuery",
+   "filePath": "src/app/(admin)/admin/inventory/InventoryList.tsx",
+   "lineRange": [
+    48,
+    57
+   ],
+   "summary": "Converts inventory filter state into the products list query, only applying availability when both dates are set.",
+   "tags": [
+    "utility",
+    "query-builder",
+    "inventory"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/app/(admin)/admin/inventory/InventoryList.tsx:InventoryList",
+   "type": "function",
+   "name": "InventoryList",
+   "filePath": "src/app/(admin)/admin/inventory/InventoryList.tsx",
+   "lineRange": [
+    62,
+    313
+   ],
+   "summary": "Main inventory screen with table/grid modes, filters, selection and bulk actions.",
+   "tags": [
+    "component",
+    "admin",
+    "inventory"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:src/app/(admin)/admin/inventory/InventoryList.tsx:Prices",
+   "type": "function",
+   "name": "Prices",
+   "filePath": "src/app/(admin)/admin/inventory/InventoryList.tsx",
+   "lineRange": [
+    324,
+    339
+   ],
+   "summary": "Renders rent and sale prices for a product in store currency.",
+   "tags": [
+    "component",
+    "money",
+    "inventory"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/app/(admin)/admin/inventory/InventoryList.tsx:ProductGrid",
+   "type": "function",
+   "name": "ProductGrid",
+   "filePath": "src/app/(admin)/admin/inventory/InventoryList.tsx",
+   "lineRange": [
+    341,
+    417
+   ],
+   "summary": "Photo grid view of products with selection checkboxes and status badges.",
+   "tags": [
+    "component",
+    "grid",
+    "inventory"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/app/(admin)/admin/inventory/InventoryList.tsx:DatesDialog",
+   "type": "function",
+   "name": "DatesDialog",
+   "filePath": "src/app/(admin)/admin/inventory/InventoryList.tsx",
+   "lineRange": [
+    419,
+    442
+   ],
+   "summary": "Modal for picking an availability window to filter inventory.",
+   "tags": [
+    "component",
+    "modal",
+    "dates"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/app/(admin)/admin/settings/CategoriesTab.tsx",
+   "type": "file",
+   "name": "CategoriesTab.tsx",
+   "filePath": "src/app/(admin)/admin/settings/CategoriesTab.tsx",
+   "summary": "Settings tab for managing product categories: lists them, creates new ones, renames via a modal form, and deletes with confirmation, all through the typed api client.",
+   "tags": [
+    "component",
+    "admin",
+    "settings",
+    "crud",
+    "categories"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/app/(admin)/admin/settings/CategoriesTab.tsx:CategoriesTab",
+   "type": "function",
+   "name": "CategoriesTab",
+   "filePath": "src/app/(admin)/admin/settings/CategoriesTab.tsx",
+   "lineRange": [
+    22,
+    129
+   ],
+   "summary": "Categories settings tab with create, rename and delete flows.",
+   "tags": [
+    "component",
+    "settings",
+    "crud"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/app/(admin)/admin/settings/CategoriesTab.tsx:RenameForm",
+   "type": "function",
+   "name": "RenameForm",
+   "filePath": "src/app/(admin)/admin/settings/CategoriesTab.tsx",
+   "lineRange": [
+    140,
+    166
+   ],
+   "summary": "Form that validates and saves a category rename.",
+   "tags": [
+    "component",
+    "form",
+    "validation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/app/(admin)/admin/staff/StaffManagement.tsx",
+   "type": "file",
+   "name": "StaffManagement.tsx",
+   "filePath": "src/app/(admin)/admin/staff/StaffManagement.tsx",
+   "summary": "Admin staff management screen listing users with filters, inviting staff via a lazily loaded invite modal, changing roles, resending/revoking invites, resetting passwords and deactivating accounts.",
+   "tags": [
+    "component",
+    "admin",
+    "staff",
+    "user-management",
+    "lazy-loading"
+   ],
+   "complexity": "complex",
+   "languageNotes": "InviteModal is code-split with lazyComponent and preloaded on hover/focus of the invite button (D-94)."
+  },
+  {
+   "id": "function:src/app/(admin)/admin/staff/StaffManagement.tsx:StaffManagement",
+   "type": "function",
+   "name": "StaffManagement",
+   "filePath": "src/app/(admin)/admin/staff/StaffManagement.tsx",
+   "lineRange": [
+    43,
+    280
+   ],
+   "summary": "Staff list with invite, role change, reset, revoke and deactivate actions.",
+   "tags": [
+    "component",
+    "admin",
+    "user-management"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:src/app/(admin)/admin/staff/StaffManagement.tsx:RoleModal",
+   "type": "function",
+   "name": "RoleModal",
+   "filePath": "src/app/(admin)/admin/staff/StaffManagement.tsx",
+   "lineRange": [
+    282,
+    327
+   ],
+   "summary": "Dialog to change a staff member's role via the users API.",
+   "tags": [
+    "component",
+    "modal",
+    "roles"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:src/app/(admin)/admin/staff/page.tsx",
+   "type": "file",
+   "name": "page.tsx",
+   "filePath": "src/app/(admin)/admin/staff/page.tsx",
+   "summary": "Next.js route page for /admin/staff that sets the page metadata and renders the StaffManagement client screen.",
+   "tags": [
+    "entry-point",
+    "route",
+    "admin",
+    "staff"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/app/(admin)/admin/staff/page.tsx:StaffPage",
+   "type": "function",
+   "name": "StaffPage",
+   "filePath": "src/app/(admin)/admin/staff/page.tsx",
+   "lineRange": [
+    6,
+    8
+   ],
+   "summary": "Route component rendering StaffManagement.",
+   "tags": [
+    "route",
+    "page",
+    "admin"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/app/(admin)/admin/staff/roles.ts",
+   "type": "file",
+   "name": "roles.ts",
+   "filePath": "src/app/(admin)/admin/staff/roles.ts",
+   "summary": "Shared role option list (staff, admin) with labels and permission descriptions used by the invite form and the change-role dialog.",
+   "tags": [
+    "constants",
+    "staff",
+    "roles",
+    "authorization"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/app/(admin)/layout.tsx",
+   "type": "file",
+   "name": "layout.tsx",
+   "filePath": "src/app/(admin)/layout.tsx",
+   "summary": "Route-group layout for the admin area that wraps every admin page in the AdminShell.",
+   "tags": [
+    "layout",
+    "admin",
+    "entry-point",
+    "shell"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/app/(admin)/layout.tsx:AdminLayout",
+   "type": "function",
+   "name": "AdminLayout",
+   "filePath": "src/app/(admin)/layout.tsx",
+   "lineRange": [
+    4,
+    6
+   ],
+   "summary": "Wraps admin children in AdminShell.",
+   "tags": [
+    "layout",
+    "admin",
+    "shell"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:src/app/(admin)/admin/bookings/BookingsList.tsx",
+   "target": "function:src/app/(admin)/admin/bookings/BookingsList.tsx:presetRange",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/BookingsList.tsx",
+   "target": "function:src/app/(admin)/admin/bookings/BookingsList.tsx:BookingsList",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/BookingsList.tsx",
+   "target": "function:src/app/(admin)/admin/bookings/BookingsList.tsx:BookingsList",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/BookingsList.tsx",
+   "target": "function:src/app/(admin)/admin/bookings/BookingsList.tsx:DatesDialog",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/BookingsList.tsx",
+   "target": "file:src/components/admin/DetailParts.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/BookingsList.tsx",
+   "target": "file:src/components/admin/FilterBar.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/BookingsList.tsx",
+   "target": "file:src/components/admin/PageHeader.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/BookingsList.tsx",
+   "target": "file:src/components/admin/prefetch.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/BookingsList.tsx",
+   "target": "file:src/components/bookings/LazyViews.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/BookingsList.tsx",
+   "target": "file:src/components/bookings/shared.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/BookingsList.tsx",
+   "target": "file:src/components/bookings/views.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/BookingsList.tsx",
+   "target": "file:src/components/settings/StoreProvider.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/BookingsList.tsx",
+   "target": "file:src/components/ui/Button.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/BookingsList.tsx",
+   "target": "file:src/components/ui/DataTable.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/BookingsList.tsx",
+   "target": "file:src/components/ui/DateRangePicker.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/BookingsList.tsx",
+   "target": "file:src/components/ui/IconButton.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/BookingsList.tsx",
+   "target": "file:src/components/ui/Modal.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/BookingsList.tsx",
+   "target": "file:src/components/ui/SegmentedControl.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/BookingsList.tsx",
+   "target": "file:src/components/ui/StatusPill.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/BookingsList.tsx",
+   "target": "file:src/components/ui/Tabs.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/BookingsList.tsx",
+   "target": "file:src/hooks/useDebouncedValue.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/BookingsList.tsx",
+   "target": "file:src/hooks/usePagedList.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/BookingsList.tsx",
+   "target": "file:src/hooks/useQuery.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/BookingsList.tsx",
+   "target": "file:src/hooks/useStoreToday.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/BookingsList.tsx",
+   "target": "file:src/lib/booking-status.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/BookingsList.tsx",
+   "target": "file:src/lib/day.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/BookingsList.tsx",
+   "target": "file:src/services/bookings.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/bookings/BookingsList.tsx",
+   "target": "file:src/services/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/customers/CustomersList.tsx",
+   "target": "function:src/app/(admin)/admin/customers/CustomersList.tsx:CustomersList",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/(admin)/admin/customers/CustomersList.tsx",
+   "target": "function:src/app/(admin)/admin/customers/CustomersList.tsx:CustomersList",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/app/(admin)/admin/customers/CustomersList.tsx",
+   "target": "file:src/components/admin/FilterBar.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/customers/CustomersList.tsx",
+   "target": "file:src/components/admin/PageHeader.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/customers/CustomersList.tsx",
+   "target": "file:src/components/admin/prefetch.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/customers/CustomersList.tsx",
+   "target": "file:src/components/settings/StoreProvider.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/customers/CustomersList.tsx",
+   "target": "file:src/components/ui/Badge.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/customers/CustomersList.tsx",
+   "target": "file:src/components/ui/Button.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/customers/CustomersList.tsx",
+   "target": "file:src/components/ui/DataTable.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/customers/CustomersList.tsx",
+   "target": "file:src/hooks/useDebouncedValue.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/customers/CustomersList.tsx",
+   "target": "file:src/hooks/usePagedList.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/customers/CustomersList.tsx",
+   "target": "file:src/services/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/InventoryList.tsx",
+   "target": "function:src/app/(admin)/admin/inventory/InventoryList.tsx:inventoryQuery",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/InventoryList.tsx",
+   "target": "function:src/app/(admin)/admin/inventory/InventoryList.tsx:inventoryQuery",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/InventoryList.tsx",
+   "target": "function:src/app/(admin)/admin/inventory/InventoryList.tsx:InventoryList",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/InventoryList.tsx",
+   "target": "function:src/app/(admin)/admin/inventory/InventoryList.tsx:InventoryList",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/InventoryList.tsx",
+   "target": "function:src/app/(admin)/admin/inventory/InventoryList.tsx:Prices",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/InventoryList.tsx",
+   "target": "function:src/app/(admin)/admin/inventory/InventoryList.tsx:ProductGrid",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/InventoryList.tsx",
+   "target": "function:src/app/(admin)/admin/inventory/InventoryList.tsx:DatesDialog",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/InventoryList.tsx",
+   "target": "file:src/components/admin/FilterBar.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/InventoryList.tsx",
+   "target": "file:src/components/admin/PageHeader.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/InventoryList.tsx",
+   "target": "file:src/components/admin/prefetch.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/InventoryList.tsx",
+   "target": "file:src/components/inventory/ProductActions.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/InventoryList.tsx",
+   "target": "file:src/components/inventory/product-status.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/InventoryList.tsx",
+   "target": "file:src/components/settings/StoreProvider.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/InventoryList.tsx",
+   "target": "file:src/components/ui/Badge.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/InventoryList.tsx",
+   "target": "file:src/components/ui/Button.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/InventoryList.tsx",
+   "target": "file:src/components/ui/Card.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/InventoryList.tsx",
+   "target": "file:src/components/ui/Checkbox.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/InventoryList.tsx",
+   "target": "file:src/components/ui/DataTable.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/InventoryList.tsx",
+   "target": "file:src/components/ui/DateRangePicker.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/InventoryList.tsx",
+   "target": "file:src/components/ui/EmptyState.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/InventoryList.tsx",
+   "target": "file:src/components/ui/FormField.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/InventoryList.tsx",
+   "target": "file:src/components/ui/IconButton.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/InventoryList.tsx",
+   "target": "file:src/components/ui/Menu.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/InventoryList.tsx",
+   "target": "file:src/components/ui/Modal.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/InventoryList.tsx",
+   "target": "file:src/components/ui/Pager.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/InventoryList.tsx",
+   "target": "file:src/components/ui/ProductImage.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/InventoryList.tsx",
+   "target": "file:src/components/ui/SegmentedControl.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/InventoryList.tsx",
+   "target": "file:src/components/ui/Skeleton.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/InventoryList.tsx",
+   "target": "file:src/components/ui/styles.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/InventoryList.tsx",
+   "target": "file:src/hooks/useDebouncedValue.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/InventoryList.tsx",
+   "target": "file:src/hooks/useOnline.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/InventoryList.tsx",
+   "target": "file:src/hooks/usePagedList.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/InventoryList.tsx",
+   "target": "file:src/hooks/useQuery.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/InventoryList.tsx",
+   "target": "file:src/hooks/useStoreToday.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/InventoryList.tsx",
+   "target": "file:src/hooks/useStoredFlag.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/InventoryList.tsx",
+   "target": "file:src/lib/cn.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/inventory/InventoryList.tsx",
+   "target": "file:src/services/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/CategoriesTab.tsx",
+   "target": "function:src/app/(admin)/admin/settings/CategoriesTab.tsx:CategoriesTab",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/CategoriesTab.tsx",
+   "target": "function:src/app/(admin)/admin/settings/CategoriesTab.tsx:CategoriesTab",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/CategoriesTab.tsx",
+   "target": "function:src/app/(admin)/admin/settings/CategoriesTab.tsx:RenameForm",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/CategoriesTab.tsx",
+   "target": "file:src/app/(admin)/admin/settings/shared.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/CategoriesTab.tsx",
+   "target": "file:src/components/ui/Alert.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/CategoriesTab.tsx",
+   "target": "file:src/components/ui/Button.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/CategoriesTab.tsx",
+   "target": "file:src/components/ui/ConfirmDialog.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/CategoriesTab.tsx",
+   "target": "file:src/components/ui/DataTable.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/CategoriesTab.tsx",
+   "target": "file:src/components/ui/FormField.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/CategoriesTab.tsx",
+   "target": "file:src/components/ui/IconButton.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/CategoriesTab.tsx",
+   "target": "file:src/components/ui/Input.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/CategoriesTab.tsx",
+   "target": "file:src/components/ui/Modal.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/CategoriesTab.tsx",
+   "target": "file:src/components/ui/Toast.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/CategoriesTab.tsx",
+   "target": "file:src/hooks/useQuery.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/CategoriesTab.tsx",
+   "target": "file:src/services/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/settings/CategoriesTab.tsx",
+   "target": "file:src/validators/category.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/staff/StaffManagement.tsx",
+   "target": "function:src/app/(admin)/admin/staff/StaffManagement.tsx:StaffManagement",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/(admin)/admin/staff/StaffManagement.tsx",
+   "target": "function:src/app/(admin)/admin/staff/StaffManagement.tsx:StaffManagement",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/app/(admin)/admin/staff/StaffManagement.tsx",
+   "target": "function:src/app/(admin)/admin/staff/StaffManagement.tsx:RoleModal",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/(admin)/admin/staff/StaffManagement.tsx",
+   "target": "file:src/app/(admin)/admin/staff/roles.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/staff/StaffManagement.tsx",
+   "target": "file:src/components/admin/CopyLink.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/staff/StaffManagement.tsx",
+   "target": "file:src/components/admin/FilterBar.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/staff/StaffManagement.tsx",
+   "target": "file:src/components/admin/PageHeader.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/staff/StaffManagement.tsx",
+   "target": "file:src/components/admin/prefetch.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/staff/StaffManagement.tsx",
+   "target": "file:src/components/auth/SessionProvider.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/staff/StaffManagement.tsx",
+   "target": "file:src/components/lazy.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/staff/StaffManagement.tsx",
+   "target": "file:src/components/settings/StoreProvider.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/staff/StaffManagement.tsx",
+   "target": "file:src/components/ui/Alert.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/staff/StaffManagement.tsx",
+   "target": "file:src/components/ui/Badge.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/staff/StaffManagement.tsx",
+   "target": "file:src/components/ui/Button.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/staff/StaffManagement.tsx",
+   "target": "file:src/components/ui/ConfirmDialog.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/staff/StaffManagement.tsx",
+   "target": "file:src/components/ui/DataTable.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/staff/StaffManagement.tsx",
+   "target": "file:src/components/ui/IconButton.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/staff/StaffManagement.tsx",
+   "target": "file:src/components/ui/Menu.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/staff/StaffManagement.tsx",
+   "target": "file:src/components/ui/Modal.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/staff/StaffManagement.tsx",
+   "target": "file:src/components/ui/RadioGroup.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/staff/StaffManagement.tsx",
+   "target": "file:src/components/ui/Toast.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/staff/StaffManagement.tsx",
+   "target": "file:src/hooks/useNow.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/staff/StaffManagement.tsx",
+   "target": "file:src/hooks/useOnline.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/staff/StaffManagement.tsx",
+   "target": "file:src/hooks/usePagedList.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/staff/StaffManagement.tsx",
+   "target": "file:src/hooks/useQuery.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/staff/StaffManagement.tsx",
+   "target": "file:src/services/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/staff/StaffManagement.tsx",
+   "target": "file:src/validators/user.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/admin/staff/page.tsx",
+   "target": "function:src/app/(admin)/admin/staff/page.tsx:StaffPage",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/(admin)/admin/staff/page.tsx",
+   "target": "function:src/app/(admin)/admin/staff/page.tsx:StaffPage",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/app/(admin)/admin/staff/page.tsx",
+   "target": "file:src/app/(admin)/admin/staff/StaffManagement.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/(admin)/layout.tsx",
+   "target": "function:src/app/(admin)/layout.tsx:AdminLayout",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/(admin)/layout.tsx",
+   "target": "function:src/app/(admin)/layout.tsx:AdminLayout",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/app/(admin)/layout.tsx",
+   "target": "file:src/components/shells/AdminShell.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "function:src/app/(admin)/admin/bookings/BookingsList.tsx:BookingsList",
+   "target": "function:src/hooks/usePagedList.ts:usePagedList",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/bookings/BookingsList.tsx:BookingsList",
+   "target": "function:src/hooks/useQuery.ts:useQuery",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/customers/CustomersList.tsx:CustomersList",
+   "target": "function:src/hooks/usePagedList.ts:usePagedList",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/inventory/InventoryList.tsx:InventoryList",
+   "target": "function:src/hooks/usePagedList.ts:usePagedList",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/inventory/InventoryList.tsx:InventoryList",
+   "target": "function:src/hooks/useQuery.ts:useQuery",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/settings/CategoriesTab.tsx:CategoriesTab",
+   "target": "function:src/hooks/useQuery.ts:useQuery",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/staff/StaffManagement.tsx:StaffManagement",
+   "target": "function:src/hooks/usePagedList.ts:usePagedList",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/staff/StaffManagement.tsx:StaffManagement",
+   "target": "function:src/hooks/useQuery.ts:invalidate",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/(admin)/admin/staff/page.tsx:StaffPage",
+   "target": "function:src/app/(admin)/admin/staff/StaffManagement.tsx:StaffManagement",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  }
+ ]
+}

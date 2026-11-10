@@ -1,0 +1,85 @@
+@import '../styles/tokens.css';
+@import '../styles/foundation.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-bg font-sans text-fg antialiased;
+  }
+  /* Money and other figures line up in columns. */
+  .tabular,
+  table td,
+  table th {
+    font-variant-numeric: tabular-nums;
+  }
+  ::selection {
+    @apply bg-primary-subtle-hover text-fg;
+  }
+}
+
+@layer utilities {
+  /* Cleaning days are hatched (colour-system.md: never colour alone). */
+  .pattern-cleaning {
+    background-image: repeating-linear-gradient(
+      135deg,
+      var(--cal-cleaning-stripe) 0 2px,
+      transparent 2px var(--pattern-size)
+    );
+  }
+  .safe-area {
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+}
+
+/*
+ * Label printing (AD-05, D-112). The labels page portals its sheets into <body> as
+ * .print-root; printing shows only that, at true size (sizes in mm, @page set by the page).
+ */
+@media screen {
+  .print-root {
+    display: none;
+  }
+}
+@media print {
+  body > :not(.print-root) {
+    display: none !important;
+  }
+  .print-root {
+    display: block;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .print-sheet {
+    break-after: page;
+    overflow: hidden;
+  }
+  .print-sheet:last-child {
+    break-after: auto;
+  }
+}
+
+/*
+ * Kiosk lockdown (D-180), set on <html> by KioskSession while the kiosk is open: no pull-to-refresh,
+ * no page pinch-zoom (the gallery zooms itself), no long-press callout or text selection outside fields.
+ */
+.kiosk-lock {
+  overscroll-behavior: none;
+  touch-action: pan-x pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+.kiosk-lock body {
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.kiosk-lock :is(input, textarea) {
+  user-select: text;
+  -webkit-user-select: text;
+}

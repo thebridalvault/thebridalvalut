@@ -1,0 +1,1166 @@
+{
+ "nodes": [
+  {
+   "id": "file:src/components/customers/ProfileCards.tsx",
+   "type": "file",
+   "name": "ProfileCards.tsx",
+   "filePath": "src/components/customers/ProfileCards.tsx",
+   "summary": "Customer profile cards: contact details editing, measurements, ID proof upload/view/delete with short-lived links, and customer notes, each saving through the api client.",
+   "tags": [
+    "component",
+    "customers",
+    "form",
+    "admin",
+    "uploads"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:src/components/inventory/BarcodePreview.tsx",
+   "type": "file",
+   "name": "BarcodePreview.tsx",
+   "filePath": "src/components/inventory/BarcodePreview.tsx",
+   "summary": "CODE128 barcode SVG preview built on react-barcode that validates against BARCODE_PATTERN and scales to its box; meant to be lazy-loaded.",
+   "tags": [
+    "component",
+    "inventory",
+    "barcode",
+    "accessibility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/components/inventory/ImageUploader.tsx",
+   "type": "file",
+   "name": "ImageUploader.tsx",
+   "filePath": "src/components/inventory/ImageUploader.tsx",
+   "summary": "Product photo uploader (AD-03): multi-file pick or drop with per-upload progress, client-side validation, drag/keyboard reordering, primary photo and required alt text.",
+   "tags": [
+    "component",
+    "inventory",
+    "uploads",
+    "drag-and-drop",
+    "accessibility"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:src/components/inventory/ProductActions.tsx",
+   "type": "file",
+   "name": "ProductActions.tsx",
+   "filePath": "src/components/inventory/ProductActions.tsx",
+   "summary": "Bulk product actions: activate hook, deactivate dialog and category reassignment dialog, with cache refresh and result summaries.",
+   "tags": [
+    "component",
+    "inventory",
+    "bulk-actions",
+    "dialog",
+    "hook"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:src/components/inventory/ProductForm.tsx",
+   "type": "file",
+   "name": "ProductForm.tsx",
+   "filePath": "src/components/inventory/ProductForm.tsx",
+   "summary": "Sectioned create/edit product form (AD-03/AD-04) using react-hook-form and productCreateSchema, with images, barcode preview, rental/sale fields, tags, optimistic-version conflict handling and unsaved-changes guard.",
+   "tags": [
+    "component",
+    "inventory",
+    "form",
+    "validation",
+    "admin"
+   ],
+   "complexity": "complex",
+   "languageNotes": "Pins edits to the loaded version and maps server conflict codes onto individual fields."
+  },
+  {
+   "id": "file:src/components/inventory/keys.ts",
+   "type": "file",
+   "name": "keys.ts",
+   "filePath": "src/components/inventory/keys.ts",
+   "summary": "Shared SWR cache key builder for product screens so identical keys dedupe requests.",
+   "tags": [
+    "utility",
+    "cache",
+    "inventory"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/customers/ProfileCards.tsx:ContactCard",
+   "type": "function",
+   "name": "ContactCard",
+   "filePath": "src/components/customers/ProfileCards.tsx",
+   "lineRange": [
+    38,
+    118
+   ],
+   "summary": "Editable customer contact details card.",
+   "tags": [
+    "component",
+    "customers",
+    "form"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/components/customers/ProfileCards.tsx:MeasurementsCard",
+   "type": "function",
+   "name": "MeasurementsCard",
+   "filePath": "src/components/customers/ProfileCards.tsx",
+   "lineRange": [
+    125,
+    256
+   ],
+   "summary": "Editable customer measurements card.",
+   "tags": [
+    "component",
+    "customers",
+    "form"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/components/customers/ProfileCards.tsx:IdProofsCard",
+   "type": "function",
+   "name": "IdProofsCard",
+   "filePath": "src/components/customers/ProfileCards.tsx",
+   "lineRange": [
+    260,
+    369
+   ],
+   "summary": "ID proof upload, view and delete card.",
+   "tags": [
+    "component",
+    "customers",
+    "uploads"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/components/customers/ProfileCards.tsx:CustomerNotesCard",
+   "type": "function",
+   "name": "CustomerNotesCard",
+   "filePath": "src/components/customers/ProfileCards.tsx",
+   "lineRange": [
+    373,
+    422
+   ],
+   "summary": "Customer notes viewing and editing card.",
+   "tags": [
+    "component",
+    "customers",
+    "notes"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/inventory/BarcodePreview.tsx:BarcodePreview",
+   "type": "function",
+   "name": "BarcodePreview",
+   "filePath": "src/components/inventory/BarcodePreview.tsx",
+   "lineRange": [
+    27,
+    40
+   ],
+   "summary": "forwardRef component rendering a CODE128 SVG barcode or a hint when invalid.",
+   "tags": [
+    "component",
+    "barcode"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/inventory/ImageUploader.tsx:ImageUploader",
+   "type": "function",
+   "name": "ImageUploader",
+   "filePath": "src/components/inventory/ImageUploader.tsx",
+   "lineRange": [
+    54,
+    302
+   ],
+   "summary": "Multi-image uploader with progress, reordering and alt text.",
+   "tags": [
+    "component",
+    "uploads"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:src/components/inventory/ImageUploader.tsx:PhotoRow",
+   "type": "function",
+   "name": "PhotoRow",
+   "filePath": "src/components/inventory/ImageUploader.tsx",
+   "lineRange": [
+    304,
+    371
+   ],
+   "summary": "One uploaded photo row with reorder handle, alt text and remove.",
+   "tags": [
+    "component",
+    "uploads",
+    "accessibility"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/components/inventory/ProductActions.tsx:refreshProducts",
+   "type": "function",
+   "name": "refreshProducts",
+   "filePath": "src/components/inventory/ProductActions.tsx",
+   "lineRange": [
+    23,
+    30
+   ],
+   "summary": "Invalidates product lists and per-product cache keys after a bulk action.",
+   "tags": [
+    "cache",
+    "utility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/inventory/ProductActions.tsx:useActivateProducts",
+   "type": "function",
+   "name": "useActivateProducts",
+   "filePath": "src/components/inventory/ProductActions.tsx",
+   "lineRange": [
+    39,
+    52
+   ],
+   "summary": "Hook that bulk-activates products and reports results.",
+   "tags": [
+    "hook",
+    "bulk-actions"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/inventory/ProductActions.tsx:DeactivateDialog",
+   "type": "function",
+   "name": "DeactivateDialog",
+   "filePath": "src/components/inventory/ProductActions.tsx",
+   "lineRange": [
+    59,
+    132
+   ],
+   "summary": "Dialog to bulk-deactivate products.",
+   "tags": [
+    "component",
+    "dialog",
+    "bulk-actions"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/components/inventory/ProductActions.tsx:CategoryDialog",
+   "type": "function",
+   "name": "CategoryDialog",
+   "filePath": "src/components/inventory/ProductActions.tsx",
+   "lineRange": [
+    134,
+    193
+   ],
+   "summary": "Dialog to move products to another category.",
+   "tags": [
+    "component",
+    "dialog",
+    "bulk-actions"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/components/inventory/ProductForm.tsx:TagsInput",
+   "type": "function",
+   "name": "TagsInput",
+   "filePath": "src/components/inventory/ProductForm.tsx",
+   "lineRange": [
+    38,
+    61
+   ],
+   "summary": "Comma-separated tags input that preserves typed text (D-164).",
+   "tags": [
+    "component",
+    "form",
+    "tags"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/inventory/ProductForm.tsx:toPayload",
+   "type": "function",
+   "name": "toPayload",
+   "filePath": "src/components/inventory/ProductForm.tsx",
+   "lineRange": [
+    90,
+    103
+   ],
+   "summary": "Converts form values to a create payload, dropping inapplicable fields.",
+   "tags": [
+    "serialization",
+    "utility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/inventory/ProductForm.tsx:ProductForm",
+   "type": "function",
+   "name": "ProductForm",
+   "filePath": "src/components/inventory/ProductForm.tsx",
+   "lineRange": [
+    126,
+    600
+   ],
+   "summary": "Product create/edit form with sections, validation, conflicts and save flow.",
+   "tags": [
+    "component",
+    "form",
+    "inventory"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:src/components/inventory/ProductForm.tsx:Section",
+   "type": "function",
+   "name": "Section",
+   "filePath": "src/components/inventory/ProductForm.tsx",
+   "lineRange": [
+    609,
+    621
+   ],
+   "summary": "Form section wrapper with heading and error count.",
+   "tags": [
+    "component",
+    "layout"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/inventory/ProductForm.tsx:FieldError",
+   "type": "function",
+   "name": "FieldError",
+   "filePath": "src/components/inventory/ProductForm.tsx",
+   "lineRange": [
+    623,
+    633
+   ],
+   "summary": "Inline field error message.",
+   "tags": [
+    "component",
+    "validation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/inventory/keys.ts:productKey",
+   "type": "function",
+   "name": "productKey",
+   "filePath": "src/components/inventory/keys.ts",
+   "lineRange": [
+    2,
+    2
+   ],
+   "summary": "Builds the SWR cache key for a product.",
+   "tags": [
+    "utility",
+    "cache"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:src/components/customers/ProfileCards.tsx",
+   "target": "function:src/components/customers/ProfileCards.tsx:ContactCard",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/customers/ProfileCards.tsx",
+   "target": "function:src/components/customers/ProfileCards.tsx:ContactCard",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/customers/ProfileCards.tsx",
+   "target": "function:src/components/customers/ProfileCards.tsx:MeasurementsCard",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/customers/ProfileCards.tsx",
+   "target": "function:src/components/customers/ProfileCards.tsx:MeasurementsCard",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/customers/ProfileCards.tsx",
+   "target": "function:src/components/customers/ProfileCards.tsx:IdProofsCard",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/customers/ProfileCards.tsx",
+   "target": "function:src/components/customers/ProfileCards.tsx:IdProofsCard",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/customers/ProfileCards.tsx",
+   "target": "function:src/components/customers/ProfileCards.tsx:CustomerNotesCard",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/customers/ProfileCards.tsx",
+   "target": "function:src/components/customers/ProfileCards.tsx:CustomerNotesCard",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/inventory/BarcodePreview.tsx",
+   "target": "function:src/components/inventory/BarcodePreview.tsx:BarcodePreview",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/inventory/BarcodePreview.tsx",
+   "target": "function:src/components/inventory/BarcodePreview.tsx:BarcodePreview",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/inventory/ImageUploader.tsx",
+   "target": "function:src/components/inventory/ImageUploader.tsx:ImageUploader",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/inventory/ImageUploader.tsx",
+   "target": "function:src/components/inventory/ImageUploader.tsx:ImageUploader",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/inventory/ImageUploader.tsx",
+   "target": "function:src/components/inventory/ImageUploader.tsx:PhotoRow",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/inventory/ProductActions.tsx",
+   "target": "function:src/components/inventory/ProductActions.tsx:refreshProducts",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/inventory/ProductActions.tsx",
+   "target": "function:src/components/inventory/ProductActions.tsx:refreshProducts",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/inventory/ProductActions.tsx",
+   "target": "function:src/components/inventory/ProductActions.tsx:useActivateProducts",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/inventory/ProductActions.tsx",
+   "target": "function:src/components/inventory/ProductActions.tsx:useActivateProducts",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/inventory/ProductActions.tsx",
+   "target": "function:src/components/inventory/ProductActions.tsx:DeactivateDialog",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/inventory/ProductActions.tsx",
+   "target": "function:src/components/inventory/ProductActions.tsx:DeactivateDialog",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/inventory/ProductActions.tsx",
+   "target": "function:src/components/inventory/ProductActions.tsx:CategoryDialog",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/inventory/ProductActions.tsx",
+   "target": "function:src/components/inventory/ProductActions.tsx:CategoryDialog",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/inventory/ProductForm.tsx",
+   "target": "function:src/components/inventory/ProductForm.tsx:TagsInput",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/inventory/ProductForm.tsx",
+   "target": "function:src/components/inventory/ProductForm.tsx:toPayload",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/inventory/ProductForm.tsx",
+   "target": "function:src/components/inventory/ProductForm.tsx:ProductForm",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/inventory/ProductForm.tsx",
+   "target": "function:src/components/inventory/ProductForm.tsx:ProductForm",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/inventory/ProductForm.tsx",
+   "target": "function:src/components/inventory/ProductForm.tsx:Section",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/inventory/ProductForm.tsx",
+   "target": "function:src/components/inventory/ProductForm.tsx:FieldError",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/inventory/keys.ts",
+   "target": "function:src/components/inventory/keys.ts:productKey",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/components/inventory/keys.ts",
+   "target": "function:src/components/inventory/keys.ts:productKey",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/customers/ProfileCards.tsx",
+   "target": "file:src/components/auth/SessionProvider.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/customers/ProfileCards.tsx",
+   "target": "file:src/components/customers/shared.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/customers/ProfileCards.tsx",
+   "target": "file:src/components/settings/StoreProvider.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/customers/ProfileCards.tsx",
+   "target": "file:src/components/ui/Alert.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/customers/ProfileCards.tsx",
+   "target": "file:src/components/ui/Button.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/customers/ProfileCards.tsx",
+   "target": "file:src/components/ui/Card.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/customers/ProfileCards.tsx",
+   "target": "file:src/components/ui/ConfirmDialog.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/customers/ProfileCards.tsx",
+   "target": "file:src/components/ui/DayPicker.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/customers/ProfileCards.tsx",
+   "target": "file:src/components/ui/FormField.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/customers/ProfileCards.tsx",
+   "target": "file:src/components/ui/Input.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/customers/ProfileCards.tsx",
+   "target": "file:src/components/ui/Modal.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/customers/ProfileCards.tsx",
+   "target": "file:src/components/ui/Select.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/customers/ProfileCards.tsx",
+   "target": "file:src/components/ui/Textarea.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/customers/ProfileCards.tsx",
+   "target": "file:src/components/ui/Toast.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/customers/ProfileCards.tsx",
+   "target": "file:src/hooks/useOnline.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/customers/ProfileCards.tsx",
+   "target": "file:src/lib/customer-constants.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/customers/ProfileCards.tsx",
+   "target": "file:src/lib/day.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/customers/ProfileCards.tsx",
+   "target": "file:src/services/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/BarcodePreview.tsx",
+   "target": "file:src/lib/cn.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/BarcodePreview.tsx",
+   "target": "file:src/validators/product.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ImageUploader.tsx",
+   "target": "file:src/components/ui/Alert.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ImageUploader.tsx",
+   "target": "file:src/components/ui/Badge.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ImageUploader.tsx",
+   "target": "file:src/components/ui/Button.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ImageUploader.tsx",
+   "target": "file:src/components/ui/FormField.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ImageUploader.tsx",
+   "target": "file:src/components/ui/IconButton.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ImageUploader.tsx",
+   "target": "file:src/components/ui/Input.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ImageUploader.tsx",
+   "target": "file:src/components/ui/ProductImage.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ImageUploader.tsx",
+   "target": "file:src/components/ui/styles.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ImageUploader.tsx",
+   "target": "file:src/lib/cn.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ImageUploader.tsx",
+   "target": "file:src/lib/motion.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ImageUploader.tsx",
+   "target": "file:src/services/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ImageUploader.tsx",
+   "target": "file:src/validators/product.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ProductActions.tsx",
+   "target": "file:src/components/inventory/keys.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ProductActions.tsx",
+   "target": "file:src/components/ui/Alert.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ProductActions.tsx",
+   "target": "file:src/components/ui/Button.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ProductActions.tsx",
+   "target": "file:src/components/ui/FormField.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ProductActions.tsx",
+   "target": "file:src/components/ui/Modal.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ProductActions.tsx",
+   "target": "file:src/components/ui/Select.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ProductActions.tsx",
+   "target": "file:src/components/ui/Toast.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ProductActions.tsx",
+   "target": "file:src/hooks/useQuery.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ProductActions.tsx",
+   "target": "file:src/services/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ProductForm.tsx",
+   "target": "file:src/components/admin/UnsavedChangesGuard.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ProductForm.tsx",
+   "target": "file:src/components/inventory/ImageUploader.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ProductForm.tsx",
+   "target": "file:src/components/inventory/LazyBarcodePreview.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ProductForm.tsx",
+   "target": "file:src/components/inventory/keys.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ProductForm.tsx",
+   "target": "file:src/components/inventory/product-status.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ProductForm.tsx",
+   "target": "file:src/components/ui/Alert.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ProductForm.tsx",
+   "target": "file:src/components/ui/Button.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ProductForm.tsx",
+   "target": "file:src/components/ui/Card.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ProductForm.tsx",
+   "target": "file:src/components/ui/Checkbox.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ProductForm.tsx",
+   "target": "file:src/components/ui/DecimalInput.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ProductForm.tsx",
+   "target": "file:src/components/ui/FormField.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ProductForm.tsx",
+   "target": "file:src/components/ui/Input.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ProductForm.tsx",
+   "target": "file:src/components/ui/RadioGroup.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ProductForm.tsx",
+   "target": "file:src/components/ui/Select.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ProductForm.tsx",
+   "target": "file:src/components/ui/Stepper.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ProductForm.tsx",
+   "target": "file:src/components/ui/Switch.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ProductForm.tsx",
+   "target": "file:src/components/ui/Textarea.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ProductForm.tsx",
+   "target": "file:src/components/ui/Toast.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ProductForm.tsx",
+   "target": "file:src/components/ui/styles.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ProductForm.tsx",
+   "target": "file:src/hooks/useOnline.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ProductForm.tsx",
+   "target": "file:src/hooks/useQuery.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ProductForm.tsx",
+   "target": "file:src/lib/cn.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ProductForm.tsx",
+   "target": "file:src/lib/money.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ProductForm.tsx",
+   "target": "file:src/services/index.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/components/inventory/ProductForm.tsx",
+   "target": "file:src/validators/product.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "function:src/components/customers/ProfileCards.tsx:ContactCard",
+   "target": "function:src/components/customers/shared.ts:afterCustomerChange",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/customers/ProfileCards.tsx:MeasurementsCard",
+   "target": "function:src/components/customers/shared.ts:afterCustomerChange",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/customers/ProfileCards.tsx:IdProofsCard",
+   "target": "function:src/components/customers/shared.ts:afterCustomerChange",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/customers/ProfileCards.tsx:CustomerNotesCard",
+   "target": "function:src/components/customers/shared.ts:afterCustomerChange",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/inventory/ProductActions.tsx:refreshProducts",
+   "target": "function:src/components/inventory/keys.ts:productKey",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/inventory/ProductActions.tsx:refreshProducts",
+   "target": "function:src/hooks/useQuery.ts:invalidate",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/inventory/ProductActions.tsx:useActivateProducts",
+   "target": "function:src/components/inventory/ProductActions.tsx:refreshProducts",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/inventory/ProductActions.tsx:DeactivateDialog",
+   "target": "function:src/components/inventory/ProductActions.tsx:refreshProducts",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/inventory/ProductActions.tsx:CategoryDialog",
+   "target": "function:src/components/inventory/ProductActions.tsx:refreshProducts",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/inventory/ProductForm.tsx:ProductForm",
+   "target": "function:src/components/inventory/ImageUploader.tsx:ImageUploader",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/inventory/ProductForm.tsx:ProductForm",
+   "target": "function:src/components/inventory/keys.ts:productKey",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/inventory/ProductForm.tsx:ProductForm",
+   "target": "function:src/components/inventory/ProductForm.tsx:toPayload",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/inventory/ProductForm.tsx:ProductForm",
+   "target": "function:src/components/inventory/ProductForm.tsx:TagsInput",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/inventory/ProductForm.tsx:ProductForm",
+   "target": "function:src/hooks/useQuery.ts:useQuery",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/inventory/ProductForm.tsx:ProductForm",
+   "target": "function:src/hooks/useQuery.ts:setQueryData",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/inventory/ProductForm.tsx:ProductForm",
+   "target": "function:src/lib/money.ts:formatMoney",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/components/inventory/ImageUploader.tsx:ImageUploader",
+   "target": "function:src/components/inventory/ImageUploader.tsx:PhotoRow",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/inventory/ProductForm.tsx",
+   "target": "file:src/components/inventory/LazyBarcodePreview.tsx",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  }
+ ]
+}

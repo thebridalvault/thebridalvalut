@@ -1,0 +1,819 @@
+{
+ "nodes": [
+  {
+   "id": "file:src/services/mock/users.ts",
+   "type": "file",
+   "name": "users.ts",
+   "filePath": "src/services/mock/users.ts",
+   "summary": "Mock UsersService for staff management: list, invite/create, update with last-admin protection, and invite link issuing and revocation.",
+   "tags": [
+    "mock",
+    "service",
+    "users",
+    "staff",
+    "auth"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:src/services/mock/wishlists.ts",
+   "type": "file",
+   "name": "wishlists.ts",
+   "filePath": "src/services/mock/wishlists.ts",
+   "summary": "Mock WishlistsService that delegates to the shared dev wishlist store so kiosk wishlists reach the POS queue, mapping entries to DTOs with live product state and supporting claim, dismiss and mark-ordered.",
+   "tags": [
+    "mock",
+    "service",
+    "wishlists",
+    "kiosk",
+    "pos"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/services/mock/wishlists.ts:queueEntry",
+   "type": "function",
+   "name": "queueEntry",
+   "filePath": "src/services/mock/wishlists.ts",
+   "lineRange": [
+    42,
+    56
+   ],
+   "summary": "Maps a dev-store wishlist to a POS queue entry with per-item live product state.",
+   "tags": [
+    "mapper",
+    "wishlists",
+    "dto"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/services/mock/wishlists.ts:markWishlistOrdered",
+   "type": "function",
+   "name": "markWishlistOrdered",
+   "filePath": "src/services/mock/wishlists.ts",
+   "lineRange": [
+    59,
+    61
+   ],
+   "summary": "Marks a wishlist as ordered in the shared dev store after checkout.",
+   "tags": [
+    "wishlists",
+    "state-update"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/services/mock/wishlists.ts:createMockWishlist",
+   "type": "function",
+   "name": "createMockWishlist",
+   "filePath": "src/services/mock/wishlists.ts",
+   "lineRange": [
+    64,
+    66
+   ],
+   "summary": "Creates a kiosk wishlist in the shared dev store with a TTL and idempotency key.",
+   "tags": [
+    "wishlists",
+    "factory",
+    "idempotency"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/services/orders.ts",
+   "type": "file",
+   "name": "orders.ts",
+   "filePath": "src/services/orders.ts",
+   "summary": "Typed OrdersService contract and live HTTP client for /api/orders (list, get, create, email, payments, refunds with Idempotency-Key), switching to a lazily loaded mock in mock API mode.",
+   "tags": [
+    "service",
+    "api-client",
+    "orders",
+    "type-definition",
+    "idempotency"
+   ],
+   "complexity": "simple",
+   "languageNotes": "Mock implementations are pulled in through a dynamic import() wrapped by lazyService, so mock code is code-split out of live builds."
+  },
+  {
+   "id": "file:src/services/products.ts",
+   "type": "file",
+   "name": "products.ts",
+   "filePath": "src/services/products.ts",
+   "summary": "Typed ProductsService contract and live HTTP client for /api/products (CRUD, bulk, barcode lookup, facets, availability) with an XHR image upload that reports progress, falling back to a lazily loaded mock.",
+   "tags": [
+    "service",
+    "api-client",
+    "inventory",
+    "upload",
+    "type-definition"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/services/products.ts:uploadWithProgress",
+   "type": "function",
+   "name": "uploadWithProgress",
+   "filePath": "src/services/products.ts",
+   "lineRange": [
+    56,
+    74
+   ],
+   "summary": "Uploads an image via XMLHttpRequest to report progress and support abort, mapping failures to ApiError.",
+   "tags": [
+    "upload",
+    "http",
+    "progress"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/services/reports.ts",
+   "type": "file",
+   "name": "reports.ts",
+   "filePath": "src/services/reports.ts",
+   "summary": "Typed ReportsService contract and live client for the revenue report endpoint, swapping to a lazily loaded mock in mock mode.",
+   "tags": [
+    "service",
+    "api-client",
+    "reports",
+    "type-definition"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/services/settings.ts",
+   "type": "file",
+   "name": "settings.ts",
+   "filePath": "src/services/settings.ts",
+   "summary": "Typed SettingsService contract and live HTTP client for store settings (admin get/update, public and POS subsets), with a lazily loaded mock fallback.",
+   "tags": [
+    "service",
+    "api-client",
+    "settings",
+    "type-definition"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/services/types.ts",
+   "type": "file",
+   "name": "types.ts",
+   "filePath": "src/services/types.ts",
+   "summary": "Shared DTO and response type definitions for the whole API contract: pagination, users, products, availability, categories, customers, orders, payments, receipts, bookings, returns, dashboard, reports and kiosk/wishlists.",
+   "tags": [
+    "type-definition",
+    "data-model",
+    "api-contract",
+    "dto"
+   ],
+   "complexity": "complex",
+   "languageNotes": "Type-only module (interfaces and type aliases) that re-exports Zod-inferred types, keeping client components free of Mongoose imports."
+  },
+  {
+   "id": "file:src/services/users.ts",
+   "type": "file",
+   "name": "users.ts",
+   "filePath": "src/services/users.ts",
+   "summary": "Typed UsersService contract and live HTTP client for staff users and invite links, with a lazily loaded mock fallback.",
+   "tags": [
+    "service",
+    "api-client",
+    "users",
+    "type-definition"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/services/wishlists.ts",
+   "type": "file",
+   "name": "wishlists.ts",
+   "filePath": "src/services/wishlists.ts",
+   "summary": "Typed WishlistsService contract and live HTTP client for the POS wishlist queue (queue, get, claim, dismiss), with a lazily loaded mock fallback.",
+   "tags": [
+    "service",
+    "api-client",
+    "wishlists",
+    "type-definition"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/validators/booking.ts",
+   "type": "file",
+   "name": "booking.ts",
+   "filePath": "src/validators/booking.ts",
+   "summary": "Zod schemas for the rental/sale flow: cart lines, payment inputs, checkout, availability checks, booking notes, pickup, return, extend, cancel, complete, order payments and refunds, plus wishlist code constants.",
+   "tags": [
+    "validation",
+    "schema-definition",
+    "bookings",
+    "checkout",
+    "zod"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:src/validators/category.ts",
+   "type": "file",
+   "name": "category.ts",
+   "filePath": "src/validators/category.ts",
+   "summary": "Zod schema for creating or updating a product category.",
+   "tags": [
+    "validation",
+    "schema-definition",
+    "categories",
+    "zod"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/validators/common.ts",
+   "type": "file",
+   "name": "common.ts",
+   "filePath": "src/validators/common.ts",
+   "summary": "Shared Zod primitives: ObjectId, date-only strings, integer minor-unit Money, basis points and pagination query.",
+   "tags": [
+    "validation",
+    "utility",
+    "zod",
+    "primitives"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/validators/customer.ts",
+   "type": "file",
+   "name": "customer.ts",
+   "filePath": "src/validators/customer.ts",
+   "summary": "Zod schemas for customers: normalised phone, centimetre measurements, and create/update payloads.",
+   "tags": [
+    "validation",
+    "schema-definition",
+    "customers",
+    "zod"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/validators/product.ts",
+   "type": "file",
+   "name": "product.ts",
+   "filePath": "src/validators/product.ts",
+   "summary": "Zod schemas and constants for products: statuses, tracking modes, rental price units, image limits, SKU/barcode patterns, create/update/bulk payloads with cross-field rules, and availability queries.",
+   "tags": [
+    "validation",
+    "schema-definition",
+    "inventory",
+    "zod",
+    "constants"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/validators/product.ts:productRules",
+   "type": "function",
+   "name": "productRules",
+   "filePath": "src/validators/product.ts",
+   "lineRange": [
+    78,
+    87
+   ],
+   "summary": "Adds cross-field refinements to product schemas, such as requiring prices for the offered modes.",
+   "tags": [
+    "validation",
+    "zod",
+    "refinement"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/validators/user.ts",
+   "type": "file",
+   "name": "user.ts",
+   "filePath": "src/validators/user.ts",
+   "summary": "Zod schemas and enums for staff users: roles, statuses, invite, update and send-invite payloads.",
+   "tags": [
+    "validation",
+    "schema-definition",
+    "users",
+    "zod"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:src/services/mock/users.ts",
+   "target": "file:src/services/errors.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/users.ts",
+   "target": "file:src/services/mock/db.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/users.ts",
+   "target": "file:src/services/mock/fixtures.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/users.ts",
+   "target": "file:src/services/mock/scenario.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/users.ts",
+   "target": "file:src/services/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/users.ts",
+   "target": "file:src/services/users.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/users.ts",
+   "target": "file:src/validators/user.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/wishlists.ts",
+   "target": "function:src/services/mock/wishlists.ts:queueEntry",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/services/mock/wishlists.ts",
+   "target": "function:src/services/mock/wishlists.ts:markWishlistOrdered",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/services/mock/wishlists.ts",
+   "target": "function:src/services/mock/wishlists.ts:markWishlistOrdered",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/wishlists.ts",
+   "target": "function:src/services/mock/wishlists.ts:createMockWishlist",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/services/mock/wishlists.ts",
+   "target": "function:src/services/mock/wishlists.ts:createMockWishlist",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/services/mock/wishlists.ts",
+   "target": "file:src/lib/dev-wishlist-store.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/wishlists.ts",
+   "target": "file:src/services/errors.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/wishlists.ts",
+   "target": "file:src/services/http.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/wishlists.ts",
+   "target": "file:src/services/mock/db.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/wishlists.ts",
+   "target": "file:src/services/mock/scenario.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/wishlists.ts",
+   "target": "file:src/services/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/wishlists.ts",
+   "target": "file:src/services/wishlists.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/wishlists.ts",
+   "target": "file:src/validators/booking.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/mock/wishlists.ts",
+   "target": "file:src/validators/kiosk.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/orders.ts",
+   "target": "file:src/lib/day.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/orders.ts",
+   "target": "file:src/services/config.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/orders.ts",
+   "target": "file:src/services/http.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/orders.ts",
+   "target": "file:src/services/lazy.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/orders.ts",
+   "target": "file:src/services/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/orders.ts",
+   "target": "file:src/validators/booking.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/products.ts",
+   "target": "function:src/services/products.ts:uploadWithProgress",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/services/products.ts",
+   "target": "file:src/lib/day.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/products.ts",
+   "target": "file:src/services/config.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/products.ts",
+   "target": "file:src/services/errors.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/products.ts",
+   "target": "file:src/services/http.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/products.ts",
+   "target": "file:src/services/lazy.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/products.ts",
+   "target": "file:src/services/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/products.ts",
+   "target": "file:src/validators/product.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/reports.ts",
+   "target": "file:src/lib/day.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/reports.ts",
+   "target": "file:src/services/config.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/reports.ts",
+   "target": "file:src/services/http.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/reports.ts",
+   "target": "file:src/services/lazy.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/reports.ts",
+   "target": "file:src/services/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/settings.ts",
+   "target": "file:src/services/config.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/settings.ts",
+   "target": "file:src/services/http.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/settings.ts",
+   "target": "file:src/services/lazy.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/settings.ts",
+   "target": "file:src/services/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/settings.ts",
+   "target": "file:src/validators/settings.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/types.ts",
+   "target": "file:src/lib/booking-constants.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/types.ts",
+   "target": "file:src/lib/booking-status.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/types.ts",
+   "target": "file:src/lib/customer-constants.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/types.ts",
+   "target": "file:src/lib/day.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/types.ts",
+   "target": "file:src/validators/customer.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/types.ts",
+   "target": "file:src/validators/product.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/types.ts",
+   "target": "file:src/validators/settings.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/types.ts",
+   "target": "file:src/validators/user.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/users.ts",
+   "target": "file:src/services/config.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/users.ts",
+   "target": "file:src/services/http.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/users.ts",
+   "target": "file:src/services/lazy.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/users.ts",
+   "target": "file:src/services/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/users.ts",
+   "target": "file:src/validators/user.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/wishlists.ts",
+   "target": "file:src/services/config.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/wishlists.ts",
+   "target": "file:src/services/http.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/wishlists.ts",
+   "target": "file:src/services/lazy.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/wishlists.ts",
+   "target": "file:src/services/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/validators/booking.ts",
+   "target": "file:src/lib/booking-constants.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/validators/booking.ts",
+   "target": "file:src/validators/common.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/validators/customer.ts",
+   "target": "file:src/validators/common.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/validators/product.ts",
+   "target": "function:src/validators/product.ts:productRules",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/validators/product.ts",
+   "target": "file:src/validators/common.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/services/orders.ts",
+   "target": "file:src/services/mock/orders.ts",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "file:src/services/products.ts",
+   "target": "file:src/services/mock/products.ts",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "file:src/services/reports.ts",
+   "target": "file:src/services/mock/reports.ts",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "file:src/services/settings.ts",
+   "target": "file:src/services/mock/settings.ts",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "file:src/services/users.ts",
+   "target": "file:src/services/mock/users.ts",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "file:src/services/wishlists.ts",
+   "target": "file:src/services/mock/wishlists.ts",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  }
+ ]
+}

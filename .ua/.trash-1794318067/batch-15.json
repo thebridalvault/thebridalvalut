@@ -1,0 +1,1267 @@
+{
+ "nodes": [
+  {
+   "id": "file:src/app/api/dev/wishlists/[code]/claim/route.ts",
+   "type": "file",
+   "name": "route.ts",
+   "filePath": "src/app/api/dev/wishlists/[code]/claim/route.ts",
+   "summary": "Dev-only Next.js route handler that lets a POS terminal claim (load) a kiosk wishlist by its code in the shared in-memory store, returning 409 if another terminal already claimed it.",
+   "tags": [
+    "api-handler",
+    "dev-only",
+    "wishlist",
+    "route-handler"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/app/api/dev/wishlists/[code]/claim/route.ts:POST",
+   "type": "function",
+   "name": "POST",
+   "filePath": "src/app/api/dev/wishlists/[code]/claim/route.ts",
+   "lineRange": [
+    6,
+    15
+   ],
+   "summary": "Validates the `by` staff name with Zod, claims the wishlist identified by the route code and returns its wishlist id; errors are mapped to the api-contract envelope.",
+   "tags": [
+    "api-handler",
+    "wishlist",
+    "validation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "endpoint:src/app/api/dev/wishlists/[code]/claim/route.ts:POST /api/dev/wishlists/[code]/claim",
+   "type": "endpoint",
+   "name": "POST /api/dev/wishlists/[code]/claim",
+   "filePath": "src/app/api/dev/wishlists/[code]/claim/route.ts",
+   "summary": "Dev-only endpoint that marks an open wishlist as claimed by a staff member; first claim wins (E14).",
+   "tags": [
+    "endpoint",
+    "dev-only",
+    "wishlist"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/app/api/dev/wishlists/[code]/dismiss/route.ts",
+   "type": "file",
+   "name": "route.ts",
+   "filePath": "src/app/api/dev/wishlists/[code]/dismiss/route.ts",
+   "summary": "Dev-only Next.js route handler that removes an open kiosk wishlist from the POS queue (dismiss), replying 204 on success.",
+   "tags": [
+    "api-handler",
+    "dev-only",
+    "wishlist",
+    "route-handler"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/app/api/dev/wishlists/[code]/dismiss/route.ts:POST",
+   "type": "function",
+   "name": "POST",
+   "filePath": "src/app/api/dev/wishlists/[code]/dismiss/route.ts",
+   "lineRange": [
+    5,
+    15
+   ],
+   "summary": "Parses the dismissing staff name, dismisses the wishlist by code and returns 204 No Content, or an error envelope on invalid transitions.",
+   "tags": [
+    "api-handler",
+    "wishlist",
+    "state-transition"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "endpoint:src/app/api/dev/wishlists/[code]/dismiss/route.ts:POST /api/dev/wishlists/[code]/dismiss",
+   "type": "endpoint",
+   "name": "POST /api/dev/wishlists/[code]/dismiss",
+   "filePath": "src/app/api/dev/wishlists/[code]/dismiss/route.ts",
+   "summary": "Dev-only endpoint that takes an open wishlist off the POS queue.",
+   "tags": [
+    "endpoint",
+    "dev-only",
+    "wishlist"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/app/api/dev/wishlists/[code]/order/route.ts",
+   "type": "file",
+   "name": "route.ts",
+   "filePath": "src/app/api/dev/wishlists/[code]/order/route.ts",
+   "summary": "Dev-only Next.js route handler that links a billed wishlist to its order id, mimicking what the real checkout does inside its transaction.",
+   "tags": [
+    "api-handler",
+    "dev-only",
+    "wishlist",
+    "checkout"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/app/api/dev/wishlists/[code]/order/route.ts:POST",
+   "type": "function",
+   "name": "POST",
+   "filePath": "src/app/api/dev/wishlists/[code]/order/route.ts",
+   "lineRange": [
+    6,
+    16
+   ],
+   "summary": "Validates an orderId body and records it on the wishlist via markOrdered, returning 204.",
+   "tags": [
+    "api-handler",
+    "wishlist",
+    "checkout"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "endpoint:src/app/api/dev/wishlists/[code]/order/route.ts:POST /api/dev/wishlists/[code]/order",
+   "type": "endpoint",
+   "name": "POST /api/dev/wishlists/[code]/order",
+   "filePath": "src/app/api/dev/wishlists/[code]/order/route.ts",
+   "summary": "Dev-only endpoint that attaches the resulting order id to a claimed wishlist.",
+   "tags": [
+    "endpoint",
+    "dev-only",
+    "wishlist"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/app/api/dev/wishlists/[code]/route.ts",
+   "type": "file",
+   "name": "route.ts",
+   "filePath": "src/app/api/dev/wishlists/[code]/route.ts",
+   "summary": "Dev-only Next.js route handler that fetches a single kiosk wishlist by code, including which items were wanted earlier by other open lists.",
+   "tags": [
+    "api-handler",
+    "dev-only",
+    "wishlist",
+    "route-handler"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/app/api/dev/wishlists/[code]/route.ts:GET",
+   "type": "function",
+   "name": "GET",
+   "filePath": "src/app/api/dev/wishlists/[code]/route.ts",
+   "lineRange": [
+    5,
+    13
+   ],
+   "summary": "Looks up the wishlist for the route code and returns it as JSON, mapping not-found and expired errors to the error envelope.",
+   "tags": [
+    "api-handler",
+    "wishlist",
+    "lookup"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "endpoint:src/app/api/dev/wishlists/[code]/route.ts:GET /api/dev/wishlists/[code]",
+   "type": "endpoint",
+   "name": "GET /api/dev/wishlists/[code]",
+   "filePath": "src/app/api/dev/wishlists/[code]/route.ts",
+   "summary": "Dev-only endpoint returning one wishlist with its contested-item annotations.",
+   "tags": [
+    "endpoint",
+    "dev-only",
+    "wishlist"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/app/api/dev/wishlists/reset/route.ts",
+   "type": "file",
+   "name": "route.ts",
+   "filePath": "src/app/api/dev/wishlists/reset/route.ts",
+   "summary": "Dev-only route handler that resets the in-memory wishlist store to its seeded demo lists so each e2e run starts from the same queue.",
+   "tags": [
+    "api-handler",
+    "dev-only",
+    "testing-support",
+    "wishlist"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/app/api/dev/wishlists/reset/route.ts:POST",
+   "type": "function",
+   "name": "POST",
+   "filePath": "src/app/api/dev/wishlists/reset/route.ts",
+   "lineRange": [
+    5,
+    10
+   ],
+   "summary": "Resets the dev wishlist store to its seeded state and returns 204; blocked in live mode.",
+   "tags": [
+    "api-handler",
+    "reset",
+    "e2e-support"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "endpoint:src/app/api/dev/wishlists/reset/route.ts:POST /api/dev/wishlists/reset",
+   "type": "endpoint",
+   "name": "POST /api/dev/wishlists/reset",
+   "filePath": "src/app/api/dev/wishlists/reset/route.ts",
+   "summary": "Dev-only endpoint used by e2e scripts to restore the seeded wishlist queue.",
+   "tags": [
+    "endpoint",
+    "dev-only",
+    "e2e-support"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/app/api/dev/wishlists/route.ts",
+   "type": "file",
+   "name": "route.ts",
+   "filePath": "src/app/api/dev/wishlists/route.ts",
+   "summary": "Dev-only collection route for kiosk wishlists: GET returns the POS first-come-first-served queue and POST creates a list from the kiosk \"Send to staff\" flow with an Idempotency-Key and TTL.",
+   "tags": [
+    "api-handler",
+    "dev-only",
+    "wishlist",
+    "idempotency",
+    "route-handler"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/app/api/dev/wishlists/route.ts:GET",
+   "type": "function",
+   "name": "GET",
+   "filePath": "src/app/api/dev/wishlists/route.ts",
+   "lineRange": [
+    8,
+    10
+   ],
+   "summary": "Returns the open wishlists in arrival order with queue position and contested-item info (D-186, D-188).",
+   "tags": [
+    "api-handler",
+    "queue",
+    "wishlist"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/app/api/dev/wishlists/route.ts:POST",
+   "type": "function",
+   "name": "POST",
+   "filePath": "src/app/api/dev/wishlists/route.ts",
+   "lineRange": [
+    15,
+    27
+   ],
+   "summary": "Requires an Idempotency-Key, validates the body against wishlistCreateSchema plus a ttlHours bound, creates the wishlist and returns its code, QR payload and expiry with 201.",
+   "tags": [
+    "api-handler",
+    "wishlist",
+    "idempotency",
+    "validation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "endpoint:src/app/api/dev/wishlists/route.ts:GET /api/dev/wishlists",
+   "type": "endpoint",
+   "name": "GET /api/dev/wishlists",
+   "filePath": "src/app/api/dev/wishlists/route.ts",
+   "summary": "Dev-only endpoint listing the POS wishlist queue.",
+   "tags": [
+    "endpoint",
+    "dev-only",
+    "queue"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "endpoint:src/app/api/dev/wishlists/route.ts:POST /api/dev/wishlists",
+   "type": "endpoint",
+   "name": "POST /api/dev/wishlists",
+   "filePath": "src/app/api/dev/wishlists/route.ts",
+   "summary": "Dev-only endpoint that creates a kiosk wishlist and returns its code and QR payload.",
+   "tags": [
+    "endpoint",
+    "dev-only",
+    "wishlist",
+    "idempotency"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/app/api/dev/wishlists/shared.ts",
+   "type": "file",
+   "name": "shared.ts",
+   "filePath": "src/app/api/dev/wishlists/shared.ts",
+   "summary": "Shared helpers for the dev-only wishlist routes (D-187): a live-mode 404 guard, an api-contract error-envelope mapper and a Zod body parser that throws typed validation errors.",
+   "tags": [
+    "utility",
+    "dev-only",
+    "error-handling",
+    "validation"
+   ],
+   "complexity": "simple",
+   "languageNotes": "parse is generic over z.ZodType and returns z.infer<S>, so each route gets a typed body from its inline schema."
+  },
+  {
+   "id": "function:src/app/api/dev/wishlists/shared.ts:devOnly",
+   "type": "function",
+   "name": "devOnly",
+   "filePath": "src/app/api/dev/wishlists/shared.ts",
+   "lineRange": [
+    9,
+    9
+   ],
+   "summary": "Returns a 404 NOT_FOUND response when NEXT_PUBLIC_API_MODE is live, otherwise null, so dev routes vanish in live mode.",
+   "tags": [
+    "guard",
+    "dev-only",
+    "feature-flag"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/app/api/dev/wishlists/shared.ts:fail",
+   "type": "function",
+   "name": "fail",
+   "filePath": "src/app/api/dev/wishlists/shared.ts",
+   "lineRange": [
+    12,
+    16
+   ],
+   "summary": "Converts a DevWishlistError into the api-contract error envelope with its status, logging and returning a generic 500 for anything else.",
+   "tags": [
+    "error-handling",
+    "api-envelope",
+    "utility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/app/api/dev/wishlists/shared.ts:parse",
+   "type": "function",
+   "name": "parse",
+   "filePath": "src/app/api/dev/wishlists/shared.ts",
+   "lineRange": [
+    18,
+    23
+   ],
+   "summary": "Reads the JSON request body and validates it with a Zod schema, throwing a 400 VALIDATION_FAILED DevWishlistError with the issues on failure.",
+   "tags": [
+    "validation",
+    "utility",
+    "zod"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/lib/dev-wishlist-store.ts",
+   "type": "file",
+   "name": "dev-wishlist-store.ts",
+   "filePath": "src/lib/dev-wishlist-store.ts",
+   "summary": "Dev-only, server-side in-memory wishlist store (D-187) kept on globalThis so a kiosk tablet and the POS share lists in mock mode; implements seeding, expiry, first-come-first-served queue ordering with contested-item detection (D-188), idempotent creation, claim, dismiss and order linking.",
+   "tags": [
+    "service",
+    "dev-only",
+    "in-memory-store",
+    "wishlist",
+    "state-machine"
+   ],
+   "complexity": "moderate",
+   "languageNotes": "Uses a globalThis-attached singleton so the store survives Next.js dev hot reloads; claim checks and sets status synchronously to avoid double claims."
+  },
+  {
+   "id": "class:src/lib/dev-wishlist-store.ts:DevWishlistError",
+   "type": "class",
+   "name": "DevWishlistError",
+   "filePath": "src/lib/dev-wishlist-store.ts",
+   "lineRange": [
+    97,
+    106
+   ],
+   "summary": "Error subclass carrying an api-contract error code, HTTP status and optional details, thrown by the store and the route parser.",
+   "tags": [
+    "error-handling",
+    "data-model",
+    "exception"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/lib/dev-wishlist-store.ts:seed",
+   "type": "function",
+   "name": "seed",
+   "filePath": "src/lib/dev-wishlist-store.ts",
+   "lineRange": [
+    55,
+    87
+   ],
+   "summary": "Builds the D-134/D-184 demo wishlists (including a contested veil and expired/claimed lists) from the mock product seed and inserts them in arrival order.",
+   "tags": [
+    "seed-data",
+    "fixtures",
+    "dev-only"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/lib/dev-wishlist-store.ts:earlierFor",
+   "type": "function",
+   "name": "earlierFor",
+   "filePath": "src/lib/dev-wishlist-store.ts",
+   "lineRange": [
+    121,
+    132
+   ],
+   "summary": "For each product in a wishlist, finds the earliest open list ahead of it in the queue that wants the same piece.",
+   "tags": [
+    "queue",
+    "conflict-detection",
+    "utility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/lib/dev-wishlist-store.ts:queue",
+   "type": "function",
+   "name": "queue",
+   "filePath": "src/lib/dev-wishlist-store.ts",
+   "lineRange": [
+    134,
+    142
+   ],
+   "summary": "Returns open wishlists in arrival order with 1-based position, count of other lists sharing the phone number, and contested items.",
+   "tags": [
+    "queue",
+    "wishlist",
+    "service"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/lib/dev-wishlist-store.ts:get",
+   "type": "function",
+   "name": "get",
+   "filePath": "src/lib/dev-wishlist-store.ts",
+   "lineRange": [
+    153,
+    157
+   ],
+   "summary": "Finds a wishlist by normalized code (404/410 on missing or expired) and annotates which items earlier open lists also want.",
+   "tags": [
+    "lookup",
+    "wishlist",
+    "service"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/lib/dev-wishlist-store.ts:create",
+   "type": "function",
+   "name": "create",
+   "filePath": "src/lib/dev-wishlist-store.ts",
+   "lineRange": [
+    169,
+    188
+   ],
+   "summary": "Creates a new open wishlist with a random unique code and TTL-based expiry, returning the existing list for a repeated Idempotency-Key.",
+   "tags": [
+    "factory",
+    "idempotency",
+    "wishlist"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/lib/dev-wishlist-store.ts:claim",
+   "type": "function",
+   "name": "claim",
+   "filePath": "src/lib/dev-wishlist-store.ts",
+   "lineRange": [
+    190,
+    199
+   ],
+   "summary": "Atomically transitions an open wishlist to claimed by a staff member, throwing 409 if already claimed or dismissed (E14).",
+   "tags": [
+    "state-transition",
+    "wishlist",
+    "concurrency"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/lib/dev-wishlist-store.ts:dismiss",
+   "type": "function",
+   "name": "dismiss",
+   "filePath": "src/lib/dev-wishlist-store.ts",
+   "lineRange": [
+    201,
+    207
+   ],
+   "summary": "Transitions an open wishlist to dismissed, recording who and when; rejects non-open lists with INVALID_TRANSITION.",
+   "tags": [
+    "state-transition",
+    "wishlist"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/lib/dev-wishlist-store.ts:reset",
+   "type": "function",
+   "name": "reset",
+   "filePath": "src/lib/dev-wishlist-store.ts",
+   "lineRange": [
+    210,
+    213
+   ],
+   "summary": "Discards the global store and re-seeds it, used by the dev reset route for e2e runs.",
+   "tags": [
+    "reset",
+    "e2e-support",
+    "dev-only"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/lib/dev-wishlist-store.ts:markOrdered",
+   "type": "function",
+   "name": "markOrdered",
+   "filePath": "src/lib/dev-wishlist-store.ts",
+   "lineRange": [
+    215,
+    218
+   ],
+   "summary": "Records the order id on a wishlist found by code, if it exists.",
+   "tags": [
+    "checkout",
+    "wishlist"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:src/app/api/dev/wishlists/[code]/claim/route.ts",
+   "target": "function:src/app/api/dev/wishlists/[code]/claim/route.ts:POST",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/api/dev/wishlists/[code]/claim/route.ts",
+   "target": "function:src/app/api/dev/wishlists/[code]/claim/route.ts:POST",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/app/api/dev/wishlists/[code]/claim/route.ts",
+   "target": "endpoint:src/app/api/dev/wishlists/[code]/claim/route.ts:POST /api/dev/wishlists/[code]/claim",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/api/dev/wishlists/[code]/dismiss/route.ts",
+   "target": "function:src/app/api/dev/wishlists/[code]/dismiss/route.ts:POST",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/api/dev/wishlists/[code]/dismiss/route.ts",
+   "target": "function:src/app/api/dev/wishlists/[code]/dismiss/route.ts:POST",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/app/api/dev/wishlists/[code]/dismiss/route.ts",
+   "target": "endpoint:src/app/api/dev/wishlists/[code]/dismiss/route.ts:POST /api/dev/wishlists/[code]/dismiss",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/api/dev/wishlists/[code]/order/route.ts",
+   "target": "function:src/app/api/dev/wishlists/[code]/order/route.ts:POST",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/api/dev/wishlists/[code]/order/route.ts",
+   "target": "function:src/app/api/dev/wishlists/[code]/order/route.ts:POST",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/app/api/dev/wishlists/[code]/order/route.ts",
+   "target": "endpoint:src/app/api/dev/wishlists/[code]/order/route.ts:POST /api/dev/wishlists/[code]/order",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/api/dev/wishlists/[code]/route.ts",
+   "target": "function:src/app/api/dev/wishlists/[code]/route.ts:GET",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/api/dev/wishlists/[code]/route.ts",
+   "target": "function:src/app/api/dev/wishlists/[code]/route.ts:GET",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/app/api/dev/wishlists/[code]/route.ts",
+   "target": "endpoint:src/app/api/dev/wishlists/[code]/route.ts:GET /api/dev/wishlists/[code]",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/api/dev/wishlists/reset/route.ts",
+   "target": "function:src/app/api/dev/wishlists/reset/route.ts:POST",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/api/dev/wishlists/reset/route.ts",
+   "target": "function:src/app/api/dev/wishlists/reset/route.ts:POST",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/app/api/dev/wishlists/reset/route.ts",
+   "target": "endpoint:src/app/api/dev/wishlists/reset/route.ts:POST /api/dev/wishlists/reset",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/api/dev/wishlists/route.ts",
+   "target": "function:src/app/api/dev/wishlists/route.ts:GET",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/api/dev/wishlists/route.ts",
+   "target": "function:src/app/api/dev/wishlists/route.ts:GET",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/app/api/dev/wishlists/route.ts",
+   "target": "function:src/app/api/dev/wishlists/route.ts:POST",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/api/dev/wishlists/route.ts",
+   "target": "function:src/app/api/dev/wishlists/route.ts:POST",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/app/api/dev/wishlists/route.ts",
+   "target": "endpoint:src/app/api/dev/wishlists/route.ts:GET /api/dev/wishlists",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/api/dev/wishlists/route.ts",
+   "target": "endpoint:src/app/api/dev/wishlists/route.ts:POST /api/dev/wishlists",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/api/dev/wishlists/shared.ts",
+   "target": "function:src/app/api/dev/wishlists/shared.ts:devOnly",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/api/dev/wishlists/shared.ts",
+   "target": "function:src/app/api/dev/wishlists/shared.ts:devOnly",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/app/api/dev/wishlists/shared.ts",
+   "target": "function:src/app/api/dev/wishlists/shared.ts:fail",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/api/dev/wishlists/shared.ts",
+   "target": "function:src/app/api/dev/wishlists/shared.ts:fail",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/app/api/dev/wishlists/shared.ts",
+   "target": "function:src/app/api/dev/wishlists/shared.ts:parse",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/app/api/dev/wishlists/shared.ts",
+   "target": "function:src/app/api/dev/wishlists/shared.ts:parse",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/lib/dev-wishlist-store.ts",
+   "target": "class:src/lib/dev-wishlist-store.ts:DevWishlistError",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/lib/dev-wishlist-store.ts",
+   "target": "class:src/lib/dev-wishlist-store.ts:DevWishlistError",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/lib/dev-wishlist-store.ts",
+   "target": "function:src/lib/dev-wishlist-store.ts:seed",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/lib/dev-wishlist-store.ts",
+   "target": "function:src/lib/dev-wishlist-store.ts:earlierFor",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/lib/dev-wishlist-store.ts",
+   "target": "function:src/lib/dev-wishlist-store.ts:queue",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/lib/dev-wishlist-store.ts",
+   "target": "function:src/lib/dev-wishlist-store.ts:queue",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/lib/dev-wishlist-store.ts",
+   "target": "function:src/lib/dev-wishlist-store.ts:get",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/lib/dev-wishlist-store.ts",
+   "target": "function:src/lib/dev-wishlist-store.ts:get",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/lib/dev-wishlist-store.ts",
+   "target": "function:src/lib/dev-wishlist-store.ts:create",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/lib/dev-wishlist-store.ts",
+   "target": "function:src/lib/dev-wishlist-store.ts:create",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/lib/dev-wishlist-store.ts",
+   "target": "function:src/lib/dev-wishlist-store.ts:claim",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/lib/dev-wishlist-store.ts",
+   "target": "function:src/lib/dev-wishlist-store.ts:claim",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/lib/dev-wishlist-store.ts",
+   "target": "function:src/lib/dev-wishlist-store.ts:dismiss",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/lib/dev-wishlist-store.ts",
+   "target": "function:src/lib/dev-wishlist-store.ts:dismiss",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/lib/dev-wishlist-store.ts",
+   "target": "function:src/lib/dev-wishlist-store.ts:reset",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/lib/dev-wishlist-store.ts",
+   "target": "function:src/lib/dev-wishlist-store.ts:reset",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/lib/dev-wishlist-store.ts",
+   "target": "function:src/lib/dev-wishlist-store.ts:markOrdered",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/lib/dev-wishlist-store.ts",
+   "target": "function:src/lib/dev-wishlist-store.ts:markOrdered",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/app/api/dev/wishlists/[code]/claim/route.ts",
+   "target": "file:src/app/api/dev/wishlists/shared.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/api/dev/wishlists/[code]/claim/route.ts",
+   "target": "file:src/lib/dev-wishlist-store.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/api/dev/wishlists/[code]/dismiss/route.ts",
+   "target": "file:src/app/api/dev/wishlists/shared.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/api/dev/wishlists/[code]/dismiss/route.ts",
+   "target": "file:src/lib/dev-wishlist-store.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/api/dev/wishlists/[code]/order/route.ts",
+   "target": "file:src/app/api/dev/wishlists/shared.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/api/dev/wishlists/[code]/order/route.ts",
+   "target": "file:src/lib/dev-wishlist-store.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/api/dev/wishlists/[code]/route.ts",
+   "target": "file:src/app/api/dev/wishlists/shared.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/api/dev/wishlists/[code]/route.ts",
+   "target": "file:src/lib/dev-wishlist-store.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/api/dev/wishlists/reset/route.ts",
+   "target": "file:src/app/api/dev/wishlists/shared.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/api/dev/wishlists/reset/route.ts",
+   "target": "file:src/lib/dev-wishlist-store.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/api/dev/wishlists/route.ts",
+   "target": "file:src/app/api/dev/wishlists/shared.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/api/dev/wishlists/route.ts",
+   "target": "file:src/lib/dev-wishlist-store.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/api/dev/wishlists/route.ts",
+   "target": "file:src/validators/kiosk.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/app/api/dev/wishlists/shared.ts",
+   "target": "file:src/lib/dev-wishlist-store.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/lib/dev-wishlist-store.ts",
+   "target": "file:src/lib/customer-constants.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/lib/dev-wishlist-store.ts",
+   "target": "file:src/lib/day.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/lib/dev-wishlist-store.ts",
+   "target": "file:src/services/mock/fixtures.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/lib/dev-wishlist-store.ts",
+   "target": "file:src/validators/booking.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/lib/dev-wishlist-store.ts",
+   "target": "file:src/validators/kiosk.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "function:src/app/api/dev/wishlists/[code]/claim/route.ts:POST",
+   "target": "function:src/app/api/dev/wishlists/shared.ts:devOnly",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/api/dev/wishlists/[code]/claim/route.ts:POST",
+   "target": "function:src/app/api/dev/wishlists/shared.ts:parse",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/api/dev/wishlists/[code]/claim/route.ts:POST",
+   "target": "function:src/app/api/dev/wishlists/shared.ts:fail",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/api/dev/wishlists/[code]/claim/route.ts:POST",
+   "target": "function:src/lib/dev-wishlist-store.ts:claim",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/api/dev/wishlists/[code]/dismiss/route.ts:POST",
+   "target": "function:src/app/api/dev/wishlists/shared.ts:devOnly",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/api/dev/wishlists/[code]/dismiss/route.ts:POST",
+   "target": "function:src/app/api/dev/wishlists/shared.ts:parse",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/api/dev/wishlists/[code]/dismiss/route.ts:POST",
+   "target": "function:src/app/api/dev/wishlists/shared.ts:fail",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/api/dev/wishlists/[code]/dismiss/route.ts:POST",
+   "target": "function:src/lib/dev-wishlist-store.ts:dismiss",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/api/dev/wishlists/[code]/order/route.ts:POST",
+   "target": "function:src/app/api/dev/wishlists/shared.ts:devOnly",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/api/dev/wishlists/[code]/order/route.ts:POST",
+   "target": "function:src/app/api/dev/wishlists/shared.ts:parse",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/api/dev/wishlists/[code]/order/route.ts:POST",
+   "target": "function:src/app/api/dev/wishlists/shared.ts:fail",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/api/dev/wishlists/[code]/order/route.ts:POST",
+   "target": "function:src/lib/dev-wishlist-store.ts:markOrdered",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/api/dev/wishlists/[code]/route.ts:GET",
+   "target": "function:src/app/api/dev/wishlists/shared.ts:devOnly",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/api/dev/wishlists/[code]/route.ts:GET",
+   "target": "function:src/app/api/dev/wishlists/shared.ts:fail",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/api/dev/wishlists/[code]/route.ts:GET",
+   "target": "function:src/lib/dev-wishlist-store.ts:get",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/api/dev/wishlists/reset/route.ts:POST",
+   "target": "function:src/app/api/dev/wishlists/shared.ts:devOnly",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/api/dev/wishlists/reset/route.ts:POST",
+   "target": "function:src/lib/dev-wishlist-store.ts:reset",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/api/dev/wishlists/route.ts:GET",
+   "target": "function:src/app/api/dev/wishlists/shared.ts:devOnly",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/api/dev/wishlists/route.ts:GET",
+   "target": "function:src/lib/dev-wishlist-store.ts:queue",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/api/dev/wishlists/route.ts:POST",
+   "target": "function:src/app/api/dev/wishlists/shared.ts:devOnly",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/api/dev/wishlists/route.ts:POST",
+   "target": "function:src/app/api/dev/wishlists/shared.ts:parse",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/api/dev/wishlists/route.ts:POST",
+   "target": "function:src/app/api/dev/wishlists/shared.ts:fail",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/app/api/dev/wishlists/route.ts:POST",
+   "target": "function:src/lib/dev-wishlist-store.ts:create",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/lib/dev-wishlist-store.ts:seed",
+   "target": "function:src/services/mock/fixtures.ts:buildSeed",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/lib/dev-wishlist-store.ts:seed",
+   "target": "function:src/lib/day.ts:toStoreDay",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/lib/dev-wishlist-store.ts:seed",
+   "target": "function:src/lib/day.ts:addDays",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/lib/dev-wishlist-store.ts:queue",
+   "target": "function:src/lib/dev-wishlist-store.ts:earlierFor",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/lib/dev-wishlist-store.ts:queue",
+   "target": "function:src/lib/customer-constants.ts:phoneKey",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/lib/dev-wishlist-store.ts:get",
+   "target": "function:src/lib/dev-wishlist-store.ts:earlierFor",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/lib/dev-wishlist-store.ts:reset",
+   "target": "function:src/lib/dev-wishlist-store.ts:seed",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "endpoint:src/app/api/dev/wishlists/[code]/claim/route.ts:POST /api/dev/wishlists/[code]/claim",
+   "target": "function:src/app/api/dev/wishlists/[code]/claim/route.ts:POST",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "endpoint:src/app/api/dev/wishlists/[code]/dismiss/route.ts:POST /api/dev/wishlists/[code]/dismiss",
+   "target": "function:src/app/api/dev/wishlists/[code]/dismiss/route.ts:POST",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "endpoint:src/app/api/dev/wishlists/[code]/order/route.ts:POST /api/dev/wishlists/[code]/order",
+   "target": "function:src/app/api/dev/wishlists/[code]/order/route.ts:POST",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "endpoint:src/app/api/dev/wishlists/[code]/route.ts:GET /api/dev/wishlists/[code]",
+   "target": "function:src/app/api/dev/wishlists/[code]/route.ts:GET",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "endpoint:src/app/api/dev/wishlists/reset/route.ts:POST /api/dev/wishlists/reset",
+   "target": "function:src/app/api/dev/wishlists/reset/route.ts:POST",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "endpoint:src/app/api/dev/wishlists/route.ts:GET /api/dev/wishlists",
+   "target": "function:src/app/api/dev/wishlists/route.ts:GET",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "endpoint:src/app/api/dev/wishlists/route.ts:POST /api/dev/wishlists",
+   "target": "function:src/app/api/dev/wishlists/route.ts:POST",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "file:src/lib/dev-wishlist-store.ts",
+   "target": "file:src/services/mock/wishlists.ts",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.5
+  }
+ ]
+}
