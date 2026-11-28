@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
 import { one, type SearchParams } from '@/lib/search-params';
 import { InventoryList } from './InventoryList';
+import { requirePageAuth } from '@/server/page-auth';
 
 export const metadata: Metadata = { title: 'Inventory' };
 
 export default async function InventoryPage({ searchParams }: { searchParams: SearchParams }) {
+  await requirePageAuth(['admin:access', 'products:read']);
   const sp = await searchParams;
   const initial = {
     q: one(sp.q) ?? '',

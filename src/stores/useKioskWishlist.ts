@@ -5,7 +5,7 @@ import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import type { IsoDay } from '@/lib/day';
 import type { KioskImage, KioskProductDTO, WishlistCreated } from '@/services/types';
-import { WISHLIST_MAX_ITEMS, type WishMode } from '@/validators/kiosk';
+import { WISHLIST_MAX_ITEMS, type WishMode } from '@/lib/kiosk-constants';
 
 /*
  * The customer's wishlist on the kiosk (K-05, D-17). Session scoped: kept in sessionStorage so a

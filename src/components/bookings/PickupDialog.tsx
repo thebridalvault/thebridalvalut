@@ -14,10 +14,12 @@ import { Modal } from '@/components/ui/Modal';
 import { Textarea } from '@/components/ui/Textarea';
 import { useToast } from '@/components/ui/Toast';
 import { useIdempotencyKey } from '@/hooks/useIdempotencyKey';
+import { useOnline } from '@/hooks/useOnline';
+import { OFFLINE_REASON } from '@/lib/booking-actions';
 import type { IsoDay } from '@/lib/day';
 import { api, errorMessage, isApiError, type BookingDetailResponse, type PosSettings } from '@/services';
 import { MethodField, PhotoPicker, StoreMoneyField } from './fields';
-import { afterBookingChange, bookingDates } from './shared';
+import { afterBookingChange, bookingDates, useConflictReload } from './shared';
 import { receiptToast } from '@/components/print/Receipts';
 
 export interface FlowDialogProps {
@@ -38,6 +40,7 @@ export function PickupDialog({ data, settings, onClose }: FlowDialogProps) {
   const { session } = useSession();
   const isAdmin = session?.user.role === 'admin';
   const { money, day } = useStore();
+  const online = useOnline();
   const { toast } = useToast();
   const key = useIdempotencyKey();
   const depositDue = Math.max(0, b.depositDue - b.depositHeld);
@@ -55,6 +58,7 @@ export function PickupDialog({ data, settings, onClose }: FlowDialogProps) {
   const [submitted, setSubmitted] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const conflict = useConflictReload();
 
   const rentalPay = rental.amount ?? 0;
   const depositPay = deposit.amount ?? 0;
@@ -90,6 +94,7 @@ export function PickupDialog({ data, settings, onClose }: FlowDialogProps) {
       // A refused attempt didn't record anything; a changed form is a new attempt.
       if (!isApiError(e, 'NETWORK')) key.reset();
       setError(errorMessage(e));
+      conflict(e);
     } finally {
       setSaving(false);
     }
@@ -108,7 +113,7 @@ export function PickupDialog({ data, settings, onClose }: FlowDialogProps) {
           <Button variant="ghost" onClick={onClose} disabled={saving}>
             Cancel
           </Button>
-          <Button variant="primary" leftIcon={<HandHelping className="size-4" />} loading={saving} loadingText="Saving…" onClick={() => void confirm()}>
+          <Button variant="primary" leftIcon={<HandHelping className="size-4" />} loading={saving} loadingText="Saving…" onClick={() => void confirm()} disabled={!online} disabledReason={OFFLINE_REASON}>
             {total > 0 ? `Confirm pickup · collect ${money(total)}` : 'Confirm pickup'}
           </Button>
         </>

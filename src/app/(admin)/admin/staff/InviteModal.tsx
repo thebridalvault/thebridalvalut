@@ -14,21 +14,25 @@ import { Modal } from '@/components/ui/Modal';
 import { RadioGroup } from '@/components/ui/RadioGroup';
 import { useOnline } from '@/hooks/useOnline';
 import { api, errorMessage, isApiError, type InviteLink } from '@/services';
+import { applyFieldErrors } from '@/services/errors';
 import { inviteUserSchema, type InviteUserInput } from '@/validators/user';
 import { ROLE_OPTIONS } from './roles';
+import { WhatsAppInvite } from './WhatsAppInvite';
 
+const EMPTY: InviteUserInput = { name: '', email: '', phone: '', role: 'staff' };
 
-const EMPTY: InviteUserInput = { name: '', email: '', role: 'staff' };
-
-/** Invite staff (POST /api/users). Step two shows the one-time link to share (D-79). */
-export function InviteModal({ open, onOpenChange, onInvited }: { open: boolean; onOpenChange: (open: boolean) => void; onInvited: () => void }) {
-  const [result, setResult] = useState<{ name: string; email: string; invite: InviteLink } | null>(null);
+/**
+ * Invite staff (POST /api/users). Step two shows the one-time link to share (D-79) and how WhatsApp went (D-320).
+ * `initial` fills the form from an access request (D-344).
+ */
+export function InviteModal({ open, onOpenChange, onInvited, initial }: { open: boolean; onOpenChange: (open: boolean) => void; onInvited: () => void; initial?: { name: string; email: string } }) {
+  const [result, setResult] = useState<{ name: string; email: string; phone?: string; invite: InviteLink } | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
   const online = useOnline();
   const { instant } = useStore();
   const { register, handleSubmit, control, reset, setError, setFocus, formState } = useForm<InviteUserInput>({
     resolver: zodResolver(inviteUserSchema),
-    defaultValues: EMPTY,
+    defaultValues: { ...EMPTY, ...initial },
   });
   const { errors, isSubmitting } = formState;
 
@@ -46,13 +50,13 @@ export function InviteModal({ open, onOpenChange, onInvited }: { open: boolean; 
     setFormError(null);
     try {
       const { user, invite } = await api.users.create(input);
-      setResult({ name: user.name, email: user.email, invite });
+      setResult({ name: user.name, email: user.email, phone: user.phone, invite });
       onInvited();
     } catch (e) {
       if (isApiError(e, 'DUPLICATE_EMAIL')) {
         setError('email', { message: e.message });
         setFocus('email');
-      } else setFormError(errorMessage(e));
+      } else if (!applyFieldErrors(e, setError, ['name', 'email', 'phone', 'role'])) setFormError(errorMessage(e));
     }
   });
 
@@ -61,7 +65,7 @@ export function InviteModal({ open, onOpenChange, onInvited }: { open: boolean; 
       open={open}
       onOpenChange={close}
       title={result ? `Invite ready for ${result.name}` : 'Invite staff'}
-      description={result ? undefined : 'They’ll get an email with a link to set their own password.'}
+      description={result ? undefined : 'They’ll get a link to set their own password, by email and on WhatsApp.'}
       dismissible={!isSubmitting}
       footer={
         result ? (
@@ -92,8 +96,9 @@ export function InviteModal({ open, onOpenChange, onInvited }: { open: boolean; 
       {result ? (
         <div className="flex flex-col gap-4">
           <p>
-            We’ve emailed the link to <span className="font-medium text-fg">{result.email}</span>. You can also send it yourself, for example on WhatsApp.
+            We’ve emailed the link to <span className="font-medium text-fg">{result.email}</span>.
           </p>
+          <WhatsAppInvite name={result.name} phone={result.phone} link={result.invite} />
           <CopyLink label="Invite link" url={result.invite.url} />
           <p className="text-sm text-fg-subtle">Expires {instant(result.invite.expiresAt)}. You can resend it from the staff list.</p>
         </div>
@@ -105,6 +110,9 @@ export function InviteModal({ open, onOpenChange, onInvited }: { open: boolean; 
           </FormField>
           <FormField label="Email" error={errors.email?.message} required hint="They sign in with this address.">
             <Input type="email" autoComplete="off" inputMode="email" {...register('email')} />
+          </FormField>
+          <FormField label="Mobile number" error={errors.phone?.message} required hint="With the country code, like +91 98201 23456. We send the invite here on WhatsApp.">
+            <Input type="tel" autoComplete="off" inputMode="tel" {...register('phone')} />
           </FormField>
           <Controller
             control={control}

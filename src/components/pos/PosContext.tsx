@@ -12,6 +12,8 @@ export interface PosContextValue {
   /** Store-local today (D-27). */
   today: IsoDay;
   isAdmin: boolean;
+  /** The signed-in user's id (the "(you)" option under Closed by, D-207). */
+  staffId: string | null;
   staffName: string;
   money: (minor: number) => string;
   day: (d: IsoDay, opts?: Intl.DateTimeFormatOptions) => string;
@@ -26,16 +28,18 @@ export function PosProvider({ settings, children }: { settings: PosSettings; chi
   const today = live ?? toStoreDay(new Date(), settings.timezone);
   const role = session?.user.role;
   const name = session?.user.name ?? 'Staff';
+  const userId = session?.user.id ?? null;
   const value = useMemo<PosContextValue>(
     () => ({
       settings,
       today,
       isAdmin: role === 'admin',
+      staffId: userId,
       staffName: name,
       money: (minor) => formatMoney(minor, { currency: settings.currency, minorDigits: settings.currencyMinorDigits, locale: settings.locale }),
       day: (d, opts = { day: 'numeric', month: 'short' }) => formatDayLabel(d, opts, settings.locale),
     }),
-    [settings, today, role, name]
+    [settings, today, role, name, userId]
   );
   return <PosContext.Provider value={value}>{children}</PosContext.Provider>;
 }

@@ -1,0 +1,64 @@
+name: Sync database indexes
+description: >
+  Opens the Atlas access list to this runner for one hour, prints the index diff, runs
+  `npm run db:indexes` as bv_migrate, then removes the entry (database-hardening.md §2).
+
+inputs:
+  migrate-uri:
+    description: The bv_migrate connection string (mongodb+srv://bv_migrate:…, SCRAM-SHA-256).
+    required: true
+  atlas-group-id:
+    description: The Atlas project id.
+    required: true
+  atlas-public-key:
+    description: Atlas API key (Project Network Access Manager only), public part.
+    required: true
+  atlas-private-key:
+    description: Atlas API key, private part.
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 24
+        cache: npm
+    - run: npm ci
+      shell: bash
+    - name: Let this runner reach Atlas for an hour
+      shell: bash
+      env:
+        GROUP: ${{ inputs.atlas-group-id }}
+        KEY: ${{ inputs.atlas-public-key }}:${{ inputs.atlas-private-key }}
+      run: |
+        ip="$(curl -sSf https://checkip.amazonaws.com | tr -d '[:space:]')"
+        echo "RUNNER_IP=$ip" >> "$GITHUB_ENV"
+        until=$(date -u -d '+1 hour' +%Y-%m-%dT%H:%M:%SZ)
+        curl -sSf --digest -u "$KEY" -X POST \
+          -H 'Accept: application/vnd.atlas.2023-01-01+json' -H 'Content-Type: application/json' \
+          "https://cloud.mongodb.com/api/atlas/v2/groups/$GROUP/accessList" \
+          -d "[{\"ipAddress\":\"$ip\",\"comment\":\"ci-migrate ${GITHUB_RUN_ID}\",\"deleteAfterDate\":\"$until\"}]" > /dev/null
+        sleep 20 # Atlas applies access-list changes within seconds
+    - name: Index diff (what will change)
+      shell: bash
+      env:
+        MONGODB_URI: ${{ inputs.migrate-uri }}
+        MONGODB_MIGRATE_URI: ${{ inputs.migrate-uri }}
+      run: npm run db:indexes -- --dry-run
+    - name: Sync indexes and validators as bv_migrate
+      shell: bash
+      env:
+        MONGODB_URI: ${{ inputs.migrate-uri }}
+        MONGODB_MIGRATE_URI: ${{ inputs.migrate-uri }}
+      run: npm run db:indexes
+    - name: Close the access list again
+      if: always()
+      shell: bash
+      env:
+        GROUP: ${{ inputs.atlas-group-id }}
+        KEY: ${{ inputs.atlas-public-key }}:${{ inputs.atlas-private-key }}
+      run: |
+        [ -n "${RUNNER_IP:-}" ] || exit 0
+        curl -sS --digest -u "$KEY" -X DELETE -H 'Accept: application/vnd.atlas.2023-01-01+json' \
+          "https://cloud.mongodb.com/api/atlas/v2/groups/$GROUP/accessList/$RUNNER_IP" > /dev/null || true

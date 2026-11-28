@@ -83,7 +83,7 @@ export function Dashboard() {
             <EmptyState tone="error" icon={<AlertCircle />} title="Couldn’t load today’s figures" description={sectionError.message} action={<Button variant="outline" size="sm" onClick={reload}>Try again</Button>} />
           ) : (
             <div className="grid grid-cols-2 gap-3 md:grid-cols-3 2xl:grid-cols-6">
-              <RoleGate roles={['admin']}>
+              <RoleGate roles={['admin']} optimistic>
                 <KpiCard
                   label="Today’s revenue"
                   icon={<Wallet />}
@@ -126,7 +126,7 @@ export function Dashboard() {
           </div>
         </div>
 
-        <RoleGate roles={['admin']}>
+        <RoleGate roles={['admin']} optimistic>
           <RevenueCard />
         </RoleGate>
 

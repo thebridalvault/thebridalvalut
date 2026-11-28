@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { ChevronDown, LogOut, ScanBarcode, Settings } from 'lucide-react';
+import { ChevronDown, LogOut, ScanBarcode, Settings, ShieldCheck } from 'lucide-react';
 import { cn } from '@/lib/cn';
 import { useDevLocationState } from '@/hooks/useDevLocationState';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
@@ -83,6 +83,7 @@ export function UserMenu({ tone = 'light', compact, asMenu }: { tone?: 'light' |
             { type: 'separator', id: 's1' },
             { id: 'pos', label: 'Open POS', icon: <ScanBarcode />, href: '/pos' },
             ...(role === 'admin' ? [{ id: 'settings', label: 'Store settings', icon: <Settings />, href: '/admin/settings' }] : []),
+            { id: 'security', label: 'Sign-in and security', icon: <ShieldCheck />, href: '/account/security' },
             { type: 'separator', id: 's2' },
             { id: 'signout', label: 'Sign out', icon: <LogOut />, onSelect: () => setConfirming(true) },
           ]}
@@ -99,6 +100,7 @@ export function UserMenu({ tone = 'light', compact, asMenu }: { tone?: 'light' |
         <span className={cn('text-sm font-medium', dark ? 'text-white' : 'text-fg')}>{name}</span>
         <span className={cn('text-xs', dark ? 'text-ink-muted' : 'text-fg-subtle')}>{ROLE_LABEL[role]}</span>
       </span>
+      <IconButton label="Sign-in and security" icon={<ShieldCheck />} tone={dark ? 'dark' : 'light'} onClick={() => router.push('/account/security')} />
       <IconButton label="Sign out" icon={<LogOut />} tone={dark ? 'dark' : 'light'} onClick={() => setConfirming(true)} />
       {confirmDialog}
     </div>

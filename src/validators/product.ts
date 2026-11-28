@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { DateOnly, Money, ObjectId } from './common';
+import { DateOnly, Money, ObjectId, Page } from './common';
 
 /*
  * Products (api-contract.md §3.4, §4). The Phase 1 file this was meant to extend is still
@@ -80,13 +80,18 @@ function productRules(p: RuleInput, ctx: z.RefinementCtx) {
     ctx.addIssue({ code: 'custom', path: ['rentable'], message: 'Choose rent, sale or both.' });
   }
   if (p.sellable && p.salePrice == null) ctx.addIssue({ code: 'custom', path: ['salePrice'], message: 'Enter the sale price.' });
+  else if (p.sellable && p.salePrice === 0) ctx.addIssue({ code: 'custom', path: ['salePrice'], message: 'Enter a sale price above zero.' });
   if (p.rentable && p.rentalPrice == null) ctx.addIssue({ code: 'custom', path: ['rentalPrice'], message: 'Enter the rental price.' });
+  else if (p.rentable && p.rentalPrice === 0) ctx.addIssue({ code: 'custom', path: ['rentalPrice'], message: 'Enter a rental price above zero.' });
   if (p.tracking === 'unique' && p.stockQty !== undefined && p.stockQty !== 1) {
     ctx.addIssue({ code: 'custom', path: ['stockQty'], message: 'A one-of-a-kind item has a stock of 1. Choose “Several identical units” for more.' });
   }
 }
 
 export const productCreateSchema = productFields.superRefine(productRules);
+
+/** The same cross-field rules on a whole product after a PATCH is merged into it (server, B3). */
+export const productStateSchema = z.custom<RuleInput>((v) => typeof v === 'object' && v !== null).superRefine(productRules);
 
 /** Optional fields a PATCH can clear: JSON drops undefined, so clearing sends null. */
 export const CLEARABLE_PRODUCT_FIELDS = ['description', 'salePrice', 'rentalPrice', 'depositAmount', 'costPrice', 'bufferDays', 'size', 'colour'] as const;
@@ -119,11 +124,51 @@ export const productBulkSchema = z
   })
   .refine((b) => b.action !== 'set_category' || b.category !== undefined, { message: 'Choose a category.', path: ['category'] });
 
+const DAY_MS = 86_400_000;
+const spanDays = (from: string, to: string) => (Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / DAY_MS;
+/** Longest range an availability read covers (api-contract §3 B5). */
+export const AVAILABILITY_MAX_DAYS = 400;
+
 /** GET /api/products/[id]/availability */
-export const availabilityQuerySchema = z.object({ from: DateOnly, to: DateOnly }).refine((q) => q.from <= q.to, { message: 'Start must be on or before the end.', path: ['to'] });
+export const availabilityQuerySchema = z
+  .object({ from: DateOnly, to: DateOnly })
+  .refine((q) => q.from <= q.to, { message: 'Start must be on or before the end.', path: ['to'] })
+  .refine((q) => spanDays(q.from, q.to) <= AVAILABILITY_MAX_DAYS, { message: `Ask for ${AVAILABILITY_MAX_DAYS} days or fewer.`, path: ['to'] });
+
+/** A query-string value: an empty one counts as absent. */
+const param = <S extends z.ZodType>(schema: S) => z.preprocess((v) => (v === '' ? undefined : v), schema.optional());
+
+/** Most products one `ids=` list may name (labels page chunks, D-104). */
+export const PRODUCT_IDS_MAX = 100;
+const idList = z
+  .string()
+  .max(PRODUCT_IDS_MAX * 25)
+  .transform((v) => [...new Set(v.split(',').filter(Boolean))])
+  .pipe(z.array(ObjectId).max(PRODUCT_IDS_MAX, `Ask for ${PRODUCT_IDS_MAX} products or fewer.`));
+
+/** GET /api/products (api-contract §3 B3): search, filters and an optional free-dates filter (D-101). */
+export const productListQuerySchema = Page.extend({
+  /** Name, SKU or barcode (D-99). */
+  q: param(z.string().trim().max(100)),
+  category: param(ObjectId),
+  mode: param(z.enum(['rent', 'sale'])),
+  status: param(z.enum(PRODUCT_STATUSES)),
+  size: param(z.string().trim().max(20)),
+  colour: param(z.string().trim().max(40)),
+  availableFrom: param(DateOnly),
+  availableTo: param(DateOnly),
+  ids: param(idList),
+})
+  .refine((q) => (q.availableFrom === undefined) === (q.availableTo === undefined), { message: 'Choose both dates.', path: ['availableTo'] })
+  .refine((q) => !q.availableFrom || !q.availableTo || q.availableFrom <= q.availableTo, { message: 'Start must be on or before the end.', path: ['availableTo'] })
+  .refine((q) => !q.availableFrom || !q.availableTo || spanDays(q.availableFrom, q.availableTo) <= AVAILABILITY_MAX_DAYS, { message: `Choose ${AVAILABILITY_MAX_DAYS} days or fewer.`, path: ['availableTo'] });
+
+/** GET /api/products/labels?ids= (the B3 prompt): label fields only. */
+export const productLabelsQuerySchema = z.object({ ids: idList.refine((ids) => ids.length > 0, 'Choose at least one product.') });
 
 export type ProductStatus = (typeof PRODUCT_STATUSES)[number];
 export type ProductImage = z.infer<typeof productImageSchema>;
 export type ProductCreateInput = z.infer<typeof productCreateSchema>;
 export type ProductUpdateInput = z.infer<typeof productUpdateSchema>;
 export type ProductBulkInput = z.infer<typeof productBulkSchema>;
+export type ProductListParams = z.infer<typeof productListQuerySchema>;

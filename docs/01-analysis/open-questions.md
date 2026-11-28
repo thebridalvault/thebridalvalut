@@ -1,5 +1,7 @@
 # Open Questions
 
+> **Backend questions (hosting, storage, PDFs, email, auth) moved to [docs/backend/open-questions.md](../backend/open-questions.md) (D-229, 2026-11-17).** Business-rule defaults here still apply.
+
 Each question has a **default already used** in these documents, so work continues. Changing a default only changes config or a contained piece of logic, unless the Impact column says otherwise. Values marked *configurable* live in `StoreSettings`.
 
 ## Blockers (inputs missing)
@@ -56,9 +58,9 @@ Each question has a **default already used** in these documents, so work continu
 ## Platform and hardware
 | ID | Question | Default in use | Alternative | Impact | Needed by |
 |---|---|---|---|---|---|
-| OQ-29 | Image storage? | Object storage behind an `ImageStore` interface (provider TBD: S3, Cloudinary, Vercel Blob) | Store in MongoDB GridFS | Medium | 3 |
-| OQ-30 | Hosting: serverless (Vercel) or Node server? | Serverless-compatible: **jsPDF** for PDFs (D-24), Atlas replica set | Node server + Puppeteer | **Architecture**: Puppeteer on serverless is heavy | 5 |
-| OQ-31 | Receipt printer: thermal (80 mm) or A4? | A4/Letter PDF via browser print | Thermal ESC/POS | Medium | 5 |
+| OQ-29 | Image storage? | Object storage behind an `ImageStore` interface (provider TBD: S3, Cloudinary, Vercel Blob; **Cloudinary**, D-378) | Store in MongoDB GridFS | Medium | 3 |
+| OQ-30 | Hosting: serverless (Vercel) or Node server? | Serverless-compatible, Atlas replica set. ~~jsPDF for PDFs (D-24)~~ Phase 9 brief: invoices are print-ready HTML/CSS for headless Chrome (D-199); the browser's Print works today. **Still open:** where the PDF renderer runs (Node server, or a serverless Chromium such as `@sparticuz/chromium`, or a PDF API) | Node server + Puppeteer | **Architecture**: Puppeteer on serverless is heavy | 9 |
+| OQ-31 | Receipt printer: thermal (80 mm) or A4? | **Both** since Phase 9 (brief): A4 and an 80 mm roll, chosen per print; the POS remembers its paper per terminal (D-199). Browser print, no ESC/POS | Thermal ESC/POS driver | Medium | 9 |
 | OQ-32 | Label stock / printer? | A4 label sheet PDF, layout *configurable* | Dedicated label printer (e.g. 50×25 mm roll) | Low | 3 |
 | OQ-33 | One store or several? | **Single store** | Multi-store (storeId on every doc) | **Architecture** if yes | 2 |
 | OQ-40 | Languages / locale? | Single language (English), locale-aware number and date formatting from settings | i18n framework | Medium | 2 |
@@ -70,7 +72,7 @@ Each question has a **default already used** in these documents, so work continu
 | OQ-34 | Customer fields (measurements, ID number, event date)? | Name, phone, email, notes, plus whatever `Customer.ts` already has | Measurements module | Medium | 5 |
 | OQ-38 | Group size variants of one dress style? | Each physical dress is its own product (`tracking=unique`). Optional `styleCode` text for grouping. | Parent style + variants model | Medium | 3 |
 | OQ-42 | Sale returns (customer brings back a bought item)? | Admin refund only, with optional restock toggle | Full returns workflow | Low | 9 |
-| OQ-35 | Which emails? | Invoice/receipt, booking confirmation, cancellation. **No reminders** in v1. | Pickup and return reminders | Low | 9 |
+| OQ-35 | Which emails? | ~~No reminders in v1.~~ Phase 9 brief: booking confirmation, pickup reminder (2 days before), return reminder (day before), overdue notice, thank you + review request, invoice/receipt, cancellation, staff invite, password reset (D-200). Schedule default: one daily run at 09:00 store time, each once per booking | No reminders | Low | 9 |
 
 ## Design
 | ID | Question | Default in use | Alternative | Impact | Needed by |

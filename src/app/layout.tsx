@@ -3,9 +3,7 @@ import type { ReactNode } from 'react';
 import { Cormorant_Garamond, Inter } from 'next/font/google';
 import { MotionProvider } from '@/components/MotionProvider';
 import { SessionProvider } from '@/components/auth/SessionProvider';
-import { DevTools } from '@/components/dev/DevTools';
 import { DataProvider } from '@/components/DataProvider';
-import { AUTH_MODE } from '@/lib/auth';
 import { ToastProvider } from '@/components/ui/Toast';
 import './globals.css';
 
@@ -26,6 +24,9 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover' };
 
+// Every page renders per request so Next can stamp the proxy's CSP nonce on its scripts (D-260).
+export const dynamic = 'force-dynamic';
+
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={`${display.variable} ${sans.variable}`}>
@@ -35,7 +36,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <DataProvider>
               <ToastProvider>
                 {children}
-                {process.env.NODE_ENV !== 'production' && AUTH_MODE === 'mock' && <DevTools />}
               </ToastProvider>
             </DataProvider>
           </SessionProvider>

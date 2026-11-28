@@ -50,7 +50,7 @@ export function CardHeader({ eyebrow, title, actions }: { eyebrow?: ReactNode; t
     <div className="mb-4 flex flex-wrap items-start justify-between gap-4">
       <div className="flex flex-col gap-1">
         {eyebrow && <p className="text-xs font-medium uppercase tracking-eyebrow text-fg-subtle">{eyebrow}</p>}
-        <h3 className="font-display text-display-sm font-medium">{title}</h3>
+        <h2 className="font-display text-display-sm font-medium">{title}</h2>
       </div>
       {actions}
     </div>

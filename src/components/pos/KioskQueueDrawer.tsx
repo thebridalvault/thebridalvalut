@@ -18,7 +18,7 @@ import { invalidate, useQuery } from '@/hooks/useQuery';
 import { cn } from '@/lib/cn';
 import { formatDayLabel, formatInstant } from '@/lib/day';
 import { api, errorMessage, type WishlistQueueEntry } from '@/services';
-import { WISHLIST_CODE_PATTERN } from '@/validators/booking';
+import { WISHLIST_CODE_PATTERN } from '@/lib/kiosk-constants';
 import { QUEUE_KEY, QUEUE_REFRESH_MS } from './queue-state';
 import { useOpenWishlist } from './useOpenWishlist';
 

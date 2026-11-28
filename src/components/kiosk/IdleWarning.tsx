@@ -19,7 +19,7 @@ function Countdown({ onTimeout }: { onTimeout: () => void }) {
   }, [left, onTimeout]);
   return (
     <div className="flex flex-col items-center gap-6 py-2">
-      <div role="timer" aria-label={`${left} seconds left`} className="relative size-36">
+      <div role="timer" data-motion-id="countdown" aria-label={`${left} seconds left`} className="relative size-36">
         <svg viewBox="0 0 120 120" className="size-full -rotate-90" aria-hidden="true">
           <circle cx="60" cy="60" r={R} fill="none" strokeWidth="6" className="stroke-surface-sunken" />
           {/* The ring empties in step with the seconds. Not a transform, so it runs with reduced motion too: it carries the time left. */}

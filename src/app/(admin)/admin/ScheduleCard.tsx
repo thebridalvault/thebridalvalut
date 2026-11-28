@@ -56,6 +56,7 @@ export function ScheduleCard({ data, loading, error, onOpenBooking }: ScheduleCa
     },
     {
       id: 'items',
+      wrap: true,
       header: 'Items',
       cell: (r) => (
         <span className="text-fg-secondary">

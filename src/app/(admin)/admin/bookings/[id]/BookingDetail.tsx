@@ -32,6 +32,7 @@ import { CANCEL_REASON_LABEL, RETURN_CONDITION_LABEL } from '@/lib/booking-const
 import { cn } from '@/lib/cn';
 import { diffDays } from '@/lib/day';
 import { api, errorMessage, isApiError, type BookingDetailResponse, type BookingLineDTO } from '@/services';
+import { usePaths } from '@/components/shells/paths';
 
 type Dialog = 'pickup' | 'return' | 'extend' | 'cancel' | 'complete' | 'payment' | 'refund';
 
@@ -46,6 +47,7 @@ const NEXT: Partial<Record<string, { action: BookingAction & Dialog; label: stri
 
 /** AD-11 detail (P-07 on the admin side, D-141): one booking and every action the state machine allows. */
 export function BookingDetail({ id }: { id: string }) {
+  const paths = usePaths();
   const { session } = useSession();
   const role = session?.user.role ?? 'staff';
   const online = useOnline();
@@ -62,14 +64,14 @@ export function BookingDetail({ id }: { id: string }) {
       const missing = isApiError(q.error, 'NOT_FOUND');
       return (
         <>
-          <Breadcrumbs items={[{ label: 'Bookings', href: '/admin/bookings' }, { label: missing ? 'Not found' : 'Booking' }]} />
+          <Breadcrumbs items={[{ label: 'Bookings', href: paths.bookings }, { label: missing ? 'Not found' : 'Booking' }]} />
           <EmptyState
             tone="error"
             size="comfortable"
             icon={<AlertCircle />}
             title={missing ? 'This booking doesn’t exist' : 'Couldn’t load the booking'}
-            description={missing ? 'It may have been made in another browser tab of the demo, or the link is wrong.' : errorMessage(q.error)}
-            action={missing ? <ButtonLink href="/admin/bookings" variant="outline" size="sm">All bookings</ButtonLink> : <Button variant="outline" size="sm" onClick={q.reload}>Try again</Button>}
+            description={missing ? 'The link may be wrong, or the booking was removed.' : errorMessage(q.error)}
+            action={missing ? <ButtonLink href={paths.bookings} variant="outline" size="sm">All bookings</ButtonLink> : <Button variant="outline" size="sm" onClick={q.reload}>Try again</Button>}
           />
         </>
       );
@@ -114,7 +116,7 @@ export function BookingDetail({ id }: { id: string }) {
 
   return (
     <>
-      <Breadcrumbs items={[{ label: 'Bookings', href: '/admin/bookings' }, { label: b.bookingNumber }]} />
+      <Breadcrumbs items={[{ label: 'Bookings', href: paths.bookings }, { label: b.bookingNumber }]} />
       <header className="mb-6 flex flex-col gap-3">
         <div className="flex flex-wrap items-center gap-3">
           <h1 className="font-display text-display-md font-medium tabular text-fg">{b.bookingNumber}</h1>
@@ -128,7 +130,7 @@ export function BookingDetail({ id }: { id: string }) {
           )}
         </div>
         <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-fg-secondary">
-          <Link href={`/admin/customers/${b.customer.id}`} className={cn('rounded-sm font-medium text-fg underline underline-offset-4', focusRing)}>
+          <Link href={paths.customer(b.customer.id)} className={cn('rounded-sm font-medium text-fg underline underline-offset-4', focusRing)}>
             {b.customer.name}
           </Link>
           {b.customer.phone && (
@@ -150,7 +152,7 @@ export function BookingDetail({ id }: { id: string }) {
             {data.collisions.map((c) => (
               <li key={c.booking.id}>
                 {c.productName} is booked by{' '}
-                <Link href={`/admin/bookings/${c.booking.id}`} className="font-medium underline underline-offset-4">
+                <Link href={paths.booking(c.booking.id)} className="font-medium underline underline-offset-4">
                   {c.booking.customerName} ({c.booking.bookingNumber})
                 </Link>{' '}
                 from {day(c.booking.startDate, { weekday: 'short', day: 'numeric', month: 'short' })}. Swap the item, mark it cleaned early or move that booking.

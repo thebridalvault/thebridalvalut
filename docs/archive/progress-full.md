@@ -530,6 +530,402 @@ Mocks are in `src/services/mock/`; the live clients in `src/services/*.ts` are w
 
 **Not done / notes.** The receipt shows the booking "today", not as at the receipt's time (a reprint after later charges shows the new balance). Deposit refunds have no voucher of their own. Seed bookings' receipts are generated per payment timestamp.
 
+## Phase 9: Documents, emails and reports (2026-11-11) ✅
+
+**Brief.** Print-ready invoice and receipt templates (A4 + 80 mm) and a print preview with Print / Download PDF / Email; email templates with desktop and mobile previews and a test send; reports with a date range and comparison (revenue by day/week/month, items and utilisation, top and bottom, balances and deposits, overdue and late fees, staff), CSV export; accessible charts; one shared, unit-tested totals function in `src/lib/money.ts`; configurable currency.
+
+**What was built**
+- Shared totals (D-198): `invoiceTotals()` + `allocate()` + `toMajorString()` in `src/lib/money.ts`. `priceCart()` takes its totals from it; the mock's `bookingMoney()` and `orderMoney()` now call it (every balance, the dashboard and the reports), with `src/lib/invoice.ts` mapping snapshots to priced lines (`saleLineAmounts`, `rentalLineAmounts`, `bookingFees`, `taxIncludedIn`). `npm test` runs `node:test` through tsx: 50 tests (money, invoice, reports, CSV, emails).
+- Invoice (D-199): `InvoiceDocument` (`src/components/print/Invoice.tsx`) in A4 and 80 mm from one model (`saleInvoice`, `rentalInvoice`): store header with tax ID, number, date, status, billed to, served by, lines tagged Sale / Rental / Fee in words, rental dates and days, rate per rental or per day, deposit column, subtotal, discount, tax included or added, sales/rentals split on mixed bills, fees, total, paid, refunded, balance or "Paid in full", the deposit in its own box (due, received, refunded, kept for charges, held), payments with receipt numbers, rental agreement (terms version), refund policy, signature block. `src/styles/documents.css` (mm/pt, tokens only). `DocPreview` scales a true-size sheet to fit. `/admin/bookings/[id]/invoice` (+ loading, skeleton): paper switch in the URL, Print, Download PDF (live: `orders.invoiceUrl()`; mock: toast), Email (`EmailDocumentModal`, moved out of the POS confirmation, `document: 'invoice'`), warning when the order didn't load. `printDocument(node, { format })` sizes the 80 mm page. POS confirmation previews at true size with a per-terminal paper choice; `SaleInvoice` and `BookingSlip` use the template; `RentalReceipt` lost its placeholder footnote and prints the refund policy. Booking page: "Invoice: preview and print" replaces "Print booking slip".
+- Emails (D-200): `src/lib/email/{theme,layout,templates,samples}.ts`: nine templates (booking confirmation, pickup reminder, return reminder, overdue notice, thank you + review, invoice, cancellation, staff invite, password reset), each `{ subject, preheader, html, text }`; responsive table layout, escaped values, token colours copied with a drift test. `/admin/settings/emails/[template]`: template chips, envelope, Designed / Plain text, 680 px and 375 px frames, Send a test (`api.emails.sendTest`, mock validates and queues). Settings › Emails shows how each is sent and edits `reviewUrl` (D-202); Settings › Invoice edits the refund policy (D-201).
+- Reports (D-203 to D-205): `src/lib/reports.ts` (presets, comparison periods, grouping, change, utilisation), `src/lib/report-csv.ts`, `api.reports.{revenue,items,balances,overdue,staff,csv}` (+ `http.text`), mock in `src/services/mock/reports.ts`. `/admin/reports` rebuilt: Period (7 presets + custom dates modal), Compare with, five tabs (lazy panels, preloaded), URL state, Download CSV per tab. Each panel: a summary sentence (hidden h2), KPIs with Up/Down deltas, BarLists with values written out, DataTables with links to bookings and products. RevenueChart takes server-grouped rows and drops recharts' focusable layer.
+
+**Edge cases and their visible state**
+| Case | What happens |
+|---|---|
+| Rental with nothing received | Invoice prints as "Booking slip" with "Not a bill" (D-192) |
+| Cancelled booking / void sale | Banner "Nothing further is due", balance row "Cancelled, nothing due" (0) |
+| Overpaid booking | "Paid in full" plus "In credit" |
+| Fees from the deposit | Deposit box "Kept for charges"; payment rows "Kept from deposit" / "Late fee (from deposit)" |
+| Rental order fails to load | Invoice prints from the booking (balance right), warning "Discount and tax aren't shown" with retry |
+| Tax mode changed after the sale | Old invoices read inclusive/exclusive from their own totals (`taxIncludedIn`) |
+| Long booking on 80 mm | Page length follows the document (measured), one page |
+| Offline on the invoice page | Email disabled with the reason; Print works |
+| Balances tab | Period controls disabled with "as of today" |
+| Previous period had zero | Delta says "New: nothing on …" instead of a percentage |
+| Phone numbers in CSV | Kept as typed; other text starting with = + - @ gets a leading ' |
+| No review link set | Thank-you email asks for a reply |
+
+**Service functions the backend must replace**
+| Function | Endpoint | Notes |
+|---|---|---|
+| `reports.revenue(query)` | `GET /api/reports/revenue` | adds `group`, `compare`, `preset`, `from/to`; `days` unchanged (dashboard) |
+| `reports.items(query)` | `GET /api/reports/items` | definitions D-203; reference `itemRows()` |
+| `reports.balances()` | `GET /api/reports/balances` | `summarizeBooking` rows; cancelled excluded |
+| `reports.overdue(query)` | `GET /api/reports/overdue` | `lateFeeFor()` for the estimate; `lateFeeTotals()` |
+| `reports.staff(query)` | `GET /api/reports/staff` | `staffRows()`; deposits and offsets excluded from taken in |
+| `reports.csv(report, query)` | `GET /api/reports/[report]?format=csv` | build with `src/lib/report-csv.ts` |
+| `orders.email(id, { document: 'invoice' })` | `POST /api/orders/[id]/email` | template `invoice` + PDF |
+| `orders.invoiceUrl(id, { format, bookingId })` | `GET /api/orders/[id]/invoice` | headless Chrome on the preview page, `preferCSSPageSize` after `[data-print-ready]` |
+| `emails.sendTest({ template, to })` | `POST /api/emails/test` | `renderEmail()` + samples, "[Test]" subject |
+| (daily job) | scheduler | reminders per api-contract §3.10, `EmailLog` |
+
+**Verification.** typecheck, lint, build, `npm test` 50/50, check:contrast, check:availability, check:checkout, check:bookings 342 (unchanged after the ledger moved to `invoiceTotals`). e2e: POS 65/65, bookings 47/47 (two assertions updated for the new wording), new `scripts/e2e/reports-docs.mjs` 36/36: both paper sizes print only the document on one page (page.pdf), the email stub, all nine emails fit 375 px with no sideways scroll, every report tab has a summary and downloads its CSV, Reports fits a phone, 0 console errors. axe (wcag2a/aa, 2.1, 2.2, best practice) clean on the invoice page (both papers), an email preview, all five report tabs, Settings › Invoice and › Emails. Kiosk and queue suites not re-run (nothing in their path changed).
+
+**Not done / notes.** The PDF renderer and its host (OQ-30), the email provider wiring and the daily job are backend work. The invoice prints the current terms version (OrderDTO lacks `termsVersion`) and no tax rate name (not snapshotted): schema-gaps §11. Sale orders have no admin page of their own yet (P-04/P-05), so a sale invoice prints from the POS confirmation only. RentalReceipt is still Tailwind-styled inside the document frame rather than the invoice template. "Previous period" for month presets is the same number of days before, not the previous calendar month.
+
+## Phase 9b: staff sales attribution (2026-11-11)
+
+**Asked.** On the POS, when closing a customer, optionally record which staff member closed the sale (searchable dropdown); on Admin › Reports › Staff, show who the best closers are. Owner chose: unpicked orders are "Not assigned" (not the cashier), the pick clears after each sale, rank by value closed (D-207).
+
+**Built.**
+- `CheckoutInput.salesStaffId?` (`src/validators/booking.ts`); `OrderDTO.salesStaff?`; `MockOrder.salesStaffId?`; the mock checkout checks the user is active and stores it on both orders of a mixed cart.
+- `GET /api/users/directory` → `api.users.directory()` (S/A, active users, id/name/role; D-208).
+- `src/components/pos/SalesStaffField.tsx`: "Closed by (optional)" Combobox in the checkout body (`#pos-sales-staff`), signed-in user first as "(you)", Clear button, focus back to the scan field after a pick, Esc closes the list then returns to scan; loading, error (Try again) and offline states; never a checkout blocker. Cart store `salesStaff` (held carts keep it, `completeOrder` clears it, changes reset the idempotency key). `PosContext.staffId`.
+- Confirmation shows "Closed by …"; the admin order drawer shows "Closed by …" or "not assigned".
+- `closerStats()` + `byClosing` in `src/lib/reports.ts` (pure, tested). Mock staff report: closed orders / sales / rentals, value closed (checkout total via `orderValue()` in `mock/db.ts`), average, share of assigned value, previous value closed; totals with unassigned count and value; rows ranked by value closed.
+- Staff tab: summary names the best closer and the unassigned orders; Sales closed KPIs (value, orders, average, not assigned) and Front desk KPIs; Top closers BarList (rank, value, orders split, average, change); full-width table with closing columns first, "Rang up" for orders handled. CSV gains the closing columns and a final "Not assigned" row.
+- Seed: `seedClosers()` assigns closers by order index (no `rand()` calls, other seed data unchanged), 3 in 20 unassigned, the deactivated Divya on some older orders.
+
+| Service function | Endpoint | Notes for the backend |
+|---|---|---|
+| `users.directory()` | `GET /api/users/directory` | `status: 'active'`, project `{ _id, name, role }`, sort by name |
+| `orders.create(input)` | `POST /api/orders` | validate `salesStaffId` inside the transaction; store on each order created |
+| `reports.staff(query)` | `GET /api/reports/staff` | reference `staffRows()` + `closerStats()`; index `{ salesStaffId, createdAt }` |
+
+**Verification.** typecheck, lint, `npm test` 56/56 (closerStats: unassigned bucket, rounding, zero-value former staff, no shares without assigned value, tie broken by orders; staff CSV), check:checkout, check:bookings, check:availability. e2e: POS 73/73 (filter, only active staff, Esc twice, pick returns to scan, confirmation names the closer, cleared for the next sale), reports-docs 39/39 (best closer sentence, top closers list, CSV columns + Not assigned row), 0 console errors.
+
+**Follow-up: checkout for two bills (D-209).** The right column was confusing with two slips: the sale amount three times, a combined total nobody pays, "₹0.00+", one long scroll with both payments, every blocker listed above the button, a tall customer card. Now: `src/components/pos/BillTabs.tsx` (two cards, status per bill, ←/→ keys); `CheckoutPanel` shows one bill's totals and payment (`hidden` panels keep ids and tender state), blockers carry `bill` + `short`, a fix switches tab with `flushSync` then focuses; footer = Taking now + "Next:" + "+N more"; `Button` gained `wrap` (label wraps, min height kept) for the two-line F4 label; POS customer card = name, mobile, email. e2e POS 81/81 (bill tabs, one panel visible, F4 switches to the rental terms, no measurements on the card), bookings 47/47, pos-queue 22/22 (one timing flake on the first run: dismiss, not checkout).
+
+**Not done / notes.** No commission rules (not asked). A mixed cart counts as two closed orders, like "Orders handled". The invoice's "Served by" still prints the cashier.
+
+## Phase 10: Release quality and backend handoff (2026-11-14) ✅
+
+Brief: raise the frontend to release quality (state audit, accessibility, motion, responsive, performance, consistency, error pages, tests) and write the exact handoff for connecting the backend. Checklists: `docs/qa/` (README links all six); handoff: `docs/handoff/backend-integration.md`. Decisions D-214–D-227.
+
+**Test stack (D-226).** `@playwright/test` 1.65 + `@axe-core/playwright` (dev): `playwright.config.ts` builds and starts a production server on :3100 (or `E2E_BASE`), projects `flows` (`npm run e2e`), `audit` (`npm run audit`), `perf` (`PERF=1`, `npm run perf`). `e2e/support.ts`: route catalogue (`ROUTES`, every routed screen with its role and a ready selector), sign-in by mock cookie, `tabTo` (keyboard reachability), `moveDay`, `scan` (CDP `Input.dispatchKeyEvent` with fixed 5 ms timestamps: Playwright's own typing stretched gaps under load and split a code once). Component tests on the existing `node:test` runner: `@happy-dom/global-registrator` + `@testing-library/react` (`src/test/dom.ts`, `keyAt()` sets `event.timeStamp`); `npm test` now also picks up `*.test.tsx`.
+
+**New tests.** `src/lib/day.test.ts` (16), `src/services/mock/availability.test.ts` (16), `src/components/ui/DateRangePicker.test.tsx` (10), `src/hooks/useScanCapture.test.tsx` (16). Playwright: `e2e/flows/{rental-checkout,return,add-product}.spec.ts` (7, keyboard only, incl. lost race, late return, missing fields, duplicate barcode); `e2e/audit/{a11y,states,motion,responsive,screen-reader}.spec.ts` (302); `e2e/perf/frames.spec.ts` (2).
+
+**Scanner hook.** `src/hooks/useScanCapture.ts`: `createScanBurst()` (pure burst detector, `SCAN_GAP_MS`/`SCAN_MIN_LENGTH` moved here) + `useScanCapture(onScan)` (page-wide capture, `useEffectEvent`). `ScanField` and the confirmation screen use it instead of their two copies.
+
+**State audit** (`docs/qa/state-audit.md`): 44 screens × L/E/X/O/403/C, each with evidence. Fixed: store-settings failure hung the bookings calendar and the availability tab (`StoreProvider.error` + `StoreSettingsError`); New product stuck on "Loading categories…" (error banner + Try again, `aria-busy` select); 403 buttons overflowed the card (stacked, home is a `ButtonLink`); kiosk catalogue silent when offline (calm offline line); booking dialogs kept Confirm live offline (`OFFLINE_REASON`, `ConfirmDialog confirmDisabledReason`); mock login signed in while offline (D-223); API 401 had no reaction (D-225); two clear buttons in search fields. `EmptyState` carries `data-state="empty|error"`.
+
+**Error pages (D-214).** `SystemPage` (`components/shells`), `not-found.tsx` (h1, ButtonLink), `error.tsx` (offline-aware), `global-error.tsx`, `/offline`, `/maintenance`, `ReloadButton`; `MAINTENANCE_MODE=1` → proxy rewrites every page to `/maintenance` with 503 + Retry-After; proxy matcher widened to every page.
+
+**Accessibility** (`docs/qa/accessibility.md`): axe on 37 routes, 0 serious/critical before and after; moderate fixed: card titles `h3` → `h2` (`CardHeader`), register `h1` (sr-only), 404 `h1`. Exception: kiosk `meta-viewport` (D-180, D-222). Keyboard-only flows pass; screen-reader checks on login and POS (names, landmarks, focus after errors, live-region text). Manual VoiceOver/NVDA pass still to do.
+
+**Motion** (`docs/qa/motion-audit.md`, D-221): limits from `motion.ts` (motion-system.md missing). Fixed: stagger cascade capped at 8 items (D-217); handoff check-mark drawn at once under reduce-motion; entrance animation skipped on a full page load (`useEntrance`, D-218); closing dialogs no longer swallow keys (`isDialogOpen()`, D-220). Frames at 4× CPU: kiosk scroll and POS cart p95 16.8 ms; scan → line median 316 ms incl. mock latency.
+
+**Responsive** (`docs/qa/responsive.md`): 83 screen × size checks incl. a "bars fit" check. Fixed: DataTable cells one line (`wrap` opt-in, D-219); POS top bar at 1024 px hid Customers and the footer cut "All shortcuts" (wordmark and Held carts label from 1280 px, tighter spacing below).
+
+**Performance** (`docs/qa/performance.md`): Lighthouse admin dashboard 96, inventory 100; kiosk catalogue 100 on a store-Wi-Fi tablet profile, 84/77 on Lighthouse's slow-4G model (exception until page 1 is server-rendered in live mode, D-227). Dashboard CLS 0.142 → 0.061 (`RoleGate optimistic`, D-224). Zod off the kiosk and the register's first load in live mode (`src/lib/kiosk-constants.ts`, background-loaded checkout schema, D-215). No `<img>` left. No unused dependencies. `scripts/lighthouse.mjs` (real cookies via Playwright + Lighthouse `--port`), `scripts/bundle-sizes.mjs` (cold-load JS per route, split app / mock / zod).
+
+**Consistency** (`docs/qa/consistency.md`): held-cart times in the store timezone; straight apostrophes; navigation as links; one clear button; heading levels.
+
+**Handoff.** `docs/handoff/backend-integration.md`: switches, rules, every service function (endpoint, auth, request schema, response type, errors, screens), NextAuth mapping (session shape, role claim, proxy `getToken`), checkout transaction steps (per-product lock counter `availabilityRev`, re-check inside the transaction, counters, idempotency), uploads (public product photos + `remotePatterns`; private booking photos and ID proofs with signed URLs), the 8-step integration order with checks. `NEXT_PUBLIC_API_LIVE` makes those steps possible (D-216).
+
+**Verification.** typecheck, lint, build; `npm test` 114/114; check:contrast, check:availability, check:checkout, check:bookings; Playwright 309/309 (flows 7, audit 302), green on the last five full runs; perf 2/2; Lighthouse admin 96/100, kiosk 100 on store Wi-Fi.
+
+**Not done / notes.** Manual screen-reader pass (needs a person and real AT). Kiosk Lighthouse on slow 4G needs server-rendered page 1 (live). `motion-system.md` still missing: re-run `npm run audit` when it lands. The older puppeteer scripts in `scripts/e2e` were not re-run this phase; the Playwright suite supersedes them for the core flows. Recommendation for the backend: lock checkout per product with a dedicated counter, not the edit `version` (handoff §5).
+
+## Phase B-pre: backend contract (2026-11-17) ✅
+
+Brief: map the finished frontend to a complete backend contract before writing backend code; documents only. Stack from the project context: Auth.js v5 + `@node-rs/argon2`, MongoDB Atlas/Mongoose, Zod, Resend, object storage, `apiRoute()` + `requirePageAuth()`. The B0–B8 briefs weren't provided, so the split was proposed and recorded (D-228).
+
+**Owner answers.** B0–B8 split proposed by Claude. MFA, step-up and session list specified in B1/B2 with the missing screens listed as gaps. `docs/backend/` becomes canonical (D-229). Hosting Vercel (D-236). Storage AWS S3 (D-237). MFA required for Admin, optional for Staff (D-231). PDF engine `@react-pdf/renderer` instead of Puppeteer, after comparing Puppeteer, PDFKit, hosted HTML→PDF APIs and no server PDFs (D-239).
+
+**Written.**
+- `docs/backend/frontend-inventory.md`: 78 functions (69 service + 9 auth) with live call file:line, mock line, op, types, permission, phase and screens; non-`http` transports; client stores and whether each persists server-side; shared types; cache prefixes; audit of existing backend code.
+- `docs/backend/api-contract.md`:
+  - conventions, the `apiRoute` option and step order, `requirePageAuth`, the server-only boundary and the presigned upload flow;
+  - the error table: every code with status, details and current UI handling, plus the new codes `MFA_REQUIRED`, `MFA_INVALID`, `MFA_ENROLLMENT_REQUIRED`, `STEP_UP_REQUIRED`, `UPLOAD_INVALID`, `IDEMPOTENCY_KEY_REUSED`, `REQUEST_IN_PROGRESS`, `PAYLOAD_TOO_LARGE` and `SERVICE_UNAVAILABLE`;
+  - endpoints by phase B0–B8, the auth-flow checklist and 19 differences with decisions.
+- `docs/backend/permissions.md`: 56 permission strings, the role matrix (admin, staff, device, public, cron), handler-level rules, the screen → `requirePageAuth` table for all 37 routes plus the planned ones, the MFA and step-up policy, audited actions, and endpoint → permission.
+- `docs/backend/data-model.md`: 19 collections with fields, indexes, TTLs, relationships, encryption/hashing/redaction, the env list and the reconciliation table.
+- `docs/backend/booking-state-machine.md`: T1–T7a with permission, step-up, idempotency, guard (TX+L lock vs conditional update), availability effect, money and audit; order and wishlist states; invariants 1–7; E1–E27 mapped to phases.
+- `docs/backend/gaps.md`: G-01–G-14 (backend with no UI), G-20–G-24 (UI with no backend), frontend follow-ups.
+- `docs/backend/open-questions.md`: decided and default answers for currency, tax, payment methods, hosting, storage, PDF, email domain, auth, hashing, cron, rate limits, region and PII.
+
+**Findings.**
+- No backend code exists: no models, no shared server libs, no handlers except `/api/dev/wishlists*`, auth stubs only, no backend packages.
+- The UI has no MFA step, enrolment, step-up modal, session list, kiosk pairing, devices page or `DEVICE_REVOKED` handling.
+- Vercel's 4.5 MB request cap is below the 5 MB uploads, so uploads must go direct to S3 (D-238).
+- `INVITE_USED` and the session `email` were missing from the old contract.
+- The CSV path doesn't fire the 401 event and ignores `Content-Disposition`.
+- Cache-invalidation gaps: a dead `calendar` prefix; checkout only invalidates `pos:`.
+
+**Decisions.** D-228 to D-243. D-24 superseded.
+
+**Other doc changes.** Banners on `docs/01-analysis/{api-contract,booking-state-machine,schema-gaps,open-questions}.md` and `docs/handoff/backend-integration.md` point to their `docs/backend/` successors. CLAUDE.md read-table and stack line updated. PROGRESS.md has the backend phase table.
+
+**Verification.** A coverage script checked that every live endpoint in `src/services/*.ts`, plus the auth routes, appears in `docs/backend/api-contract.md` with a phase and in `permissions.md`; that every `ApiErrorCode` and `AuthErrorCode` is in the error table; and that every page route is in the permissions screen table. `git status`: only `docs/` and `CLAUDE.md` changed.
+
+**Next (B0).** Install nothing from B1 yet. Write the models, move the shared libs, `apiRoute` + tests, env schema, seed and `/api/health`. Owner to confirm the Proposed decisions D-230, D-232–D-235, D-238, D-240–D-243.
+
+## Phase B0: Backend foundation (2026-11-17) ✅
+
+Brief: phase B0 of D-228 (no separate brief; scope from `docs/PROGRESS.md` "Backend phases" and `docs/backend/`). No screen goes live; mock mode is unchanged.
+
+**Dependencies.** `mongoose` 9.12.2, `server-only`, `@node-rs/argon2` 2.2.2 (installed in B0 for the crypto helper and the seed), dev `mongodb-memory-server` 11.3.0.
+
+**Server (`src/server/*`, all `import 'server-only'`).**
+- `api-route.ts` `apiRoute({ permission, auth, body, query, params, idempotent, stepUp, rateLimit, maxBodyBytes }, handler)`. It runs, in order:
+  1. request id (`x-vercel-id` or UUID) and maintenance 503;
+  2. same-origin check on non-GET (Origin, else Referer; cron exempt);
+  3. body ≤ 100 KB (413);
+  4. `connectDb`;
+  5. auth kind: session / device / session_or_device / public / cron (Bearer `CRON_SECRET`, constant-time);
+  6. Admin-without-TOTP gate;
+  7. permission;
+  8. Zod params, query and body (unknown keys stripped);
+  9. Mongo rate limit by ip, user, device or email;
+  10. step-up (10 min);
+  11. idempotency (replay with `idempotent-replayed: true`);
+  12. the handler, which returns data, `json()`, `noContent()` or a Response;
+  13. the error envelope (ApiFailure, ZodError, EnvError or DB down → 503, else 500 with `requestId` and no stack);
+  14. `cache-control: no-store`, `retry-after` on 429/503, and one JSON log line per request (silent under `NODE_ENV=test`).
+- `permissions.ts`: 56 permissions with an admin / staff / device / cron / anonymous matrix, `MFA_EXEMPT`, `STEP_UP_WINDOW_MS`.
+- `actor.ts`: actor types.
+- `session.ts`: `setSessionResolver()` (B1 plugs Auth.js in), `resolveDevice()` (hashed `tbv_device`, `lastSeenAt` throttled to 5 min).
+- `page-auth.ts`: `requirePageAuth()` and `requireDeviceOrAdmin()`, inert until live (D-246).
+- `env.ts`: Zod env schema, production-required secrets, names-only errors (D-247).
+- `db.ts`: cached connection, `pingDb`, `withTransaction` (`connection.transaction`).
+- `errors.ts`: `ApiFailure` + the status table for every code in api-contract §2.
+- `audit.ts`: `writeAudit` with deep redaction.
+- `counters.ts`: `nextSeq`, `currentSeq`, `claimOnce`.
+- `rate-limit.ts`: `hit`, `peek`, `clear`, `enforce`.
+- `idempotency.ts`: begin, complete or abandon, a stable body hash, 60 s takeover (D-248).
+- `crypto.ts`: argon2id, sha256, pepper HMAC, random tokens and digits, `safeEqual`, AES-256-GCM `k1:`.
+
+**Models (`src/models/*`, 19).** User, AuthSession, KioskDevice, StoreSettings, Category, Product, Customer, Order, Booking, Payment, Receipt, ReturnRecord, Counter, Wishlist, IdempotencyRecord, RateLimit, Upload, AuditLog, EmailLog.
+- Integer money and UTC-midnight day validators.
+- Append-only hooks on Payment, Receipt, ReturnRecord and AuditLog.
+- The overlap compound index on `bookings`, and TTL indexes per data-model §3.
+- Enums come from `src/lib/constants.ts`, which now adds `STORED_BOOKING_STATUSES`, `ORDER_*`, `ALL_PAYMENT_KINDS` and `WISHLIST_STATUSES`, each `satisfies` the DTO types.
+
+**Shared logic.**
+- `src/lib/day.ts` moved to `dates.ts` (+ `dayToDate`, `dateToDay`); `booking-status.ts` moved to `constants.ts`; `services/mock/availability.ts` moved to `lib/availability.ts`.
+- The old paths re-export, so no importer changed.
+- The mocks and the server share `checkCart` and friends.
+
+**Frontend touches (no screen change).**
+- The `ApiErrorCode` union gains the contract's new codes.
+- `services/health.ts` added; `config.anyLive` added.
+- `useOnline()` polls `/api/health` only when a service is live (D-249).
+
+**Tooling.**
+- `npm run test:server` (`*.server-test.ts`, `--conditions=react-server`, in-memory replica set, D-245).
+- `npm run db:seed [-- --reset]` (fixtures → Mongo with the same ids; hashed seed password and kiosk PIN; refuses production and non-empty DBs).
+- `npm run db:indexes [-- --dry-run]`.
+- `.env.example`.
+- ESLint: `@/server` banned in client code, and `@/models` and `@/server` banned in lib, validators, services and stores.
+- CI runs `npm test` and `test:server`.
+
+**Findings.**
+- The seed holds customers sharing a phone number, so the `phoneKey` unique index failed. It is now non-unique (D-244); the handlers refuse new duplicates.
+- `spawnSync` from the process hosting `mongodb-memory-server` deadlocks mongod's output pipe (test harness only; use async spawn).
+
+**Verification.**
+- typecheck and lint clean; build OK (`/api/health` route).
+- `npm test` 117/117 (+3 E18 store-day tests).
+- `test:server` 61/61:
+  - 34 route rules;
+  - 19 data-layer rules;
+  - 8 guards: every `route.ts` uses `apiRoute` with a permission, plus the matrix.
+- check:contrast, availability, checkout and bookings all green.
+- Seed on a replica set: first run OK, second refused, `--reset` OK; index dry run shows no diff.
+- Production build smoke test: `/api/health` 200 with DB and secrets; 503 + EnvError log naming variables when secrets are missing.
+
+**Not done / next (B1).** No session resolver yet (every session route answers 401). `requirePageAuth` is not wired into layouts. Seed admins have no TOTP. AUTH_SECRET and SETUP_TOKEN are not yet in `PRODUCTION_REQUIRED`. The Playwright suite was not re-run (no UI change beyond `useOnline`, which behaves as before in mock mode).
+
+### B0 review against the owner's B0 prompt (2026-11-17)
+The owner then shared the real phase list (D-250) and the B0 prompt: core models, validators and the availability query. Each file in that prompt already existed from the D-228 B0, so it was reviewed against the prompt and its gaps fixed (working rules).
+
+**Added:**
+- **constants:** `ITEM_TYPES`, `PRODUCT_CATEGORIES` (starter values), `PAYMENT_STATUSES`, `DEFAULT_BUFFER_DAYS`.
+- **dates:** `toUTCDay`, `computeBlockWindow`, `rangesOverlap`, a Date overload of `addDays`.
+- **Product:** barcode defaults to the SKU; `isPrimary` images; a price above zero for each mode; `usableQty` ≤ stock.
+- **Customer:** `address`; `phoneKey` derived in the model; an empty email is dropped.
+- **Booking:** a pre-validate hook that derives windows and totals, plus `lines.returnedOn`, `completedOn`, `rentalTotal`, `depositTotal`, and indexes `status + lines.blockedUntil` and `createdAt` (D-253).
+- **Availability:** `getAvailability()` in `src/server/availability.ts` (D-252).
+- **Validators:** strict cart and availability lines, real-day `DateOnly`, normalised phone, `address`, price > 0 (D-254).
+- **Seed:** passes the return and completion days and warns if a derived window differs from the fixture (none do).
+
+**Kept from the contract (D-251):** field names, the Category collection, non-unique phone and email, the measurement fields, separate bills and their number series, per-line deposits.
+
+**Tests added:**
+- `src/lib/dates.test.ts` (+12): window, overlap with the Jan 5 + 2 edge, leap and month edges, `toUTCDay`.
+- `src/validators/b0.test.ts` (10).
+- `src/server/b0-models.server-test.ts` (20): hook derivation for return, lost, late, early and complete; snapshots kept on extend; product and customer hooks; `getAvailability` with the buffer edge, the request buffer, blocking statuses, `$elemMatch` same-line, qty sums, the conservative sum, `excludeBookingId`, overdue (D-89), the store default buffer, and 404.
+- Two infra tests updated to the new hooks.
+
+**Verification:** typecheck, lint and build pass; `npm test` 139/139; `test:server` 81/81; all four check scripts green; Playwright flows 7/7 and audit 302/302.
+
+**Frontend hook-up:** nothing to switch. B0 exposes no endpoints, and every non-public route needs B1 sessions. All screens remain on mocks.
+
+**Docs:**
+- api-contract §3 regrouped into the owner's phases: 99 rows, plus notes for security headers (B1), encryption (B4) and B8.
+- PROGRESS table rewritten.
+- Inventory, gaps, state machine, data model (§5 prompt-vs-contract table) and open questions renumbered.
+- D-228 superseded; D-241 superseded for customer data.
+
+## Phase B1: Security core (2026-11-17) ✅
+
+Owner's B1 prompt: configuration, database, users, server-side sessions, login, roles, CSRF, rate limits, audit log, security headers, first-admin setup. Write-up: `docs/backend/security.md`. Decisions D-255–D-268.
+
+**Reviewed against the prompt (B0 groundwork kept, gaps fixed):**
+- `src/server/env.ts`:
+  - adds `APP_URL` (origin; https in production) and `TRUST_PROXY`;
+  - `SETUP_TOKEN` 32+;
+  - `AUTH_URL` dropped;
+  - production now also requires `APP_URL` and `AUTH_SECRET`.
+- `src/instrumentation.ts` logs env problems at startup (names only; skipped for mock-only builds).
+- `src/server/db.ts`: `w: 'majority'`, `retryWrites`.
+- `src/server/crypto.ts`:
+  - `safeEqual` is constant time for any length;
+  - AES-256-GCM `v1.iv.tag.ct` with AAD context;
+  - HKDF subkeys;
+  - `blindIndex`.
+- `src/server/password.ts` (new): argon2id over NFKC, `needsRehash`, `burnPasswordCheck`.
+- `src/validators/password.ts`: NIST policy (length + blocklist + no email name; case and digit/symbol rules removed). The strength meter rewards length. The design-system specimen is now "weak". The mock setup code is 32+ characters.
+- `src/server/rate-limit.ts`: retries once on the duplicate-key race.
+- Permissions moved to client-safe `src/lib/auth/permissions.ts` (deny by default); `src/server/permissions.ts` re-exports.
+- `src/server/policy.ts` (new): session, idle, throttle and lockout numbers; `ADMIN_MFA_PAGE_GATE`.
+- Models:
+  - User: `select: false` secrets, `strict: 'throw'`, toJSON strip, `failedLoginCount`, `lockedUntil`, `passwordChangedAt`, `lastLoginIpHash`;
+  - AuthSession: `tokenHash` unique, `sessionVersion`, `revokedReason`, ObjectId `_id`;
+  - AuditLog: `outcome`, `actorRole`, `ipHash`, `userAgent`, `meta`, optional `entityId`, `anonymous` actor;
+  - SystemFlag (new);
+  - append-only hooks also cover document `updateOne/deleteOne` and `bulkWrite`.
+- `src/server/audit.ts`:
+  - `critical` option (transaction or critical writes fail the request; others are logged);
+  - secret-word key scrubbing;
+  - hashed IP and user agent.
+- `src/server/api-route.ts`:
+  - CSRF: `Origin` = `APP_URL`, `Sec-Fetch-Site` same-origin, no Referer;
+  - JSON content type (415) and a prototype-safe parse;
+  - Mongoose `ValidationError`/`CastError` → 400, duplicate key → `409 CONFLICT`;
+  - `ctx.ip`, `ctx.userAgent`, `ctx.audit(entry, { session, critical })`;
+  - 403s audited as `access.denied`.
+- `src/server/request.ts` (new): `getClientIp` (`TRUST_PROXY`), `getUserAgent` (300 characters).
+
+**Auth.js:**
+- `src/auth.config.ts` (edge-safe: JWT 8 h, `__Host-tbv.session`, minimal token, session without `sid`);
+- `src/auth.ts` (Credentials provider, `events.signOut`, `signInWithPassword`/`signOutSession` driving `@auth/core` `Auth()`);
+- `src/server/login.ts` (`authorizeCredentials`, steps a–g);
+- `src/types/next-auth.d.ts`.
+
+**Guard:**
+- `src/server/guard.ts`: `getAuthContext`, `revokeSession*`, `requireAuth`, `userProfile`. It is the default session resolver in `session.ts`.
+- `src/server/page-auth.ts`: permission arrays, `next` from the proxy's `x-tbv-path`, React `cache()` per request.
+- Wired into the `(admin)`/`(pos)` layouts and 18 pages: dashboard, inventory ×5, staff, settings ×2, reports, bookings ×3, customers ×2, POS register, orders, calendar. The POS bookings and customers pages re-export the admin ones.
+
+**Routes:** `POST /api/auth/login`, `GET /api/auth/session` (204 when signed out, no activity), `POST /api/auth/signout` (public), `GET /api/setup/status`, `POST /api/setup` (transaction with the `bootstrap` flag, 5/hour), `GET /api/me`. Setup logic lives in `src/server/setup.ts`; the lint rule keeps routes off models.
+
+**Proxy and headers:**
+- `src/proxy.ts`: live-mode routing from the decrypted cookie, a nonce CSP on request and response, the path header. It does not bounce `/login?reason=session-expired`, which fixes a redirect loop found in the live run.
+- `next.config.ts`: `poweredByHeader: false`, `serverExternalPackages`, HSTS/nosniff/DENY/Referrer/COOP/Permissions-Policy.
+- The root layout is `force-dynamic`.
+
+**Frontend hook-up:**
+- `src/lib/auth/live.ts` implements `AuthClient`:
+  - `getSession` keeps the last session on a NETWORK error;
+  - `setup` posts, then signs in;
+  - invite and reset functions answer "not switched on yet" until B2.
+- The screens are unchanged.
+- **Still on mocks:** all data services (products, categories, customers, orders, bookings, availability, dashboard, reports, emails, settings, users, kiosk, wishlists) and the invite, forgot and reset flows.
+
+**Tests:**
+- `src/server/b1-security.server-test.ts` (30) covers:
+  - same response and similar timing (median ratio within 2×) for an unknown email and a wrong password;
+  - invited and deactivated accounts;
+  - the 6th attempt;
+  - 30 per IP;
+  - the 10-failure lock with the clock injected;
+  - lock → 429 through the route;
+  - rehash, NFKC;
+  - the cookie's contents and `sha256(sid)`;
+  - the role from the database;
+  - deactivated, `sessionVersion`, sign-out, revoked, idle (Staff 60, Admin 30) and expired sessions;
+  - the poll not touching `lastSeenAt`, and the once-a-minute throttle;
+  - staff 403 + `access.denied`;
+  - cross-origin, no Origin, `Sec-Fetch-Site`, production `APP_URL`;
+  - 415, `__proto__`;
+  - 11 append-only paths, scrubbing, no raw IPs;
+  - User `select`/strict;
+  - parallel setup (5 at once → 1), wrong token, no token, rollback, 5/hour.
+- `api-route.server-test.ts`: Referer no longer accepted; XFF only with `TRUST_PROXY`.
+- `infra.server-test.ts`: the new crypto format, AAD, blind index, `safeEqual`.
+- `src/validators/password.test.ts` (4): policy, email name, strength, deny-by-default `can()`.
+
+**Verification:**
+- typecheck, lint and build (mock) pass;
+- `npm test` 143/143;
+- `test:server` 119/119 (30 in the B1 file, 6 route-file checks for the new routes, 2 more in the B0 files);
+- Playwright flows 7/7 and audit 302/302 on a production build with the CSP;
+- live run: a production build with `NEXT_PUBLIC_API_LIVE=auth` behind a local TLS proxy (`APP_URL=https://localhost:3443`) on an in-memory replica set with the seed. Signed out → login with `next`; nonce CSP; API headers; wrong password → generic error; staff → `/pos` with the `__Host-` HttpOnly Secure Lax cookie; `/api/me`; staff on `/admin/reports` → `/unauthorized`, `/admin/bookings` allowed; revoke in the database → next page `/login?reason=session-expired` and API 401; admin sign-in; settings page; sign-out 204 and AuthSession revoked; cross-origin login 403; setup status false and the setup screen says already set up; audit rows present with no passwords or emails; 0 CSP console errors.
+
+**For the next phase:** see PROGRESS "For B2" and security.md §16.
+
+## Phase B2: Invites, reset, admin 2FA, devices, settings (2026-11-17) ✅
+
+Owner's B2 prompt: account security and admin control over staff and store settings; Admin two-factor before go-live. Write-up: `docs/backend/security.md` §17–§23. Decisions D-269–D-280.
+
+**Server (new):**
+- `src/server/totp.ts`: RFC 6238 (base32, `totpCode`, `matchTotp` ±1 step newer than the last used, `otpauthUrl`).
+- `src/server/mfa.ts`: secret sealing (`user:<id>:mfa`, pending context), `consumeTotp` (conditional `lastUsedStep` update), recovery codes (`xxxxx-xxxxx`, `pepperHash`, `$pull` on use), `verifySecondFactor`.
+- `src/server/breached.ts`: HIBP range API, `Add-Padding`, 3 s timeout, fail open; `setPwnedFetch` for tests (tests never hit the network).
+- `src/server/email.ts`: Resend REST transport, sender `no-reply@EMAIL_FROM_DOMAIN`, `EmailLog` with hashed recipient, never throws; `afterResponse()` (Next `after()`, inline outside Next); `setEmailTransport` for tests.
+- `src/server/settings.ts`: `SETTINGS_DEFAULTS`, merge on read (empty arrays never replace defaults: setup's upsert stores `paymentMethods: []`, caught by a test), 30 s cached getter, `settingsDto`/`publicSettingsDto`/`posSettingsDto`, `updateStoreSettings` (version, merged re-validation, currency lock, invoice minimum from the `invoice:<year>` counter, terms version, PIN hash, transaction + audit).
+- `src/server/users.ts`: `userDto` (+ `mfaEnrolled`, `lockedUntil`), list/directory, links (`issueLink`, `resolveLink`, `maskEmail`), invite, update (self rule, invited→active refused, `lock:admins` counter row against the last-admin race, `sessionVersion` bump), send/revoke link, MFA reset, unlock, sign-out everywhere.
+- `src/server/account.ts`: link info/accept (single conditional update; reset revokes every session, clears lock and throttle, emails a notice), forgot password, MFA status/enrol/verify/regenerate/disable, step-up (`AuthSession.stepUpAt`), password change (one transaction keeps this session), devices list/revoke/revoke-others.
+- Changed: `login.ts` (step g: `MfaRequired`/`MfaInvalid`, wrong codes count toward the lock, `mfaRequired` returned), `auth.ts` (passes `mfaCode`), login route (maps the two codes), `guard.ts` (`stepUpAt`, `mfaRequired` from settings), `actor.ts`, `api-route.ts` (gate uses `mfaRequired`), `page-auth.ts` (gate on, any `mfaRequired`), `policy.ts` (`ADMIN_MFA_PAGE_GATE = true`, `RESET_TOKEN_TTL_MS`, `RESET_EMAIL_LIMIT`), `permissions.ts` (`STEP_UP_WINDOW_MS` 5 min), `session-dto.ts` (`mfaRequired`), `setup.ts` (breach check), `env.ts` (`RESEND_API_KEY`, `EMAIL_FROM_DOMAIN` required in production).
+- Models: `User.mfa.lastUsedStep`, `AuthSession.stepUpAt`, `StoreSettings.updatedBy`. Validators: `loginSchema.mfaCode`, `secondFactorCode`, `acceptTokenSchema`, `tokenPurposeQuerySchema`, `mfaCodeSchema`, `stepUpSchema`, `changePasswordSchema`, `userListQuerySchema`, `securitySettingsSchema`, bounded `wishlistTtlHours`/`inviteExpiryHours`/`staffMaxDiscountPercent` on PATCH.
+
+**Routes (22 files):** `GET /api/invites/[token]`, `POST /api/invites/[token]/accept`, `POST /api/password-reset`, `GET /api/settings/public`, `GET /api/settings/pos`, `GET/PATCH /api/settings`, `GET/DELETE /api/auth/mfa`, `POST /api/auth/mfa/enroll`, `POST /api/auth/mfa/enroll/verify`, `POST /api/auth/mfa/recovery-codes`, `POST /api/auth/step-up`, `POST /api/auth/password/change`, `GET /api/me/sessions`, `DELETE /api/me/sessions/[sid]`, `POST /api/me/sessions/revoke-others`, `GET/POST /api/users`, `GET /api/users/directory`, `PATCH /api/users/[id]`, `POST/DELETE /api/users/[id]/invite`, `POST /api/users/[id]/mfa/reset`, `POST /api/users/[id]/unlock`, `POST /api/users/[id]/sign-out`.
+
+**Frontend:**
+- `src/lib/auth/live.ts`: `getToken`, `acceptInvite` (then signs in with the returned email), `requestReset`, `resetPassword`; `signIn` sends `mfaCode`; codes `MFA_REQUIRED`, `MFA_INVALID`; `SessionUser.mfaEnrolled/mfaRequired`.
+- `LoginForm`: code step (authenticator or recovery code, back, lock countdown), routes an un-enrolled `mfaRequired` user to `/account/security?enroll=1`.
+- `src/services/http.ts`: step-up handler + one retry; `tbv:mfa-enrollment` event (SessionProvider routes). `src/services/account.ts` + mock (`api.account`, live with `auth`). Users service: `unlock`, `signOutEverywhere`, `resetMfa` (+ mock).
+- `StepUpDialog` (both shells), `AccountShell`, `(account)` route group: `/account/security` page, `loading.tsx`, `AccountSecurity` (two-step card: set up with QR + key, verify, recovery codes with copy/download/confirm, new codes, turn off; password card; devices card). Proxy requires a session on `/account`. Account menus: "Sign-in and security".
+- Staff (AD-06): lock badge, "Two-step sign-in not set up" for admins, menu items Unlock sign-in / Sign out everywhere / Reset two-step sign-in, copy fixes (30-minute links, sessions end on the next action). Settings: Security tab (`requireStaffMfa`). Forgot/reset copy: 30 minutes. Email templates: `password-changed` (10th, previewable).
+- `next.config.ts`: optional `NEXT_DIST_DIR` (D-280). `e2e/support.ts`: `/account/security` as Admin and Staff in the audits.
+
+**Verification:**
+- typecheck, lint, build clean.
+- `npm test` 145/145 (+ `user-agent.test.ts`); `npm run test:server` 172/172: `b2-account.server-test.ts` 27 tests, `totp.server-test.ts` 4, routes guard +22. Two B1 tests updated for intended changes (session user gains `mfaRequired`; production test sets the two new email variables).
+- Playwright: flows 7/7, audit 302/302 (before the new routes were listed), then the new page 11/11 (a11y, states, responsive, motion, screen reader; Admin and Staff).
+- Live walk-through: in-memory replica set, `npm run db:seed`, `next dev` with `NEXT_PUBLIC_API_LIVE=auth,users,settings` in `.next/b2-walkthrough` (the owner's dev server kept running), Playwright script: admin without MFA → enrolment banner; `/admin/staff` redirects to enrolment; set up with QR/key and a computed TOTP; 10 recovery codes; continue → `/admin`; live staff list; role change → step-up dialog → password + next code → saved via retry; invite → link; settings save (no second prompt within 5 min); Security tab; devices list; invite page shows `ka••••••••@…`; accept → `/pos`; reuse from a fresh browser → "already used"; sign out, sign in with a recovery code; the same code refused; forgot password for an unknown email → same "Check your email". Console: only the two expected 401 responses.
+
+**Mocks remaining:** dashboard, products, categories, customers, bookings, orders, availability, reports, emails, kiosk, wishlists (and the `/api/dev/wishlists*` store).
+
+## Phase B3: Inventory, uploads, barcode (2026-11-17) ✅
+
+Owner's B3 prompt: inventory endpoints, safe image uploads, barcode lookups. Contract: `docs/backend/api-contract.md` §3 B3 (+ the two availability reads moved from B5). Decisions D-281–D-290.
+
+**Server (new):**
+- `src/server/products.ts`: `productDto` (cost only with `products:read_cost`), `listProducts` (literal case-insensitive search on name/SKU/barcode, category/mode/status/size/colour, `ids`, free-for-dates via `freeForDates`, by name with an `en` strength-2 collation), `getProduct`, `productByBarcode`, `productFacets`, `productLabels`, `createProduct`, `updateProduct` (transaction: version check, uniqueness, category lock, photo resolution, `productStateSchema`, `PRODUCTS_HAVE_BOOKINGS`, `STOCK_BELOW_BOOKED`, `availabilityRev`, audits), `bulkProducts`, `deleteProduct` (archive / hard), `isOutOfServiceOnly`.
+- `src/server/categories.ts`: list with non-archived counts, create/update (case-insensitive duplicates, 11000 mapped), delete (`CATEGORY_IN_USE` counts archived too); audited in the transaction.
+- `src/server/product-availability.ts`: `loadBlockingBookings` (blocking lines that reach `from`, or overdue and still out; returned lines inside a picked-up booking count as returned), `productAvailability`, `checkAvailability` (`checkCart`), `freeForDates`, `storeToday`.
+- `src/server/uploads.ts`: `presignUpload` (kind permission, customer check for ID proofs, `Upload` row, 5-minute POST policy to private `tmp/<uploadId>`), `completeUpload` (owner only, atomic pending → used, ≤ 5 MB + 1 read, `reencodeImage`, public `products/<hex>.webp` or private `booking-photos/<hex>.webp`, raw deleted in `finally`), `placeholdersFor`.
+- `src/server/images.ts`: `sniffImageType`, `reencodeImage` (WebP q82, rotate, ≤ 2400 px, ≤ 40 MP, no metadata, placeholder).
+- `src/server/storage.ts`: `ObjectStore` with S3 (presigned POST/GET, SSE-KMS on private, `S3_ENDPOINT`), local dev (`.data/storage`, HMAC-signed policies and GET links) and in-memory (tests) drivers; `objectStore()`, `setObjectStore()`, `usingLocalStore()`.
+- `src/server/authorize.ts`: `demand()` (second permission inside a handler, audited `access.denied`), `holds()`.
+
+**Routes (new):** `src/app/api/categories{,/[id]}`, `products{,/[id],/[id]/availability,/bulk,/by-barcode/[code],/facets,/labels}`, `availability/check`, `uploads/presign`, `uploads/[uploadId]/complete`, dev-only `dev/storage/[...path]`.
+
+**Shared changes:** `src/validators/upload.ts` (`UPLOAD_KINDS`, `UPLOAD_RULES`, `uploadPresignSchema`, `UploadId`); `src/validators/product.ts` (`productListQuerySchema`, `productLabelsQuerySchema`, `productStateSchema`, `AVAILABILITY_MAX_DAYS` 400 on `availabilityQuerySchema`); permissions `products:delete` (Admin), `uploads:create` (Staff, Admin); error `PRODUCT_IN_USE`; `Upload.placeholder`; env adds `S3_ENDPOINT`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` and requires the S3 settings in production; CSP `connect-src` adds the private bucket; `next/image` remote pattern for the CDN; `sharp` and `@aws-sdk/{client-s3,s3-presigned-post,s3-request-presigner}` 3.1170.0 pinned; `.data/` git-ignored.
+
+**Frontend (service layer only):** `src/services/uploads.ts` (`presignedUpload`: presign → XHR form POST with progress and abort → complete); `products.uploadImage` uses it; `products.update` sends `If-Match`; `products.labels` (live + mock); `http.patch(…, { ifMatch })`; `ProductLabel` type.
+
+**Tests:** `src/server/b3-inventory.server-test.ts`, 30 tests (permission matrix incl. the admin MFA gate and audited denials; DELETE step-up; upload ownership and kinds; Staff out-of-service shape; cost price; ETag, stale and racing edits; If-Match mismatch; floats/strings/negatives/1e300 refused; server-owned fields ignored; audit before/after + `availabilityRev`; form-rule wording on merged PATCH; duplicates; `STOCK_BELOW_BOOKED`; `PRODUCTS_HAVE_BOOKINGS` on PATCH, bulk, DELETE; `PRODUCT_IN_USE` + photo removal; presign size/type and policy fields; HTML-as-JPEG, PNG-as-JPEG, corrupt JPEG, oversized object; EXIF gone, WebP, 3000×1000 → 2400×800, raw deleted, single use; private booking photos; foreign/blob/missing/tmp photo URLs refused, seed paths kept; check = `getAvailability()` across 13 ranges × reserved/returned/overdue and multi-unit; conflicts + next free start; timeline windows + `freeByDay` + 400-day cap; free-for-dates list; barcode case and injection-shaped codes; list search is literal; labels order + 100 cap; facets; categories). The production-CSRF test in B1 now sets the S3 env.
+
+**Verification:** typecheck, lint, build clean; `npm test` 145/145; `npm run test:server` 214/214; `npm run e2e` 7/7 (mock mode). Live walk-through (Playwright script against `next dev` on :3100 with an in-memory replica set and the seed; `NEXT_PUBLIC_API_LIVE=auth,users,settings,categories,products,availability`; local store): admin enrolment, inventory list (24 rows) + search, product detail + timeline, edit (PATCH 200 with `If-Match "3"` → version 4), new product with a photo (presign 200 → `/api/dev/storage/upload` 204 → complete 200 → `POST /api/products` 200; stored WebP 1200×1600, no EXIF), categories tab, labels page, staff POS scan of a lower-case barcode, unknown barcode message, sale-line check (`available`, 20), dates picker (61 days, 8 booked/cleaning), staff price PATCH 403. Server log clean apart from aborted page streams when the script navigated away.
+
+**Still on mocks:** dashboard, customers, bookings, orders/POS checkout, reports, emails, kiosk, wishlists. **Open:** orphaned public photos (removed or never saved) need a cleanup job; no screen for DELETE; customer names in the timeline need decrypting after B4; `bookings.uploadPhoto` → presigned flow in B5; ID-proof completion in B4.
+
 ## Phase plan (estimates in dev-days, one developer)
 
 | Phase | Scope | Screens | Est. |
@@ -542,6 +938,362 @@ Mocks are in `src/services/mock/`; the live clients in `src/services/*.ts` are w
 | 7 ✅ | Bookings (list, calendar, timeline), booking detail, pickup, return (fees, deposit refund), extend, cancel, complete, payments; customers list and profile. Left: edit dates (T2), void, merge | P-06–P-11, P-13, P-14 (as AD-11/AD-12 screens, D-140) | 5–7 |
 | 8 | Kiosk pairing, catalogue, wishlist, handoff, POS wishlist loader | K-01–K-06, AD-07, P-02 | 4–6 |
 | 9 | Dashboard, reports + CSV, emails | AD-01, AD-09 | 4–5 |
-| 10 | Concurrency and invariant tests, a11y audit, performance, backups, deploy | — | 4–6 |
+| 10 ✅ | Release quality: state audit, a11y, motion, responsive, performance, consistency, error pages, tests, backend handoff (frontend). Left for the backend: concurrency and invariant tests on the real handlers, backups, deploy | — | 4–6 |
 
 Order: 2 → 3 → 5 → 6 → 7. Phase 4 can run alongside 3. Phase 8 needs 3 and 5. Phase 9 needs 5–7.
+
+## Staff follow-up (2026-11-18): phone, WhatsApp invites, delete
+Owner request: "when inviting one staff from admin side, number is required too, also when inviting send the link to the whatsapp too automatically, delete staff details also required in the admin side." Decisions D-320–D-322 (numbered from D-320 because B4 was using D-291 onwards in parallel).
+- **Phone (D-322):** `src/validators/user.ts` `staffPhoneSchema` (required on invite; `+`, 8–15 digits incl. country code; spaces/dashes/brackets; single spaces stored). `User.phone` (optional on the model), `UserDTO.phone`, seed and mock fixtures carry phones (Vikram Rao has none, to show that case). Staff list shows the phone under the email.
+- **WhatsApp (D-320):** `src/server/whatsapp.ts` (`sendInviteWhatsApp`, Cloud API template message, 8 s timeout, `setWhatsAppTransport` for tests; failures logged without number or link), `src/lib/whatsapp.ts` (digits, message text, `wa.me` URL; client-safe). `inviteUser` and `sendLink('invite')` send after the email and return `whatsapp: sent | failed | off`; reset links stay email-only. Env: `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_ACCESS_TOKEN`, `WHATSAPP_INVITE_TEMPLATE` (`staff_invite`), `WHATSAPP_TEMPLATE_LANG` (`en`), `WHATSAPP_API_VERSION` (`v23.0`); not production-required. UI: `staff/WhatsAppInvite.tsx` (sent line, or "Open WhatsApp" button, or "no number on file") in the invite result and the resend modal.
+- **Delete (D-321):** `DELETE /api/users/[id]` → `deleteUser` (step-up; `SELF_CHANGE_NOT_ALLOWED`; `LAST_ADMIN` under the `lock:admins` counter; invited → row deleted; otherwise tombstone: email `deleted-<id>@deleted.invalid`, phone/password/MFA/token/IP hash erased, `deactivated`, `sessionVersion`+1, AuthSessions revoked, `deletedAt`). `listUsers`, `findRow`, `updateUser` skip deleted people (404). `api.users.remove()` live + mock. Staff menu: Delete for everyone but yourself (disabled with a reason), with a confirm that says what is erased and kept.
+- **Docs:** backend api-contract §3 B2 rows + DTO notes, 01-analysis api-contract §3.2, permissions.md (rule, route map, `user.delete`), data-model.md (`phone`, `deletedAt`), `.env.example`.
+- **Verified:** `npm test` 145/145; `test:server` 220/221: 7 new tests in `b2-account.server-test.ts` (phone rules, WhatsApp template/digits/resend/no-reset, failed and unconfigured sends don't block, delete step-up + self, invite delete kills the link, tombstone erasure + sessions + list + 404s + audit without PII + email reusable, two admins deleting each other), DELETE row in the permission matrix; the failure is `b0-models` `phoneKey` from B4's concurrent Customer rewrite. Mock-mode Playwright walk-through of `/admin/staff` 14/14, no console errors. `next build` not re-run because B4's `src/server/customers.ts` doesn't typecheck yet.
+
+## Phase B4: Customers, encrypted personal data, audited ID proofs (2026-11-18) ✅
+Owner's B4 prompt. Decisions D-291–D-297. Contract: `docs/backend/api-contract.md` §3 B4 (as built) and §5 #24–#30.
+
+**Files.**
+- Server: `src/server/customer-pii.ts` (seal/open per customer + field, blind indexes, masks), `customers.ts` (list/search/filters, profile, bookings, duplicates, contact, create, update, erasure, merge), `id-proofs.ts` (presign, finalise with image/PDF checks, signed view, remove), `booking-money.ts` (ledger → booking/order money and summaries with the shared invoice maths; for B5 too), `customer-migration.ts`.
+- Routes: `src/app/api/customers/route.ts`, `[id]/route.ts` (GET, PATCH, DELETE), `[id]/contact`, `[id]/duplicates`, `[id]/bookings`, `[id]/merge`, `[id]/id-proofs` (+ `presign`, `[proofId]` GET/DELETE).
+- Model: `src/models/Customer.ts` rewritten (`phoneEnc`, `phoneIndex` unique partial, `legacyPhoneIndex`, `emailEnc`, `emailIndex`, `addressEnc`, `idProofs.storageKeyEnc`, `retainUntil`, `mergedInto`; plaintext fields, `phoneKey` hook and text index gone). `StoreSettings.privacy.financialRetentionYears` (validator, defaults 8, model).
+- Validators: `customerListQuerySchema`, `idProofPresignSchema`, `idProofCompleteSchema` (file name stripped of folders and control characters), `customerMergeSchema`, `CUSTOMER_LIST_FILTERS`, `CustomerUpdateData`; `ID_PROOF_TYPES` without WebP.
+- Permissions: `customers:read_pii` (Admin, Staff).
+- Scripts: `scripts/encrypt-customers.ts` (`npm run db:encrypt-customers`), seed inserts pre-B4 customers then runs the migration and stores the sample ID as a private WebP.
+- Frontend: `src/services/customers.ts` (live `uploadIdProof` via `postForm` from `uploads.ts`, `contact`, `bookings`, `merge`, `remove`), mocks for the four new methods, `CustomerContact` + `contactMasked` in `types.ts`, Contact card Show/Edit (`ProfileCards.tsx`), ID-proof copy (JPG, PNG or PDF), GlobalSearch → profile.
+
+**Rules as built.**
+- Context `customer:<id>:<field>` as AAD: a ciphertext copied to another record or field fails to open (tested). A value that won't open shows as `••••` in lists and logs `customer field did not decrypt` with the id only.
+- Search: email (`@`) exact; phone-like with 7+ digits exact on either phone index; otherwise a regex-escaped, case-insensitive name contains. Sorted by name (collation en/2). Filters narrow candidates from bookings (`reserved`, `picked_up`, live statuses, `depositTotal > 0`; `no_bookings` with `$nin`) before the money maths.
+- `DUPLICATE_PHONE`: lookup over both indexes (friendly details), the unique index as the race backstop (same code).
+- Audits: `customer.create`/`update` carry `meta.fields` only; `contact.view` and `id_proof.view` are critical and written before the values; add/remove/merge/delete in the change's transaction.
+- Erasure refusal: `open_booking` (reserved/picked_up) or `money_outstanding` (live balance or any deposit held).
+- Merge: duplicate updated first (frees its unique index), survivor second, then bookings and orders; a survivor holding only the legacy copy of the duplicate's number is promoted.
+
+**Tests (19 new, `src/server/b4-customers.server-test.ts`).** Permission matrix (anonymous 401, Staff allowed/forbidden + `access.denied`, Admin step-up on the three ↑ routes); database dump after create/edit/upload has no phone digits, email, address or `id-proofs/` key, and audits hold no values; masks; search formats, partials, literal names; 3 contact + 2 proof views = 5 rows; a failing audit write refuses both with no values; duplicate phone on create/edit and a 4-way race (one wins); duplicates by email; presign types/sizes (WebP, SVG, 5 MB + 1 refused); EXIF gone, raw deleted, single use, not creator/other customer refused, file name sanitised; PDF checks (HTML, `/JS`, `/Launch`, `/EmbeddedFiles`, `/J#61vaScript`, PNG-as-PDF, PDF-as-PNG); removal deletes the file; erasure keeps orders/bookings/payments and totals, clears pickup ID note and the wishlist, ~8-year `retainUntil`, idempotent; erasure refused (out, deposit held); merge (moves, fills, re-seals, tombstone 404, number freed); profile money and `…/bookings` agree, `balance_due` and `no_bookings` filters; migration (no plaintext, legacy duplicate, idempotent byte for byte, search + duplicates + edit of the legacy copy, `DUPLICATE_PHONE` against either) and a resumed run. Updated: `b0-models` (no plaintext fields stored), `infra` (unique `phoneIndex`, legacy allowed).
+
+**Verification.** typecheck, lint, build; `npm test` 145/145; `test:server` 249/249; Playwright flows 7/7 (mock mode). Live walk-through on an in-memory replica set with `next dev -p 3100` (`NEXT_DIST_DIR=.next/live`, live `auth,users,settings,categories,products,availability,customers`), Staff, 18/18: masked list; `098201 23456` finds Aditi; profile masked with "Partly hidden"; Show → full phone/email with `tel:`; Edit prefilled with the full number; save; PNG upload via presign → `.data/storage` → finalise; View opens `/api/dev/storage/private/id-proofs/<hex>.webp?exp=…` (200, image/webp), the seeded sample too; Remove disabled for Staff; `9930011872` finds both Snehas; Duplicates card; POS search `9820123456` → masked card; quick add with Aditi's number → "Aditi Rao already has this number." + "Use Aditi Rao"; new customer added. Seed output: 34 encrypted, 1 legacy duplicate, 0 plaintext; a second migration run changed nothing; database dump after the walk-through: 36 customers, no plaintext fields, digits, emails or keys; audit: `customer.contact.view` 10, `customer.id_proof.view` 15, `customer.id_proof.add` 8, none with PII. Not run: `npm run audit` (the audit project's web server timed out on start), the puppeteer scripts in `scripts/e2e/`.
+
+**Known limits.** Partial phone search is gone in live mode. Notes are free text in plaintext (the prompt's call). Merge drops the duplicate's second, different number. Wishlists keep a plaintext phone until purge (B6). The retention purge and orphan-file cleanup are not built. The mock keeps unmasked values.
+
+## Phase B5: Booking engine, payments ledger (2026-11-18) ✅
+Owner's B5 prompt. Decisions D-298–D-316. Contract: `docs/backend/api-contract.md` §3 B5 (as built) and §5 #31–#38; state machine as built: `docs/backend/booking-state-machine.md` §3.
+
+**Files.**
+- Server: `src/server/checkout.ts` (plan = price + check, `quoteOrder`, `createOrder`), `booking-transitions.ts` (`TRANSITIONS`, pickup, return + dry run, extend + dry run, date edit, cancel, complete, notes, `completeFinishedCleaning`), `orders.ts` (payment, refund, void), `ledger.ts` (order lock, `postPayments` with receipts and audit rows, `issueNumber`/`issueInvoiceNumber`, `refreshOrderStatus`, `checkMethod`), `booking-views.ts` (booking/order DTOs, detail with presigned photos and collisions, lists, counts, order list/detail), `db-validators.ts` (`$jsonSchema` for bookings and payments); `booking-money.ts` gained `loadOrderLedger` and `outcome` on line DTOs; `api-route.ts` accepts `idempotent` as a function; `authorize.ts` `userOf`.
+- Routes: `src/app/api/orders/route.ts` (GET, POST), `orders/quote`, `orders/[id]` (GET), `orders/[id]/{payments,refunds,void}`, `bookings/route.ts` (GET), `bookings/counts`, `bookings/[id]` (GET, PATCH), `bookings/[id]/{dates (PATCH),pickup,return,extend,cancel,complete}`.
+- Models: `Order.ledgerRev`, `Order.opKeys`; `Booking.pickedUpOn` (early pickup starts the window); `Product.stockQty` minimum 0.
+- Validators: `orderQuoteSchema`, `orderListQuerySchema`, `bookingListQuerySchema` (+ `orderId`), `bookingCountsQuerySchema`, `voidSchema`, `bookingDatesSchema`.
+- Permissions: `bookings:cancel` moved to Admin (D-302).
+- Scripts: `db:indexes` and the seed apply the collection validators; `check:bookings` follows D-302.
+- Frontend: `services/bookings.ts` (`uploadPhoto` → `presignedUpload('booking_photo')`, `orderId` filter), `services/orders.ts` (`quote`, `email` gated until B7), mocks (`quote`, Admin-only cancel, `{ key, url }` photos, `orderId`), `OrderQuote`/`QuoteTotals` types, `PhotoPicker` (keys + preview links), `bookingActionState` (Staff cancel disabled).
+
+**Rules as built.**
+- Checkout: re-run lookup by `idempotencyKey` → product lock (`$inc availabilityRev`, sorted) → products/customer/settings/bookings re-read through the session → `priceCart` per bill + staff cap (`orders:discount_any`, audited denial) + backdate (`bookings:backdate` + reason, `BACKDATE_NOT_ALLOWED`) + payment rules (methods, no overpay per kind, sale in full, min advance) + `checkCart` → sale order (invoice number, guarded stock decrement) and rental order + booking (snapshots) → payments, one receipt, audit (`order.create`, `booking.create`, `booking.backdate`, `payment`) → wishlist claim when stored (D-309). Answer built after commit; 201.
+- After checkout: order lock first; from-status checked; amounts from snapshots + ledger + settings; audit in the transaction. Pickup: `PICKUP_TOO_EARLY`, deposit and (optionally) balance before handover unless `bookings:override_balance` + reason, photo keys checked, early pickup re-checked (D-306). Return: future/before-pickup dates refused, backdate needs the capability + reason, late fee per line from `settings.rental.lateFee` (override needs `bookings:override_late_fee`, audited `fee.waive`), settlement order rent → late → damage from the deposit offset then payments (D-196), `ReturnRecord` per line, non-good lowers `usableQty` (out of service at 0, audited). Extend: TX+L, `latestEnd` on conflict, extension fee at the snapshot rate. Date edit (no UI): forward only for Staff, pro-rata per-day re-price (D-313). Cancel: Admin; `REFUND_EXCEEDS_PAID`/`DEPOSIT_REFUND_EXCEEDS_HELD`; step-up with refunds. Complete: note required when cleaning ends early (`completedOn`).
+- Payments: append-only rows; `paid`, balances and `Order.status` from `invoiceTotals`; refunds capped at money in for charges (deposits and offsets excluded) less refunds; deposit refunds at what's held.
+
+**Tests (33 new, `src/server/b5-bookings.server-test.ts`).** 50 parallel checkouts on a one-unit dress (1 × 201, 49 × 409 "no longer available", one order, booking counter at 1); 6-way race on a 2-unit item (exactly 2); the 5-day + 2-buffer = 7 blocked days edge; same-key replay byte for byte, 5-way double tap, different body → `IDEMPOTENCY_KEY_REUSED`, missing key → 400, crash re-run of checkout and of a payment (no second row); a price on a line → 400, top-level totals ignored, discount cap (+ audit) and admin override, overpay, sale paid in full, "Deposit offset" refused, snapshot price after a price change, mixed cart all-or-nothing, backdate Staff/Admin; every illegal transition from all 5 statuses (status unchanged), table ↔ route permissions, audit rows per transition; late damaged return (dry run writes nothing, Staff backdate/override refused, fees from settings, receipt, unit out of service, window = return + buffer); extend conflict with `latestEnd` then success; cancel Admin-only + step-up + cap + dates released; date edit backward refused, conflict, success + audit; foreign photo key refused, notes audited; racing payments (one refused); ledger sum = paid, status derived; refunds 403/step-up/cap/audit reason; append-only + validator code 121 for fractional, zero and unknown-kind payments and a backwards window or unknown status; void permissions and effects; list filters, counts, order search; quote prices + next free start with no writes; anonymous 401 on every route.
+
+**Verification.** typecheck, lint, build; `npm test` 145/145; `test:server` 297/297; `check:bookings` 345, `check:checkout`, `check:availability`, `check:contrast` green; Playwright flows 7/7 (mock, production build). Live walk-through on an in-memory replica set (`next dev -p 3100`, `NEXT_DIST_DIR=.next/live`, live `auth,users,settings,categories,products,availability,customers,orders,bookings`, seed passed the new validators): Staff 12/12 (sign-in; keyboard + scanner rental checkout with the customer found by whole phone → booking and receipt numbers, order searchable; a second till takes the item via the API before F4 → the conflict alert, nothing confirmed; orders list; return from the bookings list → in cleaning; late-return quote with late fee and suggested refund; pickup with the ID check and the deposit in Cash → `picked_up`, deposit held, second receipt, audit row; pickup with a condition photo → presign, local store, complete, key saved, 15-minute link served; extend dry run + save; Staff cancel → 403 and a disabled button; calendar; customer profile bookings; detail totals and history), Admin 4/4 (sign-in + TOTP enrolment, bookings list, cancel with a ₹800 refund → step-up dialog → retried with the same key → cancelled, paid 0, refund audited; refund on another booking without a second prompt). Console errors: only the browser's lines for the expected 409 (lost race) and 401 (sign-in code step, step-up challenge).
+
+**Known limits.** Confirmation/cancellation emails, invoice PDFs and order emails are B7 (`orders.email` answers "not switched on yet" in live mode). Kiosk wishlists stay in the dev store until B6, so a live checkout from a list doesn't mark it ordered. `PATCH /api/bookings/[id]/dates` and `POST /api/orders/[id]/void` have no screen. Counters are per store year even with `resetsYearly` off. The register still prices client-side with `pricing.ts` (the server re-prices; `orders.quote()` exists for a later screen).
+
+## Phase B6: Kiosk pairing, catalogue, wishlists (2026-11-18) ✅
+Owner's B6 prompt; contract `docs/backend/api-contract.md` §3 B6 (+ "As built", §5 #39–#44). Decisions D-323–D-333.
+
+**Server**
+| File | What |
+|---|---|
+| `src/server/devices.ts` | create (code = 8 random digits, `pepperHash('kiosk-pairing:'+code)`, 10 min, no collision with live codes), new code, rename, revoke (`revokedAt`, unsets token/code), pair (one conditional `findOneAndUpdate`, unsets the code), `deviceCookies()` (two paths, HttpOnly, SameSite=Strict, Max-Age 400 d, Secure over https) |
+| `src/server/kiosk.ts` | `KIOSK_PRODUCT_FIELDS`/`KIOSK_IMAGE_FIELDS`, `kioskProductDto` (primary photo first, prices only when shown), catalogue (one aggregation: filters, word search over name/colour/tags/category, sorts incl. price per mode, `$facet` paging), facets, featured, product, availability (today ≤ from, ≤ 30 days, ≤ 2 years; `freeForDates`), exit PIN (argon2, 5 fails/15 min → 60 s lock row) |
+| `src/server/wishlists.ts` | create (event date ≥ store today, visible + mode offered else `unavailableProductIds`, sealed phone, `nextSeq('wishlist')`, code retry on duplicate), lazy expiry, queue (masked phone, thumbs, same number by index, contested), lookup (miss throttle, audit), claim (atomic; holder may re-claim), dismiss |
+| Routes | `src/app/api/devices/{route,[id]/route,[id]/code/route,pair/route}.ts`, `src/app/api/kiosk/{settings,catalogue,facets,featured,products/[id],products/[id]/availability,wishlists,exit}/route.ts`, `src/app/api/wishlists/{route,[code]/route,[code]/claim/route,[code]/dismiss/route}.ts` |
+| Changed | `api-route.ts` (device before session), `session.ts` (`X-TBV-Background` → `touch: false`), `Wishlist` model (`phoneEnc`, `phoneIndex`; no plaintext), `customers.ts` erasure by index, settings TTL default 2 h, `products.ts` exports `ProductRow` |
+
+**Tests** `src/server/b6-kiosk.server-test.ts` (28): pairing (step-up, keyed hash, single use, race of 3, expiry, per-IP 5 then 429, 60 across IPs, Secure over https, new code replaces tablet); revocation (next request 401 on every kiosk route + wishlist send, idempotent, 404 unknown, lastSeenAt refresh, device kept off staff routes, list has no secrets, rename); catalogue (exact key set on catalogue/featured/product, image keys, no SKU/stock/cost/deposit/buffer/status leak, prices hidden by setting, hidden/archived/out of use excluded, filters/search/sort, escaped regex, Admin preview yes, Staff no, Admin can't send); date check (buffer counted both sides, not rentable, past and > 30 days refused); wishlists (alphabet, 2 h, replay, key reuse, no phone digits at rest, unavailable ids, past event, full phone + audit without code, expiry 410 + queue sweep, 30 misses → 429 per user, 4-way claim race with names, holder re-claim, dismiss transitions, queue order/mask/same number/contested/thumbs); exit PIN (countdown, lock, right PIN refused while locked, audit without PIN, other kiosk unaffected); permission matrix (12 routes × anon/staff/admin/device).
+
+**Frontend**
+| Where | What |
+|---|---|
+| `src/services/devices.ts` + `mock/devices.ts` | list, create, newCode, rename, revoke, pair; live with `isLive('kiosk')` |
+| `src/services/http.ts` | `DEVICE_REVOKED_EVENT`; `background` option → `X-TBV-Background: 1`; `wishlists.queue()` uses it |
+| `src/app/(kiosk-pair)/` | layout (KioskShell only), `/kiosk/pair` page + loading, `PairingForm` (8 slots, keypad ≥ 56 px, typed digits, `PAIRING_CODE_INVALID`, `RATE_LIMITED` countdown, offline) |
+| `src/app/(kiosk)/layout.tsx` | `requireDeviceOrAdmin()`; `KioskSession` sends a revoked tablet to pairing (full load, wishlist cleared) |
+| `src/app/(admin)/admin/devices/` | AD-07: table (status: paired / waiting / code expired / revoked; paired, last seen), Add kiosk → name → step-up → code dialog (large lining digits, countdown, "New code" when expired), rename, pair a new tablet, revoke (confirm); sidebar item, prefetch, loading |
+| `src/components/pos/useOpenWishlist.tsx` | customer match accepts a masked phone that ends the kiosk number (B4 masking broke the live match) |
+
+**Live walk-through 23/23** (see PROGRESS). Screens live: K-01 to K-06, AD-07, P-02. Still mocked: dashboard, reports, emails, invoice PDF.
+
+## Phase B7: Invoices, PDFs, email, reminders, reports, audit API (2026-11-19) ✅
+
+The owner's B7 prompt. Decisions D-334–D-342; contract `docs/backend/api-contract.md` §3 B7 "As built" and §5 #45–#51; email, cron and DNS guide `docs/backend/email.md`.
+
+**Server**
+| File | What |
+|---|---|
+| `src/server/invoice-pdf.ts` | PDFs from plain react-pdf nodes through `@react-pdf/layout` + `@react-pdf/render` + `pdfkit` (React's server build can't run react-pdf's reconciler); A4 and 80 mm auto-height; Geist (OFL, `src/server/fonts`) for ₹; ligatures off; invoice/slip and rental receipt |
+| `src/server/documents.ts` | Which document an order means (sale invoice, rental invoice, booking slip, receipt), private storage (`documents/<orderId>/…`, emailed copies `documents/sent/…`), 5-minute signed URLs, 7-day emailed link tokens (HMAC, constant-time check, `documents/` keys only) |
+| `src/server/notifications.ts` | Booking confirmation, cancellation notice, emailed documents (link, audited without the address), test emails, new-device sign-in alert (`User.knownDevices`) |
+| `src/server/reminders.ts` | `runDaily`: 09:00 store-time guard, once per store day, T7a, pickup/return/overdue/thank-you (rentals and sales) |
+| `src/server/email.ts` | `sendEmail` with once-only `dedupeKey` claims (+ Resend `Idempotency-Key`), retries ≤ 3, `[Test]` sends, dev outbox |
+| `src/server/reports.ts` | Revenue, items, overdue/late fees, staff as aggregation pipelines; balances via the invoice maths; CSV through `src/lib/report-csv.ts` |
+| `src/server/dashboard.ts` | KPIs, today/tomorrow schedule, alerts (late return colliding with a later booking, overdue, balance due, fully booked for 30 days); money KPIs only with `dashboard:read_money` |
+| `src/server/audit-query.ts` | Read-only audit list, `(at, _id)` cursor, filters |
+| `src/server/counters.ts` | `counterName`: `<series>:<year>` or `<series>:all` (D-336) |
+| `src/lib/invoice-text.ts` | Document wording shared by the HTML template and the PDF (`documentTitle`, `totalRows`, `depositRows`, `bookingPositionRows`, payment labels) |
+| Models | `EmailLog.dedupeKey` (unique partial) + `attempts`; `User.knownDevices` |
+| Routes | `dashboard`, `reports/[name]`, `orders/[id]/invoice`, `orders/[id]/email`, `documents/[token]`, `emails/test`, `audit`, `cron/daily` (GET, POST); confirmation after `POST /api/orders`, notice after cancel |
+| Config | `next.config.ts`: PDF engine external, font traced into the PDF functions; `vercel.json` hourly cron; `.env.example` lists every live service |
+
+**Tests** `src/server/b7-documents.server-test.ts`, 21: invoice numbers under 30 parallel checkouts and 200 parallel `$inc`; continuous series without yearly reset; cron auth (missing, wrong, no "Bearer", an Admin session, both methods); parallel and forced runs send each reminder once, address-less customers skipped; failed send retried then never again, recipient hashed; replayed checkout sends one confirmation; revenue and staff money = the payments ledger; balances and deposits = the invoice maths; items units and top-first; CSV BOM, filename, audit, Staff 403; bad ranges and unknown reports; PDFs private, 303, regeneration keeps the number; rental/thermal/receipt and cross-order 404s; email link not attachment, link opens, forged/altered/expired 404, audit without address; no address → `VALIDATION_FAILED`; cancellation notice; dashboard money Admin-only; audit cursor (a row written mid-paging), filters, bad cursor, GET only; test emails + 10/h; new-device alert; permission matrix (6 routes × nobody/kiosk/Staff/Admin). Totals: `test:server` 370/370, `npm test` 146/146.
+
+**Frontend (service layer only)**
+| Where | What |
+|---|---|
+| `src/services/http.ts` | `text()` returns `{ text, filename }` from Content-Disposition and fires `tbv:unauthenticated` on 401 (G-12) |
+| `src/services/reports.ts` | CSV uses the server's filename |
+| `src/services/orders.ts` | `email()` live with `emails`; drops a masked `to` (the server uses the address on file) |
+| `src/components/print/*`, `DetailParts.tsx` | Wording moved to `src/lib/invoice-text.ts` (no visible change) |
+
+**Live walk-through 24/24**, no console errors (in-memory replica set, `next dev -p 3120`, every service live): Admin enrols → AD-01 dashboard (11 KPIs, 14 alerts) → AD-09 five tabs → CSV `staff-…-to-….csv` → AD-11i Download PDF (private signed URL, `application/pdf`) → Email (queued; outbox holds a link; the link opens the PDF for anyone holding it, a tampered link is 404) → AD-13 test send → `GET /api/audit` shows `order.email` → cron 401/401/200 (`{ sent: pickup 2, return 3, overdue 1, thank-you 5 }`) → Staff: no money KPIs, reports and audit 403, POS invoice PDF. Screens live: AD-01, AD-09, AD-11i PDF + email, P-01 email, AD-13. No screen left on mocks; AD-10 (audit page) not built.
+
+**Open for B8 / go-live:** Resend domain and DNS, production env (`RESEND_API_KEY`, `EMAIL_FROM_DOMAIN`, `CRON_SECRET`), Vercel plan for an hourly cron, S3 lifecycle on `documents/sent/` (8 days), `npm run db:indexes`, the AD-10 screen.
+
+## Auth follow-up (2026-11-19): no two-step sign-in, first sign-in password change (D-343) ✅
+Owner request: "remove the TOTP; users go straight in; on first login ask once to reset the password; after that, never again."
+
+**Server**
+| Where | What |
+|---|---|
+| `src/server/login.ts`, `src/auth.ts`, `POST /api/auth/login` | One step: no `mfaCode`, no `MFA_REQUIRED`/`MFA_INVALID`; returns `mustChangePassword = !passwordChangedAt` |
+| `src/server/guard.ts`, `session-dto.ts`, `actor.ts` | `mfa`/`mfaRequired` → `mustChangePassword` (read from `passwordChangedAt` on every request) |
+| `src/server/api-route.ts`, `src/lib/auth/permissions.ts` | MFA gate → `PASSWORD_CHANGE_REQUIRED` (403) outside `PASSWORD_CHANGE_EXEMPT` (`public`, `session:self`); step-up methods `['password']` |
+| `src/server/page-auth.ts`, `policy.ts` | Redirect to `/account/security?first=1`; `ADMIN_MFA_PAGE_GATE` removed |
+| `src/server/account.ts`, `users.ts` | Enrolment, recovery codes, MFA off/reset removed; step-up checks the password only; delete erases any old `mfa` data |
+| Deleted | `src/server/{totp,mfa}.ts`, `totp.server-test.ts`, `/api/auth/mfa{,/enroll,/enroll/verify,/recovery-codes}`, `/api/users/[id]/mfa/reset` |
+| Models / settings | `User.mfa` and `StoreSettings.security` removed (old values ignored; `toJSON` strips `mfa`) |
+
+**Frontend**
+| Where | What |
+|---|---|
+| `LoginForm.tsx` | Code step removed; `mustChangePassword` → `/account/security?first=1` |
+| `AccountSecurity.tsx`, `page.tsx`, `loading.tsx` | Two-step card removed; `?first=1` (or the session flag) shows only the password form ("Save and continue" → role home) |
+| `SessionProvider.tsx`, `services/http.ts` | `tbv:password-change` event on 403 `PASSWORD_CHANGE_REQUIRED` routes to the password page |
+| `StepUpDialog.tsx` | Password only |
+| Settings, Staff | Security tab and "Reset two-step sign-in" removed |
+| Services + mocks | `account.{mfaStatus,startMfa,verifyMfa,regenerateRecoveryCodes,disableMfa}`, `users.resetMfa`, `mfaEnrolled` removed |
+
+**Verified:** typecheck, lint; `npm test` 146/146; `test:server` 356/356. Not run: Playwright (`npm run e2e`, `npm run audit`).
+
+
+## Auth follow-up (2026-11-19): access requests (D-344) ✅
+Owner: "How to get access" on the login page didn't do anything useful; give it real functionality.
+
+| Where | What |
+|---|---|
+| `src/validators/auth.ts` | `accessRequestSchema` (name ≤ 80, email, note ≤ 500; no links or angle brackets) |
+| `src/app/api/access-requests/route.ts`, `src/server/account.ts#requestAccess` | Public, always `202`; after the response emails every active admin unless the email has an account; audit `user.access_request`; `ACCESS_REQUEST_EMAIL_LIMIT` 1/day + 5/IP/hour |
+| `src/lib/email-templates.ts`, `src/lib/email/{templates,samples}.ts` | New `access-request` template (Admin audience; previews in Settings › Emails) |
+| `src/lib/auth/{types,live,mock}.ts` | `auth.requestAccess()` |
+| `src/app/(auth)/signup/` | `RequestAccessForm`: form → "Request sent" with next steps; 429 reads "Request already sent" |
+| `src/app/(admin)/admin/staff/` | `?invite=1&name=&email=` opens `InviteModal` with `initial`; URL cleared on close |
+| Tests | `b2-account.server-test.ts`: matrix row + 3 tests (admins emailed with the prefill link; same answer and no mail for an existing account; 1/day and link refusal) |
+
+Verified: typecheck, eslint, `npm test` 147/147, `npm run test:server` 360/360; headless browser against the dev server: login → "How to get access" → validation → submit → "Request sent", `.data/outbox` has the email for both active admins. Not run: Playwright suites; admin-side prefill not clicked through.
+
+## Phase B8: Security tests, monitoring, hardening, backups (2026-11-19) ✅
+The owner's B8 prompt: prove the backend's security and make it release-ready. Decisions D-347–D-365. Review: `docs/backend/asvs-review.md` (ASVS 4.0.3 L2, 258 requirements: 186 pass, 23 fixed in B8, 42 N/A, 4 owner decisions, 3 go-live steps).
+
+| Where | What |
+|---|---|
+| `src/server/b8-matrix.server-test.ts`, `docs/backend/route-matrix.md` | Permission matrix generated from every route file (104 handlers) × signed out / Staff / Admin / paired kiosk / cron: 401, 403 naming the permission, or past the guard and never 5xx on a junk request; GETs without params 2xx; first-sign-in gate; always-on step-up. Declarations pinned in the generated table (`UPDATE_ROUTE_MATRIX=1`) |
+| `src/server/b8-security.server-test.ts` (30) | Logs (route labels hide path tokens, no email/password/phone/address, forged request ids replaced, crash → scrubbed `http.error`, slow query with request id, cron events), health check, step-up for Admin invites and reset links, password pepper + upgrade, breached password at sign-in, key rotation v1 → v2 (resume, idempotent, old links, rollback can't read v2), bad key reported, URI/role/grant checks, audit TTL, double-booking detector (incl. late returns, cron alert), restore check, incident sign-out, dev routes on Vercel prod, suites present in CI |
+| `src/server/b8-database.server-test.ts` (5) | Auth-enabled replica set, SCRAM-SHA-256 users from `db-roles.ts`: `bv_migrate` builds indexes/TTL/validators but can't read or write documents; `bv_app` signs in, saves a customer, checks out a paid rental, and is refused (code 13) every update/delete of audit rows, payments, receipts and every index/validator/collection/user change; `bv_reports` reads and runs the restore check; root and anonymous refused; SHA-1 login fails |
+| `src/server/log.ts`, `api-route.ts`, `db.ts`, `login.ts`, cron route | Structured JSON logs, AsyncLocalStorage request ids, `routeLabel`, `scrubText`, events for alerts, `db.slow_query` (driver command monitoring, `SLOW_QUERY_MS`), `logJob`; `no-console` + append-only raw-write lint rules |
+| `src/server/env.ts`, `db.ts` | Production: TLS + SCRAM-SHA-256 URIs only; privileged/anonymous DB user refused (`db.privileged_user`); `autoIndex`/`autoCreate` off; `MONGODB_MIGRATE_URI` for `db:indexes` |
+| `src/server/crypto.ts`, `key-rotation.ts` | Versioned keys (`DATA_ENCRYPTION_KEY_VERSION`, `_PREVIOUS`), dual blind-index lookups (`blindIndexes`, `phoneIndexesOf`, `emailIndexesOf`), document links verify with either key, `rotateDataKey()` full scan with guarded updates |
+| `src/server/password.ts`, `breached.ts`, `login.ts`, `guard.ts`, `policy.ts` | Pepper as argon2 `secret` (`p1:`); breach check at sign-in (1.5 s, fails open) → `passwordBreachedAt` → `passwordChangeReason: 'breached'`; idle 30 min for Staff |
+| `src/app/api/users*`, `api-route.ts` | Step-up for `role: admin` invites and `purpose: reset` links; boolean step-up before parsing; `Content-Disposition: attachment` on JSON |
+| `src/app/api/customers/search/route.ts`, `validators/customer.ts`, `services/customers.ts` | Phone/email searches by POST; GET refuses them |
+| `src/server/overbooking.ts`, `restore-check.ts`, `db-roles.ts`, `users.ts#revokeSessionsForIncident` | Runbook tools behind `npm run db:check-overbookings`, `db:verify-restore`, `db:restore-drill`, `db:roles`, `db:rotate-data-key`, `auth:revoke-sessions` |
+| `src/models/AuditLog.ts`, `_shared.ts`, `User.ts`, `AuthSession.ts` | TTL 730 days on `at`; `APPEND_ONLY_MODELS`; `passwordBreachedAt`; `revokedReason: 'incident'` |
+| `.github/workflows/ci.yml`, `.gitleaks.toml`, `.semgrepignore` | `permissions: contents: read`; `security` job: npm audit (high), audit signatures, CycloneDX SBOM artifact, gitleaks 8.30.1 (checksum), Semgrep 1.183.0 ERROR |
+| `src/server/rate-limit.ts`, `test/mongo.ts` | `setRateLimitClock`, pinned in tests: the B6 throttle test had failed when the run crossed 11:15:00 UTC |
+| Docs | `asvs-review.md`, `route-matrix.md`, `monitoring.md`, `database-hardening.md` (incl. drill log), `key-rotation.md`, `runbooks.md`; `security.md` §25, `permissions.md` §4/§6, `api-contract.md` B8 "As built" + §5 #52–#55, `.env.example`, `CLAUDE.md` |
+
+**Found and fixed on the way:**
+- Invite, reset, document and wishlist tokens reached the logs through the raw request path.
+- An Admin session without a step-up could invite a new Admin or mint another person's reset link.
+- Phone numbers and emails travelled in search URLs.
+- The local restore drill deadlocked: `execFileSync` stopped the parent draining the in-memory `mongod` log pipes.
+- The double-booking check first counted the seed's late-return collision (LEH-001, E3) as a double-booking; now `late_return`.
+- `npm audit fix` bumped typescript-eslint 8.72.1 → 8.73.0 (7 moderate dev-only findings → 0).
+- `npm run e2e` built in live mode whenever `.env.local` set `NEXT_PUBLIC_API_MODE=live`, and every spec (mock session cookie) landed on /login; `playwright.config.ts` now pins mock mode for its server. Flows 7/7.
+
+**Restore drill (local):** 733 documents in 20 collections. mongodump 0.1 s, mongorestore 2.5 s, verify 0.7 s; identical id fingerprints; every check passed; a wrong key was refused. Report in `.data/restore-drill/2026-11-19.json`.
+
+**Not done here:**
+- **Atlas** (no production cluster yet): cluster, network, users, backups and the point-in-time drill. Checklist in database-hardening.md §9.
+- **Alerting:** the Vercel log drain and alert rules.
+- **Storage:** GuardDuty malware scanning for ID proofs.
+- **DNS:** the subdomain review.
+- **CI tools:** gitleaks and Semgrep not run locally (downloading their binaries was refused in this session); their first CI run is the check.
+
+**B8 follow-up (2026-11-20, owner): passwords at least 12 characters (D-366).** `PASSWORD_MIN` 8 → 12; fixtures in `password.test.ts` and the design-system specimen updated. ASVS 2.1.1 now Fixed (24 fixed, 3 owner). Verified: typecheck, lint, `npm test` 147/147, `test:server` 406/406.
+
+**Auth follow-up (2026-11-20, owner): bcrypt replaces argon2id (D-368).**
+- **Changed:** `@node-rs/argon2` uninstalled, `@node-rs/bcrypt` 2.0.0 installed; `next.config.ts` `serverExternalPackages` swapped. `src/server/password.ts`: `BCRYPT_COST = 12` replaces `ARGON_PARAMS`; NFKC → base64 HMAC-SHA256 under the HKDF pepper key (plain sha256 without a pepper) → bcrypt; `p2:` prefix when peppered; `verifyPassword` refuses any non-bcrypt hash (all argon hashes) without throwing; `needsRehash` uses `parseOptions().cost` and the prefix; exports unchanged, so `login.ts`, `account.ts`, `setup.ts` and the seed are untouched. `src/server/crypto.ts`: `hashSecret`/`verifySecret` (kiosk PIN) use bcrypt cost 12 with `rejectLongPasswords`. Comments in `login.ts`, `kiosk.ts`, `StoreSettings.ts`, `validators/auth.ts`, `.env.example`.
+- **Tests:** b1 old-cost upgrade builds a cost-10 bcrypt hash; new b1 tests: `$argon2id$` and `p1:$argon2id$` hashes → 401 `INVALID_CREDENTIALS` and `needsRehash`; an 81-character password does not verify against one sharing its first 72 bytes; a 128-code-unit, 224-byte password round-trips. infra, b2 (PIN hash `$2b$12$`, not in the audit row) and b8 (`p2:$2b$12$`, unpeppered hash upgraded) updated.
+- **Timing (M-series Mac):** cost 10 ≈ 54 ms, 11 ≈ 112 ms, 12 ≈ 217 ms per hash; verify the same. The b1 timing test (unknown vs wrong password within 2×) still passes.
+- **Docs:** CLAUDE.md stack; security.md §4, §12, settings, B8 rules; data-model.md; runbooks.md; open-questions OQ-B5; api-contract (kiosk exit, difference #9); asvs-review 1.8.2, 2.1.3, 2.4.1–2.4.5, 6.2.2, 6.2.4, pepper row. `frontend-inventory.md`'s pre-B0 dependency snapshot left as history.
+- **Verified:** typecheck, lint, build; `npm test` 147/147; `test:server` 408/408; Playwright flows 7/7.
+- **Not done:** `npm run db:seed` and a live sign-in / kiosk-exit walk-through: the seed deletes every collection in the local dev database, so the owner runs it. Until then, existing local accounts (argon hashes) can't sign in.
+
+## Go-live (2026-11-23): last mocks, seed, end-to-end tests, deployment, launch checklist
+
+**Prompt:** the owner's go-live prompt (zero mocks, safe seed, Playwright against the real backend, deployment configuration, go-live checklist run). **Owner choices this phase:**
+- keep D-343 (no admin two-factor; D-376);
+- Vercel Git auto-deploy, with a separate index-sync workflow (D-375).
+
+### 1. Mocks removed (D-369)
+- **Services.** Every `src/services/<name>.ts` now exports `live<Name>`. Deleted: `services/config.ts` (`API_MODE`, `isLive`, `anyLive`), `services/lazy.ts` and the whole `services/mock/` folder.
+  - `useOnline` always polls `/api/health`.
+  - `instrumentation.ts` always validates the env.
+  - `orders.email` no longer checks a switch.
+- **Auth.** `lib/auth/index.ts` exports `liveAuth`. Deleted: `lib/auth/mock.ts` and `mock-cookie.ts`.
+  - `proxy.ts` reads only the Auth.js cookie.
+  - `requirePageAuth`/`requireDeviceOrAdmin` always check (they returned early in mock mode).
+  - `AccountShell` takes the role from the server.
+- **UI.** Deleted: `DemoPairButton`, `components/dev/{DevTools,DevStateSwitcher}`, the login demo-account buttons and the forgot-password dev link.
+  - Demo wording replaced in EmailPreview, BookingDetail, InvoicePreview and WishlistModal.
+  - InvoicePreview always opens the server PDF.
+- **Dev routes.** `/api/dev/wishlists*` and `lib/dev-wishlist-store.ts` deleted. `/api/dev/storage` stays (local S3 stand-in, 404 in production).
+- **Kept:** `?state=` screen previews (`lib/dev-state.ts`, off in production builds).
+- **Moved:**
+  - `fixtures.ts` → `scripts/seed/fixtures.ts` (types renamed `Seed*`);
+  - `public/mock/products` → `public/seed/products`;
+  - `availability.test.ts` → `src/lib/`;
+  - `generate-mock-images.ts` → `generate-seed-images.ts` (no more placeholder module).
+- **Removed scripts:** `check:checkout` and `check:bookings` (they drove the mock services; B5 server suites cover them); Puppeteer `scripts/e2e/*.mjs`. `lighthouse.mjs` and `bundle-sizes.mjs` use the sessions saved by the Playwright `auth` project.
+- **Guards:**
+  - `b8-security` "no mocks ship" test (the deleted paths stay gone; `api/dev` holds only `storage`);
+  - CI step "No mocks" (grep).
+- **Comments:** stale mentions of mocks in server and lib code rewritten.
+
+### 2. One API client (D-372)
+- **`http.ts`:**
+  - `send()` + `toFailure()` serve JSON and CSV alike (G-12 closed).
+  - Step-up retries once with the same key; a second `STEP_UP_REQUIRED` is thrown.
+  - 403 `FORBIDDEN` on POST/PATCH/DELETE fires `tbv:forbidden`. `ForbiddenNotice` in both shells shows "Not allowed: you don't have permission to do that. Ask an admin."
+  - 429 reads `details.retryAfterSec`, else `Retry-After` (seconds or an HTTP date). A GET with a wait of 10 s or less is retried once; writes are never retried.
+  - `patch` and `delete` accept an Idempotency-Key.
+- **`errors.ts`:** `ApiError.isConflict`, `.retryAfterSec`, `fieldErrors()` (400 `VALIDATION_FAILED` or any 422; dotted zod paths, first message wins), `applyFieldErrors()` for react-hook-form, `describeError()`.
+- **`hooks/useApiError.ts`:** a toast; on 409 a Reload action (`invalidate(prefix)` + `router.refresh()`). It stays silent for the codes handled app-wide.
+- **Wired in:**
+  - field errors in `CustomerQuickAdd`, `InviteModal`, `EmailDocumentModal`, `EmailPreview` and the customer Contact edit;
+  - `useConflictReload()` in every booking action dialog (not for `BOOKING_CONFLICT`, which those dialogs show themselves);
+  - `kiosk.createWishlist(input, { idempotencyKey })`.
+- **Tests:** `src/services/http.test.ts`, 9 cases.
+
+### 3. Seed (D-370)
+- **`scripts/seed/guard.ts`** checks before connecting, from the raw environment, and again with the connected database's name. It refuses:
+  - `NODE_ENV` or `VERCEL_ENV` = production;
+  - the users `bv_app`, `bv_migrate` and `bv_reports`;
+  - `bridal_vault`;
+  - names matching `prod|production|live|main`;
+  - any name that doesn't match `dev|development|staging|stage|test|e2e|local|drill`, unless the caller passes `--allow-db=<exact name>`.
+- **`--staging`** requires a strong `SEED_PASSWORD`.
+- **`.env.example`** uses `bridal_vault_dev`.
+- **Tests:** `scripts/seed/guard.test.ts` (6 cases, now in `npm test`).
+- **By hand:** production name, `NODE_ENV=production`, `VERCEL_ENV=production`, a `bv_app` URI, `store_prod`, `thebridalvault` and `--staging` without a strong password are all refused. The local `.env.local` database `thebridalvault` must be renamed or confirmed with `--allow-db`.
+
+### 4. Playwright on the real backend (D-371, D-373)
+- **Runner.** `scripts/e2e/run.ts` sets up a throwaway run:
+  - an in-memory replica set `tbv_e2e` with random `AUTH_SECRET`, `DATA_ENCRYPTION_KEY`, `HASH_PEPPER`, `CRON_SECRET`, `SETUP_TOKEN`, a seed password and a new password;
+  - `__NEXT_PROCESSED_ENV` (`.env*` ignored), with real-service variables stripped;
+  - a fresh `.next/e2e`, then `playwright test`.
+- **Config.** `playwright.config.ts`: the projects run in order bootstrap → seed → auth → flows | audit (| perf), on 2 workers; `webServer` is `next dev -p 3100`. It refuses to run without the runner. `E2E_BASE` targets staging.
+- **Projects:**
+  - `bootstrap`: the first admin through `/setup` (a wrong code is refused first); status closed; a second setup gives `SETUP_NOT_AVAILABLE`.
+  - `seed`: `scripts/seed.ts --reset`, then waits out the 30 s settings cache.
+  - `auth`: staff and admin first sign-ins with the forced password change, sessions saved to `e2e/.auth`; a real kiosk pairing (step-up → code → `/api/devices/pair`), device cookie saved; every screen and API the suite uses visited once to compile.
+- **Flows (13):**
+  - invite → accept (masked email) → `/pos`; the reused link gives `INVITE_USED`;
+  - admin sign-in: wrong password is generic; the right one opens the dashboard; inviting an Admin asks for step-up;
+  - rental checkout by keyboard and scanner (whole-number phone search);
+  - sale checkout: 201, Idempotency-Key present, order total ₹2,200 paid;
+  - double booking: till B's cart, till A books the same days by API, B's F4 gets 409 `BOOKING_CONFLICT`, "No longer available", cart kept, exactly one reserved booking;
+  - late return: late fee taken from the deposit (₹6,000), rest refunded, the seed's later-booking collision dialog, booking in cleaning, ledger checked;
+  - kiosk: pair by keypad → two items → sent → POS F9 → Open and bill → both lines and the customer, list claimed;
+  - invoice PDF: 303 → signed link → `%PDF-`; a forged signature is refused; Download PDF opens the endpoint;
+  - staff deactivated mid-session: next page → `/login?reason=session-expired`; signing in again is refused;
+  - a revoked session on an open POS shows "Your session has ended";
+  - add product by keyboard; missing fields; a real duplicate barcode 409.
+- **Audit.** `states.spec.ts` uses `page.route()` stubs: held, 500, rows emptied (numbers zeroed for the dashboard), offline, 409 on save.
+- **Every context mutes the dev server's Fast Refresh socket.** Another dev server writing in the same folder made Turbopack send rebuild notices that reloaded pages in a loop. A stale `.next/e2e` cache did the same once, hence the fresh build folder per run.
+- **CI job `e2e`** (no secrets) runs `npm run e2e` then `npm run audit` and uploads the report on failure.
+- **App bugs the live run found and fixed:**
+  - After the first-sign-in password change the page redirected only if the client session had already loaded. `refresh()` now returns the session, and the redirect uses it, falling back to `/`.
+  - The customer Contact card had `<p>` notes inside its `<dl>` (axe serious, only with masked live data).
+
+### 5. Deployment (D-374, D-375)
+- **`docs/backend/deployment.md`:**
+  - environments;
+  - every variable per environment;
+  - TRUST_PROXY and AUTH_TRUST_HOST;
+  - Vercel project settings (bom1, Preview limited to `staging`, protection);
+  - indexes on every deploy (additive first);
+  - cron;
+  - S3 + CloudFront + GuardDuty commands;
+  - the release process and rollback;
+  - email DNS checks.
+- **Host trust in code.** `env.ts` reports `TRUST_PROXY` as a problem in production on Vercel. Removing `trustHost` from `auth.config.ts` was tried and broke sign-in: `Auth()` from `@auth/core` doesn't apply Vercel defaults. It stays, with the reason (requests are built from APP_URL). Server test added.
+- **Index sync.** `.github/workflows/migrate.yml` + `.github/actions/db-indexes`: after CI on `main`, staging then production (reviewer); a temporary Atlas access-list entry; dry-run diff; `db:indexes`; entry removed. `db-indexes.ts` refuses a remote URI without `MONGODB_MIGRATE_URI`.
+- **`infra/s3/*.json`:** CORS (POST from APP_URL), lifecycle (`tmp/` 1 d, `documents/sent/` 8 d, multipart 1 d), SSE-KMS, Block Public Access, the private policy (TLS only, ID proofs readable only once GuardDuty tags them clean, its own role exempt), the CloudFront OAC policy, and the least-privilege app IAM policy.
+
+### 6. Go-live checklist (D-377)
+- **`docs/backend/go-live.md`:**
+  - code and CI rows (done);
+  - owner rows: Atlas §9, PITR drill, key backup, Vercel, S3, email, DNS, cron, migrate, alerts fired, staging rehearsal;
+  - launch day: setup → remove `SETUP_TOKEN`, staff, every admin's own password + ASVS sign-off, settings, kiosk, `go-live:check`, then Released;
+  - a run log.
+- **`scripts/go-live-check.ts`** (`npm run go-live:check`), read-only:
+  - over HTTP: health, setup closed and refused, cron 401, CSRF 403, no CORS, dev routes 404, HSTS, CSP nonce and frame-ancestors, upgrade-insecure-requests, nosniff and DENY, no X-Powered-By, http→https;
+  - in the database: active admin, every admin's own password, no seed accounts, no index drift, no overbooking.
+
+### Verification
+- **Static and unit:** typecheck, lint, build; `npm test` 162/162.
+- **Server:** `test:server` 409/409; matrix regenerated, now without the dev wishlist routes.
+- **Scripts:** `check:contrast`, `check:availability`.
+- **Playwright:** `npm run e2e` 18/18 on the final code (4.6 min); `npm run audit` 313/313 (5 setup + 308 audit, 11.1 min). The first live audit found the `<dl>` issue and two stub gaps.
+- **Data and go-live:** the seed refusals above; local `db:restore-drill` passed (737 documents in 20 collections; dump 154 ms, restore 2.4 s, verify 0.7 s; wrong key refused). `go-live:check --local` on a fresh database after `/api/setup`: every row PASS, except 3 INFO rows that are development-only (https, `/dev/design-system`, upgrade-insecure-requests).
+- **Not run here:**
+  - the GitHub Actions jobs, since no `gh` is available (gitleaks/Semgrep first run decides);
+  - anything against Atlas, Vercel, AWS, Resend or DNS (owner rows);
+  - Lighthouse on a production build (staging).
+
+
+## Storage → Cloudinary (2026-11-23)
+Owner request: replace AWS S3 with Cloudinary everywhere files are stored, remove the S3 bucket scripts and add a Cloudinary upload tool (D-378). Not live yet, so no data to migrate.
+
+### What changed
+- **`src/server/storage.ts`:** `cloudinaryStore(sdk, creds)` implements `ObjectStore`:
+  - mapping: `cloudinaryAsset(bucket, key)`: bucket `public` → type `upload`, `private` → `authenticated`; `.webp` keys → `image` (public ID without `.webp`, format `webp`), others → `raw` (public ID = key);
+  - `presignPost`: `{ url: https://api.cloudinary.com/v1_1/<cloud>/raw/upload, fields: { timestamp, public_id, type: authenticated, overwrite: false, api_key, signature } }`, signed with `utils.api_sign_request`;
+  - `head`: Admin API `resource` (404 → null); `get`: fetch (public: delivery URL; private: 60-s download link) read to `maxBytes + 1`; `put`: `upload_stream` (overwrite + invalidate); `delete`: `destroy`;
+  - `publicUrl`: `https://res.cloudinary.com/<cloud>/image/upload/<key>`; `presignGet`: `utils.private_download_url` with `expires_at` (the download API takes no filename);
+  - new `deleteOlderThan(bucket, prefix, ageMs)` in all three stores (Cloudinary: `api.resources` by prefix for raw and image, `delete_resources` in 100s; local: walk + mtime; memory: 0). `localStore(root)` and `localPath(…, base)` take a root for tests. The `cacheControl` put option (S3 only) is gone.
+- **Daily cron:** sweeps `tmp/` (1 day) and `documents/sent/` (8 days); errors log `storage.delete_failed` (kind `sweep`), the run carries on; `swept` count in `cron.completed`.
+- **Env:** `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` (production-required) replace `AWS_REGION`, `S3_PUBLIC_BUCKET`, `S3_PRIVATE_BUCKET`, `S3_KMS_KEY_ID`, `S3_ENDPOINT`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `PUBLIC_ASSET_BASE_URL`. `.env.example`, the e2e env scrub list and the B1/B8 production-env tests follow.
+- **CSP (`src/proxy.ts`):** `connect-src` + `https://api.cloudinary.com`, `img-src` + `https://res.cloudinary.com` when the cloud name is set. **`next.config.ts`:** remote images only `res.cloudinary.com/<cloud>/image/upload/products/**`.
+- **Packages:** `cloudinary@2.11.0` (exact); `@aws-sdk/client-s3`, `s3-presigned-post`, `s3-request-presigner` removed. **`infra/s3/`** (7 JSON files) deleted.
+- **CLI:** `scripts/cloudinary-upload.ts` (`npm run cloudinary:upload -- <photo…> [--sku <SKU>]`): per file, size ≤ 5 MB, `sniffImageType`, `reencodeImage`, `put('public', products/<random>.webp)`, prints `file → url`; with `--sku`, appends the images (alt from the file name, primary only if the product had none, ≤ 12 total) with a version guard, audited `product.update` (cron actor, critical), deleting the uploads again if the product changed meanwhile. Exit 1 if any file failed.
+- **Comments and docs:** models, server modules, dev storage route, ci.yml; deployment.md §1/§2/§6 rewritten (Cloudinary settings: no unsigned presets, strict transformations, per-environment product environments); go-live.md O5; api-contract §1.4 and B3 notes; data-model, security, asvs-review (12.4.2 now add-on or accepted risk), key-rotation, runbooks, email, gaps, open-questions, frontend-inventory, handoff, CLAUDE.md stack line.
+
+### Verification
+- typecheck, lint, `next build` clean.
+- `npm test` 162/162; `test:server` 413/413, including the new `storage.server-test.ts` (mapping, upload signature verifies and changes with the public ID, no secret in fields, public URL, download link with `expires_at`, local sweep removes only old files under the prefix). Route matrix regenerated (only the stand-in wording changed).
+- `npm run e2e` 18/18 (5.8 min) on the local store.
+- CLI on the local store: a PNG stored as `products/<hex>.webp`, a text file named `.jpg` refused, exit 1.
+- **Not run:** real Cloudinary (upload, signed links expiring, sweep, CSP in a browser) and `--sku` against a database: go-live O5 on staging.

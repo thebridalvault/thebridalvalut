@@ -1,15 +1,13 @@
 'use client';
 
 import { forwardRef, useImperativeHandle, useRef, useState } from 'react';
-import { Mail, Phone, Ruler, UserPlus, UserRound, X } from 'lucide-react';
+import { Mail, Phone, UserPlus, UserRound, X } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Combobox } from '@/components/ui/Combobox';
 import { IconButton } from '@/components/ui/IconButton';
 import { useDebouncedValue } from '@/hooks/useDebouncedValue';
 import { useQuery } from '@/hooks/useQuery';
-import { cn } from '@/lib/cn';
 import { api, errorMessage, type CustomerDTO } from '@/services';
-import { MEASUREMENT_FIELDS } from '@/validators/customer';
 import { usePosCart } from '@/stores/usePosCart';
 
 export interface NewCustomerPrefill {
@@ -130,8 +128,8 @@ export const CustomerPanel = forwardRef<CustomerPanelHandle, CustomerPanelProps>
   );
 });
 
+/** Who the bill is for, kept short so the bills have the room (D-209): measurements and notes live on the profile. */
 function CustomerCard({ customer: c, onChange, onRemove }: { customer: CustomerDTO; onChange: () => void; onRemove: () => void }) {
-  const measured = MEASUREMENT_FIELDS.filter((f) => c.measurements?.[f.key] !== undefined);
   return (
     <div className="flex items-start gap-3">
       <span className="mt-0.5 inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-surface-sunken text-fg-secondary" aria-hidden="true">
@@ -140,24 +138,17 @@ function CustomerCard({ customer: c, onChange, onRemove }: { customer: CustomerD
       <div className="min-w-0 flex-1 text-sm">
         <p className="text-base font-semibold text-fg">{c.name}</p>
         {c.phone && (
-          <p className="flex items-center gap-1.5 text-fg-secondary tabular">
-            <Phone className="size-3.5" aria-hidden="true" />
+          <p className="flex items-center gap-1.5 whitespace-nowrap text-fg-secondary tabular">
+            <Phone className="size-3.5 shrink-0" aria-hidden="true" />
             {c.phone}
           </p>
         )}
         {c.email && (
-          <p className="flex items-center gap-1.5 truncate text-fg-secondary">
-            <Mail className="size-3.5" aria-hidden="true" />
-            {c.email}
+          <p className="flex min-w-0 items-center gap-1.5 text-fg-secondary">
+            <Mail className="size-3.5 shrink-0" aria-hidden="true" />
+            <span className="truncate">{c.email}</span>
           </p>
         )}
-        {measured.length > 0 && (
-          <p className="flex items-center gap-1.5 text-fg-secondary tabular">
-            <Ruler className="size-3.5" aria-hidden="true" />
-            {measured.map((f) => `${f.label} ${c.measurements![f.key]} cm`).join(' · ')}
-          </p>
-        )}
-        {c.notes && <p className={cn('mt-1 rounded-sm bg-surface-muted px-2 py-1 text-fg-secondary')}>{c.notes}</p>}
       </div>
       <div className="flex shrink-0 gap-1">
         <Button size="sm" variant="ghost" lift={false} onClick={onChange}>

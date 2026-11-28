@@ -12,7 +12,7 @@ import { LazyBarcodePreview } from '@/components/inventory/LazyBarcodePreview';
 import { DeactivateDialog, useActivateProducts } from '@/components/inventory/ProductActions';
 import { productKey } from '@/components/inventory/keys';
 import { PRODUCT_STATUS, ProductStatusBadge } from '@/components/inventory/product-status';
-import { StoreMoney, useStore } from '@/components/settings/StoreProvider';
+import { StoreMoney, StoreSettingsError, useStore } from '@/components/settings/StoreProvider';
 import { Badge } from '@/components/ui/Badge';
 import { Button, ButtonLink } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
@@ -80,7 +80,7 @@ export function ProductDetail({ id, initialTab }: { id: string; initialTab: Prod
   const active = product.status === 'active';
   const content: Record<ProductTab, ReactNode> = {
     overview: <Overview product={product} category={category} settings={settings.data} today={today} onOpenBooking={openBooking} onShowAvailability={() => go('availability')} />,
-    availability: today ? <AvailabilityTimeline product={product} today={today} onOpenBooking={openBooking} /> : <Skeleton className="h-64 w-full" />,
+    availability: today ? <AvailabilityTimeline product={product} today={today} onOpenBooking={openBooking} /> : store.error ? <StoreSettingsError what="availability" /> : <Skeleton className="h-64 w-full" />,
     history: <History productId={product.id} onOpenBooking={openBooking} />,
     barcode: <BarcodeTab product={product} />,
   };

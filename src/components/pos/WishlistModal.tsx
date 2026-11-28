@@ -14,7 +14,7 @@ import { useToast } from '@/components/ui/Toast';
 import { useOnline } from '@/hooks/useOnline';
 import { cn } from '@/lib/cn';
 import { api, errorMessage, isApiError, type WishlistDTO, type WishlistItem } from '@/services';
-import { WISHLIST_CODE_PATTERN } from '@/validators/booking';
+import { WISHLIST_CODE_PATTERN } from '@/lib/kiosk-constants';
 import { usePos } from './PosContext';
 import { useOpenWishlist } from './useOpenWishlist';
 
@@ -25,7 +25,7 @@ export interface WishlistModalProps {
   onOpenChange: (open: boolean) => void;
 }
 
-/** P-02 on the register (Phase 8 makes the codes; mocked now, D-134). */
+/** P-02 on the register: load a kiosk wishlist by its code (D-134). */
 export function WishlistModal({ open, initialCode, onOpenChange }: WishlistModalProps) {
   return (
     <Modal open={open} onOpenChange={onOpenChange} size="lg" title="Load a kiosk wishlist" description="Ask the customer for the 6-character code on the kiosk screen, or scan its QR code.">

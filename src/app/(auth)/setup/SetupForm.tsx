@@ -81,7 +81,7 @@ export function SetupForm({ devState }: { devState?: DevState }) {
   if (view === 'checking') return <TokenChecking label="Checking whether this store needs setting up" />;
   if (view === 'unreachable') return <TokenStatus purpose="invite" problem="UNREACHABLE" onRetry={retry} />;
   if (view === 'unavailable') {
-    // Real API returns 404 here (SETUP_NOT_AVAILABLE). The mock can't 404 a client page, so it explains instead.
+    // The API answers 404 SETUP_NOT_AVAILABLE; the page explains instead of showing a bare 404.
     return (
       <AuthCard
         icon={<CircleCheck />}

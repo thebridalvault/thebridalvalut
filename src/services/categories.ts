@@ -1,7 +1,5 @@
 import type { CategoryInput } from '@/validators/category';
-import { API_MODE } from './config';
 import { http } from './http';
-import { lazyService } from './lazy';
 import type { CategoryDTO } from './types';
 
 /** D-80: /api/categories (list S/A, writes A). */
@@ -23,4 +21,4 @@ const liveCategories: CategoriesService = {
   remove: (id) => http.delete(`/api/categories/${id}`),
 };
 
-export const categories: CategoriesService = API_MODE === 'live' ? liveCategories : lazyService(() => import('./mock/categories').then((m) => m.mockCategories));
+export const categories: CategoriesService = liveCategories;

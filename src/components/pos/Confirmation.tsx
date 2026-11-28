@@ -4,28 +4,25 @@ import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { CalendarClock, Mail, Printer, ScanBarcode, ShoppingBag } from 'lucide-react';
 import { BookingSlip, RentalReceipt, SaleInvoice } from '@/components/print/Documents';
+import { DocPreview } from '@/components/print/DocPreview';
+import { EmailDocumentModal, type DocumentEmail } from '@/components/print/EmailDocumentModal';
 import { printDocument } from '@/components/print/print';
 import { Alert } from '@/components/ui/Alert';
 import { Button } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
-import { FormField } from '@/components/ui/FormField';
-import { Input } from '@/components/ui/Input';
-import { Modal } from '@/components/ui/Modal';
 import { SegmentedControl } from '@/components/ui/SegmentedControl';
 import { Skeleton } from '@/components/ui/Skeleton';
-import { useToast } from '@/components/ui/Toast';
-import { useOnline } from '@/hooks/useOnline';
 import { useQuery } from '@/hooks/useQuery';
+import { useScanCapture } from '@/hooks/useScanCapture';
+import { useStoredFlag } from '@/hooks/useStoredFlag';
 import { balanceDueWhen } from '@/lib/booking-constants';
 import { diffDays } from '@/lib/day';
 import { ease } from '@/lib/motion';
-import { api, errorMessage, isApiError, type BookingDetailResponse, type OrderDTO, type PaymentDTO } from '@/services';
+import { api, errorMessage, type BookingDetailResponse, type OrderDTO, type PaymentDTO } from '@/services';
 import { usePosCart, usePosScanner } from '@/stores/usePosCart';
 import { usePos } from './PosContext';
-import { SCAN_GAP_MS, SCAN_MIN_LENGTH } from './ScanField';
 
 type OrderData = { order: OrderDTO; payments: PaymentDTO[] };
-type Email = { orderId: string; receiptId?: string; title: string; address?: string };
 
 /**
  * After checkout (P-04 on the register): one card per bill (D-191). A sale invoice, and for a
@@ -43,35 +40,17 @@ export function Confirmation({ orderIds }: { orderIds: string[] }) {
   const rentalOrder = orders.find((d) => d.order.kind === 'rental')?.order;
   const bookingId = rentalOrder?.bookingIds[0];
   const booking = useQuery(bookingId ? `pos:booking:${bookingId}` : null, () => api.bookings.get(bookingId!));
-  const [email, setEmail] = useState<Email | null>(null);
+  const [email, setEmail] = useState<DocumentEmail | null>(null);
   const [preview, setPreview] = useState<'sale' | 'rental' | null>(null);
+  const [thermal, setThermal] = useStoredFlag('tbv-pos-paper-thermal');
   const newSale = useRef<HTMLButtonElement>(null);
   const loaded = orders.length === orderIds.length;
 
   // Scanner burst + Enter anywhere on this screen: queue the code and go back to the register.
-  useEffect(() => {
-    let chars = '';
-    let last = 0;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (document.querySelector('[role="dialog"]')) return;
-      const now = performance.now();
-      if (e.key === 'Enter') {
-        if (chars.length >= SCAN_MIN_LENGTH && now - last <= SCAN_GAP_MS * 3) {
-          e.preventDefault();
-          e.stopPropagation();
-          queue(chars);
-          dismiss();
-        }
-        chars = '';
-        return;
-      }
-      if (e.key.length !== 1 || e.ctrlKey || e.metaKey || e.altKey) return;
-      chars = now - last > SCAN_GAP_MS ? e.key : chars + e.key;
-      last = now;
-    };
-    document.addEventListener('keydown', onKeyDown, true);
-    return () => document.removeEventListener('keydown', onKeyDown, true);
-  }, [queue, dismiss]);
+  useScanCapture((code) => {
+    queue(code);
+    dismiss();
+  });
 
   useEffect(() => {
     if (loaded) newSale.current?.focus();
@@ -107,9 +86,11 @@ export function Confirmation({ orderIds }: { orderIds: string[] }) {
   const b = booking.data;
   const receipt = b?.receipts.at(-1);
   const customer = (saleData?.order ?? rentalOrder)?.customer;
+  const closedBy = (saleData?.order ?? rentalOrder)?.salesStaff;
   const shown = preview ?? (saleData ? 'sale' : 'rental');
-  const saleDoc = saleData && <SaleInvoice settings={settings} order={saleData.order} payments={saleData.payments} />;
-  const rentalDoc = b && (receipt ? <RentalReceipt settings={settings} booking={b.booking} receipt={receipt} /> : <BookingSlip settings={settings} booking={b.booking} />);
+  const format = thermal ? 'thermal' : 'a4';
+  const saleDoc = saleData && <SaleInvoice settings={settings} order={saleData.order} payments={saleData.payments} format={format} />;
+  const rentalDoc = b && (receipt ? <RentalReceipt settings={settings} booking={b.booking} receipt={receipt} format={format} /> : <BookingSlip settings={settings} booking={b.booking} format={format} />);
   const title = saleData && rentalOrder ? 'Sale complete, booking confirmed' : saleData ? 'Sale complete' : 'Booking confirmed';
 
   return (
@@ -126,13 +107,14 @@ export function Confirmation({ orderIds }: { orderIds: string[] }) {
               {title}
             </h2>
             {customer && <p className="text-lg text-fg-secondary">{customer.name}</p>}
+            {closedBy && <p className="text-sm text-fg-secondary">Closed by {closedBy.name}</p>}
           </div>
         </div>
 
         {saleData && (
           <SaleCard
             data={saleData}
-            onPrint={() => printDocument(saleDoc)}
+            onPrint={() => printDocument(saleDoc, { format })}
             onEmail={() => setEmail({ orderId: saleData.order.id, title: `Email sale invoice ${saleData.order.number}`, address: saleData.order.customer?.email })}
           />
         )}
@@ -141,7 +123,7 @@ export function Confirmation({ orderIds }: { orderIds: string[] }) {
             number={rentalOrder.number}
             data={b}
             loading={!b && !booking.error}
-            onPrint={() => rentalDoc && printDocument(rentalDoc)}
+            onPrint={() => rentalDoc && printDocument(rentalDoc, { format })}
             onEmail={() => setEmail({ orderId: rentalOrder.id, receiptId: receipt?.id, title: receipt ? `Email receipt ${receipt.number}` : `Email booking slip ${rentalOrder.number}`, address: rentalOrder.customer?.email })}
           />
         )}
@@ -173,10 +155,23 @@ export function Confirmation({ orderIds }: { orderIds: string[] }) {
             />
           )}
         </div>
-        <div className="max-h-[70vh] overflow-y-auto rounded-lg border border-line bg-surface shadow-sm">{shown === 'sale' ? saleDoc : (rentalDoc ?? <Skeleton className="m-6 h-64" />)}</div>
+        <div className="max-h-[70vh] overflow-y-auto rounded-lg border border-line bg-surface-muted p-3">
+          {(shown === 'sale' ? saleDoc : rentalDoc) ? <DocPreview>{shown === 'sale' ? saleDoc : rentalDoc}</DocPreview> : <Skeleton className="m-3 h-64" />}
+        </div>
+        {/* D-199: the paper this terminal's printer takes, remembered per terminal. */}
+        <SegmentedControl
+          label="Paper"
+          className="self-end"
+          value={format}
+          onValueChange={(v) => setThermal(v === 'thermal')}
+          options={[
+            { value: 'a4', label: 'A4' },
+            { value: 'thermal', label: '80 mm roll' },
+          ]}
+        />
       </section>
 
-      {email && <EmailModal email={email} onClose={() => setEmail(null)} />}
+      {email && <EmailDocumentModal email={email} onClose={() => setEmail(null)} />}
     </div>
   );
 }
@@ -272,59 +267,5 @@ function Fact({ label, value, strong }: { label: string; value: string; strong?:
       <dt className="text-xs text-fg-subtle">{label}</dt>
       <dd className={strong ? 'text-lg font-semibold text-fg' : 'text-lg text-fg'}>{value}</dd>
     </div>
-  );
-}
-
-function EmailModal({ email, onClose }: { email: Email; onClose: () => void }) {
-  const online = useOnline();
-  const { toast } = useToast();
-  const [to, setTo] = useState(email.address ?? '');
-  const [error, setError] = useState<string | null>(null);
-  const [sending, setSending] = useState(false);
-
-  async function send() {
-    setSending(true);
-    setError(null);
-    try {
-      const r = await api.orders.email(email.orderId, { to: to.trim() || undefined, receiptId: email.receiptId });
-      toast({ tone: 'success', title: `Queued for ${r.to}` });
-      onClose();
-    } catch (e) {
-      setError(isApiError(e, 'VALIDATION_FAILED') ? e.message : errorMessage(e));
-    } finally {
-      setSending(false);
-    }
-  }
-
-  return (
-    <Modal
-      open
-      onOpenChange={(o) => !o && onClose()}
-      size="sm"
-      title={email.title}
-      footer={
-        <>
-          <Button variant="ghost" onClick={onClose} disabled={sending}>
-            Cancel
-          </Button>
-          <Button type="submit" form="email-document" variant="dark" loading={sending} loadingText="Sending" disabled={!online} disabledReason="You’re offline.">
-            Send
-          </Button>
-        </>
-      }
-    >
-      <form
-        id="email-document"
-        noValidate
-        onSubmit={(e) => {
-          e.preventDefault();
-          void send();
-        }}
-      >
-        <FormField label="Email address" error={error ?? undefined} hint={email.address ? 'The customer’s address. Change it to send elsewhere.' : 'This customer has no email on file.'}>
-          <Input type="email" inputMode="email" value={to} onChange={(e) => setTo(e.target.value)} autoFocus />
-        </FormField>
-      </form>
-    </Modal>
   );
 }

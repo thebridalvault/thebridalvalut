@@ -1,6 +1,7 @@
 'use client';
 
 import { useId, useRef, useState, type Dispatch, type SetStateAction } from 'react';
+import Image from 'next/image';
 import { Camera, Loader2, X } from 'lucide-react';
 import { useStore } from '@/components/settings/StoreProvider';
 import { Button } from '@/components/ui/Button';
@@ -8,7 +9,6 @@ import { MoneyInput } from '@/components/ui/DecimalInput';
 import { FormField } from '@/components/ui/FormField';
 import { IconButton } from '@/components/ui/IconButton';
 import { Select } from '@/components/ui/Select';
-import { cn } from '@/lib/cn';
 import { api, errorMessage } from '@/services';
 
 /* Form fields shared by the booking action dialogs. */
@@ -62,13 +62,15 @@ export function MethodField({ label = 'Method', value, onChange, methods, error,
 
 /**
  * Condition photos (optional, D-159): picks images, uploads each at once, shows thumbnails
- * with remove. `onBusy` lets the dialog wait for uploads before it saves.
+ * with remove. `onBusy` lets the dialog wait for uploads before it saves. `value` holds what the
+ * server stores (the private key, api-contract §5 #5); thumbnails use the short-lived link.
  */
 export function PhotoPicker({ label, value, onChange, onBusy, max = 6 }: { label: string; value: string[]; onChange: Dispatch<SetStateAction<string[]>>; onBusy?: (busy: boolean) => void; max?: number }) {
   const inputId = useId();
   const input = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(0);
   const [error, setError] = useState<string | null>(null);
+  const [links, setLinks] = useState<Record<string, string>>({});
 
   async function add(files: FileList | null) {
     if (!files?.length) return;
@@ -78,8 +80,9 @@ export function PhotoPicker({ label, value, onChange, onBusy, max = 6 }: { label
     onBusy?.(true);
     for (const file of list) {
       try {
-        const { url } = await api.bookings.uploadPhoto(file);
-        onChange((prev) => [...prev, url]);
+        const { key, url } = await api.bookings.uploadPhoto(file);
+        setLinks((all) => ({ ...all, [key]: url }));
+        onChange((prev) => [...prev, key]);
       } catch (e) {
         setError(errorMessage(e));
       } finally {
@@ -110,12 +113,11 @@ export function PhotoPicker({ label, value, onChange, onBusy, max = 6 }: { label
       {error && <p className="text-sm font-medium text-danger-text">{error}</p>}
       {value.length > 0 && (
         <ul className="flex flex-wrap gap-2" aria-label={`${label}: ${value.length} added`}>
-          {value.map((url, i) => (
-            <li key={url} className="relative">
-              {/* Private blob or signed URLs: next/image can't optimise them. */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={url} alt={`${label} ${i + 1}`} className={cn('size-16 rounded-md border border-line object-cover')} />
-              <IconButton label={`Remove photo ${i + 1}`} icon={<X />} size="sm" variant="dark" className="absolute -right-2 -top-2" onClick={() => onChange(value.filter((u) => u !== url))} />
+          {value.map((key, i) => (
+            <li key={key} className="relative">
+              {/* Private blob or signed URLs: served as-is (unoptimized), still lazy and sized. */}
+              <Image src={links[key] ?? key} alt={`${label} ${i + 1}`} width={64} height={64} unoptimized className="size-16 rounded-md border border-line object-cover" />
+              <IconButton label={`Remove photo ${i + 1}`} icon={<X />} size="sm" variant="dark" className="absolute -right-2 -top-2" onClick={() => onChange(value.filter((k) => k !== key))} />
             </li>
           ))}
         </ul>
@@ -132,8 +134,7 @@ export function PhotoStrip({ urls, label }: { urls: string[]; label: string }) {
       {urls.map((url, i) => (
         <li key={url}>
           <a href={url} target="_blank" rel="noreferrer" className="block rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={url} alt={`${label} ${i + 1}`} className="size-14 rounded-md border border-line object-cover" />
+            <Image src={url} alt={`${label} ${i + 1}`} width={56} height={56} unoptimized className="size-14 rounded-md border border-line object-cover" />
           </a>
         </li>
       ))}

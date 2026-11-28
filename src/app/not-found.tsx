@@ -1,21 +1,17 @@
-import Link from 'next/link';
-import { Compass } from 'lucide-react';
-import { EmptyState } from '@/components/ui/EmptyState';
+import type { Metadata } from 'next';
+import { ButtonLink } from '@/components/ui/Button';
+import { SystemPage } from '@/components/shells/SystemPage';
 
+export const metadata: Metadata = { title: 'Page not found' };
+
+/* S-02. `/` sends each person to their role's home (or sign-in), so it's the one safe way back. */
 export default function NotFound() {
   return (
-    <main id="main" className="flex min-h-dvh items-center justify-center bg-bg p-6">
-      <EmptyState
-        size="comfortable"
-        icon={<Compass />}
-        title="We couldn't find that page"
-        description="The link may be old, or the page may have moved."
-        action={
-          <Link href="/" className="inline-flex min-h-target items-center rounded-sm text-base font-medium text-fg underline underline-offset-4 outline-none hover:text-primary-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
-            Go to the home page
-          </Link>
-        }
-      />
-    </main>
+    <SystemPage
+      eyebrow="Error 404"
+      title="We couldn’t find that page"
+      description="The link may be old, or the page may have moved."
+      actions={<ButtonLink href="/" variant="dark">Go to the home page</ButtonLink>}
+    />
   );
 }

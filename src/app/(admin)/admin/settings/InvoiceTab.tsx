@@ -83,6 +83,12 @@ export function InvoiceTab({ settings, save, onDirtyChange, online }: SectionPro
         </FormField>
       </FieldGroup>
 
+      <FieldGroup title="Refund policy" description="Printed on every invoice, receipt and booking slip, for sales and rentals. Leave it empty to print none.">
+        <FormField label="Policy text" hint="Changing it doesn’t create a new terms version." error={errors.terms?.refundPolicy?.message}>
+          <Textarea rows={4} {...register('terms.refundPolicy')} />
+        </FormField>
+      </FieldGroup>
+
       <SaveBar dirty={isDirty} saving={isSubmitting} online={online} saveLabel="Save invoice settings" onDiscard={() => reset(valuesOf(settings))} />
     </form>
   );

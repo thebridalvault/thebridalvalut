@@ -43,6 +43,13 @@ export interface CartContent {
   customer: CustomerDTO | null;
   discount: (CartDiscount & { reason?: string }) | null;
   wishlist: CartWishlist | null;
+  /** "Closed by" for staff sales (D-207): optional, cleared after each sale, kept on a held cart. */
+  salesStaff: CartSalesStaff | null;
+}
+
+export interface CartSalesStaff {
+  id: string;
+  name: string;
 }
 
 export interface HeldCart extends CartContent {
@@ -79,6 +86,7 @@ interface PosCartState extends CartContent {
   setCustomer: (customer: CustomerDTO | null) => void;
   setDiscount: (discount: PosCartState['discount']) => void;
   setWishlist: (wishlist: CartWishlist | null) => void;
+  setSalesStaff: (salesStaff: CartSalesStaff | null) => void;
   clearCart: () => void;
   hold: (heldBy: string) => HeldCart | null;
   resume: (id: string, heldBy: string) => void;
@@ -93,7 +101,7 @@ interface PosCartState extends CartContent {
   setSoundOn: (on: boolean) => void;
 }
 
-const EMPTY: CartContent = { lines: [], customer: null, discount: null, wishlist: null };
+const EMPTY: CartContent = { lines: [], customer: null, discount: null, wishlist: null, salesStaff: null };
 
 const uid = () => (typeof crypto !== 'undefined' && 'randomUUID' in crypto ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(16).slice(2)}`);
 
@@ -108,7 +116,8 @@ export function toCartProduct(p: ProductDTO): CartProduct {
 /** One physical piece: a second scan of it is a duplicate, not a second unit. */
 export const isOneOfAKind = (p: CartProduct) => p.tracking === 'unique';
 
-const content = (s: CartContent): CartContent => ({ lines: s.lines, customer: s.customer, discount: s.discount, wishlist: s.wishlist });
+// Held carts saved before D-207 have no salesStaff.
+const content = (s: CartContent): CartContent => ({ lines: s.lines, customer: s.customer, discount: s.discount, wishlist: s.wishlist, salesStaff: s.salesStaff ?? null });
 
 export const usePosCart = create<PosCartState>()(
   persist(
@@ -213,6 +222,7 @@ export const usePosCart = create<PosCartState>()(
 
         setDiscount: (discount) => change({ discount }),
         setWishlist: (wishlist) => change({ wishlist }),
+        setSalesStaff: (salesStaff) => change({ salesStaff }),
         clearCart: () => change({ ...EMPTY, activeLineId: null }),
 
         hold(heldBy) {
@@ -244,7 +254,7 @@ export const usePosCart = create<PosCartState>()(
         completeOrder(orderIds, submitted) {
           const done = new Set(submitted);
           const rest = get().lines.filter((l) => !done.has(l.id));
-          if (rest.length) set({ lines: rest, customer: null, discount: null, wishlist: null, idempotencyKey: null, activeLineId: rest.at(-1)!.id, completedOrderIds: null });
+          if (rest.length) set({ lines: rest, customer: null, discount: null, wishlist: null, salesStaff: null, idempotencyKey: null, activeLineId: rest.at(-1)!.id, completedOrderIds: null });
           else set({ ...EMPTY, idempotencyKey: null, activeLineId: null, completedOrderIds: orderIds });
         },
         dismissCompleted: () => set({ completedOrderIds: null }),
@@ -267,7 +277,7 @@ export const usePosCart = create<PosCartState>()(
       // Rehydrated after mount (PosCartHydrator), so server and first client render match.
       skipHydration: true,
       partialize: (s) => ({
-        lines: s.lines, customer: s.customer, discount: s.discount, wishlist: s.wishlist, idempotencyKey: s.idempotencyKey, held: s.held,
+        lines: s.lines, customer: s.customer, discount: s.discount, wishlist: s.wishlist, salesStaff: s.salesStaff, idempotencyKey: s.idempotencyKey, held: s.held,
         recentCustomers: s.recentCustomers, preferredMode: s.preferredMode, soundOn: s.soundOn, completedOrderIds: s.completedOrderIds,
       }),
     }

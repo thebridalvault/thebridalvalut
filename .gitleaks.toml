@@ -1,0 +1,19 @@
+# Secret scanning (B8, CI job "security"): gitleaks' default rules, minus fixtures that are not
+# secrets. Real secrets live only in Vercel's environment and .env.local (git-ignored).
+title = "The Bridal Vault"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Test and mock fixtures: generated per run or documented dev-only values, never real credentials"
+paths = [
+  '''src/.*\.server-test\.ts$''',
+  '''src/.*\.test\.tsx?$''',
+  '''src/server/test/''',
+  '''^e2e/''',
+  '''^scripts/e2e/''',
+  '''src/services/mock/''',
+  '''src/lib/auth/mock-''',
+  '''package-lock\.json$''',
+]

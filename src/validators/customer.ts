@@ -1,5 +1,7 @@
 import { z } from 'zod';
-import { DateOnly } from './common';
+import { ID_PROOF_KINDS, ID_PROOF_MAX_BYTES, ID_PROOF_TYPES } from '@/lib/customer-constants';
+import { DateOnly, ObjectId, Page } from './common';
+import { UploadId } from './upload';
 
 /*
  * Customers (api-contract.md §3.5). The Phase 1 validator is still absent, so this follows
@@ -7,11 +9,15 @@ import { DateOnly } from './common';
  * quick-add asks for (D-125). Phone is required on the POS so staff can find people again.
  */
 
-/** Digits with an optional leading +, spaces, dashes or brackets; 7 to 15 digits. */
+/**
+ * Digits with an optional leading +, spaces, dashes or brackets; 7 to 15 digits. Normalised to
+ * single spaces (the stored display form); the server matches people on phoneKey (last 10 digits).
+ */
 const phone = z
   .string()
   .trim()
-  .refine((v) => /^\+?[\d\s()-]+$/.test(v) && v.replace(/\D/g, '').length >= 7 && v.replace(/\D/g, '').length <= 15, 'Enter a phone number with 7 to 15 digits.');
+  .refine((v) => /^\+?[\d\s()-]+$/.test(v) && v.replace(/\D/g, '').length >= 7 && v.replace(/\D/g, '').length <= 15, 'Enter a phone number with 7 to 15 digits.')
+  .transform((v) => v.replace(/\s+/g, ' '));
 
 /** The same phone rule, for the kiosk wishlist's optional number (D-167). */
 export const phoneSchema = phone;
@@ -46,6 +52,8 @@ export const customerCreateSchema = z.object({
   phone,
   email: email.optional().transform((v) => v || undefined),
   measurements: measurementsSchema.optional(),
+  /** Optional postal address (B0); the screens don't ask for it yet. Empty = missing. */
+  address: z.string().trim().max(300, 'Use 300 characters or fewer.').optional().transform((v) => v || undefined),
   notes: z.string().trim().max(500, 'Use 500 characters or fewer.').optional().transform((v) => v || undefined),
 });
 
@@ -58,6 +66,7 @@ export const customerUpdateSchema = z.object({
   name: customerCreateSchema.shape.name.optional(),
   phone: phone.optional(),
   email: email.optional(),
+  address: z.string().trim().max(300, 'Use 300 characters or fewer.').optional(),
   notes: z.string().trim().max(500, 'Use 500 characters or fewer.').optional(),
   measurements: measurementsSchema
     .extend({ measuredOn: DateOnly })
@@ -65,7 +74,66 @@ export const customerUpdateSchema = z.object({
     .optional(),
 });
 
+/* ---------- B4 (api-contract §3 B4) ---------- */
+
+export const CUSTOMER_LIST_FILTERS = ['upcoming', 'out', 'balance_due', 'deposit_held', 'no_bookings'] as const;
+
+/**
+ * GET /api/customers. `q` matches a name (contains, any case), a whole phone number (exact, on
+ * the blind index: the last 10 digits) or a whole email (exact). Contact details are encrypted,
+ * so partial phone or email search isn't possible (D-291).
+ */
+export const customerListQuerySchema = Page.extend({
+  q: z.string().trim().max(120, 'Use 120 characters or fewer.').optional().transform((v) => v || undefined),
+  filter: z.enum(CUSTOMER_LIST_FILTERS).or(z.literal('')).optional().transform((v) => v || undefined),
+});
+
+/**
+ * A search for a whole phone number or email (B8, D-359): it travels in a POST body
+ * (`POST /api/customers/search`), never in a URL, where proxies and platform request logs keep it.
+ */
+export function isContactQuery(q: string): boolean {
+  return q.includes('@') || (/^\+?[\d\s()-]+$/.test(q) && q.replace(/\D/g, '').length >= 7);
+}
+
+/** GET /api/customers: names only in the query string. */
+export const customerListGetSchema = customerListQuerySchema.refine((v) => !v.q || !isContactQuery(v.q), {
+  message: 'Search by phone number or email with POST /api/customers/search.',
+  path: ['q'],
+});
+
+/** A file name for display only: no folders, no control characters. */
+const fileName = z
+  .string()
+  .transform((v) => (v.split(/[\\/]/).pop() ?? '').replace(/[\u0000-\u001f\u007f]/g, '').trim())
+  .pipe(z.string().min(1, 'Name the file.').max(200, 'Use a file name of 200 characters or fewer.'));
+
+/** POST /api/customers/[id]/id-proofs/presign (the B4 prompt): the same policy as /api/uploads/presign for kind id_proof. */
+export const idProofPresignSchema = z.object({
+  contentType: z
+    .string()
+    .trim()
+    .toLowerCase()
+    .refine((v) => (ID_PROOF_TYPES as readonly string[]).includes(v), 'Use a JPG, PNG or PDF file.'),
+  size: z.number().int('Use whole bytes.').min(1, 'That file is empty.').max(ID_PROOF_MAX_BYTES, `Use a file of ${ID_PROOF_MAX_BYTES / (1024 * 1024)} MB or less.`),
+});
+
+/** POST /api/customers/[id]/id-proofs: completes a presigned upload (D-238). */
+export const idProofCompleteSchema = z.object({
+  uploadId: UploadId,
+  kind: z.enum(ID_PROOF_KINDS),
+  fileName: fileName.optional(),
+});
+
+/** POST /api/customers/[id]/merge: this customer is merged into `intoId`, which survives. */
+export const customerMergeSchema = z.object({ intoId: ObjectId });
+
+export type CustomerListQuery = z.input<typeof customerListQuerySchema>;
+export type CustomerListParams = z.output<typeof customerListQuerySchema>;
+export type IdProofCompleteInput = z.infer<typeof idProofCompleteSchema>;
+
 export type Measurements = z.infer<typeof measurementsSchema>;
 export type CustomerUpdateInput = z.input<typeof customerUpdateSchema>;
+export type CustomerUpdateData = z.infer<typeof customerUpdateSchema>;
 export type CustomerCreateInput = z.input<typeof customerCreateSchema>;
 export type CustomerCreateData = z.infer<typeof customerCreateSchema>;

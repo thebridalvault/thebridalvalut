@@ -124,7 +124,8 @@ export function GlobalSearch({ shortcut, autoFocus, onNavigate, className }: Glo
           label: c.name,
           detail: <span className="tabular">{c.phone ?? c.email}</span>,
           text: `${c.name}, customer${c.phone ? `, ${c.phone}` : ''}`,
-          run: () => go(`/admin/customers?q=${enc(c.phone ?? c.name)}`),
+          // Straight to the profile: a live phone is masked (D-293), so it can't be searched again.
+          run: () => go(`/admin/customers/${c.id}`),
         })),
         ...(customers.total > PER_GROUP ? [{ id: 'c-more', label: `See all ${customers.total} customers`, text: `See all ${customers.total} customers`, more: true, run: () => go(`/admin/customers?q=${enc(q)}`) }] : []),
       ],

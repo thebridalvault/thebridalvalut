@@ -22,9 +22,11 @@ import { useQuery } from '@/hooks/useQuery';
 import { useStoreToday } from '@/hooks/useStoreToday';
 import { cn } from '@/lib/cn';
 import { api, errorMessage, isApiError, type BookingSummary } from '@/services';
+import { usePaths } from '@/components/shells/paths';
 
 /** AD-12 detail / P-14 (Phase 7): one customer's details, measurements, ID proofs and history. */
 export function CustomerProfile({ id }: { id: string }) {
+  const paths = usePaths();
   const router = useRouter();
   const store = useStore();
   const { day, instant } = store;
@@ -37,14 +39,14 @@ export function CustomerProfile({ id }: { id: string }) {
       const missing = isApiError(q.error, 'NOT_FOUND');
       return (
         <>
-          <Breadcrumbs items={[{ label: 'Customers', href: '/admin/customers' }, { label: missing ? 'Not found' : 'Customer' }]} />
+          <Breadcrumbs items={[{ label: 'Customers', href: paths.customers }, { label: missing ? 'Not found' : 'Customer' }]} />
           <EmptyState
             tone="error"
             size="comfortable"
             icon={<AlertCircle />}
             title={missing ? 'This customer doesn’t exist' : 'Couldn’t load the customer'}
             description={missing ? 'The link may be wrong, or the record was merged or removed.' : errorMessage(q.error)}
-            action={missing ? <ButtonLink href="/admin/customers" variant="outline" size="sm">All customers</ButtonLink> : <Button variant="outline" size="sm" onClick={q.reload}>Try again</Button>}
+            action={missing ? <ButtonLink href={paths.customers} variant="outline" size="sm">All customers</ButtonLink> : <Button variant="outline" size="sm" onClick={q.reload}>Try again</Button>}
           />
         </>
       );
@@ -62,6 +64,7 @@ export function CustomerProfile({ id }: { id: string }) {
     { id: 'booking', header: 'Booking', cell: (b) => <span className="whitespace-nowrap font-medium tabular">{b.bookingNumber}</span>, sortValue: (b) => b.bookingNumber },
     {
       id: 'items',
+      wrap: true,
       header: 'Items',
       cell: (b) => (
         <span className="text-fg-secondary">
@@ -86,7 +89,7 @@ export function CustomerProfile({ id }: { id: string }) {
 
   return (
     <>
-      <Breadcrumbs items={[{ label: 'Customers', href: '/admin/customers' }, { label: c.name }]} />
+      <Breadcrumbs items={[{ label: 'Customers', href: paths.customers }, { label: c.name }]} />
       <header className="mb-6 flex flex-col gap-1">
         <h1 className="font-display text-display-md font-medium text-fg">{c.name}</h1>
         <p className="flex flex-wrap gap-x-3 gap-y-1 text-sm text-fg-secondary">
@@ -123,7 +126,7 @@ export function CustomerProfile({ id }: { id: string }) {
                   const Icon = out ? ArrowDownToLine : ArrowUpFromLine;
                   return (
                     <li key={b.id}>
-                      <Link href={`/admin/bookings/${b.id}`} className={cn('flex flex-wrap items-center gap-x-3 gap-y-1 rounded-sm py-2 hover:bg-surface-muted', focusRing)}>
+                      <Link href={paths.booking(b.id)} className={cn('flex flex-wrap items-center gap-x-3 gap-y-1 rounded-sm py-2 hover:bg-surface-muted', focusRing)}>
                         <Icon className="size-4 shrink-0 text-fg-subtle" aria-hidden="true" />
                         <span className="min-w-32 font-medium tabular text-fg">{out ? 'Due back' : 'Pickup'} {day(out ? b.endDate : b.startDate, { weekday: 'short', day: 'numeric', month: 'short' })}</span>
                         <span className="flex-1 text-fg-secondary">
@@ -150,7 +153,7 @@ export function CustomerProfile({ id }: { id: string }) {
               rows={p.bookings}
               getRowId={(b) => b.id}
               pageSize={10}
-              onRowClick={(b) => router.push(`/admin/bookings/${b.id}`)}
+              onRowClick={(b) => router.push(paths.booking(b.id))}
               rowLabel={(b) => `Open booking ${b.bookingNumber}`}
               empty={{ title: 'No bookings yet', description: 'Rentals for this customer will appear here.' }}
             />

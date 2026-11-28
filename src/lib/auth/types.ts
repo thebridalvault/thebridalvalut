@@ -1,16 +1,22 @@
 /*
- * The auth contract every implementation (mock now, NextAuth later) satisfies.
- * Screens import `auth` from '@/lib/auth' and never know which one they got.
+ * The auth client contract (Auth.js behind the B1/B2 routes, src/lib/auth/live.ts).
+ * Screens import `auth` from '@/lib/auth' and never call the endpoints themselves.
  */
-import type { AcceptInviteInput, ForgotPasswordInput, LoginInput, ResetPasswordInput, SetupInput } from '@/validators/auth';
+import type { AcceptInviteInput, AccessRequestInput, ForgotPasswordInput, LoginInput, ResetPasswordInput, SetupInput } from '@/validators/auth';
 
 export type Role = 'admin' | 'staff';
+
+/** Why a session must set a new password first: a first sign-in (D-343) or a breached password (D-361). */
+export type PasswordChangeReason = 'first' | 'breached';
 
 export interface SessionUser {
   id: string;
   name: string;
   email: string;
   role: Role;
+  /** First sign-in, or a password found in a breach: must change the password before using anything else (D-343, D-361). */
+  mustChangePassword?: boolean;
+  passwordChangeReason?: PasswordChangeReason;
 }
 
 /** Same shape as a NextAuth session: `expires` is an ISO timestamp. */
@@ -45,6 +51,7 @@ export type TokenPurpose = 'invite' | 'reset';
 
 /** GET /api/invites/[token] */
 export interface TokenInfo {
+  /** Masked by the live server (pr•••@example.com, D-271). */
   email: string;
   name: string;
   purpose: TokenPurpose;
@@ -65,6 +72,8 @@ export interface AuthClient {
   acceptInvite(token: string, input: AcceptInviteInput): Promise<AuthResult<Session>>;
   /** Always succeeds for a well-formed email (never reveals whether it exists), unless rate limited. */
   requestReset(input: ForgotPasswordInput): Promise<AuthResult<{ sent: true }>>;
+  /** Asks the store's admins for an invite (D-344). Same answer whether or not the email has an account. */
+  requestAccess(input: AccessRequestInput): Promise<AuthResult<{ sent: true }>>;
   /** Sets a new password from a reset link. Does not sign in. */
   resetPassword(token: string, input: ResetPasswordInput): Promise<AuthResult<{ email: string }>>;
 }

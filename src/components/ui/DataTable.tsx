@@ -5,6 +5,9 @@ import { motion } from 'framer-motion';
 import { AlertCircle, ArrowDown, ArrowUp, ArrowUpDown, Inbox, Search, X } from 'lucide-react';
 import { cn } from '@/lib/cn';
 import { fadeUp, stagger } from '@/lib/motion';
+
+/* Rows that fade in one after another; later rows appear with the last of them, so the cascade stays under 0.6 s. */
+const STAGGER_ROWS = 8;
 import { Button } from './Button';
 import { EmptyState } from './EmptyState';
 import { IconButton } from './IconButton';
@@ -30,6 +33,12 @@ export interface DataTableColumn<T> {
   align?: 'left' | 'right' | 'center';
   /** Width utility, e.g. "w-32". */
   className?: string;
+  /**
+   * Free text (item and product names, descriptions) may wrap. Other cells stay on one line, so
+   * rows keep their dense height and a narrow screen scrolls the table sideways instead of
+   * stacking dates and amounts into tall rows.
+   */
+  wrap?: boolean;
 }
 
 interface ManualMode {
@@ -156,7 +165,7 @@ export function DataTable<T>({
           <EmptyState
             tone="error"
             icon={<AlertCircle />}
-            title="Couldn't load this list"
+            title="Couldn’t load this list"
             description={error.message}
             action={error.onRetry && <Button variant="outline" size="sm" onClick={error.onRetry}>Try again</Button>}
           />
@@ -181,10 +190,10 @@ export function DataTable<T>({
       </tr>
     );
   } else {
-    body = visible.map((row) => (
+    body = visible.map((row, i) => (
       <motion.tr
         key={getRowId(row)}
-        variants={fadeUp}
+        variants={i < STAGGER_ROWS ? fadeUp : undefined}
         onClick={onRowClick ? () => onRowClick(row) : undefined}
         onKeyDown={
           onRowClick
@@ -198,7 +207,7 @@ export function DataTable<T>({
         className={cn('h-row border-b border-line', onRowClick && cn('cursor-pointer hover:bg-surface-hover', focusRing, 'focus-visible:-outline-offset-2'))}
       >
         {columns.map((c) => (
-          <td key={c.id} className={cn('px-3 py-1.5 text-sm text-fg', alignClass[c.align ?? 'left'], c.className)}>
+          <td key={c.id} className={cn('px-3 py-1.5 text-sm text-fg', c.wrap ? 'min-w-48' : 'whitespace-nowrap', alignClass[c.align ?? 'left'], c.className)}>
             {c.cell(row)}
           </td>
         ))}

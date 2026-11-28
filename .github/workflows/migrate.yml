@@ -1,0 +1,48 @@
+name: Migrate
+
+# Go-live (D-375): every push to main that passes CI syncs the database indexes and collection
+# validators (`npm run db:indexes`) as the bv_migrate user, staging first, then production behind
+# its reviewer. Vercel deploys the same commit by itself (Git integration), at the same time, so
+# index changes must be additive first: add the new index in one release, drop the old one in a
+# later one (docs/backend/deployment.md §4).
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  staging:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - uses: ./.github/actions/db-indexes
+        with:
+          migrate-uri: ${{ secrets.MONGODB_MIGRATE_URI }}
+          atlas-group-id: ${{ secrets.ATLAS_GROUP_ID }}
+          atlas-public-key: ${{ secrets.ATLAS_PUBLIC_KEY }}
+          atlas-private-key: ${{ secrets.ATLAS_PRIVATE_KEY }}
+
+  production:
+    needs: staging
+    runs-on: ubuntu-latest
+    # Required reviewer on this environment (database-hardening.md §3 step 4).
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - uses: ./.github/actions/db-indexes
+        with:
+          migrate-uri: ${{ secrets.MONGODB_MIGRATE_URI }}
+          atlas-group-id: ${{ secrets.ATLAS_GROUP_ID }}
+          atlas-public-key: ${{ secrets.ATLAS_PUBLIC_KEY }}
+          atlas-private-key: ${{ secrets.ATLAS_PRIVATE_KEY }}

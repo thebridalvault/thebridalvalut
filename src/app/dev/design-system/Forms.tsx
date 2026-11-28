@@ -108,7 +108,7 @@ export function Forms() {
         <SpecimenGrid cols="2">
           <Specimen label="current-password" className="w-full"><FormField label="Password" className="w-full"><PasswordInput autoComplete="off" defaultValue="Ivory-Lace-2026" /></FormField></Specimen>
           <Specimen label="error" className="w-full"><FormField label="Password" error="Password needs: at least 12 characters." className="w-full"><PasswordInput autoComplete="off" defaultValue="short" /></FormField></Specimen>
-          <Specimen label="strength · fair" className="w-full"><PasswordStrength password="satintrain48" /></Specimen>
+          <Specimen label="strength · weak" className="w-full"><PasswordStrength password="satintrain" /></Specimen>
           <Specimen label="strength · very strong" className="w-full"><PasswordStrength password="Satin-Train-48-Ivory" /></Specimen>
         </SpecimenGrid>
       </Group>

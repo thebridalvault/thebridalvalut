@@ -7,6 +7,7 @@ import type { NameType, ValueType } from 'recharts/types/component/DefaultToolti
 import { useStore } from '@/components/settings/StoreProvider';
 import { Button } from '@/components/ui/Button';
 import type { IsoDay } from '@/lib/day';
+import type { RevenueGroup } from '@/lib/reports';
 import { duration } from '@/lib/motion';
 import type { RevenueRow } from '@/services';
 
@@ -30,9 +31,21 @@ interface Point {
   rentals: number;
 }
 
-/** Days for ranges up to a month; weeks (starting on the first day) beyond that. */
-function bucket(rows: RevenueRow[], day: (d: IsoDay, o?: Intl.DateTimeFormatOptions) => string): Point[] {
-  const weekly = rows.length > 31;
+/**
+ * Rows the server already grouped (Reports, D-203) are labelled by their bucket. Otherwise days
+ * for ranges up to a month, and weeks (starting on the first day) beyond that (dashboard).
+ */
+function bucket(rows: RevenueRow[], day: (d: IsoDay, o?: Intl.DateTimeFormatOptions) => string, group?: RevenueGroup): Point[] {
+  if (group === 'week' || group === 'month') {
+    return rows.map((r) => ({
+      key: r.day,
+      label: group === 'month' ? day(r.day, { month: 'short', year: '2-digit' }) : day(r.day),
+      rangeLabel: r.until && r.until !== r.day ? `${day(r.day)} – ${day(r.until)}` : day(r.day),
+      sales: r.sales,
+      rentals: r.rentals,
+    }));
+  }
+  const weekly = !group && rows.length > 31;
   if (!weekly) {
     return rows.map((r) => ({ key: r.day, label: day(r.day, rows.length > 7 ? { day: 'numeric', month: 'short' } : { weekday: 'short', day: 'numeric' }), rangeLabel: day(r.day, { weekday: 'long', day: 'numeric', month: 'long' }), sales: r.sales, rentals: r.rentals }));
   }
@@ -70,11 +83,12 @@ function TooltipBody({ active, payload, money }: Pick<TooltipContentProps<ValueT
   );
 }
 
-export function RevenueChart({ rows, refreshing }: { rows: RevenueRow[]; refreshing?: boolean }) {
+export function RevenueChart({ rows, refreshing, group }: { rows: RevenueRow[]; refreshing?: boolean; group?: RevenueGroup }) {
   const { money, day, settings } = useStore();
   const [asTable, setAsTable] = useState(false);
-  const points = useMemo(() => bucket(rows, day), [rows, day]);
-  const weekly = rows.length > 31;
+  const points = useMemo(() => bucket(rows, day, group), [rows, day, group]);
+  const unit = group ?? (rows.length > 31 ? 'week' : 'day');
+  const weekly = unit !== 'day';
   const minor = 10 ** (settings?.currencyMinorDigits ?? 2);
   const compact = useMemo(
     () => new Intl.NumberFormat(settings?.locale, { notation: 'compact', maximumFractionDigits: 1 }),
@@ -101,10 +115,10 @@ export function RevenueChart({ rows, refreshing }: { rows: RevenueRow[]; refresh
       {asTable ? (
         <div className="max-h-80 overflow-y-auto rounded-md border border-line">
           <table className="w-full text-sm">
-            <caption className="sr-only">Revenue by {weekly ? 'week' : 'day'}</caption>
+            <caption className="sr-only">Revenue by {unit}</caption>
             <thead className="sticky top-0 bg-surface-muted">
               <tr className="h-row border-b border-line-strong text-xs uppercase tracking-wide text-fg-secondary">
-                <th scope="col" className="px-3 text-left font-semibold">{weekly ? 'Week' : 'Day'}</th>
+                <th scope="col" className="px-3 text-left font-semibold">{unit === 'month' ? 'Month' : weekly ? 'Week' : 'Day'}</th>
                 {SERIES.map((s) => (
                   <th key={s.key} scope="col" className="px-3 text-right font-semibold">{s.label}</th>
                 ))}
@@ -127,7 +141,7 @@ export function RevenueChart({ rows, refreshing }: { rows: RevenueRow[]; refresh
         <motion.figure initial={{ opacity: 0 }} animate={{ opacity: refreshing ? 0.6 : 1 }} transition={{ duration: duration.fast }} className="m-0">
           <div className="h-64 w-full" aria-hidden="true">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={points} margin={{ top: 20, right: 8, bottom: 0, left: 0 }} barCategoryGap="20%">
+              <BarChart data={points} margin={{ top: 20, right: 8, bottom: 0, left: 0 }} barCategoryGap="20%" accessibilityLayer={false}>
                 <CartesianGrid vertical={false} stroke="var(--border)" />
                 <XAxis
                   dataKey="label"
@@ -153,7 +167,7 @@ export function RevenueChart({ rows, refreshing }: { rows: RevenueRow[]; refresh
           <figcaption className="mt-2 text-sm text-fg-secondary">
             {peak && peak.sales + peak.rentals > 0 ? (
               <>
-                Best {weekly ? 'week' : 'day'}: <span className="font-medium text-fg">{peak.rangeLabel}</span>, <span className="tabular">{money(peak.sales + peak.rentals)}</span>.
+                Best {unit}: <span className="font-medium text-fg">{peak.rangeLabel}</span>, <span className="tabular">{money(peak.sales + peak.rentals)}</span>.
               </>
             ) : (
               'No revenue in this range.'

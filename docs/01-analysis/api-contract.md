@@ -1,5 +1,7 @@
 # API Contract (v0, mock-first)
 
+> **Superseded for backend work by [docs/backend/api-contract.md](../backend/api-contract.md) and [permissions.md](../backend/permissions.md) (D-229, 2026-11-17).** Kept as the frontend-era history.
+
 The frontend is built against this contract with mocks from Phase 2. The real handlers replace the mocks one by one with no screen changes.
 
 ## 1. Conventions
@@ -108,8 +110,10 @@ Auth column: **Pub** public · **S** Staff · **A** Admin · **S/A** either · *
 | Method | Path | Auth | Request | Response | Errors |
 |---|---|---|---|---|---|
 | GET | `/api/users` | A | `?status&role` + Page | `Paged<UserDTO>` | — |
-| POST | `/api/users` | A | `InviteUserInput` | `{ user: UserDTO, invite: { url, expiresAt } }` (invite email sent; the link is returned once, D-79) | `DUPLICATE_EMAIL` |
+| GET | `/api/users/directory` | S/A | — | `{ users: StaffDirectoryEntry[] }`: **active** users only, `{ id, name, role }`, by name; never email or invite data (D-208). Feeds the POS "Closed by" picker | — |
+| POST | `/api/users` | A | `InviteUserInput` (`name`, `email`, `phone` with country code, `role`; D-322) | `{ user: UserDTO, invite: { url, expiresAt, whatsapp } }` (invite email sent and, when set up, a WhatsApp message, D-320; the link is returned once, D-79) | `DUPLICATE_EMAIL` |
 | PATCH | `/api/users/[id]` | A | `UpdateUserInput` | `{ user: UserDTO }` | `LAST_ADMIN`, `SELF_CHANGE_NOT_ALLOWED`, `INVALID_TRANSITION` (activate an invited user), `NOT_FOUND` |
+| DELETE | `/api/users/[id]` | A | — (step-up) | `204`: an invite is removed; a former team member's details are erased, the name kept for history (D-321) | `SELF_CHANGE_NOT_ALLOWED`, `LAST_ADMIN`, `NOT_FOUND` |
 | POST | `/api/users/[id]/invite` | A | `{ purpose: 'invite'\|'reset' }` | `{ url, expiresAt }` (rotates the token, sends the email, D-79) | `INVALID_TRANSITION` (invite for an active user, reset for a non-active one), `NOT_FOUND` |
 | DELETE | `/api/users/[id]/invite` | A | — | `204` (user stays `invited`, no live link, D-82) | `NOT_FOUND` |
 
@@ -122,6 +126,8 @@ Auth column: **Pub** public · **S** Staff · **A** Admin · **S/A** either · *
 | POST | `/api/devices/pair` | Pub | `{ pairingCode: string }` | `{ device: { id, name } }` + sets `tbv_device` | `PAIRING_CODE_INVALID`, `RATE_LIMITED` |
 
 ### 3.4 Products, barcodes, availability
+> **Built in B3 (2026-11-17).** The live contract is `docs/backend/api-contract.md` §3 B3. Changes from this table: uploads are `POST /api/uploads/presign` → a signed POST to Cloudinary (D-378) → `POST /api/uploads/[uploadId]/complete` (no multipart, D-238); `PATCH` also takes `If-Match: "<version>"` and `GET` returns it as `ETag` (D-283); new `DELETE /api/products/[id]` (archive, or `?hard=true` → `PRODUCT_IN_USE`; Admin + step-up, D-286) and `GET /api/products/labels?ids=` (D-287); `POST /api/barcodes` and `POST /api/labels` stay dropped.
+
 | Method | Path | Auth | Request | Response | Errors |
 |---|---|---|---|---|---|
 | GET | `/api/products` | S/A | `?q` (name, SKU or barcode) `&category&mode=rent\|sale&status&size&colour` `&availableFrom&availableTo` (DateOnly pair: active rentable products free on every day of `[from, to + the product's buffer]`, D-101) `&ids` (comma-separated, D-104) + Page | `Paged<ProductDTO>` (cost omitted for S), sorted by name | — |
@@ -131,7 +137,7 @@ Auth column: **Pub** public · **S** Staff · **A** Admin · **S/A** either · *
 | PATCH | `/api/products/[id]` | A (S: `status=out_of_service` + `reason` only) | `ProductUpdateInput` (`null` clears an optional field, D-114) | `{ product: ProductDTO }` | `STALE_VERSION`, `DUPLICATE_SKU`, `DUPLICATE_BARCODE`, `STOCK_BELOW_BOOKED`, `PRODUCTS_HAVE_BOOKINGS`, `FORBIDDEN` |
 | POST | `/api/products/bulk` | A | `ProductBulkInput` `{ ids (≤500), action: activate\|deactivate\|set_category, category?, confirmFutureBookings? }` (D-100) | `{ updated, skipped: [{ id, name, reason }] }` | `PRODUCTS_HAVE_BOOKINGS`, `NOT_FOUND` (category), `VALIDATION_FAILED` |
 | GET | `/api/products/by-barcode/[code]` | S/A | — | `{ product: ProductDTO }` | `UNKNOWN_BARCODE` |
-| POST | `/api/uploads/product-images` | A | multipart `file` (jpg/png/webp, ≤ 5 MB). Replaces `/api/products/[id]/images`: a new product has no id yet (D-103). | `{ image: { url } }` (the form saves it in `images[]` with its alt text) | `VALIDATION_FAILED` |
+| ~~POST~~ | ~~`/api/uploads/product-images`~~ **replaced in B3 by presign + complete** | A | multipart `file` (jpg/png/webp, ≤ 5 MB). Replaces `/api/products/[id]/images`: a new product has no id yet (D-103). | `{ image: { url } }` (the form saves it in `images[]` with its alt text) | `VALIDATION_FAILED` |
 | GET | `/api/products/[id]/availability` | S/A | `?from&to` (DateOnly) | `{ from, to, today, stockQty, usableQty, windows: [{ bookingId, bookingNumber /*D-193*/, customerName, status, qty, startDate, endDate, blockedFrom, blockedUntil, bufferDays }], freeByDay: { [date]: number } }`. Blocking windows overlapping the range; `blockedUntil` is effective (an overdue item blocks to today + buffer, D-89). Extra window fields are additive (D-113). | `NOT_FOUND`, `VALIDATION_FAILED` |
 | POST | `/api/availability/check` | S/A | `AvailabilityCheckInput` (rental **and sale** lines, checked in cart order, D-121) | `{ ok, today, lines: [{ lineIndex, type, productId, requestedQty, startDate?, endDate?, availableQty, usableQty, status: available\|last_one\|unavailable\|product_unavailable, reason?, blockedFrom?, blockedUntil?, bufferDays?, conflicts, nextAvailableStart? }] }` (advisory, no lock) | `VALIDATION_FAILED` |
 | POST | `/api/barcodes` | A | `{ symbology?: 'CODE128' }` | `{ code: string }` (unique, not reserved) | — |
@@ -159,11 +165,13 @@ Auth column: **Pub** public · **S** Staff · **A** Admin · **S/A** either · *
 | Method | Path | Auth | Request | Response | Errors |
 |---|---|---|---|---|---|
 | POST | `/api/orders/quote` | S/A | `CheckoutInput` (without payments) | `{ totals, depositDue, perLine: [{ rentalDays, lineTotal, tax }], availability }` | `BOOKING_CONFLICT`, `STOCK_INSUFFICIENT`, `PRODUCT_UNAVAILABLE` |
-| POST | `/api/orders` | S/A | `CheckoutInput` (`bookingCreateSchema`, D-120) + `Idempotency-Key` | `CheckoutResult { sale?: { order, invoiceNumber, payments }, rental?: { order, booking, bookingNumber, payments, receipt? } }` (D-191): a mixed cart makes a **sale order** (TBV-…, paid in full) and a **rental order** with one booking (BK-…) in one transaction under one key; both or neither. The rental's money in gets one `ReceiptDTO` (RCP-…, D-192). One booking holds every rental line (D-119). Re-prices with `src/lib/pricing.ts` (D-122) and re-runs the availability check in the transaction. | `BOOKING_CONFLICT`, `STOCK_INSUFFICIENT`, `PRODUCT_UNAVAILABLE`, `BACKDATE_NOT_ALLOWED`, `PAYMENT_METHOD_INVALID`, `PAYMENT_EXCEEDS_BALANCE`, `PRODUCT_NOT_SELLABLE`, `PRODUCT_NOT_RENTABLE`, `FORBIDDEN` (discount over the Staff limit, D-124), `VALIDATION_FAILED` (sale not paid in full, advance below `minAdvanceBp`) |
-| GET | `/api/orders` | S/A | `?from&to&createdBy&status&q` (q: invoice number or customer name, D-76) + Page, newest first | `Paged<OrderSummary>` | — |
+| POST | `/api/orders` | S/A | `CheckoutInput` (`bookingCreateSchema`, D-120) + `Idempotency-Key` | `CheckoutResult { sale?: { order, invoiceNumber, payments }, rental?: { order, booking, bookingNumber, payments, receipt? } }` (D-191): a mixed cart makes a **sale order** (TBV-…, paid in full) and a **rental order** with one booking (BK-…) in one transaction under one key; both or neither. The rental's money in gets one `ReceiptDTO` (RCP-…, D-192). One booking holds every rental line (D-119). Re-prices with `src/lib/pricing.ts` (D-122) and re-runs the availability check in the transaction. | `BOOKING_CONFLICT`, `STOCK_INSUFFICIENT`, `PRODUCT_UNAVAILABLE`, `BACKDATE_NOT_ALLOWED`, `PAYMENT_METHOD_INVALID`, `PAYMENT_EXCEEDS_BALANCE`, `PRODUCT_NOT_SELLABLE`, `PRODUCT_NOT_RENTABLE`, `FORBIDDEN` (discount over the Staff limit, D-124), `VALIDATION_FAILED` (sale not paid in full, advance below `minAdvanceBp`, `salesStaffId` not an active user) |
+
+`CheckoutInput.salesStaffId?` (D-207): the optional "Closed by" for staff sales, an active user id. Stored on both orders of a mixed cart and returned as `OrderDTO.salesStaff`; absent = not assigned (never defaulted to the cashier).
+| GET | `/api/orders` | S/A | `?from&to&createdBy&status&kind&q` (q: invoice number or customer name, D-76; `kind=sale|rental`, D-212) + Page, newest first | `Paged<OrderSummary>` | — |
 | GET | `/api/orders/[id]` | S/A | — | `{ order: OrderDTO, payments: PaymentDTO[], bookings: BookingSummary[] }` | `NOT_FOUND` |
-| GET | `/api/orders/[id]/invoice` | S/A | `?copy=customer\|store` | `application/pdf` | `NOT_FOUND` |
-| POST | `/api/orders/[id]/email` | S/A | `{ to?: string, receiptId?: string }` (defaults to the customer's email). A sale order sends its invoice; a rental order sends receipt `receiptId`, or the booking slip without one (D-192) | `{ queued: true, to }` | `VALIDATION_FAILED` (no address) |
+| GET | `/api/orders/[id]/invoice` | S/A | `?format=a4\|thermal` (default a4) `&bookingId?` (a rental order's booking) `&copy=customer\|store` | `application/pdf`: headless Chrome renders the print preview page (`/admin/bookings/[id]/invoice?format=…`, or the sale invoice) with `preferCSSPageSize` once `[data-print-ready]` is set (D-199). The client opens `orders.invoiceUrl()`; it never fetches the PDF. | `NOT_FOUND` |
+| POST | `/api/orders/[id]/email` | S/A | `{ to?: string, receiptId?: string, document?: 'invoice' }` (defaults to the customer's email). A sale order sends its invoice; a rental order sends receipt `receiptId`, the full rental invoice with `document: 'invoice'` (D-199), or the booking slip. Body: the `invoice` email template (§3.10) with the PDF attached | `{ queued: true, to }` | `VALIDATION_FAILED` (no address, unknown document) |
 | POST | `/api/orders/[id]/payments` | S/A | `PaymentInput` + `bookingId?` (`orderPaymentSchema`, D-150) + `Idempotency-Key` | `{ payment, balanceDue, receipt? }` (the booking's when `bookingId` is set, or when the order is a rental order; a deposit pays the deposit due; money in on a booking issues a receipt, D-192) | `PAYMENT_METHOD_INVALID`, `PAYMENT_EXCEEDS_BALANCE { balanceDue }`, `INVALID_TRANSITION` (cancelled booking) |
 | POST | `/api/orders/[id]/refunds` | A | `RefundInput` (`refundSchema`: + `kind: refund\|deposit_refund`, `bookingId?`, D-150) + `Idempotency-Key` | `{ payment, order }` | `REFUND_EXCEEDS_PAID { refundable }`, `DEPOSIT_REFUND_EXCEEDS_HELD { held }` |
 | POST | `/api/orders/[id]/void` | A | `{ reason: string }` | `{ order }` (cancels its reserved bookings) | `INVALID_TRANSITION` |
@@ -181,7 +189,7 @@ Auth column: **Pub** public · **S** Staff · **A** Admin · **S/A** either · *
 | POST | `/api/bookings/[id]/cancel` | S/A | `CancelInput` (`cancelSchema`) + `Idempotency-Key` | detail | `INVALID_TRANSITION`, `FORBIDDEN` (S after the start day, D-144), `REFUND_EXCEEDS_PAID`, `DEPOSIT_REFUND_EXCEEDS_HELD` |
 | POST | `/api/bookings/[id]/complete` | S/A | `{ note?: string }` (required when cleaning ends early, D-149) | detail | `INVALID_TRANSITION`, `VALIDATION_FAILED` |
 | POST | `/api/uploads/booking-photos` | S/A | multipart `file` (JPG/PNG/WebP ≤ 5 MB, D-159) | `{ image: { url } }` (private) | `VALIDATION_FAILED` |
-| GET | `/api/calendar` | S/A | `?from&to&category&productId&q` | `CalendarDTO { from, to, today, products: [{ id, name, sku, stockQty, usableQty, status }], windows: [{ productId, bookingId, bookingNumber, customerName, blockedFrom, endDate, blockedUntil (effective, D-89), bufferDays, status, qty, overdue }] }` (D-158) | — |
+| ~~GET~~ | ~~`/api/calendar`~~ | — | — | **Removed (D-213)** with the bookings timeline view, its only user. Per-product windows stay on `GET /api/products/[id]/availability`; the bookings calendar uses `GET /api/bookings`. | — |
 
 ### 3.8 Wishlists and kiosk
 | Method | Path | Auth | Request | Response | Errors |
@@ -207,9 +215,37 @@ Auth column: **Pub** public · **S** Staff · **A** Admin · **S/A** either · *
 | GET | `/api/settings/pos` | S/A | — | `PosSettings` (D-127): profile for the receipt, currency, tax, payment methods, rental rules incl. `minAdvanceBp`, `staffMaxDiscountPercent`, `invoicePrefix`, terms | — |
 | GET | `/api/settings/public` | Pub | — | `{ storeName, currency, currencyMinorDigits, timezone, locale, termsVersion }` | — |
 | GET | `/api/dashboard` | S/A | — | `DashboardDTO` (§5, D-77): `{ asOf, today, tomorrow, kpis, schedule: { today, tomorrow }, alerts }`. Money fields omitted for S (OQ-18). | — |
-| GET | `/api/reports/[report]` | A | `report ∈ revenue\|sales\|rentals\|payments\|deposits\|utilisation\|overdue`, `?from&to&format=json\|csv` (`revenue` also takes `?days=N`, the N store-local days ending today, D-93) | JSON rows or `text/csv`. `revenue` (D-78): `{ from, to, rows: [{ day, sales, rentals }], totals: { sales, rentals, total } }` | `VALIDATION_FAILED` |
+| GET | `/api/reports/revenue` | A | Range (below) `&compare&group=day\|week\|month` | `RevenueReport { from, to, group, rows: [{ day, until?, sales, rentals }], totals: { sales, rentals, total }, comparison?: { from, to, rows, totals } }` (D-78, D-203). Weeks start on Monday; a bucket cut by the period's edge keeps only its days. | `VALIDATION_FAILED` |
+| GET | `/api/reports/items` | A | Range `&compare` | `ItemsReport { from, to, rows: ItemReportRow[], categories: CategoryReportRow[], totals: { rentals, rentalRevenue, unitsSold, saleRevenue, utilisationBp }, comparison?: { from, to, totals } }`: per product, rentals starting in the period and their snapshot value, rented unit-days, available unit-days, utilisation (bp), units sold and sales after discount (D-203) | `VALIDATION_FAILED` |
+| GET | `/api/reports/balances` | A | — | `BalancesReport { asOf, balances: BookingSummary[] (balanceDue > 0), deposits: BookingSummary[] (depositHeld > 0), totals: { balanceDue, withBalance, depositHeld, withDeposit } }`, as of today; cancelled bookings excluded | — |
+| GET | `/api/reports/overdue` | A | Range `&compare` | `OverdueReport { from, to, today, overdue: [{ booking: BookingSummary, dueDate, daysLate, lateFeeSoFar }], lateFees: { collected, fromDeposit, charged, lateReturns }, comparison?: { from, to, lateFees } }` | `VALIDATION_FAILED` |
+| GET | `/api/reports/staff` | A | Range `&compare` | `StaffReport { from, to, rows: [{ userId, name, role, status, saleOrders, rentalOrders, ordersHandled, pickups, returns, takenIn, previousOrders?, closedOrders, closedSales, closedRentals, closedValue, avgClosedValue, closedShareBp, previousClosedValue? }], totals: { ordersHandled, pickups, returns, takenIn, closedOrders, closedValue, unassignedOrders, unassignedValue }, comparison? }`. Rows best closer first (closedValue, then closedOrders); closed figures count non-void orders created in the period by `salesStaffId`, valued at the checkout total (D-207) | `VALIDATION_FAILED` |
+| GET | `/api/reports/[report]?…&format=csv` | A | as the JSON form | `text/csv; charset=utf-8`, `Content-Disposition: attachment; filename="<report>-<from>-to-<to>.csv"`; columns from `src/lib/report-csv.ts` (D-204) | `VALIDATION_FAILED` |
+
+**Report range** (D-203, `src/lib/reports.ts`): one of `?preset=7d|30d|90d|this_month|last_month|this_year|12m`, `?from&to` (DateOnly, from ≤ to, ≤ 731 days) or `?days=N` (the N store-local days ending today, D-93). The server resolves presets against its own store-local today. `compare=previous` (the same number of days just before; the default in the UI), `last_year` (same dates a year earlier, 29 Feb → 28 Feb) or `none` (default for the API).
 | GET | `/api/audit` | A | `?entity&entityId&actorId&action&from&to` + Page | `Paged<AuditDTO>` | — |
 | GET | `/api/health` | Pub | — | `{ ok: true, time }`, used by POS offline detection | — |
+
+### 3.10 Emails (Phase 9, D-200)
+Bodies are pure functions in `src/lib/email/templates.ts` (`renderEmail(key, data, ctx)` → `{ subject, preheader, html, text }`); send `html` and `text` together (Resend or Nodemailer) from `StoreSettings.emailSender`.
+
+| Method | Path | Auth | Request | Response | Errors |
+|---|---|---|---|---|---|
+| POST | `/api/emails/test` | A | `{ template: EmailTemplateKey, to: email }` | `{ queued: true, to }`: the template with sample data (`src/lib/email/samples.ts`) and this store's settings, subject prefixed "[Test]" | `VALIDATION_FAILED`, `FORBIDDEN`, `RATE_LIMITED` (10 an hour) |
+
+| Template | Sent | To whom | Data from |
+|---|---|---|---|
+| `booking-confirmation` | after a checkout that made a booking | the booking's customer, if they have an email | booking, rental order, receipt |
+| `pickup-reminder` | daily job, 2 days before the start, status `reserved` | customer | booking |
+| `return-reminder` | daily job, the day before the end, status `picked_up` | customer | booking, `rental.lateFee` |
+| `overdue-notice` | daily job, once, the day after the end if still `picked_up` | customer | booking, late fee so far (`lateFeeFor`) |
+| `thank-you` | daily job, the day after a return (or after a sale with a customer email) | customer | booking or order, `emailSender.reviewUrl` |
+| `invoice` | `POST /api/orders/[id]/email` | as given | the document, PDF attached |
+| `booking-cancellation` | after `POST /api/bookings/[id]/cancel` | customer | booking, refunds |
+| `staff-invite` | `POST /api/users`, `POST /api/users/[id]/invite` (invite) | the invitee | user, invite link |
+| `password-reset` | `POST /api/password-reset`, `POST /api/users/[id]/invite` (reset) | the user | reset link (1 h) |
+
+The daily job runs at 09:00 store time and records each send in an `EmailLog` (`{ kind, bookingId?, orderId?, userId?, to, sentAt, providerId, status }`, unique on kind + booking) so nothing goes twice.
 
 ## 4. Request schemas (Zod sketches)
 
@@ -293,7 +329,7 @@ KioskProductDTO   { id, name, category, categoryName, description?, images: [{ u
                     salePrice?, rentalPrice? /*absent when StoreSettings.kiosk.showPrices is off, OQ-11, D-169*/, rentalPriceUnit }
 CustomerDTO       { id, name, phone?, email?, notes?, measurements? /*cm, D-125*/, measuredOn? /*D-152*/ }
 IdProofDTO        { id, kind, fileName, contentType, size, uploadedBy, uploadedAt }   /* never a URL, D-153 */
-OrderDTO          { id, kind: 'sale' | 'rental' /*D-191*/, number /*TBV-… or BK-…*/, status, customer?, saleLines, bookingIds, totals, paid, balanceDue, depositHeld, createdBy, createdAt }
+OrderDTO          { id, kind: 'sale' | 'rental' /*D-191*/, number /*TBV-… or BK-…*/, status, customer?, saleLines, bookingIds, totals, paid, balanceDue, depositHeld, createdBy, salesStaff? /*D-207*/, createdAt }
 OrderSummary      { id, kind, number, customerName?, total, balanceDue, status, createdAt, bookingCount /*D-88*/, bookingId? /*rental order*/ }
 CategoryDTO       { id, name, productCount }   /*D-80*/
 BookingDTO        { id, orderId, bookingNumber /*D-193*/, customer, status, lines: [{ productId, name, qty, unitPrice, depositAmount, bufferDays, startDate, endDate, blockedFrom, blockedUntil, returnedAt?, outcome?,
@@ -308,6 +344,7 @@ ReceiptDTO        { id, number /*RCP-…*/, bookingId, bookingNumber, at, takenB
 ReturnRecordDTO   { lineIndex, returnedAt, returnDate, condition, damageNotes?, photos, lateDays, lateFee, damageCharge, depositRefunded, processedBy }
 AuditDTO          { at, actor: { type, id, name }, action, entity, entityId, before?, after?, reason? }
 Paged<T>          { items: T[], page, pageSize, total }
+RevenueReport, ItemsReport, BalancesReport, OverdueReport, StaffReport   /* §3.9, src/services/types.ts (D-203) */
 DashboardDTO      { asOf, today, tomorrow,
                     kpis: { revenueToday? , depositsHeld? /*A only*/, activeRentals, itemsOut, pickupsToday, dueBackToday, returnedToday,
                             overdueReturns, itemsInCleaning, newBookingsThisWeek, newBookingsLastWeek },
@@ -321,7 +358,7 @@ Alert             { id, kind: 'return_collision', booking, next, productName } |
 | Item | Rule |
 |---|---|
 | Client | `src/services/` has one typed function per endpoint (`api.users.create(input)`), D-70. Each resource file holds the interface and the live `fetch` implementation; mocks are in `src/services/mock/`. Screens import `api` from `@/services` and never call `fetch` directly. |
-| Switch | `NEXT_PUBLIC_API_MODE=mock\|live`. Mock mode resolves against `src/services/mock/` (in-memory fixtures + latency). |
+| Switch | `NEXT_PUBLIC_API_MODE=mock\|live`. Mock mode resolves against `src/services/mock/` (in-memory fixtures + latency). During integration `NEXT_PUBLIC_API_LIVE=settings,categories,…` puts single services (and `auth`) live (D-216); order and checks: `docs/handoff/backend-integration.md` §7. |
 | Scenarios | Mock mode reads `?scenario=conflict\|empty\|error\|offline\|slow` (comma-separated), so every screen state in [screen-inventory.md](screen-inventory.md) can be designed and tested. Errors are thrown as `ApiError` (D-71). |
 | Availability in mocks | Mocks call the same pure functions in `src/lib/availability.ts`, which must not import Mongoose. Re-check this. |
 | Swap order | A real handler replaces a mock per resource when its phase lands. Contract tests run the same Zod schemas against both. |

@@ -18,7 +18,7 @@ const COPY: Record<TokenPurpose, Record<TokenProblem, { title: string; descripti
     UNREACHABLE: { title: 'We couldn’t check your invite', description: 'The server didn’t respond. Check the connection and try again.' },
   },
   reset: {
-    INVITE_EXPIRED: { title: 'This reset link has expired', description: 'Reset links last 1 hour. Request a new one and use it straight away.' },
+    INVITE_EXPIRED: { title: 'This reset link has expired', description: 'Reset links last 30 minutes. Request a new one and use it straight away.' },
     INVITE_USED: { title: 'This reset link has already been used', description: 'Your password was already changed with it. Sign in, or request a new link if that wasn’t you.' },
     INVITE_INVALID: { title: 'This link isn’t valid', description: 'Make sure you opened the whole link from your email, or request a new one.' },
     UNREACHABLE: { title: 'We couldn’t check your link', description: 'The server didn’t respond. Check the connection and try again.' },

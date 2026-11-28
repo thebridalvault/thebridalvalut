@@ -207,7 +207,7 @@ export function WishlistDrawer({ open, onOpenChange }: { open: boolean; onOpenCh
           items: items.map((i) => ({ productId: i.product.id, mode: i.mode, ...(i.note.trim() ? { note: i.note.trim() } : {}) })),
           ...(eventDate ? { eventDate } : {}),
         },
-        attempt.get()
+        { idempotencyKey: attempt.get() }
       );
       attempt.reset();
       markSent(result);

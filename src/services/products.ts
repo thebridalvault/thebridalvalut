@@ -1,10 +1,10 @@
 import type { IsoDay } from '@/lib/day';
 import type { ProductBulkInput, ProductCreateInput, ProductUpdateInput } from '@/validators/product';
-import { API_MODE } from './config';
-import { ApiError } from './errors';
 import { http } from './http';
-import { lazyService } from './lazy';
-import type { PageQuery, Paged, ProductAvailability, ProductBulkResult, ProductDTO, ProductFacets, ProductStatus } from './types';
+import type { PageQuery, Paged, ProductAvailability, ProductBulkResult, ProductDTO, ProductFacets, ProductLabel, ProductStatus } from './types';
+import { presignedUpload, type UploadOptions } from './uploads';
+
+export type { UploadOptions };
 
 export interface ProductListQuery extends PageQuery {
   /** Name, SKU or barcode (D-99). */
@@ -24,12 +24,6 @@ export interface ProductListQuery extends PageQuery {
   ids?: string;
 }
 
-export interface UploadOptions {
-  /** 0–1 as the bytes go up. */
-  onProgress?: (fraction: number) => void;
-  signal?: AbortSignal;
-}
-
 /** api-contract.md §3.4. */
 export interface ProductsService {
   /** GET /api/products (cost price omitted for Staff) */
@@ -38,7 +32,7 @@ export interface ProductsService {
   get(id: string): Promise<{ product: ProductDTO }>;
   /** POST /api/products. DUPLICATE_SKU, DUPLICATE_BARCODE, VALIDATION_FAILED */
   create(input: ProductCreateInput): Promise<{ product: ProductDTO }>;
-  /** PATCH /api/products/[id]. STALE_VERSION, DUPLICATE_SKU, DUPLICATE_BARCODE, PRODUCTS_HAVE_BOOKINGS (deactivate, E19) */
+  /** PATCH /api/products/[id] (+ If-Match: the version edited). STALE_VERSION, DUPLICATE_SKU, DUPLICATE_BARCODE, PRODUCTS_HAVE_BOOKINGS (deactivate, E19) */
   update(id: string, input: ProductUpdateInput): Promise<{ product: ProductDTO }>;
   /** POST /api/products/bulk (D-100). PRODUCTS_HAVE_BOOKINGS unless confirmFutureBookings */
   bulk(input: ProductBulkInput): Promise<ProductBulkResult>;
@@ -48,41 +42,23 @@ export interface ProductsService {
   facets(): Promise<ProductFacets>;
   /** GET /api/products/[id]/availability?from&to */
   availability(id: string, range: { from: IsoDay; to: IsoDay }): Promise<ProductAvailability>;
-  /** POST /api/uploads/product-images, multipart `file` (D-103). VALIDATION_FAILED */
-  uploadImage(file: File, options?: UploadOptions): Promise<{ image: { url: string } }>;
-}
-
-/* fetch can't report upload progress, so the live upload uses XMLHttpRequest. */
-function uploadWithProgress(file: File, { onProgress, signal }: UploadOptions = {}): Promise<{ image: { url: string } }> {
-  return new Promise((resolve, reject) => {
-    const xhr = new XMLHttpRequest();
-    const body = new FormData();
-    body.append('file', file);
-    xhr.open('POST', '/api/uploads/product-images');
-    xhr.responseType = 'json';
-    xhr.upload.onprogress = (e) => e.lengthComputable && onProgress?.(e.loaded / e.total);
-    xhr.onload = () => {
-      const json = xhr.response as { image?: { url: string }; error?: { code: string; message: string; details?: Record<string, unknown> } } | null;
-      if (xhr.status >= 200 && xhr.status < 300 && json?.image) resolve({ image: json.image });
-      else reject(new ApiError(json?.error?.code ?? 'INTERNAL', json?.error?.message ?? 'The photo didn’t upload. Try again.', xhr.status, json?.error?.details));
-    };
-    xhr.onerror = () => reject(new ApiError('NETWORK', 'We couldn’t reach the server. Check the connection and try again.'));
-    xhr.onabort = () => reject(new ApiError('ABORTED', 'Upload cancelled.'));
-    signal?.addEventListener('abort', () => xhr.abort(), { once: true });
-    xhr.send(body);
-  });
+  /** GET /api/products/labels?ids= (≤ 100): what a label prints, in the order asked. */
+  labels(ids: string[]): Promise<{ items: ProductLabel[] }>;
+  /** POST /api/uploads/presign → the bucket → POST /api/uploads/[uploadId]/complete (D-238). UPLOAD_INVALID */
+  uploadImage(file: File, options?: UploadOptions): Promise<{ image: { url: string; placeholder?: string } }>;
 }
 
 const liveProducts: ProductsService = {
   list: (query) => http.get('/api/products', query),
   get: (id) => http.get(`/api/products/${id}`),
   create: (input) => http.post('/api/products', input),
-  update: (id, input) => http.patch(`/api/products/${id}`, input),
+  update: (id, input) => http.patch(`/api/products/${id}`, input, { ifMatch: input.version }),
   bulk: (input) => http.post('/api/products/bulk', input),
   byBarcode: (code) => http.get(`/api/products/by-barcode/${encodeURIComponent(code)}`),
   facets: () => http.get('/api/products/facets'),
   availability: (id, range) => http.get(`/api/products/${id}/availability`, range),
-  uploadImage: uploadWithProgress,
+  labels: (ids) => http.get('/api/products/labels', { ids: ids.join(',') }),
+  uploadImage: (file, options) => presignedUpload('product_image', file, options),
 };
 
-export const products: ProductsService = API_MODE === 'live' ? liveProducts : lazyService(() => import('./mock/products').then((m) => m.mockProducts));
+export const products: ProductsService = liveProducts;

@@ -9,6 +9,7 @@ import { useStoreToday } from '@/hooks/useStoreToday';
 import { formatDayLabel, type IsoDay } from '@/lib/day';
 import { formatMoney } from '@/lib/money';
 import { api, type KioskSettings } from '@/services';
+import { DEVICE_REVOKED_EVENT } from '@/services/http';
 import { useKioskWishlist } from '@/stores/useKioskWishlist';
 import { kioskKeys } from './data';
 import { IdleWarning } from './IdleWarning';
@@ -127,8 +128,19 @@ export function KioskSession({ children }: { children: ReactNode }) {
     router.replace('/kiosk');
   }, [mutate, router]);
 
-  // The attract screen is the reset state; pairing has nothing to clear.
-  const browsing = pathname !== '/kiosk' && !pathname.startsWith('/kiosk/pair');
+  // Revoked or unpaired (G-06): wipe the customer's session and go to pairing with a full load,
+  // so nothing from this kiosk's cache survives.
+  useEffect(() => {
+    const onRevoked = () => {
+      useKioskWishlist.getState().reset();
+      window.location.assign(new URL('/kiosk/pair', window.location.origin));
+    };
+    window.addEventListener(DEVICE_REVOKED_EVENT, onRevoked);
+    return () => window.removeEventListener(DEVICE_REVOKED_EVENT, onRevoked);
+  }, []);
+
+  // The attract screen is the reset state (pairing is outside this layout).
+  const browsing = pathname !== '/kiosk';
   const { idle, resume } = useIdle(browsing, settings?.idleSeconds ?? 60);
 
   const announce = useCallback((text: string) => {

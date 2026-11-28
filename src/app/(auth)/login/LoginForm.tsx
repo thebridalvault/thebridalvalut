@@ -1,12 +1,12 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { motion } from 'framer-motion';
-import { LogIn, Mail, ShieldCheck, UserRound } from 'lucide-react';
+import { LogIn, Mail } from 'lucide-react';
 import { AuthCard, linkClass } from '@/components/auth/AuthCard';
 import { SUCCESS_PAUSE_MS, sleep, useFormAlert, type FormAlertState } from '@/components/auth/useFormAlert';
 import { Alert } from '@/components/ui/Alert';
@@ -15,8 +15,8 @@ import { FormField } from '@/components/ui/FormField';
 import { Input } from '@/components/ui/Input';
 import { PasswordInput } from '@/components/ui/PasswordInput';
 import { formatCountdown, useCountdown, type Lock } from '@/hooks/useCountdown';
-import { auth, AUTH_MODE, postLoginPath } from '@/lib/auth';
-import { MOCK_PASSWORD } from '@/lib/auth/mock';
+import { auth, postLoginPath, type Session } from '@/lib/auth';
+import { PASSWORD_CHANGE_PATH } from '@/services/http';
 import { loginSchema, type LoginInput } from '@/validators/auth';
 
 import type { LoginDevState as DevState, LoginReason } from '../states';
@@ -34,12 +34,11 @@ const NETWORK_ERROR: FormAlertState = { tone: 'error', title: 'No connection', m
 /** Fallback when the server omits retryAfterSec. */
 const LOCK_DEMO_SEC = 300;
 
-/* Dev only: one-click fill for the mock seed accounts. Never rendered in production. */
-const SHOW_DEMO = process.env.NODE_ENV !== 'production' && AUTH_MODE === 'mock';
-const DEMO_ACCOUNTS = [
-  { role: 'Admin', email: 'owner@bridalvault.test', icon: ShieldCheck },
-  { role: 'Staff', email: 'staff@bridalvault.test', icon: UserRound },
-] as const;
+/** After sign-in: a first sign-in sets a new password before anything else (D-343). */
+function homeFor(session: Session, next?: string) {
+  if (session.user.mustChangePassword) return PASSWORD_CHANGE_PATH;
+  return postLoginPath(session.user.role, next);
+}
 
 export function LoginForm({ next, reason, email, devState }: { next?: string; reason?: LoginReason; email?: string; devState?: DevState }) {
   const router = useRouter();
@@ -50,8 +49,7 @@ export function LoginForm({ next, reason, email, devState }: { next?: string; re
   const secondsLeft = useCountdown(lock);
   const locked = secondsLeft > 0;
 
-  const submitRef = useRef<HTMLButtonElement>(null);
-  const { register, handleSubmit, resetField, setValue, clearErrors, formState } = useForm<LoginInput>({
+  const { register, handleSubmit, resetField, formState } = useForm<LoginInput>({
     resolver: zodResolver(loginSchema),
     defaultValues: { email: email ?? '', password: '' },
   });
@@ -63,7 +61,7 @@ export function LoginForm({ next, reason, email, devState }: { next?: string; re
     if (res.ok) {
       setSuccess(true);
       await sleep(SUCCESS_PAUSE_MS);
-      router.replace(postLoginPath(res.data.user.role, next));
+      router.replace(homeFor(res.data, next));
       return;
     }
     resetField('password');
@@ -126,7 +124,6 @@ export function LoginForm({ next, reason, email, devState }: { next?: string; re
         </div>
 
         <Button
-          ref={submitRef}
           type="submit"
           size="lg"
           fullWidth
@@ -141,29 +138,6 @@ export function LoginForm({ next, reason, email, devState }: { next?: string; re
           Sign in
         </Button>
 
-        {SHOW_DEMO && (
-          <div className="flex flex-col gap-3 rounded-md border border-dashed border-line-strong p-4">
-            <p className="text-xs font-medium uppercase tracking-eyebrow text-fg-subtle">Dev only · demo accounts</p>
-            <div className="grid grid-cols-2 gap-2">
-              {DEMO_ACCOUNTS.map(({ role, email: demoEmail, icon: Icon }) => (
-                <Button
-                  key={role}
-                  variant="outline"
-                  leftIcon={<Icon className="size-4" />}
-                  onClick={() => {
-                    setValue('email', demoEmail);
-                    setValue('password', MOCK_PASSWORD);
-                    clearErrors();
-                    setAlert(null);
-                    submitRef.current?.focus();
-                  }}
-                >
-                  {role}
-                </Button>
-              ))}
-            </div>
-          </div>
-        )}
       </motion.form>
     </AuthCard>
   );

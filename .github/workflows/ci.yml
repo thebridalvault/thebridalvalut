@@ -5,6 +5,10 @@ on:
     branches: [main]
   pull_request:
 
+# B8: the token can read the code and nothing else.
+permissions:
+  contents: read
+
 jobs:
   verify:
     runs-on: ubuntu-latest
@@ -16,8 +20,91 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run typecheck
+      # Includes the B8 rules: no console in server code, no raw writes to append-only collections.
       - run: npm run lint
       # Fails if any declared pairing in docs/design/colour-system.md is below WCAG AA,
       # or if the doc is missing / declares no pairings.
       - run: npm run check:contrast
+      - run: npm test
+      # Go-live (D-369): no mock layer, mock auth or API-mode switch comes back.
+      - name: No mocks
+        run: |
+          # b8-security.server-test.ts names the deleted paths to check they stay gone.
+          if grep -rnE --exclude=b8-security.server-test.ts "services/mock|NEXT_PUBLIC_API_MODE|NEXT_PUBLIC_API_LIVE|mock-cookie|tbv_mock_session|lib/auth/mock" src scripts e2e playwright.config.ts next.config.ts; then
+            echo "::error::A mock or API-mode switch is back (docs/DECISIONS.md D-369)."; exit 1
+          fi
+      # Server rules on an in-memory Mongo replica set: every phase's security regression suite
+      # (b1-security, b2-account, b4-customers, b5-bookings, b6-kiosk, b7-documents), the B8
+      # generated permission matrix over every route (b8-matrix), logging/rotation/hardening
+      # (b8-security) and the database roles on an auth-enabled server (b8-database).
+      - run: npm run test:server
       - run: npm run build
+
+  # Go-live (D-371): Playwright against the real backend. scripts/e2e/run.ts starts a throwaway
+  # replica set with random secrets; `next dev` serves it (a production build needs https, Cloudinary and
+  # Resend; staging checks those). No repository secrets are used.
+  e2e:
+    runs-on: ubuntu-latest
+    needs: verify
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Core flows (setup, seed, sign-ins, checkout, double booking, return, kiosk, PDF, staff disabled)
+        run: npm run e2e
+      - name: Release checks (axe, screen states, motion, responsive, screen reader)
+        run: npm run audit
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: |
+            e2e/.report
+            e2e/.results
+          retention-days: 14
+
+  # B8 (docs/backend/asvs-review.md V14): any finding at or above high fails the build.
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # gitleaks scans every commit, not just the last
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Dependency audit (fails on high or critical)
+        run: npm audit --audit-level=high
+      - name: Registry signatures of every installed package
+        run: npm audit signatures
+      - name: Software bill of materials (CycloneDX, kept 90 days)
+        run: npm sbom --sbom-format cyclonedx --omit dev > sbom.cdx.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sbom
+          path: sbom.cdx.json
+          retention-days: 90
+      - name: Secret scan (gitleaks, whole history)
+        env:
+          GITLEAKS_VERSION: 8.30.1
+        run: |
+          base="https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}"
+          curl -sSfLO "${base}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -sSfLO "${base}/gitleaks_${GITLEAKS_VERSION}_checksums.txt"
+          grep " gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz\$" "gitleaks_${GITLEAKS_VERSION}_checksums.txt" | sha256sum --check -
+          tar -xzf "gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" gitleaks
+          ./gitleaks git . --config .gitleaks.toml --redact --no-banner --exit-code 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Static analysis (Semgrep; fails on ERROR-severity findings)
+        run: |
+          pip install semgrep==1.183.0
+          semgrep scan --config p/default --config p/typescript --config p/nodejs --config p/react --severity ERROR --error --metrics off

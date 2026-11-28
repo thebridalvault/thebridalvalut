@@ -3,3 +3,11 @@ node_modules/
 next-env.d.ts
 *.tsbuildinfo
 .env*.local
+
+# Playwright
+e2e/.results/
+e2e/.report/
+e2e/.reports/
+# Real session cookies saved by the Playwright auth project.
+e2e/.auth/
+.data/

@@ -15,6 +15,8 @@ import { RadioGroup } from '@/components/ui/RadioGroup';
 import { Textarea } from '@/components/ui/Textarea';
 import { useToast } from '@/components/ui/Toast';
 import { useIdempotencyKey } from '@/hooks/useIdempotencyKey';
+import { useOnline } from '@/hooks/useOnline';
+import { OFFLINE_REASON } from '@/lib/booking-actions';
 import { RETURN_CONDITION_LABEL, RETURN_CONDITIONS, type ReturnCondition } from '@/lib/booking-constants';
 import { cn } from '@/lib/cn';
 import { diffDays, toStoreDay } from '@/lib/day';
@@ -23,8 +25,9 @@ import { lateFeeFor, suggestDepositRefund } from '@/lib/rental-fees';
 import { api, errorMessage, isApiError, type BookingCollision } from '@/services';
 import { MethodField, PhotoPicker, StoreMoneyField } from './fields';
 import type { FlowDialogProps } from './PickupDialog';
-import { afterBookingChange } from './shared';
+import { afterBookingChange, useConflictReload } from './shared';
 import { receiptToast } from '@/components/print/Receipts';
+import { usePaths } from '@/components/shells/paths';
 
 interface LineState {
   returning: boolean;
@@ -41,10 +44,12 @@ interface LineState {
  * collision is shown at the end.
  */
 export function ReturnDialog({ data, settings, today, onClose }: FlowDialogProps) {
+  const paths = usePaths();
   const b = data.booking;
   const { session } = useSession();
   const isAdmin = session?.user.role === 'admin';
   const { money, day } = useStore();
+  const online = useOnline();
   const { toast } = useToast();
   const key = useIdempotencyKey();
   const methods = settings.paymentMethods;
@@ -63,6 +68,7 @@ export function ReturnDialog({ data, settings, today, onClose }: FlowDialogProps
   const [submitted, setSubmitted] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const conflict = useConflictReload();
   const [done, setDone] = useState<BookingCollision[] | null>(null);
 
   const setLine = (index: number, patch: Partial<LineState>) => {
@@ -145,6 +151,7 @@ export function ReturnDialog({ data, settings, today, onClose }: FlowDialogProps
     } catch (e) {
       if (!isApiError(e, 'NETWORK')) key.reset();
       setError(errorMessage(e));
+      conflict(e);
     } finally {
       setSaving(false);
     }
@@ -158,7 +165,7 @@ export function ReturnDialog({ data, settings, today, onClose }: FlowDialogProps
             {done.map((c) => (
               <li key={c.booking.id}>
                 {c.productName} is needed by{' '}
-                <Link href={`/admin/bookings/${c.booking.id}`} className="font-medium underline underline-offset-4">
+                <Link href={paths.booking(c.booking.id)} className="font-medium underline underline-offset-4">
                   {c.booking.customerName} ({c.booking.bookingNumber})
                 </Link>{' '}
                 from {day(c.booking.startDate)}, before it’s cleaned. Swap the item, mark it cleaned early or move that booking’s dates.
@@ -183,7 +190,7 @@ export function ReturnDialog({ data, settings, today, onClose }: FlowDialogProps
           <Button variant="ghost" onClick={onClose} disabled={saving}>
             Cancel
           </Button>
-          <Button variant="primary" leftIcon={<PackageCheck className="size-4" />} loading={saving} loadingText="Saving…" onClick={() => void confirm()}>
+          <Button variant="primary" leftIcon={<PackageCheck className="size-4" />} loading={saving} loadingText="Saving…" onClick={() => void confirm()} disabled={!online} disabledReason={OFFLINE_REASON}>
             {refundAmount > 0 ? `Confirm return · refund ${money(refundAmount)}` : collecting > 0 ? `Confirm return · collect ${money(collecting)}` : 'Confirm return'}
           </Button>
         </>

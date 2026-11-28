@@ -107,7 +107,13 @@ export function useOpenWishlist() {
       // The customer: one on file with this number, or a one-tap "Add as new customer" in the panel.
       let attached: string | null = null;
       const found = await api.customers.list({ q: phoneKey(wishlist.phone), pageSize: 10 }).catch(() => null);
-      const match = found?.items.find((c) => phoneKey(c.phone) === phoneKey(wishlist.phone));
+      // Live lists mask phones to the last four digits (B4) and the search itself matches the whole
+      // number, so a listed phone only has to end the kiosk's number.
+      const wanted = phoneKey(wishlist.phone);
+      const match = found?.items.find((c) => {
+        const shown = phoneKey(c.phone);
+        return shown.length >= 4 && wanted.endsWith(shown);
+      });
       if (match) {
         store.setCustomer(match);
         attached = match.name;

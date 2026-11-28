@@ -2,7 +2,15 @@ import { z } from 'zod';
 
 /* Shared primitives (api-contract.md §1). */
 export const ObjectId = z.string().regex(/^[a-f0-9]{24}$/, 'Invalid id.');
-export const DateOnly = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Use YYYY-MM-DD.');
+/** A real calendar day as `YYYY-MM-DD`; the server stores it as UTC midnight (toUTCDay, B0). */
+export const DateOnly = z
+  .string()
+  .regex(/^\d{4}-\d{2}-\d{2}$/, 'Use YYYY-MM-DD.')
+  .refine((v) => {
+    const [y, m, d] = v.split('-').map(Number);
+    const t = new Date(Date.UTC(y!, m! - 1, d!));
+    return t.getUTCFullYear() === y && t.getUTCMonth() === m! - 1 && t.getUTCDate() === d;
+  }, 'That day doesn’t exist.');
 /** Integer minor units. */
 export const Money = z.number().int('Use whole minor units.').nonnegative('Can’t be negative.');
 /** Integer basis points: 1800 = 18%. */

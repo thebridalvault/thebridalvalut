@@ -29,6 +29,8 @@ export interface ButtonProps
   forceState?: 'hover' | 'tap';
   /** False keeps the press feedback but drops the hover lift, for dense POS lists (D-131). */
   lift?: boolean;
+  /** Long labels wrap onto more lines and the button grows (min height kept) instead of clipping. */
+  wrap?: boolean;
   children: ReactNode;
 }
 
@@ -56,8 +58,17 @@ const sizeClass: Record<ButtonSize, string> = {
   xl: 'h-14 px-8 text-lg',
 };
 
+/* `wrap`: the same sizes as a minimum height, with room above and below a second line. */
+const wrapSizeClass: Record<ButtonSize, string> = {
+  sm: 'min-h-9 px-3.5 py-1.5 text-sm',
+  md: 'min-h-11 px-5 py-2 text-[15px]',
+  lg: 'min-h-12 px-6 py-2 text-base',
+  xl: 'min-h-14 px-5 py-2 text-lg',
+};
+
 /* D-173: on the kiosk (comfortable density) every size draws at 56px, so shared dialogs qualify. */
 const comfortable = '[[data-density=comfortable]_&]:h-14 [[data-density=comfortable]_&]:px-8 [[data-density=comfortable]_&]:text-lg';
+const comfortableWrap = '[[data-density=comfortable]_&]:min-h-14 [[data-density=comfortable]_&]:px-8 [[data-density=comfortable]_&]:text-lg';
 
 /* Lift on hover, press on tap. Primary glows cherry; dark and outline cast a neutral shadow. */
 function rootVariants(variant: ButtonVariant, lift = true): Variants {
@@ -110,6 +121,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
     disabledReason,
     forceState,
     lift = true,
+    wrap = false,
     className,
     type = 'button',
     children,
@@ -134,13 +146,14 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       whileTap={inactive ? undefined : 'tap'}
       transition={spring.snappy}
       className={cn(
-        'relative isolate inline-flex select-none items-center justify-center gap-2 overflow-hidden whitespace-nowrap rounded-md font-medium',
+        'relative isolate inline-flex select-none items-center justify-center gap-2 overflow-hidden rounded-md font-medium',
+        wrap ? 'whitespace-normal text-center leading-snug' : 'whitespace-nowrap',
         'transition-colors duration-200',
         'outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]',
         'disabled:cursor-not-allowed disabled:border-transparent disabled:bg-surface-disabled disabled:text-fg-disabled',
         variantClass[variant],
-        sizeClass[size],
-        comfortable,
+        wrap ? wrapSizeClass[size] : sizeClass[size],
+        wrap ? comfortableWrap : comfortable,
         forceState && !inactive && forcedHoverClass[variant],
         fullWidth && 'w-full',
         className
@@ -158,7 +171,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
 
       <AnimatePresence mode="wait" initial={false}>
         {loading ? (
-          <motion.span key="loading" {...swap} className="inline-flex items-center gap-2">
+          <motion.span key="loading" {...swap} className={cn('inline-flex items-center gap-2', wrap && 'min-w-0 flex-wrap justify-center')}>
             <motion.span animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 0.8, ease: 'linear' }} className="inline-flex">
               <Loader2 className="size-4" aria-hidden="true" />
             </motion.span>
@@ -173,7 +186,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
           <motion.span
             key="idle"
             {...swap}
-            className={cn('inline-flex items-center gap-2', isOutline && !inactive && 'transition-colors duration-[280ms] group-hover:text-white', isOutline && forceState && !inactive && 'text-white')}
+            className={cn('inline-flex items-center gap-2', wrap && 'min-w-0 flex-wrap justify-center gap-y-0', isOutline && !inactive && 'transition-colors duration-[280ms] group-hover:text-white', isOutline && forceState && !inactive && 'text-white')}
           >
             {leftIcon && (
               <motion.span variants={iconPop} transition={spring.snappy} className="inline-flex" aria-hidden="true">

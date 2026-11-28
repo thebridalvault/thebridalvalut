@@ -22,6 +22,9 @@ export const ID_PROOF_LABEL: Record<IdProofKind, string> = {
   other: 'Other document',
 };
 
-/** ID proof files: images or PDF, up to 5 MB (D-153). */
-export const ID_PROOF_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'] as const;
+/**
+ * ID proof files: JPG, PNG or PDF, up to 5 MB (D-153). B4 dropped WebP (the B4 prompt's list:
+ * one image decoder fewer on private documents) and kept the contract's 5 MB (D-292).
+ */
+export const ID_PROOF_TYPES = ['image/jpeg', 'image/png', 'application/pdf'] as const;
 export const ID_PROOF_MAX_BYTES = 5 * 1024 * 1024;

@@ -1,7 +1,5 @@
 import type { AvailabilityCheckInput } from '@/validators/booking';
-import { API_MODE } from './config';
 import { http } from './http';
-import { lazyService } from './lazy';
 import type { AvailabilityCheckResult } from './types';
 
 /** api-contract.md §3.4 */
@@ -17,5 +15,4 @@ const liveAvailability: AvailabilityService = {
   check: (input) => http.post('/api/availability/check', input),
 };
 
-export const availability: AvailabilityService =
-  API_MODE === 'live' ? liveAvailability : lazyService(() => import('./mock/availability-check').then((m) => m.mockAvailability));
+export const availability: AvailabilityService = liveAvailability;

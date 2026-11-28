@@ -2,6 +2,7 @@
 
 import type { ReactNode } from 'react';
 import { motion } from 'framer-motion';
+import { useEntrance } from '@/hooks/useEntrance';
 import { fadeUp, stagger } from '@/lib/motion';
 
 export interface AuthCardProps {
@@ -13,10 +14,10 @@ export interface AuthCardProps {
   footer?: ReactNode;
 }
 
-/** Title block + body + footer for every (auth) screen. Content fades up on load. */
+/** Title block + body + footer for every (auth) screen. Content fades up when reached in the app (not on a full load, useEntrance). */
 export function AuthCard({ title, description, icon, children, footer }: AuthCardProps) {
   return (
-    <motion.div variants={stagger} initial="hidden" animate="show" className="flex flex-col gap-6">
+    <motion.div variants={stagger} initial={useEntrance()} animate="show" className="flex flex-col gap-6">
       <motion.header variants={fadeUp} className="flex flex-col gap-2">
         {icon && (
           <span aria-hidden="true" className="mb-2 inline-flex size-12 items-center justify-center rounded-full bg-surface-muted text-fg [&_svg]:size-6">

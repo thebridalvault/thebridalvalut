@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { CANCEL_REASONS, RETURN_CONDITIONS } from '@/lib/booking-constants';
-import { DateOnly, Money, ObjectId } from './common';
+import { WISHLIST_CODE_PATTERN } from '@/lib/kiosk-constants';
+import { DateOnly, Money, ObjectId, Page } from './common';
 
 /*
  * Checkout and availability (api-contract.md §3.4, §3.6, §4). The Phase 1 booking validator
@@ -15,7 +16,12 @@ export type LineType = (typeof LINE_TYPES)[number];
 
 const qty = z.number().int('Use a whole number.').min(1, 'Use 1 or more.').max(999, 'Use 999 or fewer.');
 
-const saleLine = z.object({
+/*
+ * Lines are strict (B0): only productId, type, qty, dates (rentals) and the line's discount share.
+ * A price, a total or dates on a sale line are rejected, not ignored: the server prices every line
+ * from the product and the settings (CLAUDE.md "never trust the client").
+ */
+const saleLine = z.strictObject({
   type: z.literal('sale'),
   productId: ObjectId,
   qty,
@@ -24,7 +30,7 @@ const saleLine = z.object({
 });
 
 const rentalLine = z
-  .object({
+  .strictObject({
     type: z.literal('rental'),
     productId: ObjectId,
     qty,
@@ -50,7 +56,7 @@ export const paymentInputSchema = z.object({
 
 export const WISHLIST_CODE_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 /** Six characters from the unambiguous alphabet (schema-gaps §4, no 0/O, 1/I/L). */
-export const WISHLIST_CODE_PATTERN = /^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{6}$/;
+export { WISHLIST_CODE_PATTERN };
 
 export const bookingCreateSchema = z
   .object({
@@ -68,6 +74,8 @@ export const bookingCreateSchema = z
     /** Why a discount was given (audited with the order, D-124). */
     discountReason: z.string().trim().max(200).optional(),
     note: z.string().trim().max(500).optional(),
+    /** Who closed the sale, for staff sales (D-207). Optional; an active team member. */
+    salesStaffId: ObjectId.optional(),
   })
   .superRefine((input, ctx) => {
     const hasRental = input.lines.some((l) => l.type === 'rental');
@@ -93,14 +101,24 @@ export const availabilityCheckSchema = z.object({
   lines: z
     .array(
       z.union([
-        z.object({ type: z.literal('sale'), productId: ObjectId, qty }),
+        z.strictObject({ type: z.literal('sale'), productId: ObjectId, qty }),
         z
-          .object({ type: z.literal('rental').default('rental'), productId: ObjectId, qty, startDate: DateOnly, endDate: DateOnly })
+          .strictObject({ type: z.literal('rental').default('rental'), productId: ObjectId, qty, startDate: DateOnly, endDate: DateOnly })
           .refine((l) => l.startDate <= l.endDate, { message: 'The return day must be on or after the pickup day.', path: ['endDate'] }),
       ])
     )
     .min(1)
     .max(50),
+});
+
+/**
+ * POST /api/orders/quote (B5): the cart priced and checked on the server, nothing written. The
+ * checkout body without payments, terms or notes (a quote can be asked for before any of those).
+ */
+export const orderQuoteSchema = z.object({
+  customerId: ObjectId.optional(),
+  lines: z.array(cartLineSchema).min(1, 'Add at least one item.').max(50, 'Use 50 lines or fewer.'),
+  backdateReason: z.string().trim().max(300).optional(),
 });
 
 export type CartLineInput = z.infer<typeof cartLineSchema>;
@@ -112,6 +130,10 @@ export type AvailabilityCheckInput = z.input<typeof availabilityCheckSchema>;
 /* ---------- after the sale: booking actions (api-contract §3.7, Phase 7) ---------- */
 
 const reason = (msg: string) => z.string().trim().min(3, msg).max(300, 'Use 300 characters or fewer.');
+/**
+ * A condition photo: the private key from the upload's complete step (`booking-photos/<hex>.webp`,
+ * api-contract §5 #5). The server only accepts its own keys.
+ */
 const photoUrl = z.string().min(1).max(2000);
 
 /** PATCH /api/bookings/[id]: staff notes (D-148). Dates are changed through extend. */
@@ -207,6 +229,57 @@ export const refundSchema = z.object({
   reason: reason('Say why this is refunded.'),
 });
 
+/** POST /api/orders/[id]/void (E26, no UI): the number stays, reserved bookings are cancelled. */
+export const voidSchema = z.object({ reason: reason('Say why this bill is void.') });
+
+/** PATCH /api/bookings/[id]/dates (T2, no UI): new dates per line of a reserved booking. */
+export const bookingDatesSchema = z.object({
+  lines: z
+    .array(z.object({ lineIndex: z.number().int().min(0), startDate: DateOnly, endDate: DateOnly }).refine((l) => l.startDate <= l.endDate, { message: 'The return day must be on or after the pickup day.', path: ['endDate'] }))
+    .min(1)
+    .max(50)
+    .refine((ls) => new Set(ls.map((l) => l.lineIndex)).size === ls.length, { message: 'Each item can be listed once.' }),
+  reason: reason('Say why the dates change.'),
+});
+
+const listText = z.string().trim().max(80).optional();
+
+/** GET /api/orders (P-05, admin search). Days are store-local and inclusive. */
+export const orderListQuerySchema = Page.extend({
+  from: DateOnly.optional(),
+  to: DateOnly.optional(),
+  createdBy: ObjectId.optional(),
+  status: z.enum(['open', 'paid', 'partially_paid', 'void']).optional(),
+  kind: z.enum(['sale', 'rental']).optional(),
+  q: listText,
+});
+
+/** The booking list filters without status, period and page: GET /api/bookings/counts (D-157). */
+export const bookingCountsQuerySchema = z.object({
+  due: z.enum(['pickup_today', 'return_today', 'overdue']).optional(),
+  /** Bookings whose dates overlap [from, to]. */
+  from: DateOnly.optional(),
+  to: DateOnly.optional(),
+  productId: ObjectId.optional(),
+  customerId: ObjectId.optional(),
+  /** B5 prompt: the bookings of one order. */
+  orderId: ObjectId.optional(),
+  q: listText,
+});
+
+/** GET /api/bookings (AD-11, P-06, P-12, the calendar, product history). */
+export const bookingListQuerySchema = Page.extend({
+  ...bookingCountsQuerySchema.shape,
+  status: z.enum(['reserved', 'picked_up', 'returned', 'completed', 'cancelled']).optional(),
+  period: z.enum(['current', 'past']).optional(),
+});
+
+export type OrderQuoteInput = z.input<typeof orderQuoteSchema>;
+export type VoidInput = z.input<typeof voidSchema>;
+export type BookingDatesInput = z.input<typeof bookingDatesSchema>;
+export type OrderListParams = z.infer<typeof orderListQuerySchema>;
+export type BookingListParams = z.infer<typeof bookingListQuerySchema>;
+export type BookingCountsParams = z.infer<typeof bookingCountsQuerySchema>;
 export type BookingNotesInput = z.input<typeof bookingNotesSchema>;
 export type PickupInput = z.input<typeof pickupSchema>;
 export type ReturnInput = z.input<typeof returnSchema>;

@@ -1,9 +1,7 @@
 import type { IsoDay } from '@/lib/day';
-import type { BookingCreateInput, OrderPaymentInput, RefundInput } from '@/validators/booking';
-import { API_MODE } from './config';
+import type { BookingCreateInput, OrderPaymentInput, OrderQuoteInput, RefundInput } from '@/validators/booking';
 import { http } from './http';
-import { lazyService } from './lazy';
-import type { BookingSummary, CheckoutResult, OrderDTO, OrderKind, OrderStatus, OrderSummary, PageQuery, Paged, PaymentDTO, ReceiptDTO } from './types';
+import type { BookingSummary, CheckoutResult, OrderDTO, OrderKind, OrderQuote, OrderStatus, OrderSummary, PageQuery, Paged, PaymentDTO, ReceiptDTO } from './types';
 
 export interface OrderListQuery extends PageQuery {
   from?: IsoDay;
@@ -25,10 +23,21 @@ export interface OrdersService {
    */
   create(input: BookingCreateInput, options: { idempotencyKey: string }): Promise<CheckoutResult>;
   /**
-   * POST /api/orders/[id]/email: `to` defaults to the customer's email. A sale order sends its
-   * invoice; a rental order sends receipt `receiptId` or, without one, the booking slip (D-192). VALIDATION_FAILED
+   * POST /api/orders/quote (B5): the cart priced on the server with per-line availability and the
+   * next free start. Nothing is held. No screen uses it yet (the register prices with pricing.ts).
    */
-  email(id: string, body?: { to?: string; receiptId?: string }): Promise<{ queued: true; to: string }>;
+  quote(input: OrderQuoteInput): Promise<OrderQuote>;
+  /**
+   * POST /api/orders/[id]/email: `to` defaults to the customer's email. A sale order sends its
+   * invoice; a rental order sends receipt `receiptId` or, without one, the booking slip (D-192);
+   * `document: 'invoice'` sends a rental order's full invoice (D-199). VALIDATION_FAILED
+   */
+  email(id: string, body?: { to?: string; receiptId?: string; document?: 'invoice' }): Promise<{ queued: true; to: string }>;
+  /**
+   * GET /api/orders/[id]/invoice?format=a4|thermal[&bookingId] → application/pdf, rendered on the
+   * server from the print preview page (D-199). A URL to open, not a fetch: the browser downloads it.
+   */
+  invoiceUrl(id: string, query?: { format?: 'a4' | 'thermal'; bookingId?: string }): string;
   /** GET /api/orders, newest first */
   list(query?: OrderListQuery): Promise<Paged<OrderSummary>>;
   /** GET /api/orders/[id] */
@@ -39,13 +48,25 @@ export interface OrdersService {
   refund(id: string, input: RefundInput, options: { idempotencyKey: string }): Promise<{ payment: PaymentDTO; order: OrderDTO }>;
 }
 
+function invoiceUrl(id: string, query: { format?: 'a4' | 'thermal'; bookingId?: string } = {}) {
+  const sp = new URLSearchParams(Object.entries(query).filter((e): e is [string, string] => Boolean(e[1])));
+  return `/api/orders/${id}/invoice${sp.size ? `?${sp}` : ''}`;
+}
+
 const liveOrders: OrdersService = {
   list: (query) => http.get('/api/orders', query),
   get: (id) => http.get(`/api/orders/${id}`),
   create: (input, { idempotencyKey }) => http.post('/api/orders', input, { idempotencyKey }),
-  email: (id, body = {}) => http.post(`/api/orders/${id}/email`, body),
+  quote: (input) => http.post('/api/orders/quote', input),
+  // B7: live with the email service. Customer emails arrive masked since B4 ("a•••@gmail.com"):
+  // a masked address left in the field means "the customer's own", which the server fills in.
+  email: (id, body = {}) => {
+    const { to, ...rest } = body;
+    return http.post(`/api/orders/${id}/email`, to && !to.includes('•') ? { ...rest, to } : rest);
+  },
+  invoiceUrl,
   addPayment: (id, input, { idempotencyKey }) => http.post(`/api/orders/${id}/payments`, input, { idempotencyKey }),
   refund: (id, input, { idempotencyKey }) => http.post(`/api/orders/${id}/refunds`, input, { idempotencyKey }),
 };
 
-export const orders: OrdersService = API_MODE === 'live' ? liveOrders : lazyService(() => import('./mock/orders').then((m) => m.mockOrders));
+export const orders: OrdersService = liveOrders;

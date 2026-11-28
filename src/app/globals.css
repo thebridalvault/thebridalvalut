@@ -1,5 +1,6 @@
 @import '../styles/tokens.css';
 @import '../styles/foundation.css';
+@import '../styles/documents.css';
 
 @tailwind base;
 @tailwind components;
@@ -11,6 +12,11 @@
   }
   body {
     @apply bg-bg font-sans text-fg antialiased;
+  }
+  /* Every search field has its own Clear button; the browser's would make two. */
+  input[type='search']::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    display: none;
   }
   /* Money and other figures line up in columns. */
   .tabular,

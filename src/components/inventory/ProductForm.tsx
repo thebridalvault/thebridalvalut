@@ -267,6 +267,19 @@ export function ProductForm({ product: latest, initialBarcode }: { product?: Pro
             {stale ? 'Another admin saved it while you were editing, so your changes weren’t saved.' : 'Another admin saved it after you opened this form, so saving here would fail.'} Loading the latest version discards your edits; note anything you need first.
           </Alert>
         )}
+        {Boolean((cats.error && !cats.data) || (settings.error && !settings.data)) && (
+          <Alert
+            tone="error"
+            title={cats.error && !cats.data ? 'Categories didn’t load' : 'Store settings didn’t load'}
+            action={
+              <Button type="button" variant="outline" size="sm" leftIcon={<RefreshCw className="size-4" />} onClick={() => { if (cats.error) cats.reload(); if (settings.error) settings.reload(); }}>
+                Try again
+              </Button>
+            }
+          >
+            {errorMessage(cats.error ?? settings.error)} The form needs them for the category list, currency and default buffer.
+          </Alert>
+        )}
         {formError && (
           <Alert ref={formErrorRef} tone="error" title="Not saved">
             {formError}
@@ -293,7 +306,7 @@ export function ProductForm({ product: latest, initialBarcode }: { product?: Pro
               required
               hint={cats.data && cats.data.items.length === 0 ? <>No categories yet. <Link href="/admin/settings?tab=categories" className="underline underline-offset-4">Add one in Settings</Link>.</> : undefined}
             >
-              <Select {...register('category')} placeholder={cats.data ? 'Choose a category' : 'Loading categories…'} options={categoryOptions} />
+              <Select {...register('category')} aria-busy={(!cats.data && !cats.error) || undefined} placeholder={cats.data ? 'Choose a category' : cats.error ? 'Categories didn’t load' : 'Loading categories…'} options={categoryOptions} />
             </FormField>
             <FormField label="Size" error={errors.size?.message} hint="Optional. e.g. S, M, UK 4–7">
               <Input {...register('size')} list="tbv-sizes" autoComplete="off" />

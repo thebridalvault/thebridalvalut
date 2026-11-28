@@ -12,6 +12,7 @@ import { cn } from '@/lib/cn';
 import { diffDays } from '@/lib/day';
 import { api } from '@/services';
 import { DateRange, DrawerError, DrawerLoading, Facts, PaymentList, Section } from './DetailParts';
+import { usePaths } from '@/components/shells/paths';
 
 export interface BookingDrawerProps {
   bookingId: string | null;
@@ -22,6 +23,7 @@ export interface BookingDrawerProps {
 
 /** Read-only booking summary (P-07 subset). Actions are on the booking page (Phase 7, D-141). */
 export function BookingDrawer({ bookingId, onClose, today }: BookingDrawerProps) {
+  const paths = usePaths();
   const { data, error, loading, reload } = useQuery(bookingId ? `booking:${bookingId}` : null, () => api.bookings.get(bookingId!));
   const { day } = useStore();
   const current = data && data.booking.id === bookingId ? data : undefined;
@@ -39,7 +41,7 @@ export function BookingDrawer({ bookingId, onClose, today }: BookingDrawerProps)
       footer={
         <>
           {b && (
-            <ButtonLink href={`/admin/bookings/${b.id}`} variant="dark" size="sm" className="mr-auto" onClick={onClose}>
+            <ButtonLink href={paths.booking(b.id)} variant="dark" size="sm" className="mr-auto" onClick={onClose}>
               {action}
             </ButtonLink>
           )}

@@ -13,10 +13,15 @@ import { preloadRevenueChart } from './LazyRevenueChart';
  * bundle stays small.
  */
 
-export const LIST_PAGE_SIZE = { products: 24, bookings: 20, customers: 15, users: 10, recentBookings: 8 } as const;
+export const LIST_PAGE_SIZE = { products: 24, bookings: 20, customers: 15, orders: 20, users: 10, recentBookings: 8 } as const;
 export const DEFAULT_REVENUE_RANGE = '30';
 export const revenueKey = (range: string) => `revenue:${range}`;
 export const recentBookingsKey = (page: number) => `recent-bookings:${page}`;
+/** Reports (D-203): one cache entry per report and query; keys sorted so the same query is the same key. */
+export const reportKey = (name: string, query: object = {}) =>
+  `report:${name}:${JSON.stringify(Object.fromEntries(Object.entries(query).filter(([, v]) => v !== undefined).sort(([a], [b]) => a.localeCompare(b))))}`;
+/** What /admin/reports opens on: revenue for the last 30 days by day, against the 30 before. */
+export const DEFAULT_REPORT_QUERY = { preset: '30d', compare: 'previous' } as const;
 
 type Entry = [key: string, fetcher: () => Promise<unknown>];
 
@@ -38,8 +43,10 @@ const ROUTES: Record<string, () => Entry[]> = {
     ['booking-counts:{}', () => api.bookings.counts({})],
   ],
   '/admin/customers': () => [[pagedKey('customers', {}, 1, LIST_PAGE_SIZE.customers), () => api.customers.list({ page: 1, pageSize: LIST_PAGE_SIZE.customers })]],
-  '/admin/reports': () => [[revenueKey(DEFAULT_REVENUE_RANGE), () => api.reports.revenue({ days: Number(DEFAULT_REVENUE_RANGE) })]],
+  '/admin/reports': () => [[reportKey('revenue', { ...DEFAULT_REPORT_QUERY, group: 'day' }), () => api.reports.revenue({ ...DEFAULT_REPORT_QUERY, group: 'day' })]],
   '/admin/staff': () => [[pagedKey('users', {}, 1, LIST_PAGE_SIZE.users), () => api.users.list({ page: 1, pageSize: LIST_PAGE_SIZE.users })]],
+  // Same key as DevicesList (DEVICES_KEY); not imported, to keep page code out of the shell.
+  '/admin/devices': () => [['devices', () => api.devices.list()]],
   '/admin/settings': () => [
     ['settings', () => api.settings.get()],
     ['categories', () => api.categories.list()],

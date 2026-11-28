@@ -27,6 +27,8 @@ export interface ConfirmDialogProps {
   confirmVariant?: 'primary' | 'dark';
   /** Icon for a non-destructive confirm (destructive always shows the trash icon). */
   confirmIcon?: ReactNode;
+  /** When set, the confirm button is disabled and says why (e.g. offline). */
+  confirmDisabledReason?: string;
 }
 
 export function ConfirmDialog({
@@ -42,6 +44,7 @@ export function ConfirmDialog({
   loading,
   confirmVariant = 'primary',
   confirmIcon,
+  confirmDisabledReason,
 }: ConfirmDialogProps) {
   const [busy, setBusy] = useState(false);
   const cancelRef = useRef<HTMLButtonElement>(null);
@@ -85,6 +88,8 @@ export function ConfirmDialog({
             leftIcon={destructive ? <Trash2 className="size-4" /> : confirmIcon}
             loading={isLoading}
             onClick={confirm}
+            disabled={Boolean(confirmDisabledReason)}
+            disabledReason={confirmDisabledReason}
           >
             {confirmLabel}
           </Button>

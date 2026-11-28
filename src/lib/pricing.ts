@@ -1,8 +1,11 @@
 import { diffDays, type IsoDay } from './day';
+import { allocate, invoiceTotals } from './money';
+
+export { allocate };
 
 /*
  * Cart pricing (D-122). Pure integer maths in minor units, shared by the POS register (live
- * totals) and the checkout handler (the mock today, the route handler later), so the screen
+ * totals) and the checkout handler (src/server/checkout.ts), so the screen
  * and the order never disagree. Every rate comes from StoreSettings; nothing is hard-coded.
  *
  *   line gross    sale: salePrice × qty · rental: rentalPrice × qty (× rental days if per day)
@@ -106,22 +109,6 @@ export function discountAmount(discount: CartDiscount | null | undefined, subtot
 /** Most a Staff member may discount: StoreSettings.staffMaxDiscountPercent of the subtotal (OQ-15). */
 export const staffDiscountLimit = (subtotal: number, maxPercent: number) => Math.floor((subtotal * maxPercent) / 100);
 
-/** Splits `total` over `weights` in proportion, in whole units, summing exactly (largest remainder). */
-export function allocate(total: number, weights: number[]): number[] {
-  const sum = weights.reduce((n, w) => n + w, 0);
-  if (sum <= 0 || total <= 0) return weights.map(() => 0);
-  const exact = weights.map((w) => (total * w) / sum);
-  const out = exact.map(Math.floor);
-  let left = total - out.reduce((n, v) => n + v, 0);
-  const order = exact.map((v, i) => [v - Math.floor(v), i] as const).sort((a, b) => b[0] - a[0] || a[1] - b[1]);
-  for (const [, i] of order) {
-    if (left <= 0) break;
-    out[i]! += 1;
-    left -= 1;
-  }
-  return out;
-}
-
 export function taxOn(amount: number, percentBp: number, mode: TaxMode): { tax: number; total: number } {
   if (mode === 'none' || percentBp <= 0) return { tax: 0, total: amount };
   if (mode === 'inclusive') return { tax: amount - Math.round((amount * 10_000) / (10_000 + percentBp)), total: amount };
@@ -155,19 +142,18 @@ export function priceCart(lines: PriceableLine[], settings: PricingSettings, dis
       ...(line.type === 'rental' && line.startDate && line.endDate ? { rentalDays: rentalDays(line.startDate, line.endDate) } : {}),
     };
   });
-  const sumWhere = (type: 'sale' | 'rental') => priced.reduce((n, l, i) => (lines[i]!.type === type ? n + l.total : n), 0);
-  const saleTotal = sumWhere('sale');
-  const rentalTotal = sumWhere('rental');
+  // The totals come from the one invoice function (D-198), so the register, the invoice and the reports agree.
+  const t = invoiceTotals({ lines: priced.map((l, i) => ({ kind: lines[i]!.type, gross: l.gross ?? 0, discount: l.discount, tax: l.tax, total: l.total, deposit: l.deposit })) });
   return {
     lines: priced,
-    subtotal,
-    discount: discountTotal,
-    tax: priced.reduce((n, l) => n + l.tax, 0),
-    total: saleTotal + rentalTotal,
-    saleTotal,
-    rentalTotal,
-    depositDue: priced.reduce((n, l) => n + l.deposit, 0),
-    minPayNow: saleTotal + Math.ceil((rentalTotal * (settings.rental.minAdvanceBp ?? 0)) / 10_000),
+    subtotal: t.subtotal,
+    discount: t.discount,
+    tax: t.tax,
+    total: t.goodsTotal,
+    saleTotal: t.saleTotal,
+    rentalTotal: t.rentalTotal,
+    depositDue: t.depositDue,
+    minPayNow: t.saleTotal + Math.ceil((t.rentalTotal * (settings.rental.minAdvanceBp ?? 0)) / 10_000),
     taxMode: settings.tax.mode,
     taxRate: rate ? { label: rate.label, percentBp: rate.percentBp } : null,
     priced: gross.every((g) => g !== null),

@@ -1,0 +1,16 @@
+# Static analysis (B8, CI job "security") covers shipped code. This file replaces Semgrep's
+# defaults, so the usual folders are listed too.
+node_modules/
+.next/
+.data/
+coverage/
+e2e/
+scripts/e2e/
+docs/
+public/
+src/services/mock/
+*.server-test.ts
+*.test.ts
+*.test.tsx
+src/server/test/
+package-lock.json

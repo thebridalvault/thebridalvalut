@@ -49,7 +49,7 @@ export function AttractScreen() {
   const begin = () => router.push('/kiosk/catalogue');
 
   return (
-    <main id="main" className="on-dark safe-area relative flex flex-1 flex-col overflow-hidden bg-ink text-white">
+    <main id="main" data-motion-id="kiosk-attract" className="on-dark safe-area relative flex flex-1 flex-col overflow-hidden bg-ink text-white">
       {/* The whole screen is the way in; the visible button is the same action for keyboards and screen readers. */}
       <button type="button" tabIndex={-1} aria-hidden="true" onClick={begin} className="absolute inset-0 z-0 cursor-default" />
 

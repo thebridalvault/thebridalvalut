@@ -1,6 +1,4 @@
-import { API_MODE } from './config';
 import { http } from './http';
-import { lazyService } from './lazy';
 import type { WishlistDTO, WishlistItem, WishlistQueueEntry } from './types';
 
 /** api-contract.md §3.8, staff side. */
@@ -16,10 +14,11 @@ export interface WishlistsService {
 }
 
 const liveWishlists: WishlistsService = {
-  queue: () => http.get('/api/wishlists', { status: 'open' }),
+  // Polled every few seconds: it must not keep an idle POS session alive.
+  queue: () => http.get('/api/wishlists', { status: 'open' }, { background: true }),
   get: (code) => http.get(`/api/wishlists/${encodeURIComponent(code)}`),
   claim: (code) => http.post(`/api/wishlists/${encodeURIComponent(code)}/claim`),
   dismiss: (code) => http.post(`/api/wishlists/${encodeURIComponent(code)}/dismiss`),
 };
 
-export const wishlists: WishlistsService = API_MODE === 'live' ? liveWishlists : lazyService(() => import('./mock/wishlists').then((m) => m.mockWishlists));
+export const wishlists: WishlistsService = liveWishlists;

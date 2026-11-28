@@ -16,6 +16,7 @@ import { cn } from '@/lib/cn';
 import { playScanSound } from '@/lib/scan-sound';
 import { api, errorMessage, isApiError, type ProductDTO } from '@/services';
 import { toCartProduct, usePosCart, usePosScanner } from '@/stores/usePosCart';
+import { useKioskQueueCount } from './KioskQueue';
 import { usePos } from './PosContext';
 import { ScanField, type ScanFieldStatus } from './ScanField';
 
@@ -34,6 +35,7 @@ const STATUS_TEXT: Record<string, string> = { archived: 'inactive', out_of_servi
 export function ScanPanel({ onWishlistCode, onWishlistIntent }: { onWishlistCode: (code?: string) => void; onWishlistIntent?: () => void }) {
   const { money, isAdmin } = usePos();
   const online = useOnline();
+  const queued = useKioskQueueCount();
   const [text, setText] = useState('');
   const q = useDebouncedValue(text.trim(), 150);
   const [status, setStatus] = useState<ScanFieldStatus | null>(null);
@@ -211,8 +213,12 @@ export function ScanPanel({ onWishlistCode, onWishlistIntent }: { onWishlistCode
                 Offline: only items already scanned on this terminal can be added.
               </p>
             )}
-            <Button variant="outline" lift={false} leftIcon={<Gift className="size-4" />} onClick={() => onWishlistCode()} onPointerEnter={onWishlistIntent} onFocus={onWishlistIntent}>
-              Kiosk lists <kbd className="ml-1 rounded-sm border border-line-strong px-1 text-xs">F9</kbd>
+            <Button variant="outline" lift={false} leftIcon={<Gift className="size-4" />} onClick={() => onWishlistCode()} onPointerEnter={onWishlistIntent} onFocus={onWishlistIntent} aria-keyshortcuts="F9">
+              Kiosk lists
+              {/* D-212: the waiting count moved here from the top bar. */}
+              <span className={cn('min-w-6 rounded-full px-1.5 text-center text-sm tabular', queued ? 'bg-ink font-semibold text-white' : 'bg-surface-sunken text-fg-secondary')}>{queued ?? '–'}</span>
+              <span className="sr-only"> waiting</span>
+              <kbd className="ml-1 rounded-sm border border-line-strong px-1 text-xs">F9</kbd>
             </Button>
           </div>
         ) : !online && !search.data ? (

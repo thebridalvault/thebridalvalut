@@ -12,6 +12,7 @@ import type { StoreSettings } from '@/validators/settings';
 import type { Measurements } from '@/validators/customer';
 import type { CancelReason, ReturnCondition } from '@/lib/booking-constants';
 import type { IdProofKind } from '@/lib/customer-constants';
+import type { RevenueGroup } from '@/lib/reports';
 
 export type { StoreSettings };
 export type { ProductStatus };
@@ -34,18 +35,44 @@ export interface UserDTO {
   id: string;
   name: string;
   email: string;
+  /** Mobile with country code; required on invite, absent on accounts made before it was asked for. */
+  phone?: string;
   role: UserRole;
   status: UserStatus;
   lastLoginAt?: string;
   /** D-79: the active invite or reset link's metadata (never the token). Absent = no live link. */
   invite?: { purpose: 'invite' | 'reset'; expiresAt: string };
+  /** B2: set while sign-in is locked after too many wrong passwords (an admin can unlock). */
+  lockedUntil?: string;
   createdAt: string;
+}
+
+/* ---------- account security (B2, /account/security) ---------- */
+
+/** GET /api/me/sessions: one signed-in device. */
+export interface DeviceSession {
+  id: string;
+  /** This browser. */
+  current: boolean;
+  /** "Chrome on macOS" (raw IPs are never stored, so none is shown). */
+  device: string;
+  createdAt: string;
+  lastSeenAt: string;
+}
+
+/** GET /api/users/directory (D-208): active team members, readable by Staff. */
+export interface StaffDirectoryEntry {
+  id: string;
+  name: string;
+  role: UserRole;
 }
 
 /** D-79: returned once when a link is created or rotated; the server stores only its hash. */
 export interface InviteLink {
   url: string;
   expiresAt: string;
+  /** Invites only (D-320): sent on WhatsApp, tried and failed, or off (WhatsApp not set up, or no number). */
+  whatsapp?: 'sent' | 'failed' | 'off';
 }
 
 /* ---------- catalogue (§3.4) ---------- */
@@ -91,6 +118,19 @@ export interface ProductBulkResult {
   skipped: { id: string; name: string; reason: string }[];
 }
 
+/** GET /api/products/labels (B3): what a printed label needs. */
+export interface ProductLabel {
+  id: string;
+  sku: string;
+  name: string;
+  barcode: string;
+  sellable: boolean;
+  rentable: boolean;
+  salePrice?: number;
+  rentalPrice?: number;
+  rentalPriceUnit: 'per_rental' | 'per_day';
+}
+
 /** D-101: GET /api/products/facets, the values the size and colour filters offer. */
 export interface ProductFacets {
   sizes: string[];
@@ -99,7 +139,7 @@ export interface ProductFacets {
 
 /**
  * GET /api/products/[id]/availability. Windows carry `endDate`, `bufferDays` and who booked
- * (additive, like GET /api/calendar), so a timeline can split rented days from cleaning days.
+ * (additive), so the product availability timeline (AD-04) can split rented days from cleaning days.
  * `blockedUntil` is the effective end: an overdue item keeps blocking until today + buffer (D-89).
  */
 export interface AvailabilityWindow {
@@ -146,6 +186,18 @@ export interface CustomerDTO {
   measurements?: Measurements;
   /** D-152: the day the current measurements were taken. */
   measuredOn?: IsoDay;
+  /**
+   * B4 (D-293): `phone` and `email` are masked ("•••• 3456", "a•••@gmail.com"); the full values
+   * come from customers.contact(), which needs customers:read_pii and is audited.
+   */
+  contactMasked?: boolean;
+}
+
+/** GET /api/customers/[id]/contact (B4): the full values. Audited on every call. */
+export interface CustomerContact {
+  phone?: string;
+  email?: string;
+  address?: string;
 }
 
 /* ---------- customer profile (Phase 7) ---------- */
@@ -244,6 +296,8 @@ export interface OrderDTO {
   balanceDue: number;
   depositHeld: number;
   createdBy: { id: string; name: string };
+  /** Who closed the sale (D-207); absent = not assigned. */
+  salesStaff?: { id: string; name: string };
   createdAt: string;
 }
 
@@ -447,30 +501,6 @@ export interface ExtendQuote {
   perLine: { lineIndex: number; fee: number; blockedUntil: IsoDay }[];
 }
 
-/** GET /api/calendar (§3.7): products and their blocking windows (effective, D-89). */
-export interface CalendarWindow {
-  productId: string;
-  bookingId: string;
-  bookingNumber: string;
-  customerName: string;
-  status: BookingStatus;
-  qty: number;
-  blockedFrom: IsoDay;
-  endDate: IsoDay;
-  blockedUntil: IsoDay;
-  bufferDays: number;
-  /** Still out after its end date: blockedUntil runs to today + buffer. */
-  overdue: boolean;
-}
-
-export interface CalendarDTO {
-  from: IsoDay;
-  to: IsoDay;
-  today: IsoDay;
-  products: { id: string; name: string; sku: string; stockQty: number; usableQty: number; status: ProductStatus }[];
-  windows: CalendarWindow[];
-}
-
 export interface AuditDTO {
   at: string;
   actor: { type: 'user' | 'device' | 'system'; id: string; name: string };
@@ -526,17 +556,173 @@ export interface DashboardDTO {
 /* ---------- reports (§3.9, D-78) ---------- */
 
 export interface RevenueRow {
+  /** The day, or the first day of the week or month (Phase 9, D-203). */
   day: IsoDay;
+  /** Last day of a week or month bucket (inside the period). Absent for daily rows. */
+  until?: IsoDay;
   sales: number;
   /** Rental charges plus late, damage and extension fees. */
   rentals: number;
 }
 
+export interface RevenueTotals {
+  sales: number;
+  rentals: number;
+  total: number;
+}
+
 export interface RevenueReport {
   from: IsoDay;
   to: IsoDay;
+  /** D-203: how rows are grouped (default day). */
+  group?: RevenueGroup;
   rows: RevenueRow[];
-  totals: { sales: number; rentals: number; total: number };
+  totals: RevenueTotals;
+  /** The comparison period, grouped the same way (D-203). */
+  comparison?: { from: IsoDay; to: IsoDay; rows: RevenueRow[]; totals: RevenueTotals };
+}
+
+/** D-203: one product's rentals and sales in the period. */
+export interface ItemReportRow {
+  productId: string;
+  name: string;
+  sku: string;
+  categoryId: string;
+  categoryName: string;
+  status: ProductStatus;
+  rentable: boolean;
+  sellable: boolean;
+  /** Rental lines that start in the period. */
+  rentals: number;
+  /** Booked value of those lines (their snapshot totals), not cash taken. */
+  rentalRevenue: number;
+  /** Units × days out with a customer inside the period (start to end; overdue items count to today). */
+  rentedDays: number;
+  /** Units in stock × days in the period, for rentable products. */
+  availableDays: number;
+  utilisationBp: number;
+  unitsSold: number;
+  /** Sale lines in sale orders made in the period, after discount. */
+  saleRevenue: number;
+  /** rentalRevenue + saleRevenue. */
+  revenue: number;
+}
+
+export interface CategoryReportRow {
+  categoryId: string;
+  name: string;
+  products: number;
+  rentals: number;
+  rentalRevenue: number;
+  rentedDays: number;
+  availableDays: number;
+  utilisationBp: number;
+  unitsSold: number;
+  saleRevenue: number;
+}
+
+export interface ItemsTotals {
+  rentals: number;
+  rentalRevenue: number;
+  unitsSold: number;
+  saleRevenue: number;
+  utilisationBp: number;
+}
+
+export interface ItemsReport {
+  from: IsoDay;
+  to: IsoDay;
+  rows: ItemReportRow[];
+  categories: CategoryReportRow[];
+  totals: ItemsTotals;
+  comparison?: { from: IsoDay; to: IsoDay; totals: ItemsTotals };
+}
+
+/** D-203: money still owed and deposits still held, as of today (no period). */
+export interface BalancesReport {
+  asOf: IsoDay;
+  balances: BookingSummary[];
+  deposits: BookingSummary[];
+  totals: { balanceDue: number; withBalance: number; depositHeld: number; withDeposit: number };
+}
+
+export interface OverdueRow {
+  booking: BookingSummary;
+  /** The latest end date among lines still out. */
+  dueDate: IsoDay;
+  daysLate: number;
+  /** Late fee if everything came back today, by the store's rule (an estimate until the return). */
+  lateFeeSoFar: number;
+}
+
+export interface LateFeeTotals {
+  /** Late fees taken in the period, paid in money or from the deposit (D-151). */
+  collected: number;
+  fromDeposit: number;
+  /** Late fees charged on returns processed in the period. */
+  charged: number;
+  /** Return records (items) back after their end date in the period. */
+  lateReturns: number;
+}
+
+export interface OverdueReport {
+  from: IsoDay;
+  to: IsoDay;
+  today: IsoDay;
+  overdue: OverdueRow[];
+  lateFees: LateFeeTotals;
+  comparison?: { from: IsoDay; to: IsoDay; lateFees: LateFeeTotals };
+}
+
+export interface StaffReportRow {
+  userId: string;
+  name: string;
+  role: 'admin' | 'staff';
+  status: 'active' | 'invited' | 'deactivated';
+  saleOrders: number;
+  rentalOrders: number;
+  /** saleOrders + rentalOrders: checkouts this person completed. */
+  ordersHandled: number;
+  pickups: number;
+  /** Items checked back in. */
+  returns: number;
+  /** Money this person took for sales, rentals and fees, minus refunds they gave (D-78: deposits excluded). */
+  takenIn: number;
+  /** ordersHandled in the comparison period. */
+  previousOrders?: number;
+  /* Sales closed (D-207): orders this person was picked as "Closed by" at checkout. */
+  closedOrders: number;
+  closedSales: number;
+  closedRentals: number;
+  /** Checkout totals of the orders closed (deposits and later fees excluded). */
+  closedValue: number;
+  /** closedValue / closedOrders, rounded; 0 with no orders. */
+  avgClosedValue: number;
+  /** Share of the team's assigned value closed, in basis points. */
+  closedShareBp: number;
+  /** closedValue in the comparison period. */
+  previousClosedValue?: number;
+}
+
+export interface StaffReportTotals {
+  ordersHandled: number;
+  pickups: number;
+  returns: number;
+  takenIn: number;
+  /** Orders with a "Closed by", and their value. */
+  closedOrders: number;
+  closedValue: number;
+  /** Orders checked out without a "Closed by" (D-207), and their value. */
+  unassignedOrders: number;
+  unassignedValue: number;
+}
+
+export interface StaffReport {
+  from: IsoDay;
+  to: IsoDay;
+  rows: StaffReportRow[];
+  totals: StaffReportTotals;
+  comparison?: { from: IsoDay; to: IsoDay; totals: StaffReportTotals };
 }
 
 /* ---------- public settings (§3.9) ---------- */
@@ -622,6 +808,28 @@ export interface PosSettings {
 }
 
 /** POST /api/orders (D-191): a mixed cart makes both, in one transaction. */
+/** One bill of a quote (B5): priced on the server from the products and StoreSettings. */
+export interface QuoteTotals {
+  subtotal: number;
+  discount: number;
+  tax: number;
+  total: number;
+  depositDue: number;
+  taxRate: { label: string; percentBp: number } | null;
+  lines: { lineIndex: number; gross: number; discount: number; tax: number; total: number; deposit: number; rentalDays?: number }[];
+}
+
+/** POST /api/orders/quote (B5): what checkout would charge and whether every line is still free. Nothing is held. */
+export interface OrderQuote {
+  sale?: QuoteTotals;
+  rental?: QuoteTotals;
+  depositDue: number;
+  /** Least that must be paid now: the sale in full plus the minimum rental advance. */
+  minPayNow: number;
+  /** Per line, with the next free start for a rental that isn't free (D-121). */
+  availability: AvailabilityCheckResult;
+}
+
 export interface CheckoutResult {
   sale?: { order: OrderDTO; invoiceNumber: string; payments: PaymentDTO[] };
   rental?: { order: OrderDTO; booking: BookingDTO; bookingNumber: string; payments: PaymentDTO[]; receipt?: ReceiptDTO };
@@ -746,5 +954,28 @@ export interface WishlistCreated {
   code: string;
   /** `TBV-WL:<code>` (D-134); the POS scan field opens the loader with it. */
   qrPayload: string;
+  expiresAt: string;
+}
+
+/* ---------- kiosk devices (B6, AD-07, K-01) ---------- */
+
+/** GET /api/devices: a kiosk tablet. Codes and tokens are never returned after creation. */
+export interface DeviceDTO {
+  id: string;
+  name: string;
+  pairedAt?: string;
+  lastSeenAt?: string;
+  revokedAt?: string;
+  /** A pairing code is out and not used yet. */
+  pairingPending: boolean;
+  /** When that code stops working (only while pending). */
+  pairingExpiresAt?: string;
+  createdAt: string;
+}
+
+/** POST /api/devices and POST /api/devices/[id]/code: the code is shown once, never again. */
+export interface DevicePairingCode {
+  device: DeviceDTO;
+  pairingCode: string;
   expiresAt: string;
 }

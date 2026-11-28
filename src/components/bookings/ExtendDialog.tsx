@@ -14,13 +14,16 @@ import { Switch } from '@/components/ui/Switch';
 import { Textarea } from '@/components/ui/Textarea';
 import { useToast } from '@/components/ui/Toast';
 import { useIdempotencyKey } from '@/hooks/useIdempotencyKey';
+import { useOnline } from '@/hooks/useOnline';
 import { useQuery } from '@/hooks/useQuery';
+import { OFFLINE_REASON } from '@/lib/booking-actions';
 import { addDays, diffDays, type IsoDay } from '@/lib/day';
 import { api, errorMessage, isApiError } from '@/services';
 import { MethodField, StoreMoneyField } from './fields';
 import type { FlowDialogProps } from './PickupDialog';
-import { afterBookingChange, bookingDates } from './shared';
+import { afterBookingChange, bookingDates, useConflictReload } from './shared';
 import { receiptToast } from '@/components/print/Receipts';
+import { usePaths } from '@/components/shells/paths';
 
 /** BOOKING_CONFLICT details from POST /api/bookings/[id]/extend (E2). */
 interface ExtendConflict {
@@ -44,6 +47,7 @@ const QUICK = [1, 2, 3, 7];
 export function ExtendDialog({ data, settings, today, onClose }: FlowDialogProps) {
   const b = data.booking;
   const { money, day } = useStore();
+  const online = useOnline();
   const { toast } = useToast();
   const key = useIdempotencyKey();
   const { end: currentEnd } = bookingDates(b);
@@ -56,6 +60,7 @@ export function ExtendDialog({ data, settings, today, onClose }: FlowDialogProps
   const [maxEnd, setMaxEnd] = useState<IsoDay | null>(null);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const reportConflict = useConflictReload();
 
   const quote = useQuery(`extend-quote:${b.id}:${newEnd}`, () => api.bookings.extend(b.id, { dryRun: true, newEndDate: newEnd }), { revalidateOnFocus: false });
   const conflict = isApiError(quote.error, 'BOOKING_CONFLICT') ? (quote.error.details as unknown as ExtendConflict) : null;
@@ -84,6 +89,7 @@ export function ExtendDialog({ data, settings, today, onClose }: FlowDialogProps
       // Someone booked the item since the quote: show the fresh conflict.
       if (isApiError(e, 'BOOKING_CONFLICT')) quote.reload();
       setError(errorMessage(e));
+      reportConflict(e);
     } finally {
       setSaving(false);
     }
@@ -112,8 +118,8 @@ export function ExtendDialog({ data, settings, today, onClose }: FlowDialogProps
             loading={saving}
             loadingText="Saving…"
             onClick={() => void confirm()}
-            disabled={!current || Boolean(blocked) || (collectNow && payAmount > 0 && !pay.method)}
-            disabledReason={conflict ? 'The items aren’t free for those days.' : !current ? 'Checking availability…' : 'Choose how the fee is paid.'}
+            disabled={!online || !current || Boolean(blocked) || (collectNow && payAmount > 0 && !pay.method)}
+            disabledReason={!online ? OFFLINE_REASON : conflict ? 'The items aren’t free for those days.' : !current ? 'Checking availability…' : 'Choose how the fee is paid.'}
           >
             {`Extend to ${day(newEnd)}${fee > 0 ? ` · fee ${money(fee)}` : ''}`}
           </Button>
@@ -202,6 +208,7 @@ export function ExtendDialog({ data, settings, today, onClose }: FlowDialogProps
 }
 
 function ConflictExplanation({ conflict, requested, onUseLatest }: { conflict: ExtendConflict; requested: IsoDay; onUseLatest: (d: IsoDay) => void }) {
+  const paths = usePaths();
   const { day } = useStore();
   const canExtend = conflict.latestEnd > conflict.currentEnd;
   const long = (d: IsoDay) => day(d, { weekday: 'short', day: 'numeric', month: 'short' });
@@ -228,7 +235,7 @@ function ConflictExplanation({ conflict, requested, onUseLatest }: { conflict: E
                   .map((c, i) => (
                     <span key={i}>
                       {i > 0 && '; '}is booked by{' '}
-                      <Link href={`/admin/bookings/${c.bookingId}`} className="font-medium underline underline-offset-4">
+                      <Link href={paths.booking(c.bookingId!)} className="font-medium underline underline-offset-4">
                         {c.customerName} ({c.bookingNumber})
                       </Link>{' '}
                       from {long(c.startDate ?? c.blockedFrom)}

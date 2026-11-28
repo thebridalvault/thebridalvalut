@@ -15,6 +15,8 @@ import { useSession } from '@/components/auth/SessionProvider';
 import { ROLE_HOME, roleCanAccess } from '@/lib/auth/redirect';
 import { RoleGate } from '@/components/auth/RoleGate';
 import { SessionExpiredModal } from '@/components/auth/SessionExpiredModal';
+import { ForbiddenNotice } from '@/components/auth/ForbiddenNotice';
+import { StepUpDialog } from '@/components/auth/StepUpDialog';
 import { UserMenu } from '@/components/auth/UserMenu';
 import { StoreProvider } from '@/components/settings/StoreProvider';
 import { Drawer } from '@/components/ui/Drawer';
@@ -181,13 +183,15 @@ export function AdminShell({ children, actions }: AdminShellProps) {
               <UserMenu asMenu />
             </div>
           </header>
-          <OfflineBanner message="Changes can't be saved until the connection is back." />
+          <OfflineBanner message="Changes can’t be saved until the connection is back." />
           <main id="main" tabIndex={-1} className="mx-auto w-full max-w-content flex-1 px-4 py-6 outline-none lg:px-8 lg:py-8">
             <RequireRole roles={roleCanAccess('staff', pathname) ? ['admin', 'staff'] : ['admin']}>{children}</RequireRole>
           </main>
         </div>
 
         <SessionExpiredModal />
+        <StepUpDialog />
+        <ForbiddenNotice />
         <Drawer open={navOpen} onOpenChange={setNavOpen} title="Navigation" hideTitle side="left" className="max-w-sidebar">
           <div className="flex flex-col gap-6">
             <Brand size="md" />

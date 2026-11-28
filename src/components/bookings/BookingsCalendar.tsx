@@ -14,6 +14,7 @@ import { eachDay, startOfMonth, type IsoDay } from '@/lib/day';
 import { api, errorMessage, type BookingSummary } from '@/services';
 import { OverdueBadge } from './shared';
 import { calendarRange, type CalendarMode } from './views';
+import { usePaths } from '@/components/shells/paths';
 
 /*
  * Calendar view of the bookings list (Phase 7): what happens each day. A pickup is a booking's
@@ -159,16 +160,17 @@ export function BookingsCalendar({ mode, anchor, today, status, q, onOpenWeek }:
           })}
         </ol>
       )}
-      <p className="text-sm text-fg-subtle">Whole store days. The return day is the last rented day; the cleaning buffer comes after it (see the timeline).</p>
+      <p className="text-sm text-fg-subtle">Whole store days. The return day is the last rented day; the cleaning buffer comes after it (see the item’s availability in Inventory).</p>
     </div>
   );
 }
 
 function EventChip({ booking: b, kind }: { booking: BookingSummary; kind: 'pickup' | 'return' }) {
+  const paths = usePaths();
   const Icon = kind === 'pickup' ? ArrowUpFromLine : ArrowDownToLine;
   return (
     <Link
-      href={`/admin/bookings/${b.id}`}
+      href={paths.booking(b.id)}
       title={`${kind === 'pickup' ? 'Pickup' : 'Return'}: ${b.customerName} · ${b.bookingNumber}`}
       className={cn('flex min-h-6 min-w-0 items-center gap-1 rounded-sm px-1 text-xs hover:bg-surface-sunken', kind === 'return' && b.overdueDays ? 'bg-danger-subtle text-danger-text' : 'bg-surface-muted text-fg', focusRing)}
     >
@@ -181,6 +183,7 @@ function EventChip({ booking: b, kind }: { booking: BookingSummary; kind: 'picku
 }
 
 function EventList({ title, kind, items, today }: { title: string; kind: 'pickup' | 'return'; items: BookingSummary[]; today?: IsoDay }) {
+  const paths = usePaths();
   if (!items.length) return null;
   const Icon = kind === 'pickup' ? ArrowUpFromLine : ArrowDownToLine;
   return (
@@ -192,7 +195,7 @@ function EventList({ title, kind, items, today }: { title: string; kind: 'pickup
       <ul className="flex flex-col gap-1">
         {items.map((b) => (
           <li key={b.id}>
-            <Link href={`/admin/bookings/${b.id}`} className={cn('flex flex-col rounded-sm border border-line px-2 py-1 text-xs hover:bg-surface-muted', focusRing)}>
+            <Link href={paths.booking(b.id)} className={cn('flex flex-col rounded-sm border border-line px-2 py-1 text-xs hover:bg-surface-muted', focusRing)}>
               <span className="truncate font-medium text-fg">{b.customerName}</span>
               <span className="truncate text-fg-secondary">
                 {b.firstItemName}

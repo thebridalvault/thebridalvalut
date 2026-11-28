@@ -3,10 +3,11 @@
 import { AlertTriangle, CheckCircle2, CircleDashed, Clock } from 'lucide-react';
 import { StoreMoney } from '@/components/settings/StoreProvider';
 import { Badge } from '@/components/ui/Badge';
+import { useApiError } from '@/hooks/useApiError';
 import { invalidate, setQueryData, useQuery } from '@/hooks/useQuery';
 import type { ActionContext } from '@/lib/booking-actions';
 import type { IsoDay } from '@/lib/day';
-import { api, type BookingDetailResponse, type BookingDTO, type BookingSummary } from '@/services';
+import { api, isApiError, type BookingDetailResponse, type BookingDTO, type BookingSummary } from '@/services';
 
 /* Pieces shared by the bookings list, the booking page and its action dialogs (Phase 7). */
 
@@ -19,11 +20,24 @@ export function usePosSettings() {
 
 /**
  * After any booking action: put the fresh booking in the cache and refresh everything that
- * shows it (lists, tab counts, the timeline, the dashboard, availability, the customer page).
+ * shows it (lists, tab counts, the calendar, the dashboard, availability, the customer page).
  */
 export function afterBookingChange(res: BookingDetailResponse) {
   void setQueryData(bookingKey(res.booking.id), res);
   for (const prefix of ['bookings', 'booking-counts', 'calendar', 'bookings-range', 'dashboard', 'recent-bookings', 'availability', `customer:${res.booking.customer.id}`, 'customers', 'products']) void invalidate(prefix);
+}
+
+/**
+ * For the action dialogs' catch blocks: a 409 (the booking moved on in another tab or till,
+ * INVALID_TRANSITION, a racing payment) also gets the shared toast with Reload (D-372); the
+ * dialog keeps showing its own inline message.
+ */
+export function useConflictReload() {
+  const report = useApiError();
+  return (e: unknown) => {
+    // BOOKING_CONFLICT is shown by the dialog itself, with the fresh dates.
+    if (isApiError(e) && e.isConflict && e.code !== 'BOOKING_CONFLICT') report(e, { reloadPrefix: 'booking' });
+  };
 }
 
 const minDay = (days: IsoDay[]) => days.reduce((m, d) => (d < m ? d : m));

@@ -9,6 +9,7 @@ import { Card } from '@/components/ui/Card';
 import { Modal } from '@/components/ui/Modal';
 import { useQuery } from '@/hooks/useQuery';
 import { api, type CustomerDTO, type DuplicateSuggestion } from '@/services';
+import { usePaths } from '@/components/shells/paths';
 
 const MERGE_NOT_READY = 'Merging isn’t connected yet. It needs POST /api/customers/[id]/merge (Admin), planned for a later phase.';
 
@@ -19,6 +20,7 @@ const MERGE_NOT_READY = 'Merging isn’t connected yet. It needs POST /api/custo
  * suggestion for this visit only.
  */
 export function DuplicatesCard({ customer }: { customer: CustomerDTO }) {
+  const paths = usePaths();
   const { data } = useQuery(`customer-duplicates:${customer.id}`, () => api.customers.duplicates(customer.id));
   const [dismissed, setDismissed] = useState<string[]>([]);
   const [review, setReview] = useState<DuplicateSuggestion | null>(null);
@@ -35,7 +37,7 @@ export function DuplicatesCard({ customer }: { customer: CustomerDTO }) {
         {items.map((d) => (
           <li key={d.customer.id} className="flex flex-wrap items-center justify-between gap-2">
             <span>
-              <Link href={`/admin/customers/${d.customer.id}`} className="font-medium text-fg underline underline-offset-4">
+              <Link href={paths.customer(d.customer.id)} className="font-medium text-fg underline underline-offset-4">
                 {d.customer.name}
               </Link>{' '}
               <span className="text-fg-secondary">has the same {d.matchedOn.join(' and ')}.</span>

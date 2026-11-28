@@ -13,13 +13,15 @@ import { RadioGroup } from '@/components/ui/RadioGroup';
 import { Textarea } from '@/components/ui/Textarea';
 import { useToast } from '@/components/ui/Toast';
 import { useIdempotencyKey } from '@/hooks/useIdempotencyKey';
+import { useOnline } from '@/hooks/useOnline';
+import { OFFLINE_REASON } from '@/lib/booking-actions';
 import { CANCEL_REASON_LABEL, CANCEL_REASONS, DEPOSIT_OFFSET_METHOD, type CancelReason } from '@/lib/booking-constants';
 import { diffDays } from '@/lib/day';
 import type { OrderPaymentInput } from '@/validators/booking';
 import { api, errorMessage, isApiError, type PaymentKind } from '@/services';
 import { MethodField, StoreMoneyField } from './fields';
 import type { FlowDialogProps } from './PickupDialog';
-import { afterBookingChange, bookingDates, bookingKey } from './shared';
+import { afterBookingChange, bookingDates, bookingKey, useConflictReload } from './shared';
 import { receiptToast } from '@/components/print/Receipts';
 import { invalidate } from '@/hooks/useQuery';
 
@@ -27,6 +29,7 @@ import { invalidate } from '@/hooks/useQuery';
 
 /** P-11: reason required; refunds are the staff's choice, capped at what was paid (OQ-17). */
 export function CancelDialog({ data, settings, onClose }: FlowDialogProps) {
+  const online = useOnline();
   const b = data.booking;
   const { money } = useStore();
   const { toast } = useToast();
@@ -38,6 +41,7 @@ export function CancelDialog({ data, settings, onClose }: FlowDialogProps) {
   const [deposit, setDeposit] = useState<{ amount: number | null; method: string }>({ amount: b.depositHeld, method: methods[0] ?? '' });
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const conflict = useConflictReload();
 
   const problems = [!reason && 'Choose a reason.', reason === 'other' && note.trim().length < 3 && 'Say why the booking is cancelled.'].filter(Boolean) as string[];
   const refundAmount = refund.amount ?? 0;
@@ -66,6 +70,7 @@ export function CancelDialog({ data, settings, onClose }: FlowDialogProps) {
     } catch (e) {
       if (!isApiError(e, 'NETWORK')) key.reset();
       setError(errorMessage(e));
+      conflict(e);
       throw e;
     }
   }
@@ -78,6 +83,7 @@ export function CancelDialog({ data, settings, onClose }: FlowDialogProps) {
       title={`Cancel booking ${b.bookingNumber}?`}
       description={`The items are released at once for other bookings. This can’t be undone: re-renting means a new booking.`}
       confirmLabel={refundAmount + depositAmount > 0 ? `Cancel and refund ${money(refundAmount + depositAmount)}` : 'Cancel booking'}
+      confirmDisabledReason={online ? undefined : OFFLINE_REASON}
       cancelLabel="Keep booking"
       onConfirm={confirm}
     >
@@ -109,6 +115,7 @@ export function CancelDialog({ data, settings, onClose }: FlowDialogProps) {
 
 /** Ends the cleaning. Early (before the last cleaning day) frees the item sooner, so a reason is required (D-149). */
 export function CompleteDialog({ data, today, onClose }: FlowDialogProps) {
+  const online = useOnline();
   const b = data.booking;
   const { day } = useStore();
   const { toast } = useToast();
@@ -118,6 +125,7 @@ export function CompleteDialog({ data, today, onClose }: FlowDialogProps) {
   const [note, setNote] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const conflict = useConflictReload();
 
   async function confirm() {
     setSubmitted(true);
@@ -129,6 +137,7 @@ export function CompleteDialog({ data, today, onClose }: FlowDialogProps) {
       toast({ tone: 'success', title: 'Marked cleaned', description: 'The booking is completed and the items can be booked again.' });
     } catch (e) {
       setError(errorMessage(e));
+      conflict(e);
       throw e;
     }
   }
@@ -140,6 +149,7 @@ export function CompleteDialog({ data, today, onClose }: FlowDialogProps) {
       title="Mark as cleaned and ready?"
       description={early ? `Cleaning was booked until ${day(blockedUntil, { weekday: 'short', day: 'numeric', month: 'short' })}. Marking it ready now frees ${daysEarly === 1 ? '1 cleaning day' : `${daysEarly} cleaning days`} early, and it’s recorded in the history.` : 'This completes the booking. The items stop blocking the calendar.'}
       confirmLabel="Mark cleaned"
+      confirmDisabledReason={online ? undefined : OFFLINE_REASON}
       confirmVariant="dark"
       confirmIcon={<CheckCheck className="size-4" />}
       onConfirm={confirm}
@@ -165,6 +175,7 @@ const DUE_KINDS: { kind: OrderPaymentInput['kind']; label: string }[] = [
 
 /** POST /api/orders/[id]/payments: what's still due, by kind (charges minus what came in for each). */
 export function PaymentDialog({ data, settings, onClose }: FlowDialogProps) {
+  const online = useOnline();
   const b = data.booking;
   const { money } = useStore();
   const { toast } = useToast();
@@ -183,6 +194,7 @@ export function PaymentDialog({ data, settings, onClose }: FlowDialogProps) {
   const [reference, setReference] = useState('');
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const conflict = useConflictReload();
   const value = amount ?? 0;
 
   async function confirm() {
@@ -199,6 +211,7 @@ export function PaymentDialog({ data, settings, onClose }: FlowDialogProps) {
     } catch (e) {
       if (!isApiError(e, 'NETWORK')) key.reset();
       setError(errorMessage(e));
+      conflict(e);
     } finally {
       setSaving(false);
     }
@@ -216,7 +229,7 @@ export function PaymentDialog({ data, settings, onClose }: FlowDialogProps) {
           <Button variant="ghost" onClick={onClose} disabled={saving}>
             Cancel
           </Button>
-          <Button variant="primary" leftIcon={<Banknote className="size-4" />} loading={saving} loadingText="Saving…" onClick={() => void confirm()} disabled={!kind || value <= 0 || !method} disabledReason="Enter an amount and a method.">
+          <Button variant="primary" leftIcon={<Banknote className="size-4" />} loading={saving} loadingText="Saving…" onClick={() => void confirm()} disabled={!online || !kind || value <= 0 || !method} disabledReason={online ? "Enter an amount and a method." : OFFLINE_REASON}>
             {value > 0 && method ? `Record ${money(value)} by ${method}` : 'Record payment'}
           </Button>
         </>
@@ -254,6 +267,7 @@ export function PaymentDialog({ data, settings, onClose }: FlowDialogProps) {
 
 /** POST /api/orders/[id]/refunds (Admin only): money paid or the deposit held, with a reason. */
 export function RefundDialog({ data, settings, onClose }: FlowDialogProps) {
+  const online = useOnline();
   const b = data.booking;
   const { money } = useStore();
   const { toast } = useToast();
@@ -270,6 +284,7 @@ export function RefundDialog({ data, settings, onClose }: FlowDialogProps) {
   const [reason, setReason] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const conflict = useConflictReload();
   const value = amount ?? 0;
 
   async function confirm() {
@@ -285,6 +300,7 @@ export function RefundDialog({ data, settings, onClose }: FlowDialogProps) {
     } catch (e) {
       if (!isApiError(e, 'NETWORK')) key.reset();
       setError(errorMessage(e));
+      conflict(e);
       throw e;
     }
   }
@@ -296,6 +312,7 @@ export function RefundDialog({ data, settings, onClose }: FlowDialogProps) {
       title="Refund"
       description="Refunds are recorded as new entries; nothing already recorded changes."
       confirmLabel={value > 0 ? `Refund ${money(value)}` : 'Refund'}
+      confirmDisabledReason={online ? undefined : OFFLINE_REASON}
       confirmVariant="dark"
       confirmIcon={<Undo2 className="size-4" />}
       onConfirm={confirm}

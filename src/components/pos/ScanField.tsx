@@ -1,24 +1,23 @@
 'use client';
 
-import { forwardRef, useEffect, useId, useImperativeHandle, useRef, type KeyboardEvent } from 'react';
+import { forwardRef, useEffect, useId, useImperativeHandle, useRef, useState, type KeyboardEvent } from 'react';
 import { AnimatePresence, motion, useAnimationControls } from 'framer-motion';
 import { AlertCircle, CheckCircle2, Info, Loader2, ScanBarcode, X } from 'lucide-react';
 import { cn } from '@/lib/cn';
 import { overlay, shake } from '@/lib/motion';
+import { isDialogOpen } from '@/components/ui/dialog-state';
 import { controlBase, focusRing } from '@/components/ui/styles';
+import { createScanBurst } from '@/hooks/useScanCapture';
 import { usePosScanner } from '@/stores/usePosCart';
 
 /*
- * The register's one field for the scanner and for search (P-01, D-133). A keyboard-wedge
- * scanner "types" the code very fast and ends with Enter; a person types slowly. So:
- *   - keys arriving under SCAN_GAP_MS apart, at least SCAN_MIN_LENGTH of them, then Enter = a scan
- *   - anything else is search text, and Enter picks the best match
+ * The register's one field for the scanner and for search (P-01, D-133). A scanner burst + Enter
+ * is a scan (the timing rule is in src/hooks/useScanCapture.ts); anything else is search text,
+ * and Enter picks the best match.
  * With nothing focused (or a button focused), printable keys are routed in here, so a scan
  * works without clicking first. Other text fields (customer search, forms) and open dialogs
  * are never touched: typing there stays there.
  */
-export const SCAN_GAP_MS = 40;
-export const SCAN_MIN_LENGTH = 4;
 
 export interface ScanFieldStatus {
   tone: 'success' | 'error' | 'info';
@@ -43,7 +42,6 @@ export interface ScanFieldProps {
 const statusIcon = { success: CheckCircle2, error: AlertCircle, info: Info } as const;
 const statusClass = { success: 'text-success-text', error: 'text-danger-text', info: 'text-fg-secondary' } as const;
 
-const dialogOpen = () => document.querySelector('[role="dialog"], [role="alertdialog"]') !== null;
 
 /** Text-entry elements belong to the person typing in them. */
 function isEditable(el: Element | null): boolean {
@@ -70,46 +68,41 @@ export const ScanField = forwardRef<HTMLInputElement, ScanFieldProps>(function S
   const controls = useAnimationControls();
   const setScanner = usePosScanner((s) => s.setState);
   // The current burst: its keys, when the last one came, and the text that was there before it.
-  const burst = useRef({ chars: '', last: 0, before: '' });
+  const [burst] = useState(createScanBurst);
 
   useEffect(() => {
     if (errorTick) void controls.start(shake);
   }, [errorTick, controls]);
 
-  function track(ch: string, before: string) {
-    const now = performance.now();
-    const b = burst.current;
-    if (now - b.last > SCAN_GAP_MS) burst.current = { chars: ch, last: now, before };
-    else burst.current = { ...b, chars: b.chars + ch, last: now };
-  }
-
   /* Global capture, scanner status and refocus. */
   useEffect(() => {
     const el = input.current;
     if (!el) return;
+    // Back to scan, unless the person has already moved on to another text field (F3 → customer).
     const focusField = () => {
-      if (!dialogOpen() && document.activeElement !== el) el.focus({ preventScroll: true });
+      const active = document.activeElement;
+      if (!isDialogOpen() && active !== el && !(active && isEditable(active))) el.focus({ preventScroll: true });
     };
     const refreshState = () => {
       const active = document.activeElement;
-      setScanner(dialogOpen() || (active !== el && isEditable(active)) ? 'paused' : 'ready');
+      setScanner(isDialogOpen() || (active !== el && isEditable(active)) ? 'paused' : 'ready');
     };
 
     const onKeyDown = (e: globalThis.KeyboardEvent) => {
       const target = document.activeElement;
-      if (target === el || isEditable(target) || dialogOpen()) return;
+      if (target === el || isEditable(target) || isDialogOpen()) return;
       if (e.ctrlKey || e.metaKey || e.altKey || e.key.length !== 1 || e.key === ' ') return;
       // A stray key (a scan starting, or someone typing a name) goes into this field.
       e.preventDefault();
-      track(e.key, el.value);
+      burst.key(e.key, e.timeStamp, el.value);
       setNativeValue(el, el.value + e.key);
       el.focus({ preventScroll: true });
     };
 
     // Dialogs mount in portals on <body>; when the last one closes, take focus back.
-    let hadDialog = dialogOpen();
+    let hadDialog = isDialogOpen();
     const observer = new MutationObserver(() => {
-      const has = dialogOpen();
+      const has = isDialogOpen();
       if (hadDialog && !has) window.setTimeout(focusField, 0);
       hadDialog = has;
       refreshState();
@@ -135,18 +128,16 @@ export const ScanField = forwardRef<HTMLInputElement, ScanFieldProps>(function S
       document.removeEventListener('focusin', onFocusIn);
       setScanner('off');
     };
-  }, [setScanner]);
+  }, [setScanner, burst]);
 
   function onKeyDown(e: KeyboardEvent<HTMLInputElement>) {
     if (e.key === 'Enter') {
       e.preventDefault();
-      const b = burst.current;
-      const scanned = b.chars.length >= SCAN_MIN_LENGTH && performance.now() - b.last <= SCAN_GAP_MS * 3;
-      burst.current = { chars: '', last: 0, before: '' };
-      if (scanned) {
+      const hit = burst.enter(e.timeStamp);
+      if (hit) {
         // Keep whatever was typed before the scan; the scanned code isn't search text.
-        onValueChange(b.before);
-        onScan(b.chars.trim());
+        onValueChange(hit.before);
+        onScan(hit.code);
       } else if (e.currentTarget.value.trim()) {
         onSubmitText(e.currentTarget.value.trim());
       }
@@ -163,7 +154,7 @@ export const ScanField = forwardRef<HTMLInputElement, ScanFieldProps>(function S
       onArrowDown();
       return;
     }
-    if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) track(e.key, e.currentTarget.value);
+    if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) burst.key(e.key, e.timeStamp, e.currentTarget.value);
   }
 
   const Icon = status ? statusIcon[status.tone] : null;

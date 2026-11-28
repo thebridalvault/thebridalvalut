@@ -13,6 +13,7 @@ import { DataTable, type DataTableColumn } from '@/components/ui/DataTable';
 import { useDebouncedValue } from '@/hooks/useDebouncedValue';
 import { usePagedList } from '@/hooks/usePagedList';
 import { api, errorMessage, type CustomerListFilter, type CustomerListItem } from '@/services';
+import { usePaths } from '@/components/shells/paths';
 
 const FILTERS: { value: '' | CustomerListFilter; label: string }[] = [
   { value: '', label: 'Everyone' },
@@ -25,6 +26,7 @@ const FILTERS: { value: '' | CustomerListFilter; label: string }[] = [
 
 /** AD-12 (Phase 7): customer directory with search by name or phone and filters (D-155). Staff use it too (D-140). */
 export function CustomersList({ initialQuery, initialFilter }: { initialQuery: string; initialFilter: string }) {
+  const paths = usePaths();
   const router = useRouter();
   const { day, instant } = useStore();
   const [search, setSearch] = useState(initialQuery);
@@ -96,7 +98,7 @@ export function CustomersList({ initialQuery, initialFilter }: { initialQuery: s
         error={list.error ? { message: errorMessage(list.error), onRetry: list.reload } : null}
         pageSize={list.pageSize}
         manual={{ total: list.data?.total ?? 0, page: list.page, onPageChange: list.setPage }}
-        onRowClick={(c) => router.push(`/admin/customers/${c.id}`)}
+        onRowClick={(c) => router.push(paths.customer(c.id))}
         rowLabel={(c) => `Open ${c.name}`}
         empty={
           filtered

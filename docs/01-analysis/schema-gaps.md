@@ -1,5 +1,7 @@
 # Schema Gaps and Risks
 
+> **Superseded for backend work by [docs/backend/data-model.md](../backend/data-model.md) (D-229, 2026-11-17).** Kept for the phase notes it was built from.
+
 > **Status: Unverified (spec only).** The Phase 1 files (`src/models/*`, `src/validators/*`, `src/lib/*`) were **not present** in the repository when this audit was written (2026-11-08). Every finding below is checked against the Project Context description, not against code. Each row has a **Re-check** step to run once the code lands.
 
 ## 1. What the spec says exists
@@ -89,6 +91,7 @@ A mixed cart makes **two orders** in one transaction (D-191): a sale order and a
 | `status` | `'open' \| 'paid' \| 'partially_paid' \| 'void'` | |
 | `idempotencyKey` | string | unique |
 | `createdBy`, `wishlistId?`, `termsVersion` | | |
+| `salesStaffId?` | ObjectId → User | "Closed by" for staff sales (D-207); active user at checkout; absent = not assigned. Index `{ salesStaffId: 1, createdAt: -1 }` for the Staff report |
 
 ### Booking line additions (G13–G16)
 `{ productId, nameSnapshot, qty, unitPrice, depositAmount, bufferDays, startDate, endDate, blockedFrom, blockedUntil, returnedAt?, outcome?: 'ok'|'damaged'|'lost' }` plus `extensions: { fromEnd, toEnd, by, at, fee }[]` on the booking.
@@ -184,3 +187,18 @@ Kiosk fields the mocks use (all additive):
 | Receipt | new collection, see §4 | One bill per rental payment (D-192) |
 | Payment (G3) | `receiptId?` | D-192 |
 | StoreSettings (G4) | `invoice.bookingPrefix` (default BK), `invoice.receiptPrefix` (default RCP), all three distinct; `rental.requireFullPaymentAtPickup` default **false** | D-193, D-195 |
+
+## 11. Phase 9 notes (2026-11-11)
+| Entity | Field | Why |
+|---|---|---|
+| StoreSettings (G4) | `terms.refundPolicy?` (≤ 2,000, not versioned); `emailSender.reviewUrl?` (https) | D-201, D-202 |
+| EmailLog | new: `{ kind, bookingId?, orderId?, userId?, to, sentAt, providerId?, status }`, unique on `kind + bookingId` for the scheduled kinds | Reminders go once (D-200, api-contract §3.10) |
+| Order (G8) | **gap**: the DTO should carry `termsVersion` (the rental order has it); invoices print the current version's number and text today | Invoice must show the terms the customer accepted |
+| Order (G8) | **gap**: snapshot the tax rate label and percentage (`totals.taxRate: { label, percentBp }`); the invoice says "Tax included" without the rate so a later rate change can't misprint | GST invoices usually name the rate |
+| Booking lines | (no change) per-line discount and tax are derived from the rental order's snapshot totals (`rentalLineAmounts`, D-199); store them on the line if the backend prefers | Exact per-line figures on reprints |
+
+## 12. Phase 9b notes (2026-11-11)
+| Entity | Field | Why |
+|---|---|---|
+| Order (G8) | `salesStaffId?` (ObjectId → User), on both orders of a mixed cart; checked active in the checkout transaction | Staff sales: who closed the customer (D-207) |
+| User | (no change) `GET /api/users/directory` projects `{ _id, name, role }` where `status: 'active'` | POS picker readable by Staff (D-208) |

@@ -16,6 +16,8 @@ import { CustomerPanel, type CustomerPanelHandle, type NewCustomerPrefill } from
 import { PosProvider, usePos } from './PosContext';
 import { useKioskQueueDrawer } from './queue-state';
 import { RegisterSkeleton } from './RegisterSkeleton';
+import type { DatesTarget } from './RentalDatesModal';
+import { KioskQueue } from './KioskQueue';
 import { ScanPanel } from './ScanPanel';
 import { usePosActions } from './shortcuts';
 import { useCartAvailability, useCartTotals, useFreshCartProducts } from './useCart';
@@ -76,7 +78,7 @@ function RegisterScreen({ wishlistCode }: { wishlistCode?: string }) {
   const availability = useCartAvailability(lines);
   const totals = useCartTotals();
 
-  const [datesFor, setDatesFor] = useState<string | null>(null);
+  const [datesFor, setDatesFor] = useState<DatesTarget | null>(null);
   const [quickAdd, setQuickAdd] = useState<{ open: boolean; prefill: string | NewCustomerPrefill }>({ open: false, prefill: '' });
   const [discountOpen, setDiscountOpen] = useState(false);
   const [wishlist, setWishlist] = useState<{ open: boolean; code?: string }>(() => (wishlistCode ? { open: true, code: wishlistCode } : { open: false }));
@@ -100,7 +102,13 @@ function RegisterScreen({ wishlistCode }: { wishlistCode?: string }) {
 
   function pickDates(lineId: string) {
     markUsed('dates');
-    setDatesFor(lineId);
+    setDatesFor({ kind: 'line', lineId });
+  }
+
+  /** One date range for every rental line (D-211). */
+  function pickAllDates() {
+    markUsed('dates');
+    setDatesFor({ kind: 'all' });
   }
 
   function remove(lineId: string) {
@@ -156,6 +164,7 @@ function RegisterScreen({ wishlistCode }: { wishlistCode?: string }) {
         totals={totals}
         availability={availability.byLine}
         onPickDates={pickDates}
+        onPickAllDates={pickAllDates}
         onDatesIntent={() => void LazyDates.preload()}
         onRemove={remove}
         onHold={holdCart}
@@ -179,15 +188,17 @@ function RegisterScreen({ wishlistCode }: { wishlistCode?: string }) {
           onDiscount={openDiscount}
           onFocusCustomer={() => customerRef.current?.focusSearch()}
           onPickDates={pickDates}
+          onPickAllDates={pickAllDates}
           onReloadAvailability={availability.reload}
         />
       </div>
 
-      {used.has('dates') && <LazyDates lineId={datesFor} onClose={() => setDatesFor(null)} />}
+      {used.has('dates') && <LazyDates target={datesFor} onClose={() => setDatesFor(null)} />}
       {used.has('quickAdd') && <LazyQuickAdd open={quickAdd.open} prefill={quickAdd.prefill} onOpenChange={(open) => setQuickAdd((q) => ({ ...q, open }))} />}
       {used.has('discount') && <LazyDiscount open={discountOpen} onOpenChange={setDiscountOpen} subtotal={totals.subtotal} />}
       {used.has('wishlist') && <LazyWishlist open={wishlist.open} initialCode={wishlist.code} onOpenChange={(open) => setWishlist((w) => ({ ...w, open }))} />}
       {used.has('help') && <LazyShortcuts open={helpOpen} onOpenChange={setHelpOpen} />}
+      <KioskQueue />
       <ConfirmDialog
         open={confirmClear}
         onOpenChange={setConfirmClear}

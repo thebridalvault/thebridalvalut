@@ -1,7 +1,5 @@
 import type { KioskAvailabilityQuery, KioskCatalogueQuery, WishlistCreateInput } from '@/validators/kiosk';
-import { API_MODE } from './config';
 import { http } from './http';
-import { lazyService } from './lazy';
 import type { KioskAvailability, KioskFacets, KioskProductDTO, KioskSettings, Paged, WishlistCreated } from './types';
 
 /**
@@ -22,7 +20,7 @@ export interface KioskService {
   /** GET /api/kiosk/products/[id]/availability?from&to (D-166). VALIDATION_FAILED for a past or too-long range. */
   availability(id: string, range: KioskAvailabilityQuery): Promise<KioskAvailability>;
   /** POST /api/kiosk/wishlists (D-17, D-167). VALIDATION_FAILED. One Idempotency-Key per tap of "Send". */
-  createWishlist(input: WishlistCreateInput, idempotencyKey: string): Promise<WishlistCreated>;
+  createWishlist(input: WishlistCreateInput, opts: { idempotencyKey: string }): Promise<WishlistCreated>;
   /** POST /api/kiosk/exit (D-170). INVALID_PIN (403), RATE_LIMITED { retryAfterSec } after 5 wrong tries. Audited. */
   verifyExitPin(pin: string): Promise<{ ok: true }>;
 }
@@ -34,8 +32,8 @@ const liveKiosk: KioskService = {
   featured: () => http.get('/api/kiosk/featured'),
   product: (id) => http.get(`/api/kiosk/products/${id}`),
   availability: (id, range) => http.get(`/api/kiosk/products/${id}/availability`, range),
-  createWishlist: (input, idempotencyKey) => http.post('/api/kiosk/wishlists', input, { idempotencyKey }),
+  createWishlist: (input, { idempotencyKey }) => http.post('/api/kiosk/wishlists', input, { idempotencyKey }),
   verifyExitPin: (pin) => http.post('/api/kiosk/exit', { pin }),
 };
 
-export const kiosk: KioskService = API_MODE === 'live' ? liveKiosk : lazyService(() => import('./mock/kiosk').then((m) => m.mockKiosk));
+export const kiosk: KioskService = liveKiosk;

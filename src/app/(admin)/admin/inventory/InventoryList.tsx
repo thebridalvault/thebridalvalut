@@ -80,7 +80,7 @@ export function InventoryList({ initial }: { initial: InventoryFilters }) {
   const filtered = Boolean(q || f.category || f.mode || f.status || f.size || f.colour || f.from);
 
   // Filters live in the URL so a link or a reload keeps them. replaceState doesn't re-render the
-  // server page. Other params (e.g. the mock ?scenario=) are kept.
+  // server page. Other params are kept.
   useEffect(() => {
     const sp = new URLSearchParams(window.location.search);
     for (const [k, v] of Object.entries({ ...f, q })) {
@@ -153,6 +153,7 @@ export function InventoryList({ initial }: { initial: InventoryFilters }) {
     },
     {
       id: 'name',
+      wrap: true,
       header: 'Product',
       cell: (p) => (
         <span className="flex flex-col">

@@ -37,6 +37,7 @@ export function EmailTemplatesTab({ settings, save, onDirtyChange, online }: Sec
       ),
     },
     { id: 'to', header: 'Sent to', cell: (t) => <Badge size="sm">{t.audience}</Badge> },
+    { id: 'trigger', wrap: true, header: 'Sent', cell: (t) => <span className="text-sm text-fg-secondary">{t.trigger === 'scheduled' ? 'Automatically' : 'On an action'}</span> },
     {
       id: 'preview',
       header: <span className="sr-only">Preview</span>,
@@ -61,12 +62,15 @@ export function EmailTemplatesTab({ settings, save, onDirtyChange, online }: Sec
               <Input type="email" inputMode="email" {...register('emailSender.fromAddress')} />
             </FormField>
           </div>
+          <FormField label="Review link" hint="Where the thank-you email asks customers to leave a review (D-202). Leave it empty to ask for a reply instead." error={errors.emailSender?.reviewUrl?.message}>
+            <Input type="url" inputMode="url" placeholder="https://" {...register('emailSender.reviewUrl')} />
+          </FormField>
         </FieldGroup>
         <SaveBar dirty={isDirty} saving={isSubmitting} online={online} saveLabel="Save sender" onDiscard={() => reset({ emailSender: { ...settings.emailSender } })} />
       </form>
 
-      <FieldGroup title="Templates" description="Wording and previews arrive in Phase 9. No reminder emails are sent in this version.">
-        <DataTable caption="Email templates" columns={columns} rows={[...EMAIL_TEMPLATES]} getRowId={(t) => t.key} pageSize={10} />
+      <FieldGroup title="Templates" description="Preview each email with sample data at desktop and phone widths, and send yourself a test. Reminders go out automatically each morning, store time.">
+        <DataTable caption="Email templates" columns={columns} rows={[...EMAIL_TEMPLATES]} getRowId={(t) => t.key} pageSize={12} />
       </FieldGroup>
     </div>
   );

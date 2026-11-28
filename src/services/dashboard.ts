@@ -1,6 +1,4 @@
-import { API_MODE } from './config';
 import { http } from './http';
-import { lazyService } from './lazy';
 import type { DashboardDTO } from './types';
 
 /** api-contract.md §3.9 (D-77). */
@@ -13,4 +11,4 @@ const liveDashboard: DashboardService = {
   get: () => http.get('/api/dashboard'),
 };
 
-export const dashboard: DashboardService = API_MODE === 'live' ? liveDashboard : lazyService(() => import('./mock/dashboard').then((m) => m.mockDashboard));
+export const dashboard: DashboardService = liveDashboard;

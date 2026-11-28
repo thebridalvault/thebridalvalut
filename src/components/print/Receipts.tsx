@@ -2,10 +2,11 @@
 
 import { FileText, Printer } from 'lucide-react';
 import { StoreMoney, useStore } from '@/components/settings/StoreProvider';
-import { Button } from '@/components/ui/Button';
+import { Button, ButtonLink } from '@/components/ui/Button';
 import { api, type BookingDetailResponse, type PosSettings, type ReceiptDTO } from '@/services';
-import { BookingSlip, RentalReceipt } from './Documents';
+import { RentalReceipt } from './Documents';
 import { printDocument } from './print';
+import { usePaths } from '@/components/shells/paths';
 
 /**
  * Prints a rental receipt with the booking as it stands now (D-192). Fetches the booking first,
@@ -23,8 +24,9 @@ export function receiptToast(res: Pick<BookingDetailResponse, 'booking' | 'recei
   return r ? { action: { label: `Print receipt ${r.number}`, onClick: () => void printReceipt(res.booking.id, r.id, settings) } } : {};
 }
 
-/** The booking's receipts, newest first, each printable; the booking slip is always available. */
+/** The booking's receipts, newest first, each printable; the invoice page is always a click away. */
 export function ReceiptList({ data, settings }: { data: BookingDetailResponse; settings: PosSettings }) {
+  const paths = usePaths();
   const { instant } = useStore();
   const receipts: ReceiptDTO[] = [...data.receipts].reverse();
   return (
@@ -48,9 +50,10 @@ export function ReceiptList({ data, settings }: { data: BookingDetailResponse; s
           ))}
         </ul>
       )}
-      <Button size="sm" variant="ghost" lift={false} className="self-start" leftIcon={<FileText className="size-4" />} onClick={() => printDocument(<BookingSlip settings={settings} booking={data.booking} />)}>
-        Print booking slip
-      </Button>
+      {/* D-199: the full invoice (or the booking slip before any payment), A4 or 80 mm, with print, PDF and email. */}
+      <ButtonLink href={paths.invoice(data.booking.id)} size="sm" variant="ghost" className="self-start" leftIcon={<FileText className="size-4" />}>
+        {data.receipts.length ? 'Invoice' : 'Booking slip'}: preview and print
+      </ButtonLink>
     </div>
   );
 }

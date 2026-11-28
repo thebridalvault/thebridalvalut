@@ -99,6 +99,8 @@ export const invoiceSettingsSchema = z
     /** Bumped by the server whenever `text` changes. */
     version: z.number().int(),
     text: text(10_000, 'Enter the rental terms customers accept at checkout.'),
+    /** D-201: printed on every invoice and receipt (sales and rentals). Not versioned; empty prints nothing. */
+    refundPolicy: optionalText(2_000),
   }),
   })
   .refine((v) => new Set([v.invoice.prefix, v.invoice.bookingPrefix, v.invoice.receiptPrefix]).size === 3, { message: 'Use a different prefix for invoices, bookings and receipts.', path: ['invoice', 'receiptPrefix'] });
@@ -108,6 +110,8 @@ export const emailSettingsSchema = z.object({
   emailSender: z.object({
     fromName: text(60, 'Enter the sender name customers see.'),
     fromAddress: z.string().trim().toLowerCase().pipe(z.email('Enter an email like hello@example.com.')),
+    /** D-202: where the thank-you email asks for a review. Empty = the email asks for a reply instead. */
+    reviewUrl: z.string().trim().pipe(z.url({ protocol: /^https$/, message: 'Enter a link that starts with https://' })).optional().or(z.literal('')),
   }),
 });
 
@@ -129,6 +133,14 @@ export const kioskSettingsSchema = z.object({
   exitPin: z.string().regex(KIOSK_PIN_PATTERN, 'Use 4 to 8 digits.').optional().or(z.literal('')),
 });
 
+/**
+ * B4 erasure (D-295): an erased customer's orders, bookings and payments stay this many years
+ * after the erasure for the books (India keeps books of account 8 years), then a purge job may go.
+ */
+export const privacySettingsSchema = z.object({
+  financialRetentionYears: z.number().int('Use whole years.').min(1, 'Use 1 year or more.').max(30, 'Use 30 years or fewer.'),
+});
+
 /** The full document (GET /api/settings, Admin view). */
 export const storeSettingsSchema = storeProfileSchema
   .extend({
@@ -145,6 +157,8 @@ export const storeSettingsSchema = storeProfileSchema
     inviteExpiryHours: z.number().int(),
     staffMaxDiscountPercent: z.number().int(),
     kiosk: kioskSettingsSchema.omit({ exitPin: true }).extend({ /** Read-only. */ exitPinSet: z.boolean() }),
+    /** B4: how long an erased customer's financial records are kept. Optional for older documents. */
+    privacy: privacySettingsSchema.optional(),
     /** Read-only: true once any order exists. */
     currencyLocked: z.boolean(),
     /** Read-only: the lowest number `invoice.nextNumber` may be set to. */
@@ -155,7 +169,14 @@ export const storeSettingsSchema = storeProfileSchema
 export const storeSettingsUpdateSchema = storeSettingsSchema
   .omit({ version: true, currencyLocked: true, invoiceMinNextNumber: true })
   .partial()
-  .extend({ version: z.number().int(), kiosk: kioskSettingsSchema.optional() });
+  .extend({
+    version: z.number().int(),
+    kiosk: kioskSettingsSchema.optional(),
+    // The document shape allows any integer; a write is bounded (B2).
+    wishlistTtlHours: z.number().int('Use whole hours.').min(1, 'Use 1 hour or more.').max(168, 'Use 168 hours (7 days) or fewer.').optional(),
+    inviteExpiryHours: z.number().int('Use whole hours.').min(1, 'Use 1 hour or more.').max(168, 'Use 168 hours (7 days) or fewer.').optional(),
+    staffMaxDiscountPercent: z.number().int('Use a whole percent.').min(0, 'Can’t be negative.').max(100, 'Use 100% or less.').optional(),
+  });
 
 export type StoreSettings = z.infer<typeof storeSettingsSchema>;
 export type StoreSettingsUpdateInput = z.infer<typeof storeSettingsUpdateSchema>;

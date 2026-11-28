@@ -1,9 +1,10 @@
 'use client';
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { auth, type Session } from '@/lib/auth';
 import { useDevLocationState } from '@/hooks/useDevLocationState';
+import { PASSWORD_CHANGE_EVENT, PASSWORD_CHANGE_PATH, UNAUTHENTICATED_EVENT } from '@/services/http';
 
 type Status = 'loading' | 'authenticated' | 'unauthenticated';
 
@@ -12,7 +13,8 @@ interface SessionContextValue {
   session: Session | null;
   /** True when a signed-in session ended without the person signing out. */
   expired: boolean;
-  refresh: () => Promise<void>;
+  /** Re-reads the session; resolves with it (null when signed out). */
+  refresh: () => Promise<Session | null>;
   signOut: () => Promise<void>;
 }
 
@@ -43,7 +45,14 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     setStatus(s ? 'authenticated' : 'unauthenticated');
   }, []);
 
-  const refresh = useCallback(() => auth.getSession().catch(() => null).then(apply), [apply]);
+  const refresh = useCallback(
+    () =>
+      auth
+        .getSession()
+        .catch(() => null)
+        .then((s) => (apply(s), s)),
+    [apply]
+  );
 
   const signOut = useCallback(async () => {
     signingOut.current = true;
@@ -58,14 +67,27 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     const id = window.setInterval(refresh, CHECK_EVERY_MS);
     const onFocus = () => void refresh();
     window.addEventListener('focus', onFocus);
+    // A handler said 401 (session ended or user deactivated): check now instead of at the next tick.
+    window.addEventListener(UNAUTHENTICATED_EVENT, onFocus);
     return () => {
       window.clearInterval(id);
       window.removeEventListener('focus', onFocus);
+      window.removeEventListener(UNAUTHENTICATED_EVENT, onFocus);
     };
   }, [apply, refresh]);
 
   // Re-check on every navigation, so sign-in / invite / setup redirects show the new user at once.
   const pathname = usePathname();
+  const router = useRouter();
+
+  // A handler said this first sign-in must change its password first (D-343): go there.
+  useEffect(() => {
+    const onChange = () => {
+      if (window.location.pathname !== '/account/security') router.push(PASSWORD_CHANGE_PATH);
+    };
+    window.addEventListener(PASSWORD_CHANGE_EVENT, onChange);
+    return () => window.removeEventListener(PASSWORD_CHANGE_EVENT, onChange);
+  }, [router]);
   useEffect(() => {
     void auth.getSession().catch(() => null).then(apply);
   }, [pathname, apply]);

@@ -19,8 +19,10 @@ import { useToast } from '@/components/ui/Toast';
 import { useOnline } from '@/hooks/useOnline';
 import { ID_PROOF_KINDS, ID_PROOF_LABEL, ID_PROOF_MAX_BYTES, ID_PROOF_TYPES, MEASUREMENT_FIELDS, type IdProofKind, type MeasurementKey } from '@/lib/customer-constants';
 import { addDays, type IsoDay } from '@/lib/day';
-import { api, errorMessage, isApiError, type CustomerProfile, type IdProofDTO } from '@/services';
+import { api, errorMessage, isApiError, type CustomerContact, type CustomerProfile, type IdProofDTO } from '@/services';
+import { fieldErrors } from '@/services/errors';
 import { afterCustomerChange } from './shared';
+import { usePaths } from '@/components/shells/paths';
 
 const OFFLINE = 'You’re offline. This needs a connection.';
 
@@ -36,6 +38,7 @@ function CardTitle({ children, action }: { children: ReactNode; action?: ReactNo
 /* ---------- contact details ---------- */
 
 export function ContactCard({ profile }: { profile: CustomerProfile }) {
+  const paths = usePaths();
   const c = profile.customer;
   const online = useOnline();
   const { toast } = useToast();
@@ -43,6 +46,35 @@ export function ContactCard({ profile }: { profile: CustomerProfile }) {
   const [form, setForm] = useState({ name: c.name, phone: c.phone ?? '', email: c.email ?? '' });
   const [errors, setErrors] = useState<Partial<Record<'name' | 'phone' | 'email', ReactNode>>>({});
   const [saving, setSaving] = useState(false);
+  // Live profiles mask phone and email (D-293): the full values come from an audited call, on request.
+  const [full, setFull] = useState<CustomerContact | null>(null);
+  const [revealing, setRevealing] = useState<'show' | 'edit' | null>(null);
+  const [revealError, setRevealError] = useState<string | null>(null);
+  const shown: CustomerContact | null = full ?? (c.contactMasked ? null : { phone: c.phone, email: c.email });
+
+  async function reveal(why: 'show' | 'edit'): Promise<CustomerContact | null> {
+    if (shown) return shown;
+    setRevealing(why);
+    setRevealError(null);
+    try {
+      const r = await api.customers.contact(c.id);
+      setFull(r);
+      return r;
+    } catch (e) {
+      setRevealError(errorMessage(e));
+      return null;
+    } finally {
+      setRevealing(null);
+    }
+  }
+
+  async function startEditing() {
+    const v = await reveal('edit');
+    if (!v) return;
+    setForm({ name: c.name, phone: v.phone ?? '', email: v.email ?? '' });
+    setErrors({});
+    setEditing(true);
+  }
 
   async function save() {
     const next: typeof errors = {};
@@ -61,8 +93,11 @@ export function ContactCard({ profile }: { profile: CustomerProfile }) {
     } catch (e) {
       if (isApiError(e, 'DUPLICATE_PHONE')) {
         const other = e.details as { customerId: string; name: string };
-        setErrors({ phone: <>This number belongs to <Link href={`/admin/customers/${other.customerId}`} className="underline underline-offset-4">{other.name}</Link>.</> });
-      } else setErrors({ name: errorMessage(e) });
+        setErrors({ phone: <>This number belongs to <Link href={paths.customer(other.customerId)} className="underline underline-offset-4">{other.name}</Link>.</> });
+      } else {
+        const fields = fieldErrors(e);
+        setErrors(Object.keys(fields).length ? { name: fields.name, phone: fields.phone, email: fields.email } : { name: errorMessage(e) });
+      }
     } finally {
       setSaving(false);
     }
@@ -70,7 +105,22 @@ export function ContactCard({ profile }: { profile: CustomerProfile }) {
 
   return (
     <Card padding="md">
-      <CardTitle action={!editing && <Button variant="ghost" size="sm" leftIcon={<Pencil className="size-4" />} onClick={() => { setForm({ name: c.name, phone: c.phone ?? '', email: c.email ?? '' }); setErrors({}); setEditing(true); }} disabled={!online} disabledReason={OFFLINE}>Edit</Button>}>
+      <CardTitle
+        action={
+          !editing && (
+            <span className="flex gap-1">
+              {!shown && (
+                <Button variant="ghost" size="sm" leftIcon={<Eye className="size-4" />} loading={revealing === 'show'} onClick={() => void reveal('show')} disabled={!online || revealing !== null} disabledReason={OFFLINE}>
+                  Show
+                </Button>
+              )}
+              <Button variant="ghost" size="sm" leftIcon={<Pencil className="size-4" />} loading={revealing === 'edit'} onClick={() => void startEditing()} disabled={!online || revealing !== null} disabledReason={OFFLINE}>
+                Edit
+              </Button>
+            </span>
+          )
+        }
+      >
         Contact details
       </CardTitle>
       {editing ? (
@@ -102,16 +152,21 @@ export function ContactCard({ profile }: { profile: CustomerProfile }) {
           </div>
         </form>
       ) : (
-        <dl className="flex flex-col gap-2 text-sm">
-          <div>
-            <dt className="text-fg-secondary">Phone</dt>
-            <dd className="tabular text-fg">{c.phone ? <a href={`tel:${c.phone.replace(/\s/g, '')}`} className="underline-offset-4 hover:underline">{c.phone}</a> : '—'}</dd>
-          </div>
-          <div>
-            <dt className="text-fg-secondary">Email</dt>
-            <dd className="break-all text-fg">{c.email ? <a href={`mailto:${c.email}`} className="underline-offset-4 hover:underline">{c.email}</a> : '—'}</dd>
-          </div>
-        </dl>
+        <div className="flex flex-col gap-2 text-sm">
+          <dl className="flex flex-col gap-2">
+            <div>
+              <dt className="text-fg-secondary">Phone</dt>
+              <dd className="tabular text-fg">{shown ? (shown.phone ? <a href={`tel:${shown.phone.replace(/\s/g, '')}`} className="underline-offset-4 hover:underline">{shown.phone}</a> : '—') : (c.phone ?? '—')}</dd>
+            </div>
+            <div>
+              <dt className="text-fg-secondary">Email</dt>
+              <dd className="break-all text-fg">{shown ? (shown.email ? <a href={`mailto:${shown.email}`} className="underline-offset-4 hover:underline">{shown.email}</a> : '—') : (c.email ?? '—')}</dd>
+            </div>
+          </dl>
+          {/* Notes sit beside the list: a <dl> may only hold dt/dd groups (axe definition-list). */}
+          {!shown && <p className="flex items-center gap-1.5 text-xs text-fg-subtle"><Lock className="size-3.5" aria-hidden="true" /> Partly hidden. Showing them in full is recorded.</p>}
+          {revealError && <p className="text-sm font-medium text-danger-text" role="alert">{revealError}</p>}
+        </div>
       )}
     </Card>
   );
@@ -273,7 +328,7 @@ export function IdProofsCard({ profile }: { profile: CustomerProfile }) {
   async function upload(file: File | undefined) {
     if (!file) return;
     setError(null);
-    if (!(ID_PROOF_TYPES as readonly string[]).includes(file.type)) return setError('Use a photo (JPG, PNG, WebP) or a PDF.');
+    if (!(ID_PROOF_TYPES as readonly string[]).includes(file.type)) return setError('Use a photo (JPG or PNG) or a PDF.');
     if (file.size > ID_PROOF_MAX_BYTES) return setError('Use a file of 5 MB or less.');
     setUploading(true);
     try {
@@ -343,7 +398,7 @@ export function IdProofsCard({ profile }: { profile: CustomerProfile }) {
         </Button>
       </div>
       <p className="mt-2 flex items-center gap-1.5 text-xs text-fg-subtle">
-        <Lock className="size-3.5" aria-hidden="true" /> JPG, PNG, WebP or PDF, up to 5 MB.
+        <Lock className="size-3.5" aria-hidden="true" /> JPG, PNG or PDF, up to 5 MB.
       </p>
       {error && <p className="mt-2 text-sm font-medium text-danger-text" role="alert">{error}</p>}
       <ConfirmDialog

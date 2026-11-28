@@ -12,6 +12,7 @@ import { useQuery } from '@/hooks/useQuery';
 import { cn } from '@/lib/cn';
 import { api, type OrderStatus } from '@/services';
 import { DateRange, DrawerError, DrawerLoading, Facts, PaymentList, Section } from './DetailParts';
+import { usePaths } from '@/components/shells/paths';
 
 export const ORDER_STATUS: Record<OrderStatus, { label: string; tone: BadgeTone }> = {
   paid: { label: 'Paid', tone: 'success' },
@@ -22,6 +23,7 @@ export const ORDER_STATUS: Record<OrderStatus, { label: string; tone: BadgeTone 
 
 /** Read-only order summary, opened from global search (P-04 arrives in Phase 5). */
 export function OrderDrawer({ orderId, onClose }: { orderId: string | null; onClose: () => void }) {
+  const paths = usePaths();
   const { data, error, loading, reload } = useQuery(orderId ? `order:${orderId}` : null, () => api.orders.get(orderId!));
   const { instant } = useStore();
   const current = data && data.order.id === orderId ? data : undefined;
@@ -49,6 +51,7 @@ export function OrderDrawer({ orderId, onClose }: { orderId: string | null; onCl
           <div className="flex flex-wrap items-center gap-2">
             <Badge tone={status.tone}>{status.label}</Badge>
             <span className="text-sm text-fg-subtle">Taken by {o.createdBy.name}</span>
+            <span className="text-sm text-fg-subtle">· {o.salesStaff ? `Closed by ${o.salesStaff.name}` : 'Closed by: not assigned'}</span>
           </div>
 
           {o.saleLines.length > 0 && (
@@ -83,7 +86,7 @@ export function OrderDrawer({ orderId, onClose }: { orderId: string | null; onCl
                     </span>
                     <span className="flex items-center gap-3">
                       <StatusPill status={b.status} size="sm" />
-                      <Link href={`/admin/bookings/${b.id}`} onClick={onClose} className={cn('rounded-sm text-sm font-medium text-fg underline underline-offset-4', focusRing)}>
+                      <Link href={paths.booking(b.id)} onClick={onClose} className={cn('rounded-sm text-sm font-medium text-fg underline underline-offset-4', focusRing)}>
                         Open booking
                       </Link>
                     </span>

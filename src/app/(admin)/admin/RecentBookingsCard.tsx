@@ -27,6 +27,7 @@ export function RecentBookingsCard({ onOpenBooking }: { onOpenBooking: (id: stri
     { id: 'customer', header: 'Customer', cell: (b) => b.customerName },
     {
       id: 'items',
+      wrap: true,
       header: 'Items',
       cell: (b) => (
         <span className="text-fg-secondary">

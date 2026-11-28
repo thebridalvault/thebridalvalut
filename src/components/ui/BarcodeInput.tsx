@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useAnimationControls } from 'framer-motion';
 import { AlertCircle, CheckCircle2, Loader2, ScanBarcode } from 'lucide-react';
 import { cn } from '@/lib/cn';
 import { overlay, shake } from '@/lib/motion';
+import { isDialogOpen } from './dialog-state';
 import { controlBase } from './styles';
 
 export interface ScanStatus {
@@ -30,9 +31,6 @@ export interface BarcodeInputProps extends Omit<InputHTMLAttributes<HTMLInputEle
 const statusIcon = { success: CheckCircle2, error: AlertCircle, info: ScanBarcode } as const;
 const statusClass = { success: 'text-success-text', error: 'text-danger-text', info: 'text-fg-secondary' } as const;
 
-function dialogOpen() {
-  return document.querySelector('[role="dialog"], [role="alertdialog"]') !== null;
-}
 
 export const BarcodeInput = forwardRef<HTMLInputElement, BarcodeInputProps>(function BarcodeInput(
   { onScan, label = 'Scan or type a barcode', status, loading, keepFocus, size = 'lg', className, id, disabled, placeholder = 'Scan a tag…', ...rest },
@@ -53,14 +51,14 @@ export const BarcodeInput = forwardRef<HTMLInputElement, BarcodeInputProps>(func
   useEffect(() => {
     if (!keepFocus || disabled) return;
     const focus = () => {
-      if (!dialogOpen() && inner.current && document.activeElement !== inner.current) inner.current.focus({ preventScroll: true });
+      if (!isDialogOpen() && inner.current && document.activeElement !== inner.current) inner.current.focus({ preventScroll: true });
     };
     const bodyHasFocus = () => !document.activeElement || document.activeElement === document.body;
 
     // Dialogs mount in portals on <body>; when the last one goes, take focus back after Radix restores it.
-    let hadDialog = dialogOpen();
+    let hadDialog = isDialogOpen();
     const observer = new MutationObserver(() => {
-      const has = dialogOpen();
+      const has = isDialogOpen();
       if (hadDialog && !has) window.setTimeout(focus, 0);
       hadDialog = has;
     });
@@ -68,7 +66,7 @@ export const BarcodeInput = forwardRef<HTMLInputElement, BarcodeInputProps>(func
 
     const onFocusOut = () => window.setTimeout(() => bodyHasFocus() && focus(), 0);
     const onKeyDown = (e: KeyboardEvent) => {
-      if (!bodyHasFocus() || dialogOpen() || e.metaKey || e.ctrlKey || e.altKey || e.key.length !== 1 || !inner.current) return;
+      if (!bodyHasFocus() || isDialogOpen() || e.metaKey || e.ctrlKey || e.altKey || e.key.length !== 1 || !inner.current) return;
       e.preventDefault();
       inner.current.value += e.key;
       focus();

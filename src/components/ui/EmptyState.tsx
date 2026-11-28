@@ -17,6 +17,7 @@ export function EmptyState({ title, description, icon, action, tone = 'default',
   return (
     <div
       role={tone === 'error' ? 'alert' : undefined}
+      data-state={tone === 'error' ? 'error' : 'empty'}
       className={cn('flex flex-col items-center justify-center text-center', size === 'compact' ? 'gap-3 px-6 py-10' : 'gap-5 px-8 py-20', className)}
     >
       {icon && (

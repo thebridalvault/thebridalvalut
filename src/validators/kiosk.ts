@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { WISHLIST_CODE_PATTERN } from './booking';
+import { KIOSK_DATE_CHECK_MAX_DAYS, KIOSK_SORTS, WISHLIST_CODE_PATTERN, WISHLIST_MAX_ITEMS, WISHLIST_NAME_MAX, WISHLIST_NOTE_MAX, WISH_MODES } from '@/lib/kiosk-constants';
 import { DateOnly, Money, ObjectId, Page } from './common';
 import { phoneSchema } from './customer';
 import { KIOSK_PIN_PATTERN } from './settings';
@@ -9,8 +9,9 @@ import { KIOSK_PIN_PATTERN } from './settings';
  * paired device, not a user: it reads public product fields and creates wishlists, nothing else.
  */
 
-export const KIOSK_SORTS = ['newest', 'price_asc', 'price_desc', 'name'] as const;
-export type KioskSort = (typeof KIOSK_SORTS)[number];
+// Constants live in src/lib/kiosk-constants.ts (zod-free); re-exported for server code.
+export { KIOSK_DATE_CHECK_MAX_DAYS, KIOSK_SORTS, WISHLIST_CODE_PATTERN, WISHLIST_MAX_ITEMS, WISHLIST_NAME_MAX, WISHLIST_NOTE_MAX, WISH_MODES };
+export type { KioskSort, WishMode } from '@/lib/kiosk-constants';
 
 /** Comma-separated list in a query string, e.g. `colour=Ivory,Red`. */
 const csv = z
@@ -32,19 +33,12 @@ export const kioskCatalogueQuerySchema = Page.extend({
 });
 
 /** GET /api/kiosk/products/[id]/availability (D-166). Same window rule as checkout; the answer is only free or not. */
-export const KIOSK_DATE_CHECK_MAX_DAYS = 30;
 export const kioskAvailabilityQuerySchema = z
   .object({ from: DateOnly, to: DateOnly })
   .refine((q) => q.from <= q.to, { message: 'The last day must be on or after the first.', path: ['to'] });
 
-export const WISHLIST_MAX_ITEMS = 30;
-export const WISHLIST_NOTE_MAX = 200;
 
-/** Rent or buy, chosen per item by the customer (D-185). */
-export const WISH_MODES = ['rent', 'sale'] as const;
-export type WishMode = (typeof WISH_MODES)[number];
 
-export const WISHLIST_NAME_MAX = 80;
 
 /** The name and mobile the kiosk asks for (D-184). Shared by the drawer and the handler. */
 export const wishlistContactSchema = z.object({
@@ -73,8 +67,6 @@ export const wishlistCreateSchema = wishlistContactSchema.extend({
 
 /** POST /api/kiosk/exit (D-170). */
 export const kioskExitSchema = z.object({ pin: z.string().regex(KIOSK_PIN_PATTERN, 'Enter the 4 to 8 digit PIN.') });
-
-export { WISHLIST_CODE_PATTERN };
 
 export type KioskCatalogueQuery = z.input<typeof kioskCatalogueQuerySchema>;
 export type KioskAvailabilityQuery = z.infer<typeof kioskAvailabilityQuerySchema>;

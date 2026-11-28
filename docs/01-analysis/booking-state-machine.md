@@ -1,5 +1,7 @@
 # Booking Status State Machine
 
+> **Superseded for backend work by [docs/backend/booking-state-machine.md](../backend/booking-state-machine.md) (D-229, 2026-11-17).** The business rules here still hold; the server doc adds permissions, locks and audit.
+
 > Status names `reserved`, `picked_up` and `returned` come from the Project Context. `completed` and `cancelled` are proposed non-blocking statuses. **Re-check against `lib/constants.ts`** when the code lands.
 
 ## 1. Definitions

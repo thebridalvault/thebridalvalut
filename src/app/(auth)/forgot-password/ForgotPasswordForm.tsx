@@ -13,8 +13,7 @@ import { Button } from '@/components/ui/Button';
 import { FormField } from '@/components/ui/FormField';
 import { Input } from '@/components/ui/Input';
 import { formatCountdown, useCountdown, type Lock } from '@/hooks/useCountdown';
-import { auth, AUTH_MODE } from '@/lib/auth';
-import { mockControls } from '@/lib/auth/mock';
+import { auth } from '@/lib/auth';
 import { forgotPasswordSchema, type ForgotPasswordInput } from '@/validators/auth';
 
 import type { ForgotDevState as DevState } from '../states';
@@ -45,9 +44,8 @@ export function ForgotPasswordForm({ devState }: { devState?: DevState }) {
 
   if (sentTo) {
     // Same message whether or not the account exists (no enumeration).
-    const devLink = process.env.NODE_ENV !== 'production' && AUTH_MODE === 'mock' ? mockControls.lastResetLink() : null;
     return (
-      <AuthCard icon={<MailCheck />} title="Check your email" description={`If ${sentTo} belongs to an active account, we’ve sent a link to reset the password. It works once and expires in 1 hour.`} footer={BACK}>
+      <AuthCard icon={<MailCheck />} title="Check your email" description={`If ${sentTo} belongs to an active account, we’ve sent a link to reset the password. It works once and expires in 30 minutes.`} footer={BACK}>
         <div className="flex flex-col gap-4">
           {secondsLeft > 0 && (
             <Alert tone="warning" title="Please wait before trying again">
@@ -73,11 +71,6 @@ export function ForgotPasswordForm({ devState }: { devState?: DevState }) {
             </Button>
             <Button variant="ghost" onClick={() => setSentTo(null)}>Use a different email</Button>
           </div>
-          {devLink && (
-            <p className="rounded-md border border-dashed border-line-strong p-3 text-sm text-fg-secondary">
-              Dev mock: the “email” contains <Link href={devLink} className={linkClass}>{devLink}</Link>
-            </p>
-          )}
         </div>
       </AuthCard>
     );

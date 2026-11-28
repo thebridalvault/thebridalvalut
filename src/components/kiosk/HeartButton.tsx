@@ -10,7 +10,7 @@ import { cn } from '@/lib/cn';
 import { heartPop, spring } from '@/lib/motion';
 import type { KioskProductDTO } from '@/services';
 import { needsModeChoice, useIsWished, useKioskWishlist } from '@/stores/useKioskWishlist';
-import { WISHLIST_MAX_ITEMS, type WishMode } from '@/validators/kiosk';
+import { WISHLIST_MAX_ITEMS, type WishMode } from '@/lib/kiosk-constants';
 import { priceLines } from './data';
 import { useKiosk } from './KioskSession';
 

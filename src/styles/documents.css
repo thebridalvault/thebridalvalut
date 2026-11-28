@@ -1,0 +1,311 @@
+/*
+ * Printed documents (Phase 9, D-199): invoices, receipts and booking slips, A4 and 80 mm.
+ * True size on screen and on paper (mm and pt), token colours only, no layout that needs
+ * script, so the browser's print and Puppeteer's page.pdf() lay them out the same way.
+ * @page comes from the page that prints (pageCss() in src/components/print/print.tsx).
+ */
+
+.doc {
+  color: var(--text);
+  background: var(--surface);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+  box-sizing: border-box;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+.doc *,
+.doc *::before,
+.doc *::after {
+  box-sizing: border-box;
+}
+.doc p,
+.doc h2,
+.doc dl,
+.doc dd {
+  margin: 0;
+}
+
+/* ---------- shared pieces ---------- */
+.doc-store {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 500;
+}
+.doc-title {
+  font-size: 0.75em;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+.doc-number {
+  font-weight: 700;
+}
+.doc-label {
+  font-size: 0.8em;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+.doc-muted {
+  color: var(--text-subtle);
+}
+.doc-strong {
+  font-weight: 600;
+}
+.doc-sub {
+  display: block;
+  font-size: 0.85em;
+  color: var(--text-subtle);
+}
+.doc-pre,
+.doc-prose {
+  white-space: pre-line;
+}
+.doc-prose {
+  font-size: 0.85em;
+  color: var(--text-secondary);
+}
+/* Sale / Rental / Fee: a word in a box, so the type never depends on colour. */
+.doc-tag {
+  display: inline-block;
+  padding: 0 0.4em;
+  border: 1px solid var(--border-strong);
+  border-radius: 3px;
+  font-size: 0.75em;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.doc-banner {
+  padding: 0.5em 0.75em;
+  border: 1.5px solid var(--text);
+  font-weight: 600;
+}
+.doc-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+}
+.doc-row dd,
+.doc-row > span:last-child {
+  text-align: right;
+  white-space: nowrap;
+}
+.doc-row-strong {
+  font-weight: 700;
+  border-top: 1px solid var(--border-strong);
+  padding-top: 0.25em;
+  margin-top: 0.15em;
+}
+.doc-row-grand {
+  font-weight: 700;
+  font-size: 1.15em;
+  border-top: 2px solid var(--text);
+  padding-top: 0.3em;
+  margin-top: 0.3em;
+}
+.doc-num {
+  text-align: right;
+  white-space: nowrap;
+}
+.doc-keep {
+  break-inside: avoid;
+}
+.doc-sign-line {
+  height: 2em;
+  border-bottom: 1px solid var(--text);
+}
+
+/* ---------- A4 ---------- */
+.doc-a4 {
+  width: 210mm;
+  min-height: 297mm;
+  padding: 14mm;
+  font-size: 9pt;
+  display: flex;
+  flex-direction: column;
+  gap: 4mm;
+}
+.doc-a4 .doc-store {
+  font-size: 18pt;
+  line-height: 1.1;
+  margin-bottom: 1mm;
+}
+.doc-a4 .doc-muted.doc-pre {
+  max-width: 85mm;
+}
+.doc-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8mm;
+  padding-bottom: 3mm;
+  border-bottom: 2px solid var(--text);
+}
+.doc-head-meta {
+  text-align: right;
+  min-width: 55mm;
+}
+.doc-a4 .doc-number {
+  font-size: 13pt;
+  margin: 0.5mm 0 1.5mm;
+}
+.doc-meta .doc-row {
+  justify-content: flex-end;
+}
+.doc-meta dt {
+  color: var(--text-subtle);
+}
+.doc-parties {
+  display: flex;
+  gap: 16mm;
+}
+.doc-parties .doc-label {
+  margin-bottom: 1mm;
+}
+.doc-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.doc-table th {
+  text-align: left;
+  font-size: 0.8em;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  border-bottom: 1.5px solid var(--text);
+  padding: 1.5mm 2mm 1.5mm 0;
+}
+.doc-table td {
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+  padding: 1.5mm 2mm 1.5mm 0;
+}
+.doc-table th:last-child,
+.doc-table td:last-child {
+  padding-right: 0;
+}
+.doc-table tr {
+  break-inside: avoid;
+}
+.doc-table thead {
+  display: table-header-group;
+}
+.doc-table-compact td {
+  padding-top: 0.8mm;
+  padding-bottom: 0.8mm;
+}
+.doc-a4 .doc-label + .doc-table {
+  margin-top: 1.5mm;
+}
+.doc-sums {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10mm;
+}
+.doc-sums-side {
+  flex: 1;
+  max-width: 85mm;
+}
+.doc-totals {
+  width: 75mm;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6mm;
+}
+.doc-box {
+  border: 1px solid var(--border-strong);
+  border-radius: 2mm;
+  padding: 2.5mm 3mm;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8mm;
+}
+.doc-fine {
+  display: flex;
+  flex-direction: column;
+  gap: 2mm;
+}
+.doc-a4 .doc-prose {
+  font-size: 0.8em;
+}
+.doc-fine .doc-label {
+  margin-bottom: 0.8mm;
+}
+.doc-signatures {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 16mm;
+  row-gap: 1.5mm;
+  margin-top: auto;
+  padding-top: 2mm;
+}
+.doc-wide {
+  grid-column: 1 / -1;
+}
+.doc-foot {
+  text-align: center;
+  font-size: 0.85em;
+  color: var(--text-subtle);
+  border-top: 1px solid var(--border);
+  padding-top: 1.5mm;
+}
+
+/* ---------- 80 mm thermal roll ---------- */
+.doc-thermal {
+  width: 80mm;
+  padding: 4mm 3mm;
+  font-size: 8.5pt;
+  line-height: 1.35;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2mm;
+}
+.doc-thermal .doc-center {
+  text-align: center;
+}
+.doc-thermal .doc-store {
+  font-size: 14pt;
+}
+.doc-thermal .doc-number {
+  font-size: 10.5pt;
+}
+.doc-thermal .doc-rule {
+  width: 100%;
+  border: 0;
+  border-top: 1px dashed var(--text);
+  margin: 1mm 0;
+}
+.doc-thermal .doc-line {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3mm;
+  padding: 0.6mm 0;
+}
+.doc-thermal .doc-totals {
+  width: 100%;
+}
+.doc-thermal .doc-banner {
+  text-align: center;
+  padding: 1mm;
+}
+.doc-thermal .doc-sign {
+  margin-top: 2mm;
+}
+.doc-thermal .doc-foot {
+  border: 0;
+}
+
+@media print {
+  /* The page box supplies the margins on A4 (@page margin), so the sheet itself has none. */
+  .doc-a4 {
+    width: auto;
+    min-height: 0;
+    padding: 0;
+  }
+}

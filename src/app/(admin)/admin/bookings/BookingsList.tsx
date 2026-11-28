@@ -7,10 +7,10 @@ import { DateRange } from '@/components/admin/DetailParts';
 import { FilterBar, SearchFilter, SelectFilter } from '@/components/admin/FilterBar';
 import { PageHeader } from '@/components/admin/PageHeader';
 import { LIST_PAGE_SIZE } from '@/components/admin/prefetch';
-import { BookingsCalendar, BookingsTimeline } from '@/components/bookings/LazyViews';
+import { BookingsCalendar } from '@/components/bookings/LazyViews';
 import { OverdueBadge, PaymentStatus } from '@/components/bookings/shared';
-import { calendarRange, timelineFrom, TIMELINE_SPANS, type BookingView, type CalendarMode, type TimelineSpan } from '@/components/bookings/views';
-import { StoreMoney, useStore } from '@/components/settings/StoreProvider';
+import { calendarRange, type BookingView, type CalendarMode } from '@/components/bookings/views';
+import { StoreMoney, StoreSettingsError, useStore } from '@/components/settings/StoreProvider';
 import { Button } from '@/components/ui/Button';
 import { DataTable, type DataTableColumn } from '@/components/ui/DataTable';
 import { DateRangePicker, type DateRange as Range } from '@/components/ui/DateRangePicker';
@@ -27,6 +27,7 @@ import { BOOKING_STATUS_LABEL, type BookingStatus } from '@/lib/booking-status';
 import { addDays, addMonths, daysInMonth, startOfMonth, weekdayMon, type IsoDay } from '@/lib/day';
 import { api, errorMessage, type BookingSummary } from '@/services';
 import type { BookingListQuery } from '@/services/bookings';
+import { usePaths } from '@/components/shells/paths';
 
 const TAB_STATUSES = ['reserved', 'picked_up', 'returned', 'completed', 'cancelled'] as const;
 type Tab = 'all' | (typeof TAB_STATUSES)[number];
@@ -56,7 +57,6 @@ export interface BookingFilters {
   to: string;
   view: string;
   cal: string;
-  span: string;
   at: string;
 }
 
@@ -80,13 +80,11 @@ function presetRange(dates: string, today: IsoDay, custom: { from: string; to: s
   }
 }
 
-const preloadViews = () => {
-  void BookingsCalendar.preload();
-  void BookingsTimeline.preload();
-};
+const preloadViews = () => void BookingsCalendar.preload();
 
-/** AD-11 (Phase 7): every booking, by status, as a list, a calendar or a product timeline. Staff use it too (D-140). */
+/** AD-11 (Phase 7): every booking, by status, as a list or a calendar. Staff use it too (D-140). */
 export function BookingsList({ initial }: { initial: BookingFilters }) {
+  const paths = usePaths();
   const router = useRouter();
   const store = useStore();
   const { day, instant } = store;
@@ -96,9 +94,8 @@ export function BookingsList({ initial }: { initial: BookingFilters }) {
   const [datesOpen, setDatesOpen] = useState(false);
   const q = useDebouncedValue(f.q.trim(), 250);
   const tab = (['all', ...TAB_STATUSES] as string[]).includes(f.tab) ? (f.tab as Tab) : 'all';
-  const view: BookingView = f.view === 'calendar' || f.view === 'timeline' ? f.view : 'list';
+  const view: BookingView = f.view === 'calendar' ? 'calendar' : 'list';
   const cal: CalendarMode = f.cal === 'week' ? 'week' : 'month';
-  const span: TimelineSpan = f.span in TIMELINE_SPANS ? (f.span as TimelineSpan) : '6w';
   const anchor = /^\d{4}-\d{2}-\d{2}$/.test(f.at) ? f.at : today;
 
   const range = today ? presetRange(f.dates, today, f) : {};
@@ -109,7 +106,7 @@ export function BookingsList({ initial }: { initial: BookingFilters }) {
   const counts = useQuery(waitingForToday ? null : `booking-counts:${JSON.stringify(base)}`, () => api.bookings.counts(base));
   const filtered = Boolean(q || f.due || f.dates || status);
 
-  // Filters and the view live in the URL, so a link or a reload keeps them (other params, e.g. ?scenario=, stay).
+  // Filters and the view live in the URL, so a link or a reload keeps them.
   useEffect(() => {
     const sp = new URLSearchParams(window.location.search);
     for (const [k, v] of Object.entries({ ...f, q })) {
@@ -134,6 +131,7 @@ export function BookingsList({ initial }: { initial: BookingFilters }) {
     },
     {
       id: 'items',
+      wrap: true,
       header: 'Items',
       cell: (b) => (
         <span className="text-fg-secondary">
@@ -163,21 +161,15 @@ export function BookingsList({ initial }: { initial: BookingFilters }) {
     ...TAB_STATUSES.map((s) => ({ value: s as Tab, label: BOOKING_STATUS_LABEL[s], count: counts.data?.[s] })),
   ];
 
-  /* ---------- calendar and timeline navigation ---------- */
+  /* ---------- calendar navigation ---------- */
   const move = (dir: -1 | 1) => {
-    if (!anchor) return;
-    if (view === 'calendar') set({ at: cal === 'month' ? addMonths(anchor, dir) : addDays(anchor, 7 * dir) });
-    else set({ at: addDays(anchor, Math.round(TIMELINE_SPANS[span] / 2) * dir) });
+    if (anchor) set({ at: cal === 'month' ? addMonths(anchor, dir) : addDays(anchor, 7 * dir) });
   };
   const periodLabel = (() => {
     if (!anchor) return '';
-    if (view === 'calendar') {
-      if (cal === 'month') return day(startOfMonth(anchor), { month: 'long', year: 'numeric' });
-      const r = calendarRange('week', anchor);
-      return `${day(r.from, { day: 'numeric', month: 'short' })} – ${day(r.to, { day: 'numeric', month: 'short', year: 'numeric' })}`;
-    }
-    const from = timelineFrom(anchor);
-    return `${day(from, { day: 'numeric', month: 'short' })} – ${day(addDays(from, TIMELINE_SPANS[span] - 1), { day: 'numeric', month: 'short', year: 'numeric' })}`;
+    if (cal === 'month') return day(startOfMonth(anchor), { month: 'long', year: 'numeric' });
+    const r = calendarRange('week', anchor);
+    return `${day(r.from, { day: 'numeric', month: 'short' })} – ${day(r.to, { day: 'numeric', month: 'short', year: 'numeric' })}`;
   })();
 
   return (
@@ -194,7 +186,6 @@ export function BookingsList({ initial }: { initial: BookingFilters }) {
               options={[
                 { value: 'list', label: 'List' },
                 { value: 'calendar', label: 'Calendar' },
-                { value: 'timeline', label: 'Timeline' },
               ]}
               className="[&_button]:min-h-10"
             />
@@ -208,11 +199,7 @@ export function BookingsList({ initial }: { initial: BookingFilters }) {
         actions={
           view !== 'list' && anchor ? (
             <div className="flex flex-wrap items-center gap-2">
-              {view === 'calendar' ? (
-                <SegmentedControl label="Calendar range" value={cal} onValueChange={(v) => set({ cal: v })} options={[{ value: 'month', label: 'Month' }, { value: 'week', label: 'Week' }]} />
-              ) : (
-                <SegmentedControl label="Timeline range" value={span} onValueChange={(v) => set({ span: v })} options={[{ value: '2w', label: '2 weeks' }, { value: '6w', label: '6 weeks' }, { value: '3m', label: '3 months' }]} />
-              )}
+              <SegmentedControl label="Calendar range" value={cal} onValueChange={(v) => set({ cal: v })} options={[{ value: 'month', label: 'Month' }, { value: 'week', label: 'Week' }]} />
               <div className="flex items-center gap-1">
                 <IconButton label="Earlier" icon={<ChevronLeft />} variant="outline" onClick={() => move(-1)} />
                 <Button variant="outline" size="sm" onClick={() => set({ at: '' })} disabled={!f.at} disabledReason="Already showing today.">
@@ -227,7 +214,7 @@ export function BookingsList({ initial }: { initial: BookingFilters }) {
           ) : undefined
         }
       >
-        <SearchFilter label="Search" placeholder={view === 'timeline' ? 'Customer, order or item' : 'Order, customer or phone'} value={f.q} onChange={(v) => set({ q: v })} />
+        <SearchFilter label="Search" placeholder="Order, customer or phone" value={f.q} onChange={(v) => set({ q: v })} />
         {view === 'list' && (
           <>
             <SelectFilter label="Due" value={f.due} onChange={(v) => set({ due: v })} options={DUE_OPTIONS} />
@@ -264,7 +251,7 @@ export function BookingsList({ initial }: { initial: BookingFilters }) {
           error={list.error ? { message: errorMessage(list.error), onRetry: list.reload } : null}
           pageSize={list.pageSize}
           manual={{ total: list.data?.total ?? 0, page: list.page, onPageChange: list.setPage }}
-          onRowClick={(b) => router.push(`/admin/bookings/${b.id}`)}
+          onRowClick={(b) => router.push(paths.booking(b.id))}
           rowLabel={(b) => `Open booking ${b.bookingNumber} for ${b.customerName}`}
           empty={
             filtered
@@ -276,17 +263,10 @@ export function BookingsList({ initial }: { initial: BookingFilters }) {
               : { title: 'No bookings yet', description: 'Rentals booked at the POS appear here.' }
           }
         />
-      ) : !anchor || !today ? null : view === 'calendar' ? (
-        <BookingsCalendar mode={cal} anchor={anchor} today={today} status={status} q={q} onOpenWeek={(d) => set({ cal: 'week', at: d })} />
-      ) : status === 'completed' || status === 'cancelled' ? (
-        <div className="rounded-md border border-line p-6 text-sm text-fg-secondary">
-          {BOOKING_STATUS_LABEL[status]} bookings don’t block stock, so the timeline doesn’t show them.{' '}
-          <Button variant="ghost" size="sm" onClick={() => set({ view: 'list' })}>
-            Show them as a list
-          </Button>
-        </div>
+      ) : !anchor || !today ? (
+        store.error ? <StoreSettingsError what="the calendar" /> : null
       ) : (
-        <BookingsTimeline from={timelineFrom(anchor)} span={span} today={today} statuses={status ? [status] : null} q={q} />
+        <BookingsCalendar mode={cal} anchor={anchor} today={today} status={status} q={q} onOpenWeek={(d) => set({ cal: 'week', at: d })} />
       )}
 
       {datesOpen && today && (

@@ -3,7 +3,7 @@ import { addDays, type IsoDay } from './day';
 
 /*
  * Which booking actions are allowed right now, and why not (booking-state-machine.md §3).
- * One pure function, so the detail screen's buttons, their "why disabled" text and the mock
+ * One pure function, so the detail screen's buttons, their "why disabled" text and the route
  * handlers agree. The handlers still re-check everything (the UI is never the guard).
  */
 
@@ -50,9 +50,12 @@ const STATUS_WORD: Record<BookingStatus, string> = {
 /** The earliest day a pickup may happen (T4, OQ-20). */
 export const earliestPickup = (startDate: IsoDay, earlyPickupDays: number) => addDays(startDate, -earlyPickupDays);
 
+/** E11: why a booking action is disabled offline (the action buttons and each dialog's confirm). */
+export const OFFLINE_REASON = 'You’re offline. This needs a connection.';
+
 export function bookingActionState(action: BookingAction, c: ActionContext, fmtDay: (d: IsoDay) => string = (d) => d): ActionState {
   // E11: every action saves on the server.
-  if (!c.online) return no('You’re offline. This needs a connection.');
+  if (!c.online) return no(OFFLINE_REASON);
 
   switch (action) {
     case 'pickup': {
@@ -73,8 +76,8 @@ export function bookingActionState(action: BookingAction, c: ActionContext, fmtD
     case 'cancel':
       if (c.status === 'picked_up') return no('The items are out with the customer. Process the return instead.');
       if (c.status !== 'reserved') return no(`Only reserved bookings can be cancelled. This one is ${STATUS_WORD[c.status]}.`);
-      // D-144: Staff up to and including the start day; after that (a late no-show) an admin.
-      if (c.role === 'staff' && c.today > c.startDate) return no('The rental has started. Ask an admin to cancel it.');
+      // D-302 (B5, supersedes D-144's Staff rule): cancelling is an Admin action.
+      if (c.role === 'staff') return no('Only an admin can cancel a booking.');
       return yes;
     case 'notes':
       return yes;

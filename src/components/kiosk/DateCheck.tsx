@@ -12,7 +12,7 @@ import { addDays, diffDays } from '@/lib/day';
 import { fadeUp } from '@/lib/motion';
 import { api, errorMessage } from '@/services';
 import { useKioskWishlist } from '@/stores/useKioskWishlist';
-import { KIOSK_DATE_CHECK_MAX_DAYS } from '@/validators/kiosk';
+import { KIOSK_DATE_CHECK_MAX_DAYS } from '@/lib/kiosk-constants';
 import { kioskKeys } from './data';
 import { useKiosk } from './KioskSession';
 

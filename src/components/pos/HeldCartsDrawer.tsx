@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { PauseCircle, Play, Trash2 } from 'lucide-react';
 import { useSession } from '@/components/auth/SessionProvider';
+import { useStore } from '@/components/settings/StoreProvider';
 import { Button } from '@/components/ui/Button';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { Drawer } from '@/components/ui/Drawer';
@@ -12,13 +13,14 @@ import { useToast } from '@/components/ui/Toast';
 import { usePosCart, type HeldCart } from '@/stores/usePosCart';
 
 const label = (h: HeldCart) => h.customer?.name ?? (h.wishlist?.customerName ? `${h.wishlist.customerName} (kiosk list)` : 'Walk-in customer');
-const time = (iso: string) => new Date(iso).toLocaleString(undefined, { hour: 'numeric', minute: '2-digit', day: 'numeric', month: 'short' });
 
 /**
  * Held carts on this terminal (D-138). Holding parks the cart without reserving anything: the
  * items stay free for other customers until checkout (E1). Resuming swaps with the current cart.
  */
 export function HeldCartsDrawer({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
+  // Store locale and timezone, like every other time on the POS (not the browser's).
+  const { instant } = useStore();
   const held = usePosCart((s) => s.held);
   const current = usePosCart((s) => s.lines.length);
   const hold = usePosCart((s) => s.hold);
@@ -63,7 +65,7 @@ export function HeldCartsDrawer({ open, onOpenChange }: { open: boolean; onOpenC
                 <li key={h.id} className="flex flex-col gap-2 rounded-lg border border-line p-3">
                   <div className="flex items-baseline justify-between gap-2">
                     <p className="font-semibold text-fg">{label(h)}</p>
-                    <p className="text-xs text-fg-subtle tabular">{time(h.heldAt)}</p>
+                    <p className="text-xs text-fg-subtle tabular">{instant(h.heldAt)}</p>
                   </div>
                   <p className="text-sm text-fg-secondary">
                     {items} {items === 1 ? 'item' : 'items'}: {h.lines.slice(0, 3).map((l) => l.product.name).join(', ')}

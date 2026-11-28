@@ -18,7 +18,7 @@ import { setQueryData, useQuery } from '@/hooks/useQuery';
 import { cn } from '@/lib/cn';
 import { fadeUp, stagger } from '@/lib/motion';
 import { api, errorMessage, type KioskProductDTO } from '@/services';
-import { KIOSK_SORTS, type KioskSort } from '@/validators/kiosk';
+import { KIOSK_SORTS, type KioskSort } from '@/lib/kiosk-constants';
 import { Chip } from './Chip';
 import { CATALOGUE_PAGE_SIZE, fetchCatalogue, kioskKeys } from './data';
 import { bandLabel, drawerCount, EMPTY_FILTERS, SORT_LABELS, toQuery, type Filters } from './filters';
@@ -29,8 +29,8 @@ import { markRevealed, revealPending } from './reveal';
 const ProductDetail = lazyComponent(() => import('./ProductDetail').then((m) => m.ProductDetail));
 const FilterDrawer = lazyComponent(() => import('./FilterDrawer').then((m) => m.FilterDrawer));
 
-/** Cards that stagger in on the first load; the rest of page 1 simply appears (keeps the reveal short). */
-const STAGGER_CARDS = 12;
+/** Cards that stagger in on the first load; the rest of page 1 simply appears (keeps the reveal under 0.6 s). */
+const STAGGER_CARDS = 8;
 
 export function CatalogueSkeleton() {
   return (
@@ -205,7 +205,7 @@ export function Catalogue() {
               onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
               leftIcon={<Search />}
               rightSlot={search ? <IconButton label="Clear search" icon={<X />} size="sm" onClick={() => setSearch('')} /> : undefined}
-              className="h-16 rounded-full pl-12 pr-16 text-lg [&::-webkit-search-cancel-button]:hidden"
+              className="h-16 rounded-full pl-12 pr-16 text-lg"
             />
           </div>
           <Button variant="outline" size="xl" leftIcon={<SlidersHorizontal className="size-5" />} onClick={() => setFiltersOpen(true)} onPointerDown={() => void FilterDrawer.preload()}>
@@ -233,6 +233,16 @@ export function Catalogue() {
           <Chip selected={filters.mode === 'sale'} onClick={() => set({ mode: filters.mode === 'sale' ? undefined : 'sale' })}>
             To buy
           </Chip>
+        </div>
+
+        {/* E11 on the kiosk: a calm line, not a banner. Loaded pieces stay browsable; the region exists before it fills so it's announced. */}
+        <div role="status" aria-live="polite">
+          {!online && (
+            <p className="inline-flex items-center gap-2 text-base font-medium text-warning-text">
+              <WifiOff className="size-5 shrink-0" aria-hidden="true" />
+              We’re offline for a moment. Pieces already shown are still here; ask our team for anything else.
+            </p>
+          )}
         </div>
 
         <div className="flex flex-wrap items-center gap-3">

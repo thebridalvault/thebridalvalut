@@ -1,7 +1,5 @@
 import type { StoreSettings, StoreSettingsUpdateInput } from '@/validators/settings';
-import { API_MODE } from './config';
 import { http } from './http';
-import { lazyService } from './lazy';
 import type { PosSettings, PublicSettings } from './types';
 
 /** api-contract.md §3.9 */
@@ -23,4 +21,4 @@ const liveSettings: SettingsService = {
   getPos: () => http.get('/api/settings/pos'),
 };
 
-export const settings: SettingsService = API_MODE === 'live' ? liveSettings : lazyService(() => import('./mock/settings').then((m) => m.mockSettings));
+export const settings: SettingsService = liveSettings;

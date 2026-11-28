@@ -1,6 +1,6 @@
 /*
  * Checks the availability timeline (src/lib/availability-timeline.ts) against the hard rule
- * in CLAUDE.md, product by product and day by day over the mock seed:
+ * in CLAUDE.md, product by product and day by day over the seed fixtures:
  *   a window blocks [startDate, endDate + bufferDays]; it covers day d when
  *   blockedFrom <= d && blockedUntil >= d; only reserved, picked_up and returned block.
  * Brute force on one side, the timeline's own maths on the other. Exits 1 on any mismatch.
@@ -9,8 +9,8 @@
 import { BLOCKING_STATUSES } from '../src/lib/booking-status';
 import { dayStates, monthSegments, packLanes, splitWindow, type TimelineWindow } from '../src/lib/availability-timeline';
 import { addDays, addMonths, daysInMonth, eachDay } from '../src/lib/day';
-import { effectiveWindow, freeByDay } from '../src/services/mock/availability';
-import { buildSeed } from '../src/services/mock/fixtures';
+import { effectiveWindow, freeByDay } from '../src/lib/availability';
+import { buildSeed } from './seed/fixtures';
 
 const problems: string[] = [];
 const fail = (msg: string) => problems.push(msg);

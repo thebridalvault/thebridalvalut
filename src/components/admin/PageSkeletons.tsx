@@ -239,6 +239,59 @@ export function BookingDetailSkeleton() {
   );
 }
 
+/** Invoice preview (AD-11i): title, the paper switch and buttons, then the sheet. */
+export function InvoicePreviewSkeleton() {
+  return (
+    <Busy label="invoice">
+      <Crumb />
+      <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+        <div className="flex flex-col gap-2">
+          <Skeleton className="h-10 w-80 max-w-full" />
+          <Skeleton shape="text" className="w-64" />
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <Skeleton className="h-11 w-56" />
+          <Skeleton className="h-11 w-24" />
+          <Skeleton className="h-11 w-36" />
+          <Skeleton className="h-11 w-24" />
+        </div>
+      </div>
+      <div className="rounded-lg border border-line bg-surface-muted p-4 sm:p-6">
+        <Skeleton className="mx-auto aspect-[210/297] w-full max-w-[210mm]" />
+      </div>
+    </Busy>
+  );
+}
+
+/** Email preview (AD-13): title and actions, template chips, the envelope, two frames. */
+export function EmailPreviewSkeleton() {
+  return (
+    <Busy label="email preview">
+      <Crumb />
+      <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+        <div className="flex flex-col gap-2">
+          <Skeleton className="h-10 w-80 max-w-full" />
+          <Skeleton shape="text" className="w-96 max-w-full" />
+        </div>
+        <div className="flex gap-2">
+          <Skeleton className="h-11 w-44" />
+          <Skeleton className="h-11 w-36" />
+        </div>
+      </div>
+      <div className="mb-6 flex flex-wrap gap-2">
+        {Array.from({ length: 9 }, (_, i) => (
+          <Skeleton key={i} className="h-9 w-32 rounded-full" />
+        ))}
+      </div>
+      <Skeleton className="mb-6 h-24 w-full" />
+      <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_auto]">
+        <Skeleton className="h-[40rem] w-full" />
+        <Skeleton className="h-[40rem] w-full xl:w-[calc(375px+1.5rem+2px)]" />
+      </div>
+    </Busy>
+  );
+}
+
 /** Customer profile (AD-12 detail): header with stats, two columns of cards. */
 export function CustomerProfileSkeleton() {
   return (

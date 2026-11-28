@@ -9,15 +9,16 @@ import { PASSWORD_RULES, STRENGTH_LABEL, passwordStrength } from '@/validators/p
 const fillClass = ['bg-danger', 'bg-danger', 'bg-warning', 'bg-success', 'bg-success'] as const;
 
 /**
- * Strength meter plus the rules, shown from the start (not only on failure).
+ * A compact hint under a new-password field: a thin strength bar and the rules on one line,
+ * shown from the start (not only on failure).
  * The label is the signal; the bar colour only reinforces it.
  */
 export function PasswordStrength({ password, id }: { password: string; id?: string }) {
   const score = passwordStrength(password);
   return (
-    <div id={id} className="flex flex-col gap-3">
-      <div className="flex items-center gap-3">
-        <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-surface-sunken" aria-hidden="true">
+    <div id={id} className="flex flex-col gap-1.5">
+      <div className="flex items-center gap-2">
+        <div className="h-1 flex-1 overflow-hidden rounded-full bg-surface-sunken" aria-hidden="true">
           <motion.div
             className={cn('h-full w-full origin-left rounded-full transition-colors duration-base', fillClass[score])}
             initial={false}
@@ -25,20 +26,20 @@ export function PasswordStrength({ password, id }: { password: string; id?: stri
             transition={spring.soft}
           />
         </div>
-        <p className="w-24 text-right text-sm font-medium text-fg-secondary" aria-live="polite">
+        <p className="w-20 text-right text-xs text-fg-subtle" aria-live="polite">
           <span className="sr-only">Password strength: </span>
           {password ? STRENGTH_LABEL[score] : ' '}
         </p>
       </div>
-      <ul className="grid gap-1.5 text-sm sm:grid-cols-2" aria-label="Password rules">
+      <ul className="flex flex-wrap gap-x-3 gap-y-0.5 text-xs" aria-label="Password rules">
         {PASSWORD_RULES.map((rule) => {
           const met = password.length > 0 && rule.test(password);
           const Icon = met ? CircleCheck : Circle;
           return (
-            <li key={rule.id} className={cn('flex items-start gap-2', met ? 'text-success-text' : 'text-fg-subtle')}>
-              <Icon className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+            <li key={rule.id} className={cn('flex items-center gap-1', met ? 'text-success-text' : 'text-fg-subtle')}>
+              <Icon className="size-3 shrink-0" aria-hidden="true" />
               <span>
-                {rule.label}
+                {rule.hint}
                 <span className="sr-only">{met ? ' (done)' : ' (not yet)'}</span>
               </span>
             </li>

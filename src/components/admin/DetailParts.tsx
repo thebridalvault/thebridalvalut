@@ -9,20 +9,13 @@ import { Skeleton } from '@/components/ui/Skeleton';
 import { DEPOSIT_OFFSET_METHOD } from '@/lib/booking-constants';
 import { cn } from '@/lib/cn';
 import { diffDays, type IsoDay } from '@/lib/day';
-import { errorMessage, type PaymentDTO, type PaymentKind } from '@/services';
+import { PAYMENT_KIND_LABEL } from '@/lib/invoice-text';
+import { errorMessage, type PaymentDTO } from '@/services';
 
 /* Building blocks shared by the booking and order drawers. */
 
-export const PAYMENT_KIND_LABEL: Record<PaymentKind, string> = {
-  sale: 'Sale',
-  rental: 'Rental',
-  deposit: 'Deposit taken',
-  deposit_refund: 'Deposit refunded',
-  refund: 'Refund',
-  late_fee: 'Late fee',
-  damage_charge: 'Damage charge',
-  extension_fee: 'Extension fee',
-};
+/* Shared with the printed documents and the server PDF (src/lib/invoice-text.ts). */
+export { PAYMENT_KIND_LABEL };
 
 export function Section({ title, children, className }: { title: string; children: ReactNode; className?: string }) {
   return (

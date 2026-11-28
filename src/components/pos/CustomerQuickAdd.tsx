@@ -13,6 +13,7 @@ import { Textarea } from '@/components/ui/Textarea';
 import { useOnline } from '@/hooks/useOnline';
 import { invalidate } from '@/hooks/useQuery';
 import { api, errorMessage, isApiError, type CustomerDTO } from '@/services';
+import { applyFieldErrors } from '@/services/errors';
 import { MEASUREMENT_FIELDS, customerCreateSchema, type CustomerCreateData, type CustomerCreateInput } from '@/validators/customer';
 import { usePosCart } from '@/stores/usePosCart';
 import type { NewCustomerPrefill } from './CustomerPanel';
@@ -27,6 +28,9 @@ export interface CustomerQuickAddProps {
 const optionalNumber = (v: unknown) => (v === '' || v === null || v === undefined ? undefined : Number(v));
 
 /** Quick add (POST /api/customers, D-125): name and phone, optional email and measurements. */
+/** Fields the server's VALIDATION_FAILED issues can point at on this form. */
+const QUICK_ADD_FIELDS = ['name', 'phone', 'email', 'notes'] as const;
+
 export function CustomerQuickAdd({ open, prefill, onOpenChange }: CustomerQuickAddProps) {
   return (
     <Drawer open={open} onOpenChange={onOpenChange} title="New customer" description="Name and phone are enough. Measurements help with fittings.">
@@ -63,9 +67,7 @@ function QuickAddForm({ prefill, onDone }: { prefill: string | NewCustomerPrefil
         setFocus('phone');
         const found = await api.customers.list({ q: input.phone, pageSize: 5 }).catch(() => null);
         setExisting(found?.items.find((c) => c.id === e.details?.customerId) ?? null);
-      } else if (isApiError(e, 'VALIDATION_FAILED')) {
-        setFormError(e.message);
-      } else setFormError(errorMessage(e));
+      } else if (!applyFieldErrors(e, setError, QUICK_ADD_FIELDS)) setFormError(errorMessage(e));
     }
   });
 

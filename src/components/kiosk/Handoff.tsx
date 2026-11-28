@@ -1,24 +1,26 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { useRouter } from 'next/navigation';
 import { Clock, Heart } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { useNow } from '@/hooks/useNow';
 import { formatInstant } from '@/lib/day';
-import { ease, fadeUp, spring, stagger } from '@/lib/motion';
+import { duration, ease, fadeUp, spring, stagger } from '@/lib/motion';
 import { useKioskWishlist, useKioskWishlistHydrated } from '@/stores/useKioskWishlist';
-import { WISHLIST_CODE_PATTERN } from '@/validators/kiosk';
+import { WISHLIST_CODE_PATTERN } from '@/lib/kiosk-constants';
 import { useKiosk } from './KioskSession';
 import { QrCode } from './QrCode';
 
-/** The success mark: a circle, then the check drawn into it. */
+/** The success mark: a circle, then the check drawn into it. Drawn already under reduced motion (pathLength isn't a transform, so MotionProvider leaves it alone). */
 function DrawnCheck() {
+  const reduce = useReducedMotion();
+  const undrawn = reduce ? false : { pathLength: 0 };
   return (
     <motion.svg viewBox="0 0 64 64" className="size-20 text-success" aria-hidden="true" initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={spring.bouncy}>
-      <motion.circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" strokeWidth="3" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.5, ease: ease.out }} />
-      <motion.path d="M19 33l9 9 18-19" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.4, delay: 0.4, ease: ease.out }} />
+      <motion.circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" strokeWidth="3" initial={undrawn} animate={{ pathLength: 1 }} transition={{ duration: duration.base, ease: ease.out }} />
+      <motion.path d="M19 33l9 9 18-19" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" initial={undrawn} animate={{ pathLength: 1 }} transition={{ duration: duration.base, delay: duration.base, ease: ease.out }} />
     </motion.svg>
   );
 }

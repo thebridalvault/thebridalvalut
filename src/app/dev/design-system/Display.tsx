@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, type ReactNode } from 'react';
+import Image from 'next/image';
 import { AlertTriangle, CircleCheck, Inbox, Info, Search, Sparkles, WifiOff } from 'lucide-react';
 import { Alert } from '@/components/ui/Alert';
 import { Badge, type BadgeTone } from '@/components/ui/Badge';
@@ -113,8 +114,7 @@ export function Display() {
             <p className="mt-2 font-display text-display-sm">Dark card for attract screens.</p>
           </Card>
           <Card interactive padding="none" className="overflow-hidden md:col-span-1">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/dev/look-03.svg" alt="" className="aspect-[3/4] w-full object-cover" />
+            <Image src="/dev/look-03.svg" alt="" width={300} height={400} className="aspect-[3/4] w-full object-cover" />
             <div className="p-4">
               <a href="#display" className="font-display text-xl font-medium text-fg outline-none after:absolute after:inset-0">
                 Blush tulle ball gown

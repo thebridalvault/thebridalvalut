@@ -24,13 +24,15 @@ export interface CartPanelProps {
   totals: CartTotals;
   availability: Map<string, LineAvailability>;
   onPickDates: (lineId: string) => void;
+  /** One date range for every rental line (D-211). */
+  onPickAllDates: () => void;
   onDatesIntent: () => void;
   onRemove: (lineId: string) => void;
   onHold: () => void;
   onClear: () => void;
 }
 
-export function CartPanel({ totals, availability, onPickDates, onDatesIntent, onRemove, onHold, onClear }: CartPanelProps) {
+export function CartPanel({ totals, availability, onPickDates, onPickAllDates, onDatesIntent, onRemove, onHold, onClear }: CartPanelProps) {
   const lines = usePosCart((s) => s.lines);
   const wishlist = usePosCart((s) => s.wishlist);
   const heldCount = usePosCart((s) => s.held.length);
@@ -60,6 +62,8 @@ export function CartPanel({ totals, availability, onPickDates, onDatesIntent, on
           </Button>
         </div>
       </header>
+
+      <AllRentalDates lines={lines} onPick={onPickAllDates} onIntent={onDatesIntent} />
 
       {lines.length === 0 ? (
         <EmptyState
@@ -110,7 +114,8 @@ function CartLineRow({ line, index, priced, availability, onPickDates, onDatesIn
   const applyAll = usePosCart((s) => s.applyDatesToAll);
   const setActive = usePosCart((s) => s.setActiveLine);
   const active = usePosCart((s) => s.activeLineId === line.id);
-  const rentalCount = usePosCart((s) => s.lines.filter((l) => l.mode === 'rental').length);
+  // "Use these dates for all" only when another rental has different dates.
+  const othersDiffer = usePosCart((s) => s.lines.some((l) => l.mode === 'rental' && l.id !== line.id && (l.startDate !== line.startDate || l.endDate !== line.endDate)));
   const p = line.product;
   const result = availability.state === 'checked' ? availability.result : null;
   const unavailable = result?.status === 'unavailable' || result?.status === 'product_unavailable';
@@ -204,7 +209,7 @@ function CartLineRow({ line, index, priced, availability, onPickDates, onDatesIn
                 {buffer > 0 ? `+${buffer} cleaning · free again ${day(addDays(line.endDate, buffer + 1))}` : 'No cleaning buffer'}
               </span>
             )}
-            {line.startDate && line.endDate && rentalCount > 1 && (
+            {line.startDate && line.endDate && othersDiffer && (
               <Button
                 size="sm"
                 variant="ghost"
@@ -224,6 +229,46 @@ function CartLineRow({ line, index, priced, availability, onPickDates, onDatesIn
         <AvailabilityRow line={line} availability={availability} onSetQty={(n) => setQty(line.id, n)} onMove={(s, e) => setDates(line.id, s, e)} onPickDates={onPickDates} />
       </div>
     </motion.article>
+  );
+}
+
+/**
+ * Dates for every rental line at once (D-211), shown with two or more rentals: what's still
+ * missing or the dates they share, and one button that opens the picker for all of them.
+ */
+function AllRentalDates({ lines, onPick, onIntent }: { lines: CartLine[]; onPick: () => void; onIntent: () => void }) {
+  const { day } = usePos();
+  const rentals = lines.filter((l) => l.mode === 'rental');
+  if (rentals.length < 2) return null;
+  const undated = rentals.filter((l) => !l.startDate || !l.endDate).length;
+  const first = rentals[0]!;
+  const shared = !undated && rentals.every((l) => l.startDate === first.startDate && l.endDate === first.endDate);
+  const days = shared ? diffDays(first.startDate!, first.endDate!) + 1 : 0;
+  const status = undated
+    ? `${undated} of ${rentals.length} rentals ${undated === 1 ? 'needs' : 'need'} dates`
+    : shared
+      ? `All ${rentals.length} rentals: ${day(first.startDate!)} – ${day(first.endDate!)} · ${days} ${days === 1 ? 'day' : 'days'}`
+      : `${rentals.length} rentals on different dates`;
+
+  return (
+    <div className="flex flex-wrap items-center gap-2 border-b border-line bg-surface-muted px-3 py-2">
+      <CalendarRange className="size-4 shrink-0 text-fg-secondary" aria-hidden="true" />
+      <span className={cn('text-sm', undated ? 'font-medium text-warning-text' : 'text-fg-secondary')} aria-live="polite">
+        {status}
+      </span>
+      <Button
+        size="sm"
+        variant={undated ? 'dark' : 'outline'}
+        lift={false}
+        leftIcon={<CalendarDays className="size-4" />}
+        onClick={onPick}
+        onPointerEnter={onIntent}
+        onFocus={onIntent}
+        className="ml-auto"
+      >
+        {undated === rentals.length ? 'Choose dates for all' : 'Same dates for all'}
+      </Button>
+    </div>
   );
 }
 

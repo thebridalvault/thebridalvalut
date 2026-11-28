@@ -4,7 +4,7 @@ import { create } from 'zustand';
 export const QUEUE_KEY = 'wishlists:queue';
 export const QUEUE_REFRESH_MS = 10_000;
 
-/** The queue drawer lives in the status bar; F9 on the register opens it through this. */
+/** The queue drawer lives on the register (KioskQueue); F9 and the Kiosk lists button open it through this. */
 export const useKioskQueueDrawer = create<{ open: boolean; setOpen: (open: boolean) => void }>()((set) => ({
   open: false,
   setOpen: (open) => set({ open }),
