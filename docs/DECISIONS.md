@@ -430,3 +430,4 @@ Status is *Proposed* (owner to confirm) unless marked. New decisions: add the fu
 - **D-376** No admin 2FA at go-live (D-343 kept): admin sign-in + step-up test; "every admin set their own password" + owner sign-off on ASVS 4.3.1
 - **D-377** "Released" only after go-live.md's owner rows; `npm run go-live:check` for the readable checks
 - **D-378** Files on **Cloudinary**, not S3 (owner): `public` = `upload` type, `private` = `authenticated`; `.webp` → image, else raw; signed direct uploads to `tmp/`; private reads by expiring download links; `CLOUDINARY_*` env; daily cron sweeps `tmp/` (1 d) and `documents/sent/` (8 d); `infra/s3` removed; `npm run cloudinary:upload` CLI; no GuardDuty/SSE-KMS, PDF downloads named by key
+- **D-379** Production `connectDb()` sets `authMechanism: SCRAM-SHA-256` itself; the URI may leave it out but never ask for another (supersedes D-352's URI requirement)

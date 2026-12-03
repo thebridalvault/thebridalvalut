@@ -117,7 +117,7 @@ export function env(): Env {
 
 /**
  * B8 (database-hardening.md §4): production talks to Atlas over TLS with certificate checks on and
- * authenticates with SCRAM-SHA-256. `mongodb+srv://` turns TLS on by default; nothing may turn it
+ * authenticates with SCRAM-SHA-256 (set by connectDb(), D-379). `mongodb+srv://` turns TLS on by default; nothing may turn it
  * off or skip the checks. Names the option, never the URI (it holds the password).
  */
 export function mongoUriProblems(name: string, uri: string): string[] {
@@ -129,7 +129,9 @@ export function mongoUriProblems(name: string, uri: string): string[] {
   for (const k of ['tlsInsecure', 'tlsAllowInvalidCertificates', 'tlsAllowInvalidHostnames', 'tlsDisableOCSPEndpointCheck']) {
     if (opt(k) === 'true') problems.push(`${name}: ${k} must not be set in production`);
   }
-  if (opt('authMechanism') !== 'scram-sha-256') problems.push(`${name}: add authMechanism=SCRAM-SHA-256 in production`);
+  // connectDb() asks for SCRAM-SHA-256 itself (D-379), so the URI may leave it out but never ask for another.
+  const mechanism = opt('authMechanism');
+  if (mechanism && mechanism !== 'scram-sha-256') problems.push(`${name}: authMechanism must be SCRAM-SHA-256 (or left out) in production`);
   return problems;
 }
 

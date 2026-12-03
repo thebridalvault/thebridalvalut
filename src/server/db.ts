@@ -22,8 +22,13 @@ export function connectDb(purpose: DbPurpose = 'app'): Promise<typeof mongoose> 
   if (!cache.promise) {
     const { MONGODB_URI, MONGODB_MIGRATE_URI, MONGODB_DB, NODE_ENV } = env();
     const production = NODE_ENV === 'production';
+    const uri = purpose === 'migrate' ? (MONGODB_MIGRATE_URI ?? MONGODB_URI) : MONGODB_URI;
+    // D-379: production always signs in with SCRAM-SHA-256, so the driver never negotiates SHA-1 and the URI
+    // doesn't have to say so. A URI without a user stays as it is, for assertLeastPrivilege to refuse.
+    const scram = production && /^mongodb(\+srv)?:\/\/[^/@]+@/.test(uri);
     cache.promise = mongoose
-      .connect(purpose === 'migrate' ? (MONGODB_MIGRATE_URI ?? MONGODB_URI) : MONGODB_URI, {
+      .connect(uri, {
+        ...(scram ? { authMechanism: 'SCRAM-SHA-256' as const } : {}),
         dbName: MONGODB_DB,
         // Production builds indexes and collections with `npm run db:indexes` (bv_migrate), never on boot:
         // bv_app holds no createIndex or createCollection grant (database-hardening.md §3).

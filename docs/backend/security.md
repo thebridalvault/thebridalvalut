@@ -415,7 +415,7 @@ Rules added (decisions D-347–D-365):
 - **Sessions:** idle 30 minutes for everyone.
 - **Step-up:** also to invite an Admin or issue someone's reset link. A route that always needs one checks it before parsing the request.
 - **Database:**
-  - production needs TLS + `authMechanism=SCRAM-SHA-256` in `MONGODB_URI`;
+  - production needs TLS in `MONGODB_URI` and always signs in with SCRAM-SHA-256 (D-379);
   - it refuses a privileged or unauthenticated database user;
   - it never builds indexes or creates collections.
 - **Encryption keys:** versioned `DATA_ENCRYPTION_KEY` with `_VERSION` and `_PREVIOUS`, and the resumable `npm run db:rotate-data-key`.

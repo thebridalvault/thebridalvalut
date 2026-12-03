@@ -3,7 +3,7 @@
 Every step to set up and keep the production database safe, what the code enforces on its own, and the restore drill log. Decisions D-350–D-353. Do the steps in order. Tick them in the checklist (§9) with the date and who did it.
 
 **What the code already enforces** (it fails closed: every API answers 503 until fixed):
-- **TLS and SCRAM-SHA-256.** Production `MONGODB_URI` must ask for TLS and SCRAM-SHA-256, and may not skip certificate checks (`mongoUriProblems()` in `src/server/env.ts`).
+- **TLS and SCRAM-SHA-256.** Production `MONGODB_URI` must ask for TLS and may not skip certificate checks or ask for another auth mechanism (`mongoUriProblems()` in `src/server/env.ts`); `connectDb()` always signs in with SCRAM-SHA-256 (D-379).
 - **No privileged user.** The running app refuses an unauthenticated connection or a user holding a cluster, admin, owner or plain `readWrite` role (`assertLeastPrivilege()` in `src/server/db.ts`, event `db.privileged_user`).
 - **No schema changes from the app.** Production builds no indexes and creates no collections on boot (`autoIndex`/`autoCreate` off). Only `npm run db:indexes`, as `bv_migrate`, does.
 - **Audit retention.** Audit rows expire after two years through a TTL index (§8).
@@ -76,7 +76,7 @@ The prompt asked for find + insert only on `auditlogs` and `payments`. Receipts 
 - **TLS:** Atlas accepts only TLS connections. Set **Advanced Settings › Minimum TLS Protocol Version = TLS 1.2**.
   - The app's URI uses `mongodb+srv://` (TLS on by default).
   - Production refuses `tls=false`, `ssl=false`, `tlsInsecure`, `tlsAllowInvalidCertificates`, `tlsAllowInvalidHostnames` and `tlsDisableOCSPEndpointCheck` (`env.ts`, tested).
-- **SCRAM-SHA-256:** production refuses a URI without `authMechanism=SCRAM-SHA-256`, so the driver never negotiates SHA-1. The drill and the b8-database test create users with `mechanisms: ['SCRAM-SHA-256']` and check that a SHA-1 login fails.
+- **SCRAM-SHA-256:** production `connectDb()` passes `authMechanism: SCRAM-SHA-256` to the driver and refuses a URI asking for another, so the driver never negotiates SHA-1 (D-379). The drill and the b8-database test create users with `mechanisms: ['SCRAM-SHA-256']` and check that a SHA-1 login fails.
 - **Encryption at rest:** Atlas encrypts every cluster's storage (AES-256) by default; confirm it under the cluster's Security tab.
   - Recommended: **Encryption at Rest using your Key Management** (AWS KMS) so storage keys can be revoked independently.
   - Snapshots inherit the cluster's encryption.

@@ -397,7 +397,9 @@ describe('database settings production insists on (database-hardening.md)', () =
     assert.equal(mongoUriProblems('MONGODB_URI', 'mongodb://h1/db?authMechanism=SCRAM-SHA-256').length, 1, 'plain mongodb:// without tls=true');
     assert.equal(mongoUriProblems('MONGODB_URI', `${ok}&tls=false`).length, 1);
     assert.equal(mongoUriProblems('MONGODB_URI', `${ok}&tlsAllowInvalidCertificates=true`).length, 1);
-    assert.equal(mongoUriProblems('MONGODB_URI', ok.replace('&authMechanism=SCRAM-SHA-256', '')).length, 1, 'SCRAM-SHA-1 allowed by default');
+    // D-379: connectDb() asks for SCRAM-SHA-256 itself; only another mechanism in the URI is refused.
+    assert.deepEqual(mongoUriProblems('MONGODB_URI', ok.replace('&authMechanism=SCRAM-SHA-256', '')), []);
+    assert.equal(mongoUriProblems('MONGODB_URI', ok.replace('SCRAM-SHA-256', 'SCRAM-SHA-1')).length, 1, 'SCRAM-SHA-1 asked for');
     assert.ok(!mongoUriProblems('MONGODB_URI', 'mongodb://h1/db').join().includes('pw'));
   });
 
