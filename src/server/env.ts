@@ -75,6 +75,8 @@ const schema = z.object({
   CLOUDINARY_API_KEY: z.string().min(1).optional(),
   CLOUDINARY_API_SECRET: z.string().min(1).optional(),
   MAINTENANCE_MODE: z.enum(['0', '1']).optional(),
+  /** Performance tracing (docs/performance): per-command `perf.db` log lines and a Server-Timing header on API answers. Leave unset in production. */
+  PERF_TRACE: flag.default(false),
 });
 
 export type Env = z.infer<typeof schema>;

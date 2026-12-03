@@ -10,7 +10,7 @@ import { env, EnvError } from './env';
 import { ApiFailure, failures, isApiFailure } from './errors';
 import { abandonIdempotent, beginIdempotent, completeIdempotent, parseIdempotencyKey } from './idempotency';
 import { can, PASSWORD_CHANGE_EXEMPT, STEP_UP_WINDOW_MS, type Permission } from './permissions';
-import { errorText, log, routeLabel, withRequestId } from './log';
+import { currentTrace, errorText, log, routeLabel, withRequestId } from './log';
 import { enforce, type RateRule } from './rate-limit';
 import { getClientIp, getUserAgent } from './request';
 import { resolveDevice, resolveSession, readCookie, DEVICE_COOKIE } from './session';
@@ -237,6 +237,8 @@ export function apiRoute<B extends Schema | undefined = undefined, Q extends Sch
     let code: string | undefined;
     let idemId: string | undefined;
     let rawParams: Record<string, string | string[]> = {};
+    let authMs: number | undefined;
+    let res: Response | undefined;
     try {
       rawParams = nextCtx?.params ? await nextCtx.params : {};
       if (process.env.MAINTENANCE_MODE === '1' && url.pathname !== '/api/health') throw failures.unavailable(300);
@@ -244,7 +246,9 @@ export function apiRoute<B extends Schema | undefined = undefined, Q extends Sch
       const rawBody = SAFE_METHODS.has(req.method) ? undefined : await readBody(req, opts.maxBodyBytes ?? DEFAULT_MAX_BODY);
 
       await connectDb();
+      const authStarted = performance.now();
       actor = await authenticate(req, opts.auth);
+      authMs = performance.now() - authStarted;
 
       if (actor.type === 'user' && actor.mustChangePassword && !PASSWORD_CHANGE_EXEMPT.has(opts.permission)) throw failures.passwordChangeRequired();
       if (!can(principalOf(actor), opts.permission)) {
@@ -284,7 +288,7 @@ export function apiRoute<B extends Schema | undefined = undefined, Q extends Sch
         const begun = await beginIdempotent({ actor: who, route: `${req.method} ${url.pathname}`, key: idempotencyKey }, rawBody ?? null);
         if (begun.kind === 'replay') {
           status = begun.status;
-          return respond(begun.status, begun.body, requestId, { 'idempotent-replayed': 'true' });
+          return (res = respond(begun.status, begun.body, requestId, { 'idempotent-replayed': 'true' }));
         }
         idemId = begun.id;
       }
@@ -310,19 +314,25 @@ export function apiRoute<B extends Schema | undefined = undefined, Q extends Sch
         status = result.status;
         result.headers.set('x-request-id', requestId);
         if (!result.headers.has('cache-control')) result.headers.set('cache-control', 'no-store');
-        return result;
+        return (res = result);
       }
       const out = result instanceof JsonResult ? result : new JsonResult(result ?? null, result === undefined || result === null ? 204 : 200);
       status = out.status;
       if (idemId) await completeIdempotent(idemId, out.status, out.body);
-      return respond(out.status, out.body, requestId, out.headers);
+      return (res = respond(out.status, out.body, requestId, out.headers));
     } catch (e) {
       if (idemId) await abandonIdempotent(idemId).catch(() => undefined);
       const r = errorResponse(e, requestId);
       status = r.status;
       code = (r.body as { error?: { code?: string } }).error?.code;
-      return respond(r.status, r.body, requestId, r.retryAfter ? { 'retry-after': String(r.retryAfter) } : {});
+      return (res = respond(r.status, r.body, requestId, r.retryAfter ? { 'retry-after': String(r.retryAfter) } : {}));
     } finally {
+      // PERF_TRACE=1 (docs/performance): where the time went, readable in the browser's Network panel.
+      const trace = currentTrace();
+      if (trace && res) {
+        const ms = (n: number | undefined) => (n ?? 0).toFixed(1);
+        res.headers.set('server-timing', `auth;dur=${ms(authMs)}, db;dur=${ms(trace.dbMs)};desc="${trace.db} queries", total;dur=${Date.now() - started}`);
+      }
       // One structured line per request (the 5xx-rate and latency alerts read it); never bodies, query strings, tokens or personal data.
       log(status >= 500 ? 'error' : 'info', 'http.request', {
         method: req.method,
@@ -332,6 +342,7 @@ export function apiRoute<B extends Schema | undefined = undefined, Q extends Sch
         ms: Date.now() - started,
         actorType: actor.type,
         actorId: actor.type === 'user' || actor.type === 'device' ? actor.id : undefined,
+        ...(trace ? { authMs: Math.round(authMs ?? 0), db: trace.db, dbMs: Math.round(trace.dbMs) } : {}),
       });
     }
   };

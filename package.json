@@ -26,6 +26,8 @@
     "audit": "tsx scripts/e2e/run.ts --project=audit --workers=3",
     "test:all": "npm test && npm run test:server && npm run e2e && npm run audit",
     "perf": "PERF=1 tsx scripts/e2e/run.ts --project=perf --workers=1",
+    "perf:stack": "tsx scripts/perf/stack.ts",
+    "perf:pages": "tsx scripts/perf/pages.ts",
     "go-live:check": "tsx --conditions=react-server scripts/go-live-check.ts"
   },
   "dependencies": {

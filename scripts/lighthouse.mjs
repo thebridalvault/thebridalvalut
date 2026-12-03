@@ -2,6 +2,7 @@
 // Against staging (a production build): first sign in once with `E2E_BASE=<staging URL> npm run e2e`
 // (it saves the sessions in e2e/.auth), then node scripts/lighthouse.mjs <staging URL>.
 // Uses Playwright's Chromium. Reports go to e2e/.reports/lighthouse-*.json.
+// Against the local production build (npm run perf:stack): AUTH_DIR=.data/perf/auth node scripts/lighthouse.mjs https://localhost:3443
 // Admin: desktop preset. Kiosk: a 1024×768 tablet with Lighthouse's mobile throttling (4× CPU, slow 4G),
 // stricter than store Wi-Fi on purpose.
 import { spawn } from 'node:child_process';
@@ -19,7 +20,8 @@ mkdirSync(OUT, { recursive: true });
  * The real sessions the Playwright `auth` project saved (e2e/.auth/*.json): Playwright opens Chromium
  * with those cookies and a debugging port, and Lighthouse attaches to that browser (--port).
  */
-const saved = (who) => JSON.parse(readFileSync(`e2e/.auth/${who}.json`, 'utf8')).cookies;
+const AUTH_DIR = process.env.AUTH_DIR ?? 'e2e/.auth';
+const saved = (who) => JSON.parse(readFileSync(`${AUTH_DIR}/${who}.json`, 'utf8')).cookies;
 const ADMIN = saved('admin');
 const DEVICE = saved('device');
 
@@ -32,6 +34,8 @@ const TABLET = ['--form-factor=mobile', '--screenEmulation.mobile', '--screenEmu
 const runs = [
   { name: 'admin-dashboard', path: '/admin', cookie: ADMIN, args: ['--preset=desktop'] },
   { name: 'admin-inventory', path: '/admin/inventory', cookie: ADMIN, args: ['--preset=desktop'] },
+  // The dashboard on Lighthouse's default mobile model too (a phone on slow 4G, 4× CPU).
+  { name: 'admin-dashboard-mobile', path: '/admin', cookie: ADMIN, args: [] },
   // The kiosk three ways: Lighthouse's default mobile model (simulated slow 4G, 4× CPU), the same
   // profile applied for real (devtools throttling), and a tablet on store Wi-Fi.
   { name: 'kiosk-catalogue', path: '/kiosk/catalogue', cookie: DEVICE, args: [...TABLET] },
@@ -41,7 +45,7 @@ const runs = [
 
 for (const r of runs) {
   const profile = mkdtempSync(join(tmpdir(), 'tbv-lh-'));
-  const context = await chromium.launchPersistentContext(profile, { headless: true, args: [`--remote-debugging-port=${PORT}`] });
+  const context = await chromium.launchPersistentContext(profile, { headless: true, args: [`--remote-debugging-port=${PORT}`, ...(BASE.startsWith('https://localhost') ? ['--ignore-certificate-errors'] : [])] });
   await context.addCookies(r.cookie);
   const file = join(OUT, `lighthouse-${r.name}.json`);
   try {

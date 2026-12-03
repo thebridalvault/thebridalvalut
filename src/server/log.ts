@@ -34,12 +34,34 @@ export type LogEvent =
   | 'auth.error'
   | 'auth.warn'
   | 'breach_check.skipped'
-  | 'signin_device.failed';
+  | 'signin_device.failed'
+  | 'perf.db'
+  | 'perf.span';
 
-const context = new AsyncLocalStorage<{ requestId: string }>();
+/** PERF_TRACE=1 only (scripts/perf, docs/performance): database commands and their time within one request. */
+export interface RequestTrace {
+  db: number;
+  dbMs: number;
+}
 
-export const withRequestId = <T>(requestId: string, fn: () => T): T => context.run({ requestId }, fn);
+const tracing = () => process.env.PERF_TRACE === '1';
+const context = new AsyncLocalStorage<{ requestId: string; trace?: RequestTrace }>();
+
+export const withRequestId = <T>(requestId: string, fn: () => T): T => context.run({ requestId, trace: tracing() ? { db: 0, dbMs: 0 } : undefined }, fn);
 export const currentRequestId = (): string | undefined => context.getStore()?.requestId;
+export const currentTrace = (): RequestTrace | undefined => context.getStore()?.trace;
+
+/** PERF_TRACE=1: runs `fn` with its own database counters and logs `perf.span` (label, ms, queries). Otherwise just runs it. */
+export async function traced<T>(label: string, fn: () => Promise<T>): Promise<T> {
+  if (!tracing()) return fn();
+  const trace: RequestTrace = { db: 0, dbMs: 0 };
+  const started = performance.now();
+  try {
+    return await context.run({ requestId: currentRequestId() ?? label, trace }, fn);
+  } finally {
+    log('info', 'perf.span', { label, ms: Math.round(performance.now() - started), db: trace.db, dbMs: Math.round(trace.dbMs) });
+  }
+}
 
 const EMAIL = /[^\s@"'<>(),;:]+@[^\s@"'<>(),;:]+\.[a-z]{2,}/gi;
 /** 8–15 digits on their own, optionally spaced (Indian mobiles are written "98201 23456"); dates keep their dashes, hex ids their digits. */

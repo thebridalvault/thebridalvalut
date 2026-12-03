@@ -2,7 +2,7 @@ import 'server-only';
 import type { CommandFailedEvent, CommandStartedEvent, CommandSucceededEvent, MongoClient } from 'mongodb';
 import mongoose, { type ClientSession, type Connection } from 'mongoose';
 import { env, EnvError } from './env';
-import { currentRequestId, log } from './log';
+import { currentRequestId, currentTrace, log, type RequestTrace } from './log';
 
 /*
  * One Mongoose connection per server instance, cached on globalThis so Next's dev reloads and
@@ -73,17 +73,23 @@ function watchSlowQueries(client: MongoClient) {
   const marked = client as MongoClient & { __tbvSlowWatch?: true };
   if (marked.__tbvSlowWatch) return;
   marked.__tbvSlowWatch = true;
-  const started = new Map<number, { collection?: string; requestId?: string }>();
+  const started = new Map<number, { collection?: string; requestId?: string; trace?: RequestTrace }>();
   client.on('commandStarted', (e: CommandStartedEvent) => {
     if (QUIET_COMMANDS.has(e.commandName)) return;
     const target = (e.command as Record<string, unknown>)[e.commandName];
-    started.set(e.requestId, { collection: typeof target === 'string' ? target : undefined, requestId: currentRequestId() });
+    started.set(e.requestId, { collection: typeof target === 'string' ? target : undefined, requestId: currentRequestId(), trace: currentTrace() });
   });
   const done = (e: CommandSucceededEvent | CommandFailedEvent) => {
     const s = started.get(e.requestId);
     if (!s) return;
     started.delete(e.requestId);
     if (e.duration >= env().SLOW_QUERY_MS) log('warn', 'db.slow_query', { command: e.commandName, collection: s.collection, ms: Math.round(e.duration), failed: 'failure' in e, requestId: s.requestId });
+    // PERF_TRACE=1 (docs/performance): every command, and the request's running totals for Server-Timing.
+    if (env().PERF_TRACE) log('info', 'perf.db', { command: e.commandName, collection: s.collection, ms: Math.round(e.duration), requestId: s.requestId });
+    if (s.trace) {
+      s.trace.db += 1;
+      s.trace.dbMs += e.duration;
+    }
   };
   client.on('commandSucceeded', done);
   client.on('commandFailed', done);

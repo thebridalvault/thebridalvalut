@@ -4,6 +4,7 @@ import { redirect } from 'next/navigation';
 import { cache } from 'react';
 import { connectDb } from './db';
 import { getAuthContext, type AuthContext } from './guard';
+import { traced } from './log';
 import { can, PASSWORD_CHANGE_EXEMPT, type Permission } from './permissions';
 import { resolveDevice } from './session';
 
@@ -27,7 +28,7 @@ async function currentRequest(): Promise<{ req: Request; path: string | null }> 
 const currentContext = cache(async () => {
   await connectDb();
   const { req, path } = await currentRequest();
-  return { ctx: await getAuthContext(req), req, path };
+  return { ctx: await traced(`page.auth ${path?.split('?')[0] ?? ''}`, () => getAuthContext(req)), req, path };
 });
 
 /**
