@@ -5,6 +5,7 @@ Every step to set up and keep the production database safe, what the code enforc
 **What the code already enforces** (it fails closed: every API answers 503 until fixed):
 - **TLS and SCRAM-SHA-256.** Production `MONGODB_URI` must ask for TLS and may not skip certificate checks or ask for another auth mechanism (`mongoUriProblems()` in `src/server/env.ts`); `connectDb()` always signs in with SCRAM-SHA-256 (D-379).
 - **No privileged user.** The running app refuses an unauthenticated connection or a user holding a cluster, admin, owner or plain `readWrite` role (`assertLeastPrivilege()` in `src/server/db.ts`, event `db.privileged_user`).
+- **Shared-tier exception (D-380, owner).** On an Atlas free/Flex cluster (no SCRAM-SHA-256 for its users, no custom roles), `MONGODB_SHARED_TIER=true` lets the driver sign in with SCRAM-SHA-1 (still over TLS) and accepts `readWrite` on the app's own database only; admin and any-database roles stay refused. Such a user can update or delete payments and audit rows, which `bv_app` can't. Every connection logs `db.shared_tier`. Remove the variable after moving to M10+ with `bv_app`.
 - **No schema changes from the app.** Production builds no indexes and creates no collections on boot (`autoIndex`/`autoCreate` off). Only `npm run db:indexes`, as `bv_migrate`, does.
 - **Audit retention.** Audit rows expire after two years through a TTL index (§8).
 - **Proven on a real server.** `src/server/b8-database.server-test.ts` creates these exact roles on an auth-enabled replica set (SCRAM-SHA-256 only) and checks:

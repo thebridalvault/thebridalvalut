@@ -45,6 +45,7 @@ Required columns: **R** = required, **O** = optional, **—** = don't set.
 | `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | — | R | R | §6. Unset in development means the local store. The secret is **Sensitive** |
 | `WHATSAPP_*` | — | O | O | Staff invites on WhatsApp (D-320) |
 | `MAINTENANCE_MODE` | — | O | O | `1` = every page and API answers 503 (§7) |
+| `MONGODB_SHARED_TIER` | — | O | O | `true` only on an Atlas free/Flex cluster: SCRAM-SHA-1 and a `readWrite@<db>` user allowed (D-380). Remove after moving to M10+ with `bv_app` |
 | `SLOW_QUERY_MS` | — | O | O | Default 500 (monitoring.md A5) |
 | `SEED_PASSWORD` | O | R for `--staging` | — | The seed refuses production anyway (D-370) |
 | `NEXT_DIST_DIR`, `DEV_ORIGINS` | O | — | — | A second dev server; a LAN tablet |

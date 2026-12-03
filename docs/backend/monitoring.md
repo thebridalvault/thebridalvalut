@@ -39,6 +39,7 @@ Tests: `src/server/b8-security.server-test.ts` › "logs" (no token from a path,
 | `authz.denied` | warn | `permission, method, route, actorType, actorRole?` | a signed-in user or a kiosk refused a permission (403); also an `access.denied` audit row |
 | `db.slow_query` | warn | `command, collection?, ms, failed, requestId` | any database command ≥ `SLOW_QUERY_MS` (default 500 ms). Only the command name is read, never its filter or documents |
 | `db.privileged_user` | error | `authenticated, roles` | production refused to serve: the app's database user is privileged or unauthenticated (§3 of database-hardening.md) |
+| `db.shared_tier` | warn | `purpose` | production connected with `MONGODB_SHARED_TIER=true` (SCRAM-SHA-1 allowed, readWrite user, D-380); expected until the move to a dedicated cluster |
 | `cron.completed` | info | `job, ms, ran, reason?, duplicate, noAddress, failed, completed, overbooked` | each `/api/cron/daily` run |
 | `cron.failed` | error | `job, ms, error` | the daily job threw (the request also answers 500) |
 | `booking.overbooked` | error | `productId, sku, day, blocked, stockQty, bookings` | the daily double-booking scan found a product booked beyond its stock (runbooks.md §4) |

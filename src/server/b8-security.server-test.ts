@@ -400,6 +400,10 @@ describe('database settings production insists on (database-hardening.md)', () =
     // D-379: connectDb() asks for SCRAM-SHA-256 itself; only another mechanism in the URI is refused.
     assert.deepEqual(mongoUriProblems('MONGODB_URI', ok.replace('&authMechanism=SCRAM-SHA-256', '')), []);
     assert.equal(mongoUriProblems('MONGODB_URI', ok.replace('SCRAM-SHA-256', 'SCRAM-SHA-1')).length, 1, 'SCRAM-SHA-1 asked for');
+    // D-380: a shared-tier cluster may use SCRAM-SHA-1, but TLS and the other mechanisms stay refused.
+    assert.deepEqual(mongoUriProblems('MONGODB_URI', ok.replace('SCRAM-SHA-256', 'SCRAM-SHA-1'), true), []);
+    assert.equal(mongoUriProblems('MONGODB_URI', ok.replace('SCRAM-SHA-256', 'PLAIN'), true).length, 1);
+    assert.equal(mongoUriProblems('MONGODB_URI', `${ok}&tls=false`, true).length, 1);
     assert.ok(!mongoUriProblems('MONGODB_URI', 'mongodb://h1/db').join().includes('pw'));
   });
 
@@ -407,6 +411,10 @@ describe('database settings production insists on (database-hardening.md)', () =
     assert.deepEqual(privilegedRoles([{ role: 'bv_app', db: 'admin' }]), []);
     assert.deepEqual(privilegedRoles([{ role: 'read', db: 'bridal_vault' }]), []);
     for (const role of ['atlasAdmin', 'root', 'readWriteAnyDatabase', 'dbOwner', 'dbAdmin', 'readWrite', 'clusterAdmin']) assert.equal(privilegedRoles([{ role, db: 'admin' }]).length, 1, role);
+    // D-380: a shared-tier cluster allows readWrite on the app's own database only; admin roles stay refused.
+    assert.deepEqual(privilegedRoles([{ role: 'readWrite', db: 'bridal_vault' }], 'bridal_vault'), []);
+    assert.equal(privilegedRoles([{ role: 'readWrite', db: 'other' }], 'bridal_vault').length, 1);
+    for (const role of ['atlasAdmin', 'readWriteAnyDatabase', 'dbOwner']) assert.equal(privilegedRoles([{ role, db: 'bridal_vault' }], 'bridal_vault').length, 1, role);
   });
 
   test('bv_app: find + insert only on every append-only collection, no database-wide or admin actions; bv_migrate: no documents', () => {

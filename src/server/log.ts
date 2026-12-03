@@ -22,6 +22,7 @@ export type LogEvent =
   | 'authz.denied'
   | 'db.slow_query'
   | 'db.privileged_user'
+  | 'db.shared_tier'
   | 'cron.completed'
   | 'cron.failed'
   | 'booking.overbooked'

@@ -20,12 +20,14 @@ mongoose.set('strictQuery', true);
 
 export function connectDb(purpose: DbPurpose = 'app'): Promise<typeof mongoose> {
   if (!cache.promise) {
-    const { MONGODB_URI, MONGODB_MIGRATE_URI, MONGODB_DB, NODE_ENV } = env();
+    const { MONGODB_URI, MONGODB_MIGRATE_URI, MONGODB_DB, MONGODB_SHARED_TIER, NODE_ENV } = env();
     const production = NODE_ENV === 'production';
     const uri = purpose === 'migrate' ? (MONGODB_MIGRATE_URI ?? MONGODB_URI) : MONGODB_URI;
     // D-379: production always signs in with SCRAM-SHA-256, so the driver never negotiates SHA-1 and the URI
     // doesn't have to say so. A URI without a user stays as it is, for assertLeastPrivilege to refuse.
-    const scram = production && /^mongodb(\+srv)?:\/\/[^/@]+@/.test(uri);
+    // D-380: a shared-tier cluster lets the driver negotiate (SCRAM-SHA-1 there), still over TLS.
+    const scram = production && !MONGODB_SHARED_TIER && /^mongodb(\+srv)?:\/\/[^/@]+@/.test(uri);
+    if (production && MONGODB_SHARED_TIER) log('warn', 'db.shared_tier', { purpose });
     cache.promise = mongoose
       .connect(uri, {
         ...(scram ? { authMechanism: 'SCRAM-SHA-256' as const } : {}),
@@ -44,7 +46,7 @@ export function connectDb(purpose: DbPurpose = 'app'): Promise<typeof mongoose> 
       })
       .then(async (m) => {
         watchSlowQueries(m.connection.getClient());
-        if (production && purpose === 'app') await assertLeastPrivilege(m.connection);
+        if (production && purpose === 'app') await assertLeastPrivilege(m.connection, MONGODB_SHARED_TIER);
         return m;
       })
       .catch(async (e: unknown) => {
@@ -113,18 +115,20 @@ export const PRIVILEGED_DB_ROLES = new Set([
   'readWrite',
 ]);
 
-export function privilegedRoles(roles: { role: string; db: string }[]): string[] {
-  return roles.filter((r) => PRIVILEGED_DB_ROLES.has(r.role)).map((r) => `${r.role}@${r.db}`);
+/** `readWriteDb`: a shared-tier cluster has no custom roles, so plain readWrite on that one database is allowed (D-380). */
+export function privilegedRoles(roles: { role: string; db: string }[], readWriteDb?: string): string[] {
+  return roles.filter((r) => PRIVILEGED_DB_ROLES.has(r.role) && !(r.role === 'readWrite' && r.db === readWriteDb)).map((r) => `${r.role}@${r.db}`);
 }
 
 /** Production refuses to serve on a privileged or unauthenticated database user (fails closed: every API call answers 503). */
-export async function assertLeastPrivilege(connection: Connection): Promise<void> {
+export async function assertLeastPrivilege(connection: Connection, sharedTier = false): Promise<void> {
   const status = (await connection.db!.admin().command({ connectionStatus: 1 })) as { authInfo?: { authenticatedUsers?: unknown[]; authenticatedUserRoles?: { role: string; db: string }[] } };
   const users = status.authInfo?.authenticatedUsers ?? [];
-  const bad = privilegedRoles(status.authInfo?.authenticatedUserRoles ?? []);
+  const bad = privilegedRoles(status.authInfo?.authenticatedUserRoles ?? [], sharedTier ? connection.name : undefined);
   if (!users.length || bad.length) {
     log('error', 'db.privileged_user', { authenticated: users.length > 0, roles: bad });
-    throw new EnvError([users.length ? `MONGODB_URI: the app's database user holds ${bad.join(', ')}; connect as bv_app` : 'MONGODB_URI: the database accepted an unauthenticated connection']);
+    const want = sharedTier ? `a user with only readWrite@${connection.name}` : 'bv_app';
+    throw new EnvError([users.length ? `MONGODB_URI: the app's database user holds ${bad.join(', ')}; connect as ${want}` : 'MONGODB_URI: the database accepted an unauthenticated connection']);
   }
 }
 

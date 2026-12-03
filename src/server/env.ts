@@ -26,6 +26,12 @@ const schema = z.object({
    * step. Never set it in the app's own environment (database-hardening.md §3).
    */
   MONGODB_MIGRATE_URI: z.string().regex(/^mongodb(\+srv)?:\/\//, 'Must be a mongodb:// or mongodb+srv:// URI.').optional(),
+  /**
+   * D-380 (owner): Atlas free/Flex clusters sign this user in with SCRAM-SHA-1 only and have no custom
+   * roles. true allows SCRAM-SHA-1 (still over TLS) and a readWrite user on the app's own database.
+   * Remove it after moving to a dedicated cluster with bv_app (database-hardening.md §3).
+   */
+  MONGODB_SHARED_TIER: flag.default(false),
   /** B8: a database command at least this slow logs db.slow_query (monitoring.md). */
   SLOW_QUERY_MS: z.coerce.number().int().min(1).default(500),
   /** B1: Auth.js JWT encryption key. */
@@ -103,8 +109,9 @@ export function env(): Env {
   if (parsed.data.NODE_ENV === 'production') {
     const problems: string[] = PRODUCTION_REQUIRED.filter((k) => !parsed.data[k]).map((k) => `${k}: required in production`);
     if (parsed.data.APP_URL && !parsed.data.APP_URL.startsWith('https://')) problems.push('APP_URL: must be https in production');
-    problems.push(...mongoUriProblems('MONGODB_URI', parsed.data.MONGODB_URI));
-    if (parsed.data.MONGODB_MIGRATE_URI) problems.push(...mongoUriProblems('MONGODB_MIGRATE_URI', parsed.data.MONGODB_MIGRATE_URI));
+    const sharedTier = parsed.data.MONGODB_SHARED_TIER;
+    problems.push(...mongoUriProblems('MONGODB_URI', parsed.data.MONGODB_URI, sharedTier));
+    if (parsed.data.MONGODB_MIGRATE_URI) problems.push(...mongoUriProblems('MONGODB_MIGRATE_URI', parsed.data.MONGODB_MIGRATE_URI, sharedTier));
     if (parsed.data.DATA_ENCRYPTION_KEY_PREVIOUS && parsed.data.DATA_ENCRYPTION_KEY_PREVIOUS === parsed.data.DATA_ENCRYPTION_KEY) problems.push('DATA_ENCRYPTION_KEY_PREVIOUS: must differ from DATA_ENCRYPTION_KEY');
     if (parsed.data.DATA_ENCRYPTION_KEY_PREVIOUS && parsed.data.DATA_ENCRYPTION_KEY_VERSION < 2) problems.push('DATA_ENCRYPTION_KEY_VERSION: must be 2 or more while a previous key is set');
     // Go-live (D-374): Vercel's edge overwrites X-Forwarded-For, so per-IP limits need it; without it every client shares one bucket.
@@ -120,7 +127,7 @@ export function env(): Env {
  * authenticates with SCRAM-SHA-256 (set by connectDb(), D-379). `mongodb+srv://` turns TLS on by default; nothing may turn it
  * off or skip the checks. Names the option, never the URI (it holds the password).
  */
-export function mongoUriProblems(name: string, uri: string): string[] {
+export function mongoUriProblems(name: string, uri: string, sharedTier = false): string[] {
   const problems: string[] = [];
   const query = new URLSearchParams(uri.split('?')[1] ?? '');
   const opt = (k: string) => [...query.entries()].find(([key]) => key.toLowerCase() === k.toLowerCase())?.[1]?.toLowerCase();
@@ -130,8 +137,10 @@ export function mongoUriProblems(name: string, uri: string): string[] {
     if (opt(k) === 'true') problems.push(`${name}: ${k} must not be set in production`);
   }
   // connectDb() asks for SCRAM-SHA-256 itself (D-379), so the URI may leave it out but never ask for another.
+  // A shared-tier cluster may also use SCRAM-SHA-1 (D-380).
   const mechanism = opt('authMechanism');
-  if (mechanism && mechanism !== 'scram-sha-256') problems.push(`${name}: authMechanism must be SCRAM-SHA-256 (or left out) in production`);
+  const allowed = sharedTier ? ['scram-sha-256', 'scram-sha-1'] : ['scram-sha-256'];
+  if (mechanism && !allowed.includes(mechanism)) problems.push(`${name}: authMechanism must be ${sharedTier ? 'SCRAM-SHA-256 or SCRAM-SHA-1' : 'SCRAM-SHA-256'} (or left out) in production`);
   return problems;
 }
 
