@@ -65,10 +65,14 @@ export async function getAuthContext(req: Request, opts: { touch?: boolean; now?
   if (!token) return null;
   await connectDb();
 
-  const session = await AuthSession.findOne({ tokenHash: sha256(token.sid) }).lean();
+  // One round trip: the user is read by the token's `sub` alongside the session, and used only
+  // once the session is found to belong to that same user.
+  const [session, user] = await Promise.all([
+    AuthSession.findOne({ tokenHash: sha256(token.sid) }).lean(),
+    User.findById(token.userId).select('name email role status sessionVersion passwordChangedAt passwordBreachedAt').lean(),
+  ]);
   if (!session || session.revokedAt || session.expiresAt.getTime() <= t || String(session.userId) !== token.userId) return null;
 
-  const user = await User.findById(session.userId).select('name email role status sessionVersion passwordChangedAt passwordBreachedAt').lean();
   if (!user || user.status !== 'active') {
     await revokeSession(session._id, 'user_inactive', now);
     return null;
