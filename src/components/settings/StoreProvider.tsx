@@ -7,7 +7,7 @@ import { EmptyState } from '@/components/ui/EmptyState';
 import { Money } from '@/components/ui/Money';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { useQuery } from '@/hooks/useQuery';
-import { formatDayLabel, formatInstant, type IsoDay } from '@/lib/day';
+import { formatDayLabel, formatInstantStable, type IsoDay } from '@/lib/day';
 import { formatMoney } from '@/lib/money';
 import { PUBLIC_SETTINGS_KEY } from '@/lib/query-keys';
 import { api, errorMessage, type PublicSettings } from '@/services';
@@ -42,7 +42,7 @@ export function useStore() {
       refresh,
       money: (minor: number) => (settings ? formatMoney(minor, { currency: settings.currency, minorDigits: settings.currencyMinorDigits, locale }) : '…'),
       day: (d: IsoDay, opts: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'short' }) => formatDayLabel(d, opts, locale),
-      instant: (iso: string, opts: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) => formatInstant(iso, opts, locale, timeZone),
+      instant: (iso: string, opts: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) => formatInstantStable(iso, opts, locale, timeZone),
     };
   }, [settings, error, refresh]);
 }

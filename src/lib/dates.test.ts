@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import { addDays, computeBlockWindow, dateToDay, dayToDate, rangesOverlap, toStoreDay, toUTCDay } from './dates';
+import { addDays, computeBlockWindow, dateToDay, dayToDate, formatInstantStable, rangesOverlap, toStoreDay, toUTCDay } from './dates';
 
 /* E18: "today" is the store-local date, whatever the server clock's zone (B0). */
 describe('toStoreDay at the store midnight', () => {
@@ -85,4 +85,10 @@ describe('toUTCDay', () => {
     assert.throws(() => toUTCDay('2026-02-30'));
     assert.throws(() => toUTCDay(new Date('nope')));
   });
+});
+
+test('formatInstantStable pins the am/pm marker and the space before it', () => {
+  const iso = '2026-12-04T08:39:00.000Z'; // 2:09 pm in Asia/Kolkata
+  const out = formatInstantStable(iso, { hour: 'numeric', minute: '2-digit' }, 'en-IN', 'Asia/Kolkata');
+  assert.equal(out, '2:09 pm');
 });

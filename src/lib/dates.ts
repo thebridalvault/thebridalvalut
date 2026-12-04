@@ -137,3 +137,16 @@ export function storeDayStart(day: IsoDay, timeZone: string): Date {
 export function formatInstant(iso: string, opts: Intl.DateTimeFormatOptions, locale?: string, timeZone?: string): string {
   return new Intl.DateTimeFormat(locale, { ...opts, timeZone }).format(new Date(iso));
 }
+
+/**
+ * formatInstant for screens. A screen is rendered on the server (Node's ICU) and again in the
+ * browser, whose ICU can print the am/pm marker differently ("2:09 PM" vs "2:09 pm") or with a
+ * narrow no-break space before it; text that differs breaks hydration. This pins both: lower case
+ * (as current browsers print it for en-IN) and a plain space.
+ */
+export function formatInstantStable(iso: string, opts: Intl.DateTimeFormatOptions, locale?: string, timeZone?: string): string {
+  return new Intl.DateTimeFormat(locale, { ...opts, timeZone })
+    .formatToParts(new Date(iso))
+    .map((p) => (p.type === 'dayPeriod' ? p.value.toLocaleLowerCase(locale) : p.type === 'literal' ? p.value.replace(/[\u00a0\u202f]/g, ' ') : p.value))
+    .join('');
+}
