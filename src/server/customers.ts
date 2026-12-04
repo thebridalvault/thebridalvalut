@@ -65,6 +65,12 @@ export interface CustomerRow {
 const LIVE: QueryFilter<CustomerRow> = { mergedInto: { $exists: false }, anonymisedAt: { $exists: false } };
 export const ERASED_NAME = 'Deleted customer';
 
+/**
+ * `phoneIndex` is in {keys}. The `$type` repeats the unique index's partial filter, without which
+ * MongoDB can't use that index and an `$or` around it scans the whole collection (docs/performance).
+ */
+const phoneMatch = (keys: string[]): QueryFilter<CustomerRow> => ({ phoneIndex: { $in: keys, $type: 'string' } });
+
 /** Any record that still has an id people can open (an erased one stays reachable from its bookings). */
 export async function loadCustomer(id: string): Promise<CustomerRow> {
   const c = await Customer.findOne({ _id: id, mergedInto: { $exists: false } }).lean<CustomerRow>();
@@ -124,7 +130,7 @@ async function duplicateMatches(rows: CustomerRow[]): Promise<Map<string, { othe
   const out = new Map<string, { other: CustomerRow; matchedOn: ('phone' | 'email')[] }[]>();
   if (!phones.length && !emails.length) return out;
   const or: QueryFilter<CustomerRow>[] = [];
-  if (phones.length) or.push({ phoneIndex: { $in: phones } }, { legacyPhoneIndex: { $in: phones } });
+  if (phones.length) or.push(phoneMatch(phones), { legacyPhoneIndex: { $in: phones } });
   if (emails.length) or.push({ emailIndex: { $in: emails } });
   const others = await Customer.find({ ...LIVE, $or: or }).lean<CustomerRow[]>();
   for (const c of rows) {
@@ -153,7 +159,7 @@ export function searchFilter(q: string | undefined): QueryFilter<CustomerRow> {
   if (q.includes('@')) return { emailIndex: { $in: emailIndexesOf(q) } };
   if (PHONE_LIKE.test(q) && q.replace(/\D/g, '').length >= 7) {
     const keys = phoneIndexesOf(q);
-    return { $or: [{ phoneIndex: { $in: keys } }, { legacyPhoneIndex: { $in: keys } }] };
+    return { $or: [phoneMatch(keys), { legacyPhoneIndex: { $in: keys } }] };
   }
   return { name: { $regex: escapeRegex(q), $options: 'i' } };
 }
@@ -299,7 +305,7 @@ function duplicatePhone(other: { _id: unknown; name: string }) {
 /** One phone number, one customer (D-125): the last 10 digits, legacy duplicates included. */
 async function assertPhoneFree(phone: string, exceptId?: string, session?: ClientSession) {
   const keys = phoneIndexesOf(phone);
-  const other = await Customer.findOne({ ...(exceptId ? { _id: { $ne: exceptId } } : {}), ...LIVE, $or: [{ phoneIndex: { $in: keys } }, { legacyPhoneIndex: { $in: keys } }] }, { name: 1 })
+  const other = await Customer.findOne({ ...(exceptId ? { _id: { $ne: exceptId } } : {}), ...LIVE, $or: [phoneMatch(keys), { legacyPhoneIndex: { $in: keys } }] }, { name: 1 })
     .session(session ?? null)
     .lean<{ _id: Types.ObjectId; name: string }>();
   if (other) throw duplicatePhone(other);

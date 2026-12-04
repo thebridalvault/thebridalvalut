@@ -363,7 +363,8 @@ export async function listBookings(q: BookingListParams): Promise<Paged<BookingS
       .skip((q.page - 1) * q.pageSize)
       .limit(q.pageSize)
       .lean<BookingRow[]>(),
-    Booking.countDocuments(where),
+    // Unfiltered: the collection's own count instead of reading every booking (docs/performance).
+    Object.keys(where).length ? Booking.countDocuments(where) : Booking.estimatedDocumentCount(),
   ]);
   return { items: await summarizeBookings(rows, today), page: q.page, pageSize: q.pageSize, total };
 }
@@ -372,7 +373,10 @@ export async function listBookings(q: BookingListParams): Promise<Paged<BookingS
 export async function bookingCounts(q: BookingCountsParams): Promise<BookingCounts> {
   const today = await storeToday();
   const where = await bookingFilter(q, today);
-  const rows = await Booking.aggregate<{ _id: string; n: number }>([{ $match: where }, { $group: { _id: '$status', n: { $sum: 1 } } }]);
+  // Unfiltered (the list's first view): one index count per status instead of grouping every booking (docs/performance).
+  const rows = Object.keys(where).length
+    ? await Booking.aggregate<{ _id: string; n: number }>([{ $match: where }, { $group: { _id: '$status', n: { $sum: 1 } } }])
+    : await Promise.all(STORED_BOOKING_STATUSES.map(async (status) => ({ _id: status as string, n: await Booking.countDocuments({ status }) })));
   const counts: BookingCounts = { all: 0, reserved: 0, picked_up: 0, returned: 0, completed: 0, cancelled: 0 };
   for (const r of rows) {
     if (!(STORED_BOOKING_STATUSES as readonly string[]).includes(r._id)) continue;
@@ -456,7 +460,7 @@ export async function listOrders(q: OrderListParams): Promise<Paged<OrderSummary
       .skip((q.page - 1) * q.pageSize)
       .limit(q.pageSize)
       .lean<OrderRow[]>(),
-    Order.countDocuments(where),
+    Object.keys(where).length ? Order.countDocuments(where) : Order.estimatedDocumentCount(),
   ]);
   const ledger = await loadOrderLedger(rows.map((o) => o._id));
   const money = moneyBook(ledger);

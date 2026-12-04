@@ -61,7 +61,8 @@ const orderSchema = new Schema(
 );
 orderSchema.index({ number: 1 }, { unique: true });
 orderSchema.index({ idempotencyKey: 1 }, { unique: true });
-orderSchema.index({ createdAt: -1 });
+// The orders list's order (newest first, then _id); also serves createdAt ranges (docs/performance).
+orderSchema.index({ createdAt: -1, _id: -1 });
 orderSchema.index({ customerId: 1, createdAt: -1 });
 orderSchema.index({ salesStaffId: 1, createdAt: -1 });
 orderSchema.index({ createdBy: 1, createdAt: -1 });

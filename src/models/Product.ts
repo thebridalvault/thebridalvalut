@@ -72,7 +72,8 @@ productSchema.index({ sku: 1 }, { unique: true });
 productSchema.index({ barcode: 1 }, { unique: true });
 productSchema.index({ category: 1, status: 1 });
 productSchema.index({ status: 1, showOnKiosk: 1, featured: 1 });
-productSchema.index({ name: 1 });
+// The inventory list's sort, with the collation every name sort uses (src/server/products.ts BY_NAME).
+productSchema.index({ name: 1, _id: 1 }, { collation: { locale: 'en', strength: 2 } });
 productSchema.index({ name: 'text', sku: 'text', barcode: 'text', tags: 'text' });
 
 export type ProductDoc = InferSchemaType<typeof productSchema>;

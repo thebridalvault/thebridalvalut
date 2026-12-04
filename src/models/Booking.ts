@@ -110,7 +110,8 @@ bookingSchema.index({ status: 1, 'lines.startDate': 1 });
 bookingSchema.index({ status: 1, 'lines.endDate': 1 });
 // Due back and overdue lists, cleaning ends (B0).
 bookingSchema.index({ status: 1, 'lines.blockedUntil': 1 });
-bookingSchema.index({ createdAt: -1 });
+// The bookings list's default order (newest first, then _id); also serves createdAt ranges (B0, docs/performance).
+bookingSchema.index({ createdAt: -1, _id: -1 });
 bookingSchema.index({ customerId: 1, createdAt: -1 });
 bookingSchema.index({ orderId: 1 });
 

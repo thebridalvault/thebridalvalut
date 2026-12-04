@@ -136,7 +136,7 @@ Built from `productCreateSchema` plus server fields.
 | `version` | int | Edit lock |
 | `availabilityRev` | int | Checkout lock counter (handoff §5) |
 
-Indexes: `{ sku: 1 }` unique · `{ barcode: 1 }` unique · `{ category: 1, status: 1 }` · `{ status: 1, showOnKiosk: 1, featured: 1 }` · text index `{ name, sku, barcode, tags }` (or Atlas Search) · `{ name: 1 }` (list sort).
+Indexes: `{ sku: 1 }` unique · `{ barcode: 1 }` unique · `{ category: 1, status: 1 }` · `{ status: 1, showOnKiosk: 1, featured: 1 }` · text index `{ name, sku, barcode, tags }` (or Atlas Search) · `{ name: 1, _id: 1 }` with collation en/2 (list sort; replaced `{ name: 1 }`, which a collated sort can't use, docs/performance).
 
 ### People
 
@@ -158,7 +158,7 @@ Encrypted in B4 (D-291, `src/server/customer-pii.ts`): `*Enc` fields are AES-256
 | `anonymisedAt?`, `retainUntil?` | Date | Erasure (D-295): personal fields removed; orders and payments kept until `retainUntil` |
 | `mergedInto?` | ObjectId → Customer | Merge tombstone (D-297): 404 everywhere |
 
-Indexes: `{ phoneIndex: 1 }` unique partial · `{ legacyPhoneIndex: 1 }` sparse · `{ emailIndex: 1 }` sparse · `{ name: 1 }` (collation en/2, list sort) · `{ createdAt: -1 }`. Removed in B4: the plaintext `phone`, `email`, `address`, `phoneKey`, `idProofs.storageKey` and the text index (`npm run db:encrypt-customers`, D-296).
+Indexes: `{ phoneIndex: 1 }` unique partial (queries repeat `$type: 'string'` so it can be used) · `{ legacyPhoneIndex: 1 }` sparse · `{ emailIndex: 1 }` sparse · `{ name: 1 }` (collation en/2, list sort) · `{ createdAt: -1 }`. Removed in B4: the plaintext `phone`, `email`, `address`, `phoneKey`, `idProofs.storageKey` and the text index (`npm run db:encrypt-customers`, D-296).
 
 ### Orders, bookings and money
 
@@ -183,7 +183,7 @@ A mixed cart creates **two** orders in one transaction.
 | `ledgerRev` | int | B5 order lock: every action on the order or its bookings bumps it first in its transaction (D-300) |
 | `opKeys[]` | string, last 100 | `actorId:Idempotency-Key` of applied actions, so a crash re-run doesn't act twice (D-300) |
 
-Indexes: `{ number: 1 }` unique · `{ idempotencyKey: 1 }` unique · `{ createdAt: -1 }` · `{ customerId: 1, createdAt: -1 }` · `{ salesStaffId: 1, createdAt: -1 }` · `{ createdBy: 1, createdAt: -1 }` · `{ status: 1 }`.
+Indexes: `{ number: 1 }` unique · `{ idempotencyKey: 1 }` unique · `{ createdAt: -1, _id: -1 }` (list order) · `{ customerId: 1, createdAt: -1 }` · `{ salesStaffId: 1, createdAt: -1 }` · `{ createdBy: 1, createdAt: -1 }` · `{ status: 1 }`.
 
 #### `bookings`: Booking
 | Field | Type | Notes |
@@ -208,7 +208,7 @@ Indexes:
 - `{ status: 1, 'lines.endDate': 1 }` (returns and overdue)
 - `{ customerId: 1, createdAt: -1 }`
 - `{ orderId: 1 }`
-- `{ status: 1, 'lines.blockedUntil': 1 }` (due back, overdue, cleaning ends) · `{ createdAt: -1 }`
+- `{ status: 1, 'lines.blockedUntil': 1 }` (due back, overdue, cleaning ends) · `{ createdAt: -1, _id: -1 }` (list order)
 
 **Pre-validate hook (B0, D-253).** Stored data can't disagree with itself:
 - `blockedFrom = startDate` (or `pickedUpOn` when earlier, B5); `blockedUntil = endDate + bufferDays`, or `returnedOn + bufferDays` once returned (`returnedOn` alone when lost), capped at `completedOn`, never before `blockedFrom`. Handlers set dates, `returnedOn` and `completedOn`; never the window.
