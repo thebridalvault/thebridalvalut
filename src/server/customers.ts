@@ -231,11 +231,14 @@ export async function listCustomers(query: CustomerListParams): Promise<Paged<Cu
 
 /** GET /api/customers/[id]: masked contact, ID proofs as metadata only (D-153). */
 export async function getCustomerProfile(id: string): Promise<CustomerProfile> {
-  const c = await loadCustomer(id);
-  const [today, ledger] = await Promise.all([storeToday(), loadLedger([c._id])]);
+  // The ledger needs only the id, so it loads alongside the customer (and then who recorded its measurements and proofs).
+  const [[c, by], today, ledger] = await Promise.all([
+    loadCustomer(id).then(async (c) => [c, await userRefs([...c.measurementHistory.map((m) => m.recordedBy), ...c.idProofs.map((p) => p.uploadedBy)])] as const),
+    storeToday(),
+    loadLedger([new mongoose.Types.ObjectId(id)]),
+  ]);
   const money = moneyBook(ledger);
   const dto = customerDto(c);
-  const by = await userRefs([...c.measurementHistory.map((m) => m.recordedBy), ...c.idProofs.map((p) => p.uploadedBy)]);
   const orders = ledger.orders.filter((o) => String(o.customerId) === id);
   const bookings = ledger.bookings.map((b) => bookingSummary(b, money, today, dto));
   return {
@@ -255,8 +258,7 @@ export async function getCustomerProfile(id: string): Promise<CustomerProfile> {
 
 /** GET /api/customers/[id]/bookings (the B4 prompt): newest start first. */
 export async function customerBookings(id: string, page: number, pageSize: number): Promise<Paged<BookingSummary>> {
-  const c = await loadCustomer(id);
-  const [today, ledger] = await Promise.all([storeToday(), loadLedger([c._id])]);
+  const [c, today, ledger] = await Promise.all([loadCustomer(id), storeToday(), loadLedger([new mongoose.Types.ObjectId(id)])]);
   const money = moneyBook(ledger);
   const dto = customerDto(c);
   const all = ledger.bookings.map((b) => bookingSummary(b, money, today, dto)).sort((a, b) => b.startDate.localeCompare(a.startDate));
