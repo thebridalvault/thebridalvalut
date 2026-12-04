@@ -1297,3 +1297,17 @@ Owner request: replace AWS S3 with Cloudinary everywhere files are stored, remov
 - `npm run e2e` 18/18 (5.8 min) on the local store.
 - CLI on the local store: a PNG stored as `products/<hex>.webp`, a text file named `.jpg` refused, exit 1.
 - **Not run:** real Cloudinary (upload, signed links expiring, sweep, CSP in a browser) and `--sku` against a database: go-live O5 on staging.
+
+## Performance pass (2026-12-03/04)
+
+Owner's brief: every page showed its skeleton for a long time. Measured first, one cause per commit. Full write-up: `docs/performance/` (README, baseline, findings, results, explained).
+
+**Tooling.** `PERF_TRACE=1` (off by default): `perf.db` line per database command, `perf.span` for the page sign-in check, `Server-Timing: auth, db (N queries), total` on API answers. `npm run perf:stack` (production build on https://localhost:3443; throwaway replica set with auth behind a TLS proxy adding `--db-latency` ms per round trip; seeds, signs in admin and staff, pairs a kiosk; cookies in `.data/perf/auth`), `npm run perf:pages` (cold loads of 8 pages, 40 ms / 10 Mbit/s: TTFB, first paint, skeleton time, LCP, JS, requests, API calls, DB commands). `scripts/lighthouse.mjs` takes `AUTH_DIR` and adds the dashboard on the mobile model. Atlas measured at 65–84 ms per round trip from the laptop (AWS AP_SOUTH_1).
+
+**Causes found (evidence in findings.md):** client components fetching after hydration (skeleton ~0.35 s even next to the database); session checked ~7× per page load, 2 sequential reads each; `/api/auth/session` fetched twice per load; dashboard ~13 sequential round trips incl. an N+1 over overdue bookings; customer profile 4; COLLSCANs on bookings/orders list sort, collated product name sort, phone `$or` over a partial index, booking tab counts; Zod in every page's first load via `services/customers.ts`; whole project traced into every function (storage.ts dynamic paths); region `bom1` only a dashboard setting.
+
+**Commits:** tooling · one-round-trip `getAuthContext` · first data streamed with the page (D-381) · dashboard reads in parallel + shared settings cache miss · customer ledger in parallel · indexes (`{ createdAt: -1, _id: -1 }` bookings/orders, collated `{ name: 1, _id: 1 }` products, `phoneMatch()` with `$type`, per-status COUNT_SCAN, estimated totals) · Zod off the first load · session from the page to `SessionProvider` · `turbopackIgnore` in storage.ts · `vercel.json` regions · kiosk reveal only for client-arrived cards · `formatInstantStable` (hydration mismatch) · dashboard `<Seeded>` fallback.
+
+**Results (+72 ms db / in region):** dashboard content 1820 → 678 / 685 → 332 ms; inventory 985 → 353 / 671 → 307; product 1386 → 647 / 680 → 319; bookings 1025 → 659 / 632 → 347; customer 1176 → 668 / 625 → 398; POS 879 → 661 / 618 → 591; kiosk 857 → 453 / 612 → 309. Lighthouse: dashboard desktop 95 → 98, mobile 85 → 100 (CLS 0.253 → 0), inventory 97 → 98, kiosk real slow 4G 70 → 97, simulated 100 → 81 (LCP is now a photo, not the search box). API p95 in region ≤ 37 ms; at +72 ms the dashboard is 633 ms. Function size 18.6 → 13.4 MB. /admin first-load JS 465 → 427 KB.
+
+**Kept on purpose:** nonce CSP and dynamic rendering everywhere; the register's held-cart skeleton; no shared cache for the dashboard; LazyMotion not done; full scans of the small catalogue collections (categories, facets, product count).

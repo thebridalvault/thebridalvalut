@@ -42,6 +42,7 @@ Contract: `docs/backend/` (canonical, D-229). Each phase's endpoints, schemas an
 | B8 | Security tests, monitoring, hardening, backups | ✅ 11-19 | No new endpoints but `POST /api/customers/search` (D-359). Generated route matrix, ASVS L2 review, logs + alerts, Atlas hardening, key rotation, runbooks | — |
 | Go-live | Last mocks, seed, e2e, deploy, launch | ✅ code 11-23 · ☐ **release candidate** (owner steps) | No mocks; safe seed; Playwright on the real backend; `deployment.md`, `go-live.md`, `migrate.yml`, `go-live:check`. Released once go-live.md's owner rows are ticked (D-377) | all, no switch | all |
 | Storage | S3 → Cloudinary (owner) | ✅ 11-23 | No new endpoints. `cloudinaryStore()` behind the same `ObjectStore`; `CLOUDINARY_*` env; CSP; daily storage sweep; `npm run cloudinary:upload`; `infra/s3` removed (D-378) | — |
+| Perf | Page speed (owner) | ✅ 12-04 | No new endpoints. Pages stream their first data (`routeJson()` + `<QuerySeed>`, D-381); one-round-trip sign-in; session handed to the client; dashboard and customer reads in parallel; list/phone indexes; Zod off the first load; smaller functions; `bom1` pinned in `vercel.json`. Dashboard content 1820 → 678 ms (+72 ms db), 332 ms in region. `docs/performance/` | — |
 
 **B-pre (11-17).**
 - **Done:** the frontend mapped to a full server contract in `docs/backend/`:
@@ -187,9 +188,11 @@ Contract: `docs/backend/` (canonical, D-229). Each phase's endpoints, schemas an
 
 **Not built yet:** kiosk service worker (offline after a reload); P-04 order receipt page (P-05 orders list done, D-212; a row opens the order drawer); T2 edit booking dates; invoice void (E26); customer merge (UI stub) and delete; audit log page AD-10; an admin page for sale orders (sale invoices print from the POS confirmation only); `POST /api/orders/quote`; barcode generation; held-cart expiry; Settings UI for `earlyPickupDays`, `minAdvanceBp`, `staffMaxDiscountPercent`.
 
-**Phase 10 open items:** a manual VoiceOver/NVDA pass over login, a scan, a rental checkout and a return (docs/qa/accessibility.md §3); kiosk Lighthouse on slow 4G (84) needs page 1 of the catalogue server-rendered in live mode (handoff §7 step 7); re-run `npm run audit` when `motion-system.md` lands (D-221); kiosk zoom lock stays an accessibility exception (D-222); ~~backend: lock checkout per product with a dedicated counter~~ done in B5 (`availabilityRev`, D-299).
+**Phase 10 open items:** a manual VoiceOver/NVDA pass over login, a scan, a rental checkout and a return (docs/qa/accessibility.md §3); ~~kiosk Lighthouse on slow 4G needs page 1 of the catalogue server-rendered~~ done (D-381: real slow 4G 97; Lighthouse's simulated phone model 81, docs/performance/results.md); re-run `npm run audit` when `motion-system.md` lands (D-221); kiosk zoom lock stays an accessibility exception (D-222); ~~backend: lock checkout per product with a dedicated counter~~ done in B5 (`availabilityRev`, D-299).
 
 **Known issues:** Opening a queued list claims it; if staff then clear the cart, the list doesn't return to the queue (reload it by code: live, the holder can claim it again, D-326). Staff's admin-shell search shows product results that lead to the 403 panel. "Deposit offset" is a reserved method name (keep it out of `paymentMethods`). The unsaved-changes guard can't catch Back. Label sizes are code constants (`src/lib/labels.ts`). Tune `SCAN_GAP_MS` (`src/hooks/useScanCapture.ts`) for slow Bluetooth scanners (gaps are now measured by key event timestamps, D-211). `LazyMotion` (~25 KB) is the owner's call.
+
+**Performance (docs/performance):** read API p95 is under 300 ms only with the app next to the database (Vercel `bom1`; at +72 ms the dashboard is 633 ms): owner to confirm the live region. The register keeps a ~270 ms skeleton while it reads the held cart from browser storage (by design). New screens should seed their first reads (`routeJson()` + `<QuerySeed>`) and measure with `npm run perf:stack` / `perf:pages`.
 
 **Mock caveats:** none: the mocks were removed at go-live (D-369). Seed data: `scripts/seed/fixtures.ts`.
 
