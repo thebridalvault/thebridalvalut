@@ -58,7 +58,7 @@ Required columns: **R** = required, **O** = optional, **—** = don't set.
 
 1. **Import the GitHub repo.**
    - Framework Next.js; build `npm run build`; Node 24.
-   - Function region **`bom1`** (Mumbai, next to Atlas ap-south-1; Settings › Functions).
+   - Function region **`bom1`** (Mumbai, next to Atlas ap-south-1). `vercel.json` pins it (`"regions": ["bom1"]`), so a project left on Vercel's default (`iad1`, Washington) can't happen by accident: every database round trip from `iad1` to Mumbai costs about 200 ms, and a page makes several in a row (docs/performance/explained.md). If the cluster ever moves, change both together.
 2. **Git:**
    - Production branch `main`.
    - Preview deployments only for `staging` (Settings › Git › Ignored Build Step: `[ "$VERCEL_GIT_COMMIT_REF" = "staging" ] || [ "$VERCEL_ENV" = "production" ] && exit 1 || exit 0`), so PR branches never get the staging secrets.
