@@ -2,7 +2,7 @@
 
 import { use, useCallback, useLayoutEffect } from 'react';
 import useSWR, { mutate, useSWRConfig } from 'swr';
-import { useSeed } from '@/components/QuerySeed';
+import { useSeed, useSeedHold } from '@/components/QuerySeed';
 
 export interface QueryOptions {
   /** Poll while the tab is visible (paused when hidden). */
@@ -34,9 +34,12 @@ export interface QueryState<T> {
 export function useQuery<T>(key: string | null, fetcher: () => Promise<T>, options: QueryOptions = {}): QueryState<T> {
   // Only pass what's set: an undefined option would override the DataProvider default.
   const config = Object.fromEntries(Object.entries(options).filter(([, v]) => v !== undefined));
-  const seeded = useSeeded<T>(key);
-  const { data, error, isLoading, isValidating, mutate } = useSWR<T>(key, () => fetcher(), seeded === undefined ? config : { ...config, fallbackData: seeded, revalidateOnMount: false });
+  // In a Seeded fallback the screen only shows its loading state: no request (the seeded copy has the data).
+  const hold = useSeedHold();
+  const seeded = useSeeded<T>(hold ? null : key);
+  const { data, error, isLoading, isValidating, mutate } = useSWR<T>(hold ? null : key, () => fetcher(), seeded === undefined ? config : { ...config, fallbackData: seeded, revalidateOnMount: false });
   const reload = useCallback(() => void mutate(), [mutate]);
+  if (hold) return { data: undefined, error: undefined, loading: true, pending: true, stale: false, reload };
   return {
     data,
     error,

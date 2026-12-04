@@ -4,6 +4,7 @@ import { useCallback, useLayoutEffect } from 'react';
 import useSWRInfinite from 'swr/infinite';
 import type { Paged } from '@/services';
 import { pagedKey } from './usePagedList';
+import { useSeedHold } from '@/components/QuerySeed';
 import { useSeeded } from './useQuery';
 
 /**
@@ -12,9 +13,11 @@ import { useSeeded } from './useQuery';
  * old items stay on screen (`stale`, dim them) until page 1 of the new filters lands.
  */
 export function useInfiniteList<T, F extends object>(name: string, filters: F, fetcher: (args: F & { page: number; pageSize: number }) => Promise<Paged<T>>, pageSize = 24) {
-  const getKey = (index: number, previous: Paged<T> | null) => (previous && previous.page * previous.pageSize >= previous.total ? null : pagedKey(name, filters, index + 1, pageSize));
+  // In a Seeded fallback: loading, no request.
+  const hold = useSeedHold();
+  const getKey = (index: number, previous: Paged<T> | null) => (hold || (previous && previous.page * previous.pageSize >= previous.total) ? null : pagedKey(name, filters, index + 1, pageSize));
   // Page 1 sent with the page (QuerySeed), cached under its page key like a fetched one.
-  const first = useSeeded<Paged<T>>(pagedKey(name, filters, 1, pageSize));
+  const first = useSeeded<Paged<T>>(hold ? null : pagedKey(name, filters, 1, pageSize));
   const { data, error, size, setSize, isLoading, isValidating, mutate } = useSWRInfinite<Paged<T>>(
     getKey,
     // The page number is the second-to-last segment of the key.
@@ -40,7 +43,7 @@ export function useInfiniteList<T, F extends object>(name: string, filters: F, f
     loadMore,
     loadingMore,
     /** Nothing to show yet: first load. */
-    pending: isLoading && data === undefined,
+    pending: hold || (isLoading && data === undefined),
     /** Showing the previous filters' items while the new ones load. */
     stale: isLoading && data !== undefined,
     reload: () => void mutate(),
