@@ -1,7 +1,8 @@
 'use client';
 
-import { useCallback } from 'react';
-import useSWR, { mutate } from 'swr';
+import { use, useCallback, useLayoutEffect } from 'react';
+import useSWR, { mutate, useSWRConfig } from 'swr';
+import { useSeed } from '@/components/QuerySeed';
 
 export interface QueryOptions {
   /** Poll while the tab is visible (paused when hidden). */
@@ -33,7 +34,8 @@ export interface QueryState<T> {
 export function useQuery<T>(key: string | null, fetcher: () => Promise<T>, options: QueryOptions = {}): QueryState<T> {
   // Only pass what's set: an undefined option would override the DataProvider default.
   const config = Object.fromEntries(Object.entries(options).filter(([, v]) => v !== undefined));
-  const { data, error, isLoading, isValidating, mutate } = useSWR<T>(key, () => fetcher(), config);
+  const seeded = useSeeded<T>(key);
+  const { data, error, isLoading, isValidating, mutate } = useSWR<T>(key, () => fetcher(), seeded === undefined ? config : { ...config, fallbackData: seeded, revalidateOnMount: false });
   const reload = useCallback(() => void mutate(), [mutate]);
   return {
     data,
@@ -43,6 +45,24 @@ export function useQuery<T>(key: string | null, fetcher: () => Promise<T>, optio
     stale: isLoading && data !== undefined,
     reload,
   };
+}
+
+/**
+ * The page's first data for `key` (QuerySeed), while nothing is cached for it: waits for it (the
+ * route's loading.tsx shows meanwhile), then puts it in the cache so invalidate() and polling
+ * treat it like any answer. Undefined when there is no seed, the cache already has data (a
+ * revisit: SWR shows that and refreshes it as before), or the seeded read failed.
+ */
+export function useSeeded<T>(key: string | null): T | undefined {
+  const seed = useSeed(key);
+  const { cache } = useSWRConfig();
+  const empty = key !== null && cache.get(key)?.data === undefined;
+  const value = seed && empty ? (use(seed) as T | null) : null;
+  const seeded = value ?? undefined;
+  useLayoutEffect(() => {
+    if (key && seeded !== undefined && cache.get(key)?.data === undefined) void mutate(key, seeded, { revalidate: false });
+  }, [key, seeded, cache]);
+  return seeded;
 }
 
 /**

@@ -9,6 +9,7 @@ import { Skeleton } from '@/components/ui/Skeleton';
 import { useQuery } from '@/hooks/useQuery';
 import { formatDayLabel, formatInstant, type IsoDay } from '@/lib/day';
 import { formatMoney } from '@/lib/money';
+import { PUBLIC_SETTINGS_KEY } from '@/lib/query-keys';
 import { api, errorMessage, type PublicSettings } from '@/services';
 
 interface StoreContextValue {
@@ -25,7 +26,7 @@ const StoreContext = createContext<StoreContextValue>({ settings: null, error: n
 /** Store-wide formatting values (currency, locale, timezone) for screens that show money and dates. */
 export function StoreProvider({ children }: { children: ReactNode }) {
   // Changes only when an admin saves settings (which calls refresh), so no refetch on tab focus.
-  const { data, error, reload } = useQuery('settings/public', () => api.settings.getPublic(), { revalidateOnFocus: false });
+  const { data, error, reload } = useQuery(PUBLIC_SETTINGS_KEY, () => api.settings.getPublic(), { revalidateOnFocus: false });
   const value = useMemo(() => ({ settings: data ?? null, error: data ? null : error, refresh: reload }), [data, error, reload]);
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;
 }

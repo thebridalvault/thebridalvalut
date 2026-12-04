@@ -1,9 +1,10 @@
 'use client';
 
-import { useCallback } from 'react';
+import { useCallback, useLayoutEffect } from 'react';
 import useSWRInfinite from 'swr/infinite';
 import type { Paged } from '@/services';
 import { pagedKey } from './usePagedList';
+import { useSeeded } from './useQuery';
 
 /**
  * A server-paged list shown as one growing list (kiosk catalogue, D-172). Same SWR cache and
@@ -12,12 +13,18 @@ import { pagedKey } from './usePagedList';
  */
 export function useInfiniteList<T, F extends object>(name: string, filters: F, fetcher: (args: F & { page: number; pageSize: number }) => Promise<Paged<T>>, pageSize = 24) {
   const getKey = (index: number, previous: Paged<T> | null) => (previous && previous.page * previous.pageSize >= previous.total ? null : pagedKey(name, filters, index + 1, pageSize));
+  // Page 1 sent with the page (QuerySeed), cached under its page key like a fetched one.
+  const first = useSeeded<Paged<T>>(pagedKey(name, filters, 1, pageSize));
   const { data, error, size, setSize, isLoading, isValidating, mutate } = useSWRInfinite<Paged<T>>(
     getKey,
     // The page number is the second-to-last segment of the key.
     (key: string) => fetcher({ ...filters, page: Number(key.split(':').at(-2)), pageSize }),
-    { revalidateFirstPage: false }
+    first === undefined ? { revalidateFirstPage: false } : { revalidateFirstPage: false, fallbackData: [first], revalidateOnMount: false }
   );
+  // The list's own cache entry holds the pages too: give it the seeded first page, or the next render (no fallback) would be empty.
+  useLayoutEffect(() => {
+    if (first !== undefined) void mutate([first], { revalidate: false });
+  }, [first, mutate]);
   const total = data?.[0]?.total ?? 0;
   const items = data?.flatMap((p) => p.items) ?? [];
   const hasMore = items.length < total;

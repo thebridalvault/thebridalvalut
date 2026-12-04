@@ -1,4 +1,4 @@
-import { addDays, diffDays, type IsoDay } from './day';
+import { addDays, addMonths, daysInMonth, diffDays, type IsoDay } from './day';
 
 /*
  * Pure maths for the product availability timeline (AD-04). Built only from each window's
@@ -6,6 +6,15 @@ import { addDays, diffDays, type IsoDay } from './day';
  * double-booking rule blocks: a window covers day d when blockedFrom <= d && blockedUntil >= d.
  * Client-safe (no Mongoose); scripts/check-availability.ts checks it against the seed.
  */
+
+/** Months shown: the current one and the next six, so "the next 6 months" is always fully covered. */
+export const TIMELINE_MONTHS = 7;
+
+export function timelineRange(today: IsoDay) {
+  const from = addMonths(today, 0);
+  const lastMonth = addMonths(today, TIMELINE_MONTHS - 1);
+  return { from, to: addDays(lastMonth, daysInMonth(lastMonth) - 1) };
+}
 
 export interface TimelineWindow {
   bookingId: string;

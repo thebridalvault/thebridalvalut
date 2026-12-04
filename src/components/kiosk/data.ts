@@ -1,5 +1,5 @@
 import { preload } from 'swr';
-import { pagedKey } from '@/hooks/usePagedList';
+import { CATALOGUE_PAGE_SIZE, kioskKeys, pagedKey } from '@/lib/query-keys';
 import { api, type KioskProductDTO } from '@/services';
 import type { KioskCatalogueQuery } from '@/validators/kiosk';
 
@@ -8,23 +8,12 @@ import type { KioskCatalogueQuery } from '@/validators/kiosk';
  * so a prefetched answer is the one the catalogue reads. All start with `kiosk:`.
  */
 
-export const CATALOGUE_PAGE_SIZE = 24;
+export { CATALOGUE_PAGE_SIZE, kioskKeys };
 
 /** The catalogue's filters as the service takes them (lists are comma-separated). */
 export type CatalogueFilters = Omit<KioskCatalogueQuery, 'page' | 'pageSize'>;
 
 export const DEFAULT_FILTERS: CatalogueFilters = { sort: 'newest' };
-
-export const kioskKeys = {
-  settings: 'kiosk:settings',
-  facets: 'kiosk:facets',
-  featured: 'kiosk:featured',
-  catalogue: 'kiosk:catalogue',
-  product: (id: string) => `kiosk:product:${id}`,
-  /** Prefix cleared by the idle reset: these hold a customer's dates. */
-  availabilityPrefix: 'kiosk:availability:',
-  availability: (id: string, from: string, to: string) => `kiosk:availability:${id}:${from}:${to}`,
-} as const;
 
 export const fetchCatalogue = (args: CatalogueFilters & { page: number; pageSize: number }) => api.kiosk.catalogue(args);
 

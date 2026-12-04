@@ -9,22 +9,16 @@ import { EmptyState } from '@/components/ui/EmptyState';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { focusRing } from '@/components/ui/styles';
 import { useQuery } from '@/hooks/useQuery';
-import { dayStates, monthSegments, packLanes, splitWindow, summarize, type DayState } from '@/lib/availability-timeline';
+import { dayStates, monthSegments, packLanes, splitWindow, summarize, TIMELINE_MONTHS, timelineRange, type DayState } from '@/lib/availability-timeline';
 import { BOOKING_STATUS_LABEL } from '@/lib/booking-status';
 import { cn } from '@/lib/cn';
+import { availabilityKey } from '@/lib/query-keys';
 import { addDays, addMonths, daysInMonth, diffDays, eachDay, type IsoDay } from '@/lib/day';
 import { api, errorMessage, type AvailabilityWindow, type ProductDTO } from '@/services';
 
-/** Months shown: the current one and the next six, so "the next 6 months" is always fully covered. */
-export const TIMELINE_MONTHS = 7;
+export { TIMELINE_MONTHS, timelineRange };
 
-export function timelineRange(today: IsoDay) {
-  const from = addMonths(today, 0);
-  const lastMonth = addMonths(today, TIMELINE_MONTHS - 1);
-  return { from, to: addDays(lastMonth, daysInMonth(lastMonth) - 1) };
-}
-
-export const availabilityKey = (id: string, from: IsoDay, to: IsoDay) => `availability:${id}:${from}:${to}`;
+export { availabilityKey };
 
 const DAY_CLASS: Record<DayState, string> = {
   free: 'bg-cal-available-bg text-cal-available-fg',

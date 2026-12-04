@@ -2,9 +2,11 @@
 
 import { useCallback } from 'react';
 import { preload, useSWRConfig } from 'swr';
-import { pagedKey } from '@/hooks/usePagedList';
+import { DEFAULT_REVENUE_RANGE, LIST_PAGE_SIZE, pagedKey, revenueKey, recentBookingsKey } from '@/lib/query-keys';
 import { api } from '@/services';
 import { preloadRevenueChart } from './LazyRevenueChart';
+
+export { DEFAULT_REVENUE_RANGE, LIST_PAGE_SIZE, revenueKey, recentBookingsKey };
 
 /*
  * Data prefetch for admin routes (D-95). Hovering or focusing a sidebar link warms the
@@ -13,10 +15,6 @@ import { preloadRevenueChart } from './LazyRevenueChart';
  * bundle stays small.
  */
 
-export const LIST_PAGE_SIZE = { products: 24, bookings: 20, customers: 15, orders: 20, users: 10, recentBookings: 8 } as const;
-export const DEFAULT_REVENUE_RANGE = '30';
-export const revenueKey = (range: string) => `revenue:${range}`;
-export const recentBookingsKey = (page: number) => `recent-bookings:${page}`;
 /** Reports (D-203): one cache entry per report and query; keys sorted so the same query is the same key. */
 export const reportKey = (name: string, query: object = {}) =>
   `report:${name}:${JSON.stringify(Object.fromEntries(Object.entries(query).filter(([, v]) => v !== undefined).sort(([a], [b]) => a.localeCompare(b))))}`;

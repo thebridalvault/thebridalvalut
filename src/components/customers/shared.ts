@@ -1,7 +1,8 @@
 import { invalidate, setQueryData } from '@/hooks/useQuery';
+import { customerKey } from '@/lib/query-keys';
 import type { CustomerProfile } from '@/services';
 
-export const customerKey = (id: string) => `customer:${id}`;
+export { customerKey };
 
 /** After a profile change: cache the fresh profile, refresh lists and bookings that show the customer. */
 export function afterCustomerChange(p: CustomerProfile) {

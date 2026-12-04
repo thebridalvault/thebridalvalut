@@ -2,10 +2,10 @@
 
 import { useState } from 'react';
 import type { Paged } from '@/services';
+import { pagedKey } from '@/lib/query-keys';
 import { useQuery } from './useQuery';
 
-/** Cache key for one page of a list. Prefetching (src/components/admin/prefetch.ts) builds the same key. */
-export const pagedKey = (name: string, filters: object, page: number, pageSize: number) => `${name}:${JSON.stringify(filters)}:${page}:${pageSize}`;
+export { pagedKey };
 
 /**
  * A server-paged list (Paged<T>): fetches `filters` + page, goes back to page 1 whenever

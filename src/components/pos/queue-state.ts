@@ -1,7 +1,6 @@
 import { create } from 'zustand';
 
-/** Cache key of the POS kiosk queue (D-186). Refreshed every 10 s and after every open or dismiss. */
-export const QUEUE_KEY = 'wishlists:queue';
+export { QUEUE_KEY } from '@/lib/query-keys';
 export const QUEUE_REFRESH_MS = 10_000;
 
 /** The queue drawer lives on the register (KioskQueue); F9 and the Kiosk lists button open it through this. */

@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { Modal } from '@/components/ui/Modal';
 import { useQuery } from '@/hooks/useQuery';
+import { customerDuplicatesKey } from '@/lib/query-keys';
 import { api, type CustomerDTO, type DuplicateSuggestion } from '@/services';
 import { usePaths } from '@/components/shells/paths';
 
@@ -21,7 +22,7 @@ const MERGE_NOT_READY = 'Merging isn’t connected yet. It needs POST /api/custo
  */
 export function DuplicatesCard({ customer }: { customer: CustomerDTO }) {
   const paths = usePaths();
-  const { data } = useQuery(`customer-duplicates:${customer.id}`, () => api.customers.duplicates(customer.id));
+  const { data } = useQuery(customerDuplicatesKey(customer.id), () => api.customers.duplicates(customer.id));
   const [dismissed, setDismissed] = useState<string[]>([]);
   const [review, setReview] = useState<DuplicateSuggestion | null>(null);
   const items = (data?.items ?? []).filter((d) => !dismissed.includes(d.customer.id));
