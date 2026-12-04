@@ -1,8 +1,16 @@
+# Dependencies & build output
 node_modules/
 .next/
+out/
+build/
 next-env.d.ts
 *.tsbuildinfo
-.env*.local
+.vercel/
+
+# Env files: real secrets stay local; only the *.example templates are committed
+.env
+.env.*
+!.env*.example
 
 # Playwright
 e2e/.results/
@@ -10,4 +18,24 @@ e2e/.report/
 e2e/.reports/
 # Real session cookies saved by the Playwright auth project.
 e2e/.auth/
+test-results/
+playwright-report/
+coverage/
+
+# Local runtime data (outbox, storage, restore drills)
 .data/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local tooling: Understand-Anything graph cache, Claude local settings, one-off scripts
+.ua/
+.claude/settings.local.json
+.rs-run.mjs
