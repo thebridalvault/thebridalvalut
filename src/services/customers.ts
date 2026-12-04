@@ -1,4 +1,5 @@
-import { isContactQuery, type CustomerCreateInput, type CustomerUpdateInput } from '@/validators/customer';
+import { isContactQuery } from '@/lib/customer-constants';
+import type { CustomerCreateInput, CustomerUpdateInput } from '@/validators/customer';
 import type { IdProofKind } from '@/lib/customer-constants';
 import { http } from './http';
 import type { BookingSummary, CustomerContact, CustomerDTO, CustomerListFilter, CustomerListItem, CustomerProfile, DuplicateSuggestion, IdProofDTO, PageQuery, Paged } from './types';

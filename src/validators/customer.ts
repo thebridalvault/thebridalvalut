@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { ID_PROOF_KINDS, ID_PROOF_MAX_BYTES, ID_PROOF_TYPES } from '@/lib/customer-constants';
+import { ID_PROOF_KINDS, ID_PROOF_MAX_BYTES, ID_PROOF_TYPES, isContactQuery } from '@/lib/customer-constants';
 import { DateOnly, ObjectId, Page } from './common';
 import { UploadId } from './upload';
 
@@ -88,13 +88,7 @@ export const customerListQuerySchema = Page.extend({
   filter: z.enum(CUSTOMER_LIST_FILTERS).or(z.literal('')).optional().transform((v) => v || undefined),
 });
 
-/**
- * A search for a whole phone number or email (B8, D-359): it travels in a POST body
- * (`POST /api/customers/search`), never in a URL, where proxies and platform request logs keep it.
- */
-export function isContactQuery(q: string): boolean {
-  return q.includes('@') || (/^\+?[\d\s()-]+$/.test(q) && q.replace(/\D/g, '').length >= 7);
-}
+export { isContactQuery };
 
 /** GET /api/customers: names only in the query string. */
 export const customerListGetSchema = customerListQuerySchema.refine((v) => !v.q || !isContactQuery(v.q), {
