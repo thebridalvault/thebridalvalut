@@ -211,23 +211,29 @@ export async function updateStoreSettings(input: StoreSettingsUpdateInput, actor
 
   const { version: _v, ...fields } = next;
   const filter = versioned ? { _id: 'store', version: current.version } : { _id: 'store', version: { $exists: false } };
-  await withTransaction(async (session) => {
-    const update = versioned ? { $set: { ...fields, updatedBy: actorId }, $inc: { version: 1 } } : { $set: { ...fields, updatedBy: actorId, version: current.version + 1 } };
-    const updated = await StoreSettingsModel.findOneAndUpdate(filter, update, { session, upsert: !versioned, projection: { _id: 1 } }).lean();
-    if (!updated && versioned) throw new ApiFailure('STALE_VERSION', 'Someone else saved settings while you were editing.', { current: current.version + 1 });
-    const pick = (s: Record<string, unknown>) => Object.fromEntries(changed.map((k) => [k, s[k]]));
-    await audit(
-      {
-        action: 'settings.update',
-        entity: 'settings',
-        entityId: 'store',
-        before: pick(current),
-        after: pick(next),
-        meta: { sections: changed, ...(kiosk?.exitPin ? { exitLockChanged: true } : {}) },
-      },
-      { session, critical: true }
-    );
-  });
+  // The answer is the document as it will read back, so it isn't read again after the write; its
+  // derived values (currencyLocked, invoiceMinNextNumber) are looked up while the transaction runs.
+  const saved = withDefaults({ ...next, version: current.version + 1 });
+  const [, dto] = await Promise.all([
+    withTransaction(async (session) => {
+      const update = versioned ? { $set: { ...fields, updatedBy: actorId }, $inc: { version: 1 } } : { $set: { ...fields, updatedBy: actorId, version: current.version + 1 } };
+      const updated = await StoreSettingsModel.findOneAndUpdate(filter, update, { session, upsert: !versioned, projection: { _id: 1 } }).lean();
+      if (!updated && versioned) throw new ApiFailure('STALE_VERSION', 'Someone else saved settings while you were editing.', { current: current.version + 1 });
+      const pick = (s: Record<string, unknown>) => Object.fromEntries(changed.map((k) => [k, s[k]]));
+      await audit(
+        {
+          action: 'settings.update',
+          entity: 'settings',
+          entityId: 'store',
+          before: pick(current),
+          after: pick(next),
+          meta: { sections: changed, ...(kiosk?.exitPin ? { exitLockChanged: true } : {}) },
+        },
+        { session, critical: true }
+      );
+    }),
+    settingsDto(saved),
+  ]);
   invalidateStoreSettings();
-  return settingsDto(await getStoreSettings({ fresh: true }));
+  return dto;
 }

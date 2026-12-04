@@ -533,6 +533,16 @@ describe('settings', () => {
     assert.equal(stale.body.error.code, 'STALE_VERSION');
   });
 
+  test('the save answers exactly what a fresh read returns, even when optional rental fields are left out', async () => {
+    const cookie = await adminSession();
+    const v = (await call(settingsGet, '/api/settings', { cookie })).body.version;
+    const rental = { defaultBufferDays: 3, depositRule: { type: 'per_product', value: 0 }, lateFee: { type: 'per_day_flat', value: 50000, graceDays: 1 }, requireFullPaymentAtPickup: true };
+    const saved = await call(settingsPatch, '/api/settings', { method: 'PATCH', cookie, body: { version: v, rental } });
+    assert.equal(saved.status, 200, JSON.stringify(saved.body));
+    assert.equal(saved.body.rental.earlyPickupDays, 0, 'defaults fill what the save left out');
+    assert.deepEqual(saved.body, (await call(settingsGet, '/api/settings', { cookie })).body);
+  });
+
   test('currency locks after the first order; tax must name a default rate; settings need a step-up', async () => {
     const cookie = await adminSession();
     const v = (await call(settingsGet, '/api/settings', { cookie })).body.version;

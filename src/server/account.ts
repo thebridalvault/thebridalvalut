@@ -142,7 +142,8 @@ export async function stepUp(actor: UserActor, input: StepUpInput, audit: Audit)
   }
   const now = new Date();
   await AuthSession.updateOne({ _id: actor.sid, userId: actor.id, revokedAt: null }, { $set: { stepUpAt: now } });
-  await audit({ action: 'user.step_up', entity: 'user', entityId: actor.id });
+  // The success row isn't critical (a failed write is only logged), so the prompt doesn't wait for it.
+  await afterResponse(() => audit({ action: 'user.step_up', entity: 'user', entityId: actor.id }));
   return { stepUpUntil: new Date(now.getTime() + STEP_UP_WINDOW_MS).toISOString() };
 }
 
