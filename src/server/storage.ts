@@ -160,8 +160,12 @@ export function cloudinaryStore(sdk: Cloudinary, creds: { cloudName: string; api
 
 /* ---------- local folder (development only) ---------- */
 
-/** Where the dev store keeps files; git-ignored. */
-export const LOCAL_STORAGE_ROOT = resolve(process.cwd(), '.data', 'storage');
+/*
+ * Where the dev store keeps files; git-ignored. The turbopackIgnore comments keep the build from
+ * tracing the whole project into every server function that imports this file (the paths are
+ * only known at run time, and only outside production), which made each function ~1,600 files.
+ */
+export const LOCAL_STORAGE_ROOT = resolve(/*turbopackIgnore: true*/ process.cwd(), '.data', 'storage');
 /** The dev-only route that stands in for the bucket endpoints. */
 export const LOCAL_STORAGE_ROUTE = '/api/dev/storage';
 
@@ -170,8 +174,8 @@ const KEY_PATTERN = /^[a-z0-9-]+(\/[a-z0-9-]+)*(\.[a-z0-9]+)?$/;
 /** The file behind a key, refusing anything that could step outside the bucket folder. */
 export function localPath(bucket: Bucket, key: string, base = LOCAL_STORAGE_ROOT): string {
   if (!KEY_PATTERN.test(key)) throw new Error('Invalid storage key.');
-  const root = join(base, bucket);
-  const p = resolve(root, key);
+  const root = join(/*turbopackIgnore: true*/ base, bucket);
+  const p = resolve(/*turbopackIgnore: true*/ root, key);
   if (!p.startsWith(root + sep)) throw new Error('Invalid storage key.');
   return p;
 }
@@ -235,11 +239,11 @@ export function localStore(root = LOCAL_STORAGE_ROOT): ObjectStore {
     },
     async deleteOlderThan(bucket, prefix, ageMs) {
       const cutoff = Date.now() - ageMs;
-      const dir = join(root, bucket, prefix);
+      const dir = join(/*turbopackIgnore: true*/ root, bucket, prefix);
       const names = await readdir(dir, { recursive: true }).catch(() => [] as string[]);
       let removed = 0;
       for (const name of names) {
-        const p = join(dir, name);
+        const p = join(/*turbopackIgnore: true*/ dir, name);
         if (p.endsWith('.type')) continue;
         const s = await stat(p).catch(() => null);
         if (!s?.isFile() || s.mtimeMs >= cutoff) continue;
