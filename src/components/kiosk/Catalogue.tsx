@@ -84,7 +84,9 @@ export function Catalogue() {
   const [openProduct, setOpenProduct] = useState<string | null>(null);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [sortOpen, setSortOpen] = useState(false);
-  const [reveal] = useState(revealPending);
+  // The stagger plays when the cards arrive after the grid first renders (from the attract screen). Cards the
+  // server already painted (a direct load, QuerySeed) stay as they are, instead of hiding until the script runs.
+  const [reveal] = useState(() => revealPending() && list.items.length === 0);
   const sentinel = useRef<HTMLDivElement>(null);
   const showPrices = settings?.showPrices ?? false;
 
