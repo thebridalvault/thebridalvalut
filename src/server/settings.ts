@@ -83,17 +83,34 @@ async function readStored(session?: ClientSession): Promise<{ settings: StoredSe
 
 export const SETTINGS_CACHE_MS = 30_000;
 let cache: { at: number; value: StoredSettings } | null = null;
+/** A cached read in flight: callers that miss together share it. */
+let pending: Promise<StoredSettings> | null = null;
+/** Bumped by invalidateStoreSettings(), so a read that started before a save never refills the cache. */
+let generation = 0;
 
 /** Cached for SETTINGS_CACHE_MS per instance; `fresh` reads the database (money and version checks). */
 export async function getStoreSettings(opts: { fresh?: boolean } = {}): Promise<StoredSettings> {
   if (!opts.fresh && cache && Date.now() - cache.at < SETTINGS_CACHE_MS) return cache.value;
-  const { settings } = await readStored();
-  cache = { at: Date.now(), value: settings };
-  return settings;
+  if (!opts.fresh && pending) return pending;
+  const started = generation;
+  const read = readStored().then(({ settings }) => {
+    if (started === generation) cache = { at: Date.now(), value: settings };
+    return settings;
+  });
+  if (!opts.fresh) {
+    pending = read;
+    read.then(
+      () => (pending === read ? (pending = null) : null),
+      () => (pending === read ? (pending = null) : null)
+    );
+  }
+  return read;
 }
 
 export function invalidateStoreSettings() {
   cache = null;
+  pending = null;
+  generation += 1;
 }
 
 /** The lowest `invoice.nextNumber` allowed: one past the last sale invoice issued in the current series (this store year, or ever without yearly reset). */

@@ -42,18 +42,25 @@ export async function getDashboard(opts: { money: boolean }): Promise<DashboardD
   const lastWeek = addDays(thisWeek, -7);
   const lastWeekSameDay = addDays(lastWeek, diffDays(thisWeek, today));
 
-  const [scheduled, out, cleaning, overdue, newThisWeek, newLastWeek, open] = await Promise.all([
-    Booking.find({ status: { $ne: 'cancelled' }, $or: [{ 'lines.startDate': { $in: days } }, { 'lines.endDate': { $in: days } }] }).lean<Row[]>(),
-    Booking.find({ status: 'picked_up' }, { lines: 1 }).lean<Pick<BookingRow, 'lines'>[]>(),
-    Booking.find({ status: 'returned', 'lines.blockedUntil': { $gte: dayToDate(today) } }, { lines: 1 }).lean<Pick<BookingRow, 'lines'>[]>(),
-    overdueBookings(today),
-    Booking.countDocuments({ createdAt: { $gte: storeDayStart(thisWeek, tz), $lt: storeDayStart(tomorrow, tz) } }),
-    Booking.countDocuments({ createdAt: { $gte: storeDayStart(lastWeek, tz), $lt: storeDayStart(addDays(lastWeekSameDay, 1), tz) } }),
-    // Balance alerts: bookings not yet back.
-    Booking.find({ status: { $in: ['reserved', 'picked_up'] } }).lean<BookingRow[]>(),
+  // Independent reads run together (docs/performance): the booking lists, the money KPIs and the fully booked products.
+  const [[scheduled, out, cleaning, overdue, newThisWeek, newLastWeek, open], money, fullyBooked] = await Promise.all([
+    Promise.all([
+      Booking.find({ status: { $ne: 'cancelled' }, $or: [{ 'lines.startDate': { $in: days } }, { 'lines.endDate': { $in: days } }] }).lean<Row[]>(),
+      Booking.find({ status: 'picked_up' }, { lines: 1 }).lean<Pick<BookingRow, 'lines'>[]>(),
+      Booking.find({ status: 'returned', 'lines.blockedUntil': { $gte: dayToDate(today) } }, { lines: 1 }).lean<Pick<BookingRow, 'lines'>[]>(),
+      overdueBookings(today),
+      Booking.countDocuments({ createdAt: { $gte: storeDayStart(thisWeek, tz), $lt: storeDayStart(tomorrow, tz) } }),
+      Booking.countDocuments({ createdAt: { $gte: storeDayStart(lastWeek, tz), $lt: storeDayStart(addDays(lastWeekSameDay, 1), tz) } }),
+      // Balance alerts: bookings not yet back.
+      Booking.find({ status: { $in: ['reserved', 'picked_up'] } }).lean<BookingRow[]>(),
+    ]),
+    opts.money ? Promise.all([revenueByDay({ from: today, to: today }, { settings, today }), balancesReport({ settings, today })]) : null,
+    noAvailability(today),
   ]);
 
-  const summaries = new Map((await summarizeBookings([...scheduled, ...overdue, ...open], today)).map((s) => [s.id, s]));
+  // Then the summaries, and each overdue booking's collision check, together.
+  const [summaryList, collisions] = await Promise.all([summarizeBookings([...scheduled, ...overdue, ...open], today), Promise.all(overdue.map((b) => collisionsFor(b, today)))]);
+  const summaries = new Map(summaryList.map((s) => [s.id, s]));
   const summary = (b: BookingRow) => summaries.get(String(b._id))!;
 
   const schedule = (day: IsoDay): ScheduleItem[] => {
@@ -79,16 +86,16 @@ export async function getDashboard(opts: { money: boolean }): Promise<DashboardD
     newBookingsThisWeek: newThisWeek,
     newBookingsLastWeek: newLastWeek,
   };
-  if (opts.money) {
-    const [revenue, balances] = await Promise.all([revenueByDay({ from: today, to: today }, { settings, today }), balancesReport({ settings, today })]);
+  if (money) {
+    const [revenue, balances] = money;
     kpis.revenueToday = revenue.totals.total;
     kpis.depositsHeld = balances.totals.depositHeld;
   }
 
   /* Needs attention (D-89): a late item that starves a later booking, then other overdue items, balances, fully booked products. */
   const alerts: DashboardAlert[] = [];
-  for (const b of overdue) {
-    const [hit] = await collisionsFor(b, today);
+  for (const [i, b] of overdue.entries()) {
+    const [hit] = collisions[i]!;
     if (hit) alerts.push({ id: `collision-${String(b._id)}`, kind: 'return_collision', booking: summary(b), next: hit.booking, productName: hit.productName });
     else alerts.push({ id: `overdue-${String(b._id)}`, kind: 'overdue', booking: summary(b) });
   }
@@ -97,7 +104,7 @@ export async function getDashboard(opts: { money: boolean }): Promise<DashboardD
     .filter((s): s is BookingSummary => Boolean(s) && s.balanceDue > 0)
     .sort((a, b) => a.startDate.localeCompare(b.startDate))
     .forEach((s) => alerts.push({ id: `balance-${s.id}`, kind: 'balance_due', booking: s }));
-  alerts.push(...(await noAvailability(today)));
+  alerts.push(...fullyBooked);
 
   return { asOf: new Date().toISOString(), today, tomorrow, kpis, schedule: { today: todaySchedule, tomorrow: schedule(tomorrow) }, alerts };
 }
