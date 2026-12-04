@@ -63,6 +63,12 @@ const EXPECT: Record<string, Expect> = {
  */
 const SHELL = /\/api\/(auth\/session|me$|settings\/(public|pos)|health|kiosk\/settings)(\?|$)/;
 
+/*
+ * Pages send their screen's first data with the HTML (D-381); this header turns that off so the
+ * screen asks through the browser, where page.route() shapes the answer (src/server/page-data.ts).
+ */
+const noSeed = (page: Page) => page.setExtraHTTPHeaders({ 'x-tbv-seed': 'off' });
+
 const apiPath = (route: Route) => new URL(route.request().url()).pathname.replace(/^\/api\//, '');
 
 /** L: hold the screen's GETs for a while (the real answer follows). */
@@ -123,6 +129,7 @@ for (const route of ROUTES.filter((r) => EXPECT[r.id])) {
   test.describe(`${route.id} ${route.name}`, () => {
     if (want.L) {
       test('L loading', async ({ page }) => {
+        await noSeed(page);
         await slowData(page);
         await openAs(page, route);
         const busy = page.locator('[aria-busy="true"]').first();
@@ -132,6 +139,7 @@ for (const route of ROUTES.filter((r) => EXPECT[r.id])) {
     }
     if (want.X) {
       test('X error', async ({ page }) => {
+        await noSeed(page);
         await failData(page, want.failShell);
         await openAs(page, route);
         await expect(page.locator(ALERT).first()).toBeVisible({ timeout: 15_000 });
@@ -141,6 +149,7 @@ for (const route of ROUTES.filter((r) => EXPECT[r.id])) {
     }
     if (want.E) {
       test('E empty', async ({ page }) => {
+        await noSeed(page);
         if (want.list) await emptyList(page, want.list, want.zero);
         await openAs(page, route);
         await settle(page, {});
