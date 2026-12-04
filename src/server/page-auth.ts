@@ -7,6 +7,7 @@ import { getAuthContext, type AuthContext } from './guard';
 import { traced } from './log';
 import { can, PASSWORD_CHANGE_EXEMPT, type Permission } from './permissions';
 import { resolveDevice } from './session';
+import { sessionDto, type SessionDTO } from './session-dto';
 
 /*
  * Server-side page guard (api-contract §1.2, D-234), called first in every protected layout and
@@ -43,6 +44,21 @@ export async function requirePageAuth(permission: Permission | Permission[]): Pr
   if (ctx.user.mustChangePassword && needed.some((p) => !PASSWORD_CHANGE_EXEMPT.has(p))) redirect('/account/security?first=1');
   if (!needed.every((p) => can(ctx.user.role, p))) redirect(`/unauthorized${path ? `?${new URLSearchParams({ from: path.split('?')[0]! })}` : ''}`);
   return ctx;
+}
+
+/** The areas whose layouts check the session anyway (requirePageAuth, requireDeviceOrAdmin). */
+const CHECKED_AREAS = /^\/(admin|pos|account|kiosk)(\/|\?|$)/;
+
+/**
+ * The session for the root layout to hand SessionProvider, so the client doesn't fetch it before
+ * showing role-dependent UI (docs/performance). Only where the page's layout checks the session
+ * anyway: the same cached check, so no extra database reads. Undefined elsewhere (the client asks).
+ */
+export async function pageSession(): Promise<SessionDTO | null | undefined> {
+  const path = (await headers()).get(PATH_HEADER);
+  if (!path || !CHECKED_AREAS.test(path)) return undefined;
+  const { ctx } = await currentContext();
+  return ctx ? sessionDto(ctx.user, ctx.session.expiresAt, ctx.session.idleExpiresAt) : null;
 }
 
 /** Kiosk layouts: a paired device or an Admin previewing (D-04), else pairing. */

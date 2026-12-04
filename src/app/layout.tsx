@@ -5,6 +5,7 @@ import { MotionProvider } from '@/components/MotionProvider';
 import { SessionProvider } from '@/components/auth/SessionProvider';
 import { DataProvider } from '@/components/DataProvider';
 import { ToastProvider } from '@/components/ui/Toast';
+import { pageSession } from '@/server/page-auth';
 import './globals.css';
 
 const display = Cormorant_Garamond({
@@ -27,12 +28,14 @@ export const viewport: Viewport = { width: 'device-width', initialScale: 1, view
 // Every page renders per request so Next can stamp the proxy's CSP nonce on its scripts (D-260).
 export const dynamic = 'force-dynamic';
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  // Signed-in areas: the session the layout checks anyway, so the client starts with it (docs/performance).
+  const session = await pageSession();
   return (
     <html lang="en" className={`${display.variable} ${sans.variable}`}>
       <body>
         <MotionProvider>
-          <SessionProvider>
+          <SessionProvider initial={session}>
             <DataProvider>
               <ToastProvider>
                 {children}

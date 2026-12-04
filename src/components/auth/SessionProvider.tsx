@@ -25,13 +25,14 @@ const CHECK_EVERY_MS = 30_000;
 /**
  * Client view of the session (NextAuth's SessionProvider plays this role in live mode).
  * Re-checks every 30 s and when the tab regains focus, so an expired session is noticed
- * while someone is idle at the counter.
+ * while someone is idle at the counter. `initial`: the session the server checked for this page
+ * (signed-in areas, pageSession()); without it the first check is a request.
  */
-export function SessionProvider({ children }: { children: ReactNode }) {
-  const [session, setSession] = useState<Session | null>(null);
-  const [status, setStatus] = useState<Status>('loading');
+export function SessionProvider({ children, initial }: { children: ReactNode; initial?: Session | null }) {
+  const [session, setSession] = useState<Session | null>(initial ?? null);
+  const [status, setStatus] = useState<Status>(initial === undefined ? 'loading' : initial ? 'authenticated' : 'unauthenticated');
   const [expired, setExpired] = useState(false);
-  const hadSession = useRef(false);
+  const hadSession = useRef(Boolean(initial));
   const signingOut = useRef(false);
 
   const apply = useCallback((s: Session | null) => {
@@ -63,7 +64,6 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    void auth.getSession().catch(() => null).then(apply);
     const id = window.setInterval(refresh, CHECK_EVERY_MS);
     const onFocus = () => void refresh();
     window.addEventListener('focus', onFocus);
@@ -76,9 +76,10 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     };
   }, [apply, refresh]);
 
-  // Re-check on every navigation, so sign-in / invite / setup redirects show the new user at once.
+  // Check on mount (unless the server sent the session) and on every navigation, so sign-in / invite / setup redirects show the new user at once.
   const pathname = usePathname();
   const router = useRouter();
+  const serverChecked = useRef(initial !== undefined);
 
   // A handler said this first sign-in must change its password first (D-343): go there.
   useEffect(() => {
@@ -89,6 +90,10 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     return () => window.removeEventListener(PASSWORD_CHANGE_EVENT, onChange);
   }, [router]);
   useEffect(() => {
+    if (serverChecked.current) {
+      serverChecked.current = false;
+      return;
+    }
     void auth.getSession().catch(() => null).then(apply);
   }, [pathname, apply]);
 
