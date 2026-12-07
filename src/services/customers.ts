@@ -1,5 +1,5 @@
 import { isContactQuery } from '@/lib/customer-constants';
-import type { CustomerCreateInput, CustomerUpdateInput } from '@/validators/customer';
+import type { CustomerCreateInput, CustomerUpdateInput, WhatsAppConsentInput } from '@/validators/customer';
 import type { IdProofKind } from '@/lib/customer-constants';
 import { http } from './http';
 import type { BookingSummary, CustomerContact, CustomerDTO, CustomerListFilter, CustomerListItem, CustomerProfile, DuplicateSuggestion, IdProofDTO, PageQuery, Paged } from './types';
@@ -17,6 +17,8 @@ export interface CustomersService {
   update(id: string, input: CustomerUpdateInput): Promise<CustomerProfile>;
   /** GET /api/customers/[id]/contact (B4): full phone, email and address. customers:read_pii; every call is audited. */
   contact(id: string): Promise<CustomerContact>;
+  /** POST /api/customers/[id]/whatsapp: WhatsApp consent with the number to use, or opt out. Audited. VALIDATION_FAILED (number), INVALID_TRANSITION (deleted) */
+  setWhatsApp(id: string, input: WhatsAppConsentInput): Promise<CustomerProfile>;
   /** GET /api/customers/[id]/bookings (B4): newest start first. */
   bookings(id: string, query?: PageQuery): Promise<Paged<BookingSummary>>;
   /** GET /api/customers/[id]/duplicates (D-156): same phone (last 10 digits) or email. */
@@ -39,6 +41,7 @@ const liveCustomers: CustomersService = {
   get: (id) => http.get(`/api/customers/${id}`),
   update: (id, input) => http.patch(`/api/customers/${id}`, input),
   contact: (id) => http.get(`/api/customers/${id}/contact`),
+  setWhatsApp: (id, input) => http.post(`/api/customers/${id}/whatsapp`, input),
   bookings: (id, query) => http.get(`/api/customers/${id}/bookings`, query),
   duplicates: (id) => http.get(`/api/customers/${id}/duplicates`),
   async uploadIdProof(id, file, kind) {

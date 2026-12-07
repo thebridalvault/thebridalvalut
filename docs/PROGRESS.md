@@ -43,6 +43,7 @@ Contract: `docs/backend/` (canonical, D-229). Each phase's endpoints, schemas an
 | Go-live | Last mocks, seed, e2e, deploy, launch | ✅ code 11-23 · ☐ **release candidate** (owner steps) | No mocks; safe seed; Playwright on the real backend; `deployment.md`, `go-live.md`, `migrate.yml`, `go-live:check`. Released once go-live.md's owner rows are ticked (D-377) | all, no switch | all |
 | Storage | S3 → Cloudinary (owner) | ✅ 11-23 | No new endpoints. `cloudinaryStore()` behind the same `ObjectStore`; `CLOUDINARY_*` env; CSP; daily storage sweep; `npm run cloudinary:upload`; `infra/s3` removed (D-378) | — |
 | Perf | Page speed (owner) | ✅ 12-04 | No new endpoints. Pages stream their first data (`routeJson()` + `<QuerySeed>`, D-381); one-round-trip sign-in; session handed to the client; dashboard and customer reads in parallel; list/phone indexes; Zod off the first load; smaller functions; `bom1` pinned in `vercel.json`. Dashboard content 1820 → 678 ms (+72 ms db), 332 ms in region. `docs/performance/` | — |
+| WhatsApp | Customer messages on WhatsApp (owner) | ✅ code 12-04 · ☐ **Meta setup** (owner) | `GET /api/notifications`, `GET …/stats`, `GET …/templates`, `POST …/[id]/resend`, `POST …/test`, `GET /api/bookings/[id]/messages`, `POST /api/customers/[id]/whatsapp`, `GET/POST /api/cron/{notifications,reminders}`, `GET/POST /api/webhooks/whatsapp`. Outbox in the event's transaction, sent after the response; `src/lib/billing.ts`; consent + STOP; 8 UTILITY templates; quiet hours and overdue cadence; external scheduler (D-382–D-390). Thank-you email removed (D-383). `docs/whatsapp/` | all |
 
 **B-pre (11-17).**
 - **Done:** the frontend mapped to a full server contract in `docs/backend/`:
@@ -193,6 +194,19 @@ Contract: `docs/backend/` (canonical, D-229). Each phase's endpoints, schemas an
 **Known issues:** Opening a queued list claims it; if staff then clear the cart, the list doesn't return to the queue (reload it by code: live, the holder can claim it again, D-326). Staff's admin-shell search shows product results that lead to the 403 panel. "Deposit offset" is a reserved method name (keep it out of `paymentMethods`). The unsaved-changes guard can't catch Back. Label sizes are code constants (`src/lib/labels.ts`). Tune `SCAN_GAP_MS` (`src/hooks/useScanCapture.ts`) for slow Bluetooth scanners (gaps are now measured by key event timestamps, D-211). `LazyMotion` (~25 KB) is the owner's call.
 
 **Performance (docs/performance):** read API p95 is under 300 ms only with the app next to the database (Vercel `bom1`; at +72 ms the dashboard is 633 ms): owner to confirm the live region. The register keeps a ~270 ms skeleton while it reads the held cart from browser storage (by design). New screens should seed their first reads (`routeJson()` + `<QuerySeed>`) and measure with `npm run perf:stack` / `perf:pages`.
+
+**WhatsApp (docs/whatsapp, D-382–D-390):** the code is done. The owner still has to:
+- complete Meta's setup (setup-guide.md steps 1–9, go-live O12);
+- get the 8 templates approved;
+- set up the cron-job.org jobs;
+- test once on staging with the allowlist, and settle `WHATSAPP_DOCUMENT_FILENAME` and `WHATSAPP_CALLBACK_DATA` (both unverified in Meta's documentation).
+
+Not built:
+- kiosk consent capture (the `kiosk` source exists);
+- template text for languages other than `en`;
+- a staff screen for a customer's full consent history (the audit rows have it; the profile shows the current state and the latest messages).
+
+Run `npm run db:roles` and `npm run db:indexes` on deploy for the 3 new collections.
 
 **Mock caveats:** none: the mocks were removed at go-live (D-369). Seed data: `scripts/seed/fixtures.ts`.
 

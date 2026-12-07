@@ -3,6 +3,7 @@
 import { useStore } from '@/components/settings/StoreProvider';
 import { PAYMENT_KIND_LABEL } from '@/components/admin/DetailParts';
 import { CANCEL_REASON_LABEL, DEPOSIT_OFFSET_METHOD, RETURN_CONDITION_LABEL, type CancelReason, type ReturnCondition } from '@/lib/booking-constants';
+import { NOTIFICATION_TYPE_LABEL, type NotificationType } from '@/lib/notifications/constants';
 import type { AuditDTO, PaymentKind } from '@/services';
 
 type Detail = Record<string, unknown> | undefined;
@@ -40,6 +41,15 @@ function describe(a: AuditDTO, money: (n: number) => string, day: (d: string) =>
       const offset = after?.method === DEPOSIT_OFFSET_METHOD;
       const what = kind ? PAYMENT_KIND_LABEL[kind] : 'Payment';
       return { title: offset ? (kind === 'deposit_refund' ? `Kept ${amount} from the deposit` : `${what} ${amount} paid from the deposit`) : `${what} ${amount}`, detail: offset ? undefined : [String(after?.method ?? ''), a.reason].filter(Boolean).join(' · ') };
+    }
+    // Customer WhatsApp (docs/whatsapp): the bill went out, or staff resent a message.
+    case 'notification.bill_sent': {
+      const last4 = after?.phoneLast4;
+      return { title: 'Bill sent on WhatsApp', detail: typeof last4 === 'string' ? `To the number ending ${last4}` : undefined };
+    }
+    case 'notification.resend': {
+      const type = after?.type;
+      return { title: 'WhatsApp message resent', detail: typeof type === 'string' && type in NOTIFICATION_TYPE_LABEL ? NOTIFICATION_TYPE_LABEL[type as NotificationType] : undefined };
     }
     default:
       return { title: a.action, detail: a.reason };

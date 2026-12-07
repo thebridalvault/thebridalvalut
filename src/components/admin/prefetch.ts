@@ -2,7 +2,7 @@
 
 import { useCallback } from 'react';
 import { preload, useSWRConfig } from 'swr';
-import { DEFAULT_REVENUE_RANGE, LIST_PAGE_SIZE, pagedKey, revenueKey, recentBookingsKey } from '@/lib/query-keys';
+import { DEFAULT_REVENUE_RANGE, LIST_PAGE_SIZE, NOTIFICATION_STATS_KEY, pagedKey, revenueKey, recentBookingsKey } from '@/lib/query-keys';
 import { api } from '@/services';
 import { preloadRevenueChart } from './LazyRevenueChart';
 
@@ -41,6 +41,10 @@ const ROUTES: Record<string, () => Entry[]> = {
     ['booking-counts:{}', () => api.bookings.counts({})],
   ],
   '/admin/customers': () => [[pagedKey('customers', {}, 1, LIST_PAGE_SIZE.customers), () => api.customers.list({ page: 1, pageSize: LIST_PAGE_SIZE.customers })]],
+  '/admin/notifications': () => [
+    [pagedKey('notifications', {}, 1, LIST_PAGE_SIZE.notifications), () => api.notifications.list({ page: 1, pageSize: LIST_PAGE_SIZE.notifications })],
+    [NOTIFICATION_STATS_KEY, () => api.notifications.stats()],
+  ],
   '/admin/reports': () => [[reportKey('revenue', { ...DEFAULT_REPORT_QUERY, group: 'day' }), () => api.reports.revenue({ ...DEFAULT_REPORT_QUERY, group: 'day' })]],
   '/admin/staff': () => [[pagedKey('users', {}, 1, LIST_PAGE_SIZE.users), () => api.users.list({ page: 1, pageSize: LIST_PAGE_SIZE.users })]],
   // Same key as DevicesList (DEVICES_KEY); not imported, to keep page code out of the shell.

@@ -46,6 +46,10 @@ Tests: `src/server/b8-security.server-test.ts` › "logs" (no token from a path,
 | `audit.write_failed` | error | `action, error` | a best-effort audit row couldn't be written |
 | `pii.decrypt_failed` | error | `entity, customerId \| wishlistId, field?` | a sealed value didn't open: wrong or missing key version (key-rotation.md) |
 | `email.failed`, `whatsapp.failed` | error | `kind, error` (scrubbed) | the provider refused or timed out |
+| `whatsapp.sent`, `whatsapp.retry` | info / warn | `id, type, template, attempt, code` | a customer WhatsApp message went out, or will be retried (docs/whatsapp) |
+| `whatsapp.config_error` | error | `id, type, code, title`, or `template, event` | Meta refused for a reason the business must fix (token, policy, billing, a template paused or rejected) |
+| `whatsapp.preview` | info | `template, toLast4, values` | the console provider (development, staging without Meta) |
+| `webhook.invalid_signature` | warn | `configured` | a POST to `/api/webhooks/whatsapp` without Meta's valid signature |
 | `storage.delete_failed` | error | `kind, customerId` | an ID-proof file couldn't be deleted (orphan to clean up) |
 | `breach_check.skipped` | warn | `error` | Have I Been Pwned unreachable; the check fails open |
 | `auth.error`, `auth.warn`, `signin_device.failed` | error / warn | `error` or `code` | Auth.js internals; new-device note |
@@ -67,6 +71,9 @@ The app doesn't send alerts itself: Vercel forwards the logs (a **Log Drain**, P
 | A9 | Encrypted data unreadable | any `event = pii.decrypt_failed` → page | page | Key configuration (key-rotation.md §2 rollback) |
 | A10 | Audit trail gap | any `event = audit.write_failed` → warn | warn | Atlas health; the request id says which action went unrecorded |
 | A11 | Uptime | An external monitor `GET https://<app>/api/health` every 60 s from 2 regions; 3 failures in a row → page. Expect `200 {"ok":true,"time":…}` | page | Vercel status; Atlas status; A4 |
+| A12 | WhatsApp jobs stopped | Heartbeat: no `cron.completed` with `job = notifications` in 30 min → warn. No `job = reminders` in 3 h → warn (the daily run still catches up once a day) | warn | cron-job.org job history (deployment.md §5); re-run by hand with the cron secret |
+| A13 | WhatsApp needs the business | any `event = whatsapp.config_error` → page | page | The `code`: 190/10/200 token (key-rotation.md), 131042 billing, 368/131031 account restricted, 132001/132015/132016 template (Settings › WhatsApp, docs/whatsapp/templates.md) |
+| A14 | WhatsApp failures | `event = whatsapp.failed`: ≥ 5 in 1 h → warn. `event = webhook.invalid_signature`: ≥ 20 in 15 min → warn | warn | Admin › Messages › Failed shows each reason. Many bad signatures: a wrong `WHATSAPP_APP_SECRET`, or someone probing the webhook |
 
 ## 4. Health check
 

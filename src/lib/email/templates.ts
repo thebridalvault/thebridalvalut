@@ -45,7 +45,6 @@ export interface EmailData {
   'pickup-reminder': { customerName: string; bookingNumber: string; pickupDate: IsoDay; items: EmailItem[]; balanceDue: number; balanceWhen: string; depositDue: number };
   'return-reminder': { customerName: string; bookingNumber: string; returnDate: IsoDay; items: EmailItem[]; lateFee: LateFeeWords };
   'overdue-notice': { customerName: string; bookingNumber: string; returnDate: IsoDay; daysLate: number; items: EmailItem[]; lateFeeSoFar: number; lateFee: LateFeeWords };
-  'thank-you': { customerName: string; reference: string; kind: 'rental' | 'sale'; reviewUrl?: string };
   /** D-335: the PDF is behind `url` (a link that works until `linkExpiresAt`), never attached. */
   invoice: { customerName: string; documentTitle: string; number: string; issuedAt: string; total: number; paid: number; balanceDue: number; depositHeld: number; url: string; linkExpiresAt: string };
   'booking-cancellation': { customerName: string; bookingNumber: string; items: EmailItem[]; refunds: { label: string; amount: number; method: string }[] };
@@ -200,23 +199,6 @@ const overdueNotice: Template<'overdue-notice'> = (d, ctx) => {
   });
 };
 
-const thankYou: Template<'thank-you'> = (d, ctx) => {
-  const what = d.kind === 'rental' ? 'your rental' : 'your purchase';
-  return build(ctx, {
-    subject: `Thank you from ${ctx.store.storeName}`,
-    preheader: d.reviewUrl ? 'Two minutes to tell others about your visit?' : 'We’d love to hear how it went.',
-    heading: 'Thank you',
-    body: [
-      P(`Dear ${firstName(d.customerName)}, thank you for choosing ${ctx.store.storeName} for ${what} (${d.reference}). It was a joy to be part of your celebration.`),
-      ...(d.reviewUrl
-        ? [P('If you have two minutes, a short review helps others find us.'), Button('Write a review', d.reviewUrl)]
-        : [P('We’d love to hear how it went. Just reply to this email, and tell us anything we could do better.')]),
-    ],
-    text: [`Dear ${firstName(d.customerName)}, thank you for choosing ${ctx.store.storeName} for ${what} (${d.reference}).`, '', d.reviewUrl ? `If you have two minutes, a short review helps others find us: ${d.reviewUrl}` : 'We’d love to hear how it went. Just reply to this email.'],
-    footnote: CUSTOMER_FOOTNOTE,
-  });
-};
-
 const invoice: Template<'invoice'> = (d, ctx) => {
   const f = fmt(ctx);
   const rows: DetailRow[] = [
@@ -352,7 +334,6 @@ export const TEMPLATES: { [K in EmailTemplateKey]: Template<K> } = {
   'pickup-reminder': pickupReminder,
   'return-reminder': returnReminder,
   'overdue-notice': overdueNotice,
-  'thank-you': thankYou,
   invoice,
   'booking-cancellation': cancellation,
   'staff-invite': staffInvite,

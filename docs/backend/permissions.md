@@ -63,9 +63,13 @@ The format is `resource:action`. Capability permissions (marked **cap**) aren't 
 | `kiosk:wishlist_create` | Send a wishlist from the kiosk. |
 | `kiosk:exit` | Check the staff exit PIN. |
 | `cron:run` | Scheduled jobs (`CRON_SECRET`). |
+| `notifications:read` **WhatsApp** | Customer WhatsApp messages: the log, the monthly counts, a booking's timeline and replies, the POS bill status. |
+| `notifications:resend` **WhatsApp** | Resend a message (a new one, amounts as of now). |
+| `notifications:test` **WhatsApp** | Send the sample message to your own number (Settings › WhatsApp, step-up). |
+| `webhooks:whatsapp` **WhatsApp** | Meta's webhook, held only by the `webhook` principal (a valid `X-Hub-Signature-256`). |
 
 ## 2. Role matrix
-The roles are `admin`, `staff`, `device` (a paired kiosk, D-04), `public` (anyone) and `cron`. Customers have no accounts (D-05). An Admin holds everything Staff holds.
+The roles are `admin`, `staff`, `device` (a paired kiosk, D-04), `public` (anyone), `cron` and `webhook` (Meta's signed WhatsApp webhook, docs/whatsapp). Customers have no accounts (D-05). An Admin holds everything Staff holds.
 
 | Permission | admin | staff | device | public | cron |
 |---|:-:|:-:|:-:|:-:|:-:|
@@ -98,6 +102,10 @@ The roles are `admin`, `staff`, `device` (a paired kiosk, D-04), `public` (anyon
 | `kiosk:read`, `kiosk:exit` | ✓ (preview) | | ✓ | | |
 | `kiosk:wishlist_create` | | | ✓ | | |
 | `cron:run` | | | | | ✓ |
+| `notifications:read` | ✓ | ✓ | | | |
+| `notifications:resend` | ✓ | ✓ | | | |
+| `notifications:test` | ✓ | | | | |
+| `webhooks:whatsapp` | only the `webhook` principal (Meta's signature) | | | | |
 
 ### Rules the handler checks beyond the permission
 | Rule | Where | Source |
@@ -235,4 +243,10 @@ This is the same data as [api-contract.md §3](api-contract.md#3-endpoints-by-ph
 | `kiosk:read` | GET `/api/kiosk/settings` · GET `/api/kiosk/catalogue` · GET `/api/kiosk/facets` · GET `/api/kiosk/featured` · GET `/api/kiosk/products/[id]` · GET `/api/kiosk/products/[id]/availability` |
 | `kiosk:wishlist_create` | POST `/api/kiosk/wishlists` |
 | `kiosk:exit` | POST `/api/kiosk/exit` |
-| `cron:run` | GET, POST `/api/cron/daily` |
+| `cron:run` | GET, POST `/api/cron/daily`, `/api/cron/notifications`, `/api/cron/reminders` |
+| `notifications:read` | GET `/api/notifications`, `/api/notifications/stats`, `/api/bookings/[id]/messages` |
+| `notifications:resend` | POST `/api/notifications/[id]/resend` (idempotent) |
+| `notifications:test` | POST `/api/notifications/test` (step-up) |
+| `settings:read` | GET `/api/notifications/templates` |
+| `customers:write` | POST `/api/customers/[id]/whatsapp` |
+| `webhooks:whatsapp` | POST `/api/webhooks/whatsapp` (GET is `public`: Meta's verify-token handshake) |

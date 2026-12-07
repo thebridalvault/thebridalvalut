@@ -24,7 +24,8 @@ import { Booking } from '@/models/Booking';
 import { Category } from '@/models/Category';
 import { Counter } from '@/models/Counter';
 import { Customer } from '@/models/Customer';
-import { EmailLog, SCHEDULED_EMAIL_KINDS } from '@/models/EmailLog';
+import { EmailLog } from '@/models/EmailLog';
+import { Notification } from '@/models/Notification';
 import { Order } from '@/models/Order';
 import { Payment } from '@/models/Payment';
 import { Product } from '@/models/Product';
@@ -47,7 +48,7 @@ import { admin, read, request, staff, useTestSessions } from './test/requests';
 
 /*
  * B7 definition of done: invoice numbers stay unique under parallel generation; the cron endpoint
- * refuses a missing or wrong secret and never sends an email twice; report totals match the
+ * refuses a missing or wrong secret (customer messages are WhatsApp now: notifications.server-test.ts); report totals match the
  * payments ledger. Plus: PDFs are private and handed out as short-lived links (a regeneration keeps
  * the number), emailed documents are links not files, CSV exports are audited, the audit log API is
  * read-only and pages by cursor, money KPIs are Admin-only, and the new-device alert.
@@ -146,6 +147,11 @@ const step = async (h: Handler, id: string, body: unknown, user: UserActor = sta
   assert.ok(r.status < 300, JSON.stringify(r.body));
   return r.body;
 };
+/** Customer emails are the WhatsApp fallback now: on for the tests of the manual email. */
+async function emailFallbackOn() {
+  await StoreSettingsModel.updateOne({ _id: 'store' }, { $set: { whatsapp: { ...SETTINGS_DEFAULTS.whatsapp, emailFallback: true } } });
+  invalidateStoreSettings();
+}
 /** Ten o'clock on the store's clock today: after the 09:00 guard. */
 const storeTime = (hour: number, day = today()) => new Date(storeDayStart(day, TZ).getTime() + hour * 3_600_000);
 
@@ -198,69 +204,37 @@ describe('the cron endpoint: the secret, and never a second email', () => {
     assert.ok(ok.body.ran === true || ok.body.reason === 'before_hour', JSON.stringify(ok.body));
   });
 
-  test('reminders go once: parallel runs, a repeat run and a forced run send each email exactly once', async () => {
+  test('the daily part runs once per store day; customer reminders are WhatsApp now, never email', async () => {
     const c1 = await makeCustomer('Pickup Soon', 'pickup@example.com');
     const c2 = await makeCustomer('Due Back', 'due@example.com');
-    const c3 = await makeCustomer('Very Late', 'late@example.com');
-    const c4 = await makeCustomer('Bought Veil', 'veil@example.com');
-    const c5 = await makeCustomer('No Email');
-    await rent(c1, addDays(today(), 2), addDays(today(), 3));
-    await rent(c5, addDays(today(), 2), addDays(today(), 3));
+    await rent(c1, addDays(today(), 1), addDays(today(), 2));
     const due = await rent(c2, today(), addDays(today(), 1));
-    const paidUp = { checklist: { idChecked: true }, payments: [{ kind: 'rental', method: 'Cash', amount: RENT }, { kind: 'deposit', method: 'Cash', amount: 5_000 }] };
-    await step(pickupPost, due.bookingId, paidUp);
-    const late = await rent(c3, addDays(today(), -4), addDays(today(), -2), admin, { backdateReason: 'Entered late' });
-    await step(pickupPost, late.bookingId, paidUp, admin);
-    const sold = await sale(c4, await makeProduct({ stockQty: 3 }));
-    // Yesterday's sale: thank-you emails go the day after.
-    await Order.collection.updateOne({ _id: new mongoose.Types.ObjectId(sold.order.id) }, { $set: { createdAt: storeTime(12, addDays(today(), -1)) } });
+    await step(pickupPost, due.bookingId, { checklist: { idChecked: true }, payments: [{ kind: 'rental', method: 'Cash', amount: RENT }, { kind: 'deposit', method: 'Cash', amount: 5_000 }] });
     outbox.length = 0;
 
     const at = storeTime(10);
     const runs = await Promise.all([runDaily(at), runDaily(at), runDaily(at)]);
     assert.equal(runs.filter((r) => r.ran).length, 1, 'one run per store day');
     assert.deepEqual(runs.filter((r) => !r.ran).map((r) => r.reason), ['already_ran', 'already_ran']);
-    const first = runs.find((r) => r.ran)!;
-    assert.deepEqual(first.sent, { 'pickup-reminder': 1, 'return-reminder': 1, 'overdue-notice': 1, 'thank-you': 1 });
-    assert.equal(first.noAddress, 1);
-    assert.deepEqual(outbox.map((m) => m.to).sort(), ['due@example.com', 'late@example.com', 'pickup@example.com', 'veil@example.com']);
-    assert.ok(outbox.every((m) => m.idempotencyKey), 'the provider gets the same key too');
-
-    // Forced (as a second instance or a manual trigger would be), twice at once: nothing new goes out.
-    const forced = await Promise.all([runDaily(at, { force: true }), runDaily(at, { force: true })]);
-    assert.equal(outbox.length, 4);
-    assert.equal(forced.reduce((n, r) => n + Object.values(r.sent).reduce((a, b) => a + b, 0), 0), 0);
-    assert.equal(forced.reduce((n, r) => n + r.duplicate, 0), 8);
-    assert.equal(await EmailLog.countDocuments({ kind: { $in: [...SCHEDULED_EMAIL_KINDS] }, status: 'sent' }), 4);
-    assert.equal(await EmailLog.countDocuments({ kind: 'booking-confirmation', status: 'sent' }), 3, 'one confirmation per booking with an address');
-  });
-
-  test('before 09:00 store time nothing runs; a failed send is retried by the next run, still once', async () => {
-    const c = await makeCustomer('Pickup Soon', 'pickup@example.com');
-    await rent(c, addDays(today(), 1), addDays(today(), 2));
-    assert.equal((await runDaily(storeTime(8))).reason, 'before_hour');
-    outbox.length = 0; // the booking confirmation
-    failNext = 1;
-    const r1 = await runDaily(storeTime(9), { force: true });
-    assert.equal(r1.failed, 1);
+    // WhatsApp is off in these settings (and so is the email fallback): no reminders, no email.
+    assert.ok(runs.every((r) => r.reminders.off));
     assert.equal(outbox.length, 0);
-    const r2 = await runDaily(storeTime(11), { force: true });
-    assert.equal(r2.sent['pickup-reminder'], 1);
-    await runDaily(storeTime(12), { force: true });
-    assert.equal(outbox.length, 1);
-    const log = await EmailLog.findOne({ kind: 'pickup-reminder' }).lean();
-    assert.equal(log!.attempts, 2);
-    assert.equal(log!.status, 'sent');
-    assert.ok(!JSON.stringify(log).includes('pickup@example.com'), 'the recipient is stored hashed');
+    assert.equal(await EmailLog.countDocuments({}), 0);
   });
 
-  test('a confirmation goes once per booking even when the checkout is replayed', async () => {
+  test('before 09:00 store time the once-a-day part waits', async () => {
+    assert.equal((await runDaily(storeTime(8))).reason, 'before_hour');
+    assert.equal((await runDaily(storeTime(9))).ran, true);
+  });
+
+  test('checkout emails the customer nothing: the bill is a WhatsApp message in the outbox, once even when replayed', async () => {
     const c = await makeCustomer('Asha', 'asha@example.com');
     const productId = await makeProduct();
     const key = randomUUID();
     const body = cart(c, [rental(productId, addDays(today(), 5), addDays(today(), 6))]);
     for (let i = 0; i < 2; i++) await read(await ordersPost(request('/api/orders', { method: 'POST', user: staff, body, headers: { 'idempotency-key': key } })));
-    assert.equal(outbox.filter((m) => m.subject.includes('is confirmed')).length, 1);
+    assert.equal(outbox.length, 0);
+    assert.equal(await Notification.countDocuments({ type: 'rental_bill' }), 1);
   });
 });
 
@@ -388,6 +362,7 @@ describe('invoice PDFs: private, short-lived links, the number never changes', (
   });
 
   test('emailing a document sends a link to a private copy, never the file, and audits without the address', async () => {
+    await emailFallbackOn();
     const c = await makeCustomer('Meera Shah', 'meera@example.com');
     const s = await sale(c, await makeProduct({ stockQty: 2 }));
     const r = await json(orderEmailPost, '/', { user: staff, params: { id: s.order.id }, body: {} });
@@ -416,7 +391,14 @@ describe('invoice PDFs: private, short-lived links, the number never changes', (
     assert.equal(openDocumentLink(documentLinkToken('booking-photos/a.webp', 'a.webp').token), null, 'only documents/ keys');
   });
 
+  test('with the WhatsApp email fallback off (the default), staff can’t email a customer', async () => {
+    const c = await makeCustomer('Asha', 'asha@example.com');
+    const { orderId } = await rent(c, addDays(today(), 2), addDays(today(), 2));
+    assert.equal((await json(orderEmailPost, '/', { user: staff, params: { id: orderId }, body: {} })).body.error.code, 'INVALID_TRANSITION');
+  });
+
   test('a customer with no email needs an address; a typed address works; the email rate limit holds', async () => {
+    await emailFallbackOn();
     const c = await makeCustomer('No Email');
     const { orderId } = await rent(c, addDays(today(), 2), addDays(today(), 2));
     assert.equal((await json(orderEmailPost, '/', { user: staff, params: { id: orderId }, body: {} })).body.error.code, 'VALIDATION_FAILED');
@@ -427,15 +409,14 @@ describe('invoice PDFs: private, short-lived links, the number never changes', (
   });
 });
 
-describe('cancellation email', () => {
-  test('cancelling sends one notice with the refund', async () => {
+describe('cancellation', () => {
+  test('cancelling emails nothing; the cancellation with its refund is one WhatsApp message', async () => {
     const c = await makeCustomer('Riya', 'riya@example.com');
     const a = await rent(c, addDays(today(), 4), addDays(today(), 5), staff, { payments: [{ kind: 'rental', method: 'UPI', amount: 3_000 }] });
     outbox.length = 0;
     await step(cancelPost, a.bookingId, { reason: 'customer_request', refunds: [{ kind: 'refund', amount: 3_000, method: 'UPI' }] }, steppedUp(admin));
-    assert.equal(outbox.length, 1);
-    assert.match(outbox[0]!.subject, /is cancelled/);
-    assert.ok(outbox[0]!.text.includes('Refund'));
+    assert.equal(outbox.length, 0);
+    assert.equal(await Notification.countDocuments({ type: 'booking_cancelled', bookingId: a.bookingId }), 1);
   });
 });
 

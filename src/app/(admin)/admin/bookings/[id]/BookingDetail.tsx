@@ -11,6 +11,7 @@ import { useSession } from '@/components/auth/SessionProvider';
 import { PhotoStrip } from '@/components/bookings/fields';
 import { CancelDialog, CompleteDialog, ExtendDialog, PaymentDialog, PickupDialog, RefundDialog, ReturnDialog } from '@/components/bookings/LazyDialogs';
 import { BookingHistory } from '@/components/bookings/BookingHistory';
+import { lazyComponent } from '@/components/lazy';
 import { actionContext, afterBookingChange, bookingDates, bookingKey, OverdueBadge, PaymentStatus, usePosSettings } from '@/components/bookings/shared';
 import { StoreMoney, useStore } from '@/components/settings/StoreProvider';
 import { Alert } from '@/components/ui/Alert';
@@ -19,6 +20,7 @@ import { Button, ButtonLink } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { FormField } from '@/components/ui/FormField';
+import { Skeleton } from '@/components/ui/Skeleton';
 import { StatusPill } from '@/components/ui/StatusPill';
 import { Textarea } from '@/components/ui/Textarea';
 import { useToast } from '@/components/ui/Toast';
@@ -35,6 +37,13 @@ import { api, errorMessage, isApiError, type BookingDetailResponse, type Booking
 import { usePaths } from '@/components/shells/paths';
 
 type Dialog = 'pickup' | 'return' | 'extend' | 'cancel' | 'complete' | 'payment' | 'refund';
+
+/** The WhatsApp timeline (docs/whatsapp) loads after the booking itself, below the fold. */
+const BookingMessages = lazyComponent(() => import('@/components/notifications/BookingMessages').then((m) => m.BookingMessages), () => (
+  <Card padding="md" aria-hidden="true">
+    <Skeleton shape="text" lines={3} />
+  </Card>
+));
 
 const DIALOGS = { pickup: PickupDialog, return: ReturnDialog, extend: ExtendDialog, cancel: CancelDialog, complete: CompleteDialog, payment: PaymentDialog, refund: RefundDialog } as const;
 
@@ -226,6 +235,8 @@ export function BookingDetail({ id }: { id: string }) {
               )}
             </Card>
           )}
+
+          <BookingMessages bookingId={b.id} />
 
           <Card padding="md">
             <h2 className="mb-4 text-sm font-semibold text-fg">History</h2>

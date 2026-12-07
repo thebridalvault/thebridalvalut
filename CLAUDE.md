@@ -16,6 +16,7 @@ Stack: Next.js App Router, React, TypeScript, Tailwind, Zustand, MongoDB Atlas/M
 | Colours / motion | `docs/design/colour-system.md`, `docs/design/motion-system.md` (FINAL, never change values) |
 | Connecting the backend (handlers, Auth.js, uploads, switching services live) | `docs/backend/` (phases B0–B8 in `docs/PROGRESS.md`; UI gaps in `docs/backend/gaps.md`); `docs/handoff/backend-integration.md` §5, §7 still apply |
 | Release checks (states, a11y, motion, responsive, performance) | `docs/qa/README.md`; re-run `npm run e2e`, `npm run audit` (real backend: in-memory DB + `next dev`, D-371) |
+| Customer WhatsApp messages (outbox, templates, consent, webhook, reminders) | `docs/whatsapp/plan.md`, `templates.md`, `setup-guide.md`; amounts only from `src/lib/billing.ts` |
 | Deploying, going live | `docs/backend/deployment.md`, `docs/backend/go-live.md` |
 | Logs, alerts, Atlas, backups, key rotation, incidents, ASVS (B8) | `docs/backend/monitoring.md`, `database-hardening.md`, `key-rotation.md`, `runbooks.md`, `asvs-review.md` |
 

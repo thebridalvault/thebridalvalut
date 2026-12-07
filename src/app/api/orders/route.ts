@@ -3,8 +3,7 @@ import { userOf } from '@/server/authorize';
 import { listOrders } from '@/server/booking-views';
 import { createOrder } from '@/server/checkout';
 import { afterResponse } from '@/server/email';
-import { log } from '@/server/log';
-import { sendBookingConfirmation } from '@/server/notifications';
+import { sendDueFor } from '@/server/notifications/worker';
 import { bookingCreateSchema, orderListQuerySchema } from '@/validators/booking';
 
 export const runtime = 'nodejs';
@@ -21,10 +20,7 @@ export const GET = apiRoute({ permission: 'orders:read', auth: 'session', query:
  */
 export const POST = apiRoute({ permission: 'orders:create', auth: 'session', body: bookingCreateSchema, idempotent: true }, async ({ body, actor, req, audit, idempotencyKey }) => {
   const result = await createOrder(body, { actor: userOf(actor), req, audit, idempotencyKey: idempotencyKey! });
-  // B7: the booking confirmation, after the response and at most once per booking (D-339).
-  const bookingId = result.rental?.booking.id;
-  if (bookingId) await afterResponse(() => sendBookingConfirmation(bookingId).catch(logEmailError));
+  // The bills on WhatsApp, queued with the orders, go after the response: checkout never waits on Meta (docs/whatsapp).
+  await afterResponse(() => sendDueFor({ orderIds: [result.sale?.order.id, result.rental?.order.id] }));
   return json(result, 201);
 });
-
-const logEmailError = (e: unknown) => log('error', 'email.failed', { kind: 'booking-confirmation', error: e instanceof Error ? e.name : 'unknown' });

@@ -1,8 +1,9 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { motion } from 'framer-motion';
 import { CalendarClock, Mail, Printer, ScanBarcode, ShoppingBag } from 'lucide-react';
+import { BillMessageStatus } from '@/components/notifications/WhatsAppStatus';
 import { BookingSlip, RentalReceipt, SaleInvoice } from '@/components/print/Documents';
 import { DocPreview } from '@/components/print/DocPreview';
 import { EmailDocumentModal, type DocumentEmail } from '@/components/print/EmailDocumentModal';
@@ -26,8 +27,10 @@ type OrderData = { order: OrderDTO; payments: PaymentDTO[] };
 
 /**
  * After checkout (P-04 on the register): one card per bill (D-191). A sale invoice, and for a
- * rental the booking with its receipt, or a booking slip when nothing was paid (D-192). Each
- * prints and emails on its own. A scan here starts the next sale with that item (D-137).
+ * rental the booking with its receipt, or a booking slip when nothing was paid (D-192). Each bill
+ * goes to the customer on WhatsApp with a live status and Resend (docs/whatsapp); Print stays the
+ * fallback, and Email shows only while the WhatsApp email fallback is on. A scan here starts the
+ * next sale with that item (D-137).
  */
 export function Confirmation({ orderIds }: { orderIds: string[] }) {
   const { settings } = usePos();
@@ -91,6 +94,8 @@ export function Confirmation({ orderIds }: { orderIds: string[] }) {
   const format = thermal ? 'thermal' : 'a4';
   const saleDoc = saleData && <SaleInvoice settings={settings} order={saleData.order} payments={saleData.payments} format={format} />;
   const rentalDoc = b && (receipt ? <RentalReceipt settings={settings} booking={b.booking} receipt={receipt} format={format} /> : <BookingSlip settings={settings} booking={b.booking} format={format} />);
+  // Customer emails are the WhatsApp fallback (docs/whatsapp): the Email buttons show only while it is on.
+  const emailOn = settings.whatsapp.emailFallback;
   const title = saleData && rentalOrder ? 'Sale complete, booking confirmed' : saleData ? 'Sale complete' : 'Booking confirmed';
 
   return (
@@ -115,7 +120,8 @@ export function Confirmation({ orderIds }: { orderIds: string[] }) {
           <SaleCard
             data={saleData}
             onPrint={() => printDocument(saleDoc, { format })}
-            onEmail={() => setEmail({ orderId: saleData.order.id, title: `Email sale invoice ${saleData.order.number}`, address: saleData.order.customer?.email })}
+            onEmail={emailOn ? () => setEmail({ orderId: saleData.order.id, title: `Email sale invoice ${saleData.order.number}`, address: saleData.order.customer?.email }) : undefined}
+            whatsapp={saleData.order.customer && <BillMessageStatus orderId={saleData.order.id} type="sale_bill" />}
           />
         )}
         {rentalOrder && (
@@ -124,7 +130,8 @@ export function Confirmation({ orderIds }: { orderIds: string[] }) {
             data={b}
             loading={!b && !booking.error}
             onPrint={() => rentalDoc && printDocument(rentalDoc, { format })}
-            onEmail={() => setEmail({ orderId: rentalOrder.id, receiptId: receipt?.id, title: receipt ? `Email receipt ${receipt.number}` : `Email booking slip ${rentalOrder.number}`, address: rentalOrder.customer?.email })}
+            onEmail={emailOn ? () => setEmail({ orderId: rentalOrder.id, receiptId: receipt?.id, title: receipt ? `Email receipt ${receipt.number}` : `Email booking slip ${rentalOrder.number}`, address: rentalOrder.customer?.email }) : undefined}
+            whatsapp={<BillMessageStatus orderId={rentalOrder.id} type="rental_bill" />}
           />
         )}
 
@@ -176,7 +183,7 @@ export function Confirmation({ orderIds }: { orderIds: string[] }) {
   );
 }
 
-function SaleCard({ data: { order: o, payments }, onPrint, onEmail }: { data: OrderData; onPrint: () => void; onEmail: () => void }) {
+function SaleCard({ data: { order: o, payments }, onPrint, onEmail, whatsapp }: { data: OrderData; onPrint: () => void; onEmail?: () => void; whatsapp?: ReactNode }) {
   const { money } = usePos();
   return (
     <article aria-labelledby="sale-card" className="flex flex-col gap-3 rounded-lg border border-line bg-surface p-4">
@@ -200,19 +207,22 @@ function SaleCard({ data: { order: o, payments }, onPrint, onEmail }: { data: Or
         <Fact label="Total" value={money(o.totals.total)} strong />
         <Fact label={`Paid by ${[...new Set(payments.map((p) => p.method))].join(', ')}`} value={money(o.paid)} />
       </dl>
+      {whatsapp}
       <div className="flex flex-wrap gap-2">
         <Button variant="outline" leftIcon={<Printer className="size-4" />} onClick={onPrint}>
           Print invoice
         </Button>
-        <Button variant="outline" leftIcon={<Mail className="size-4" />} onClick={onEmail}>
-          Email invoice
-        </Button>
+        {onEmail && (
+          <Button variant="outline" leftIcon={<Mail className="size-4" />} onClick={onEmail}>
+            Email invoice
+          </Button>
+        )}
       </div>
     </article>
   );
 }
 
-function RentalCard({ number, data, loading, onPrint, onEmail }: { number: string; data?: BookingDetailResponse; loading: boolean; onPrint: () => void; onEmail: () => void }) {
+function RentalCard({ number, data, loading, onPrint, onEmail, whatsapp }: { number: string; data?: BookingDetailResponse; loading: boolean; onPrint: () => void; onEmail?: () => void; whatsapp?: ReactNode }) {
   const { money, day, settings } = usePos();
   const b = data?.booking;
   const receipt = data?.receipts.at(-1);
@@ -249,13 +259,16 @@ function RentalCard({ number, data, loading, onPrint, onEmail }: { number: strin
           {b.balanceDue > 0 && <Alert tone="info">The balance of {money(b.balanceDue)} is due {balanceDueWhen(settings.rental.requireFullPaymentAtPickup)}. Each payment gets its own receipt.</Alert>}
         </>
       )}
+      {whatsapp}
       <div className="flex flex-wrap gap-2">
         <Button variant="outline" leftIcon={<Printer className="size-4" />} onClick={onPrint} disabled={!b} disabledReason="Loading the booking">
           {!b ? 'Print' : receipt ? 'Print receipt' : 'Print booking slip'}
         </Button>
-        <Button variant="outline" leftIcon={<Mail className="size-4" />} onClick={onEmail} disabled={!b} disabledReason="Loading the booking">
-          {!b ? 'Email' : receipt ? 'Email receipt' : 'Email booking slip'}
-        </Button>
+        {onEmail && (
+          <Button variant="outline" leftIcon={<Mail className="size-4" />} onClick={onEmail} disabled={!b} disabledReason="Loading the booking">
+            {!b ? 'Email' : receipt ? 'Email receipt' : 'Email booking slip'}
+          </Button>
+        )}
       </div>
     </article>
   );

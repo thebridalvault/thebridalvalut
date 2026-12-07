@@ -60,11 +60,39 @@ const schema = z.object({
    * message. Optional: unset, the invite is emailed and the admin gets an "Open WhatsApp" button.
    */
   WHATSAPP_PHONE_NUMBER_ID: z.string().regex(/^\d{5,20}$/, 'The numeric phone number ID from Meta’s WhatsApp setup page.').optional(),
+  /** A permanent System User token (whatsapp_business_messaging + whatsapp_business_management), never a 24-hour one. */
   WHATSAPP_ACCESS_TOKEN: z.string().min(20).optional(),
   /** The approved template's name and language; its body takes {{1}} name, {{2}} store name, {{3}} link. */
   WHATSAPP_INVITE_TEMPLATE: z.string().regex(/^[a-z0-9_]{1,512}$/).default('staff_invite'),
   WHATSAPP_TEMPLATE_LANG: z.string().regex(/^[a-z]{2,3}(_[A-Z]{2})?$/).default('en'),
-  WHATSAPP_API_VERSION: z.string().regex(/^v\d{2,3}\.0$/).default('v23.0'),
+  /** Pinned Graph API version (docs/whatsapp/plan.md: v27.0 was current on 2026-12-04). Move it on purpose, after testing. */
+  WHATSAPP_GRAPH_API_VERSION: z.string().regex(/^v\d{2,3}\.0$/, 'Like v27.0.').default('v27.0'),
+  /**
+   * Customer notifications on WhatsApp (docs/whatsapp). The business account (template submission
+   * script), the app (resumable uploads for template samples), the app secret (webhook signatures)
+   * and the token Meta sends back when it verifies the webhook URL.
+   */
+  WHATSAPP_BUSINESS_ACCOUNT_ID: z.string().regex(/^\d{5,20}$/, 'The numeric WhatsApp Business Account ID.').optional(),
+  WHATSAPP_APP_ID: z.string().regex(/^\d{5,20}$/, 'The numeric Meta app ID.').optional(),
+  WHATSAPP_APP_SECRET: z.string().min(16).optional(),
+  WHATSAPP_WEBHOOK_VERIFY_TOKEN: secret.optional(),
+  /** meta sends through the Cloud API; console only logs a masked preview. Default: meta in production, console elsewhere. */
+  NOTIFICATIONS_PROVIDER: z.enum(['meta', 'console']).optional(),
+  /**
+   * Outside Vercel production, the only numbers that may receive a customer message: E.164,
+   * comma-separated (+919876543210,+447700900123). Empty sends to nobody.
+   */
+  WHATSAPP_TEST_ALLOWLIST: z
+    .string()
+    .default('')
+    .transform((v) => v.split(',').map((x) => x.replace(/[\s()-]/g, '')).filter(Boolean))
+    .pipe(z.array(z.string().regex(/^\+\d{8,15}$/, 'Use E.164 numbers like +919876543210, separated by commas.'))),
+  /** Send `biz_opaque_callback_data` (our notification id) so a send that timed out can be matched from its status webhook. */
+  WHATSAPP_CALLBACK_DATA: flag.default(true),
+  /** Name the PDF in a template's document header. Off until a staging send shows Meta accepts it (docs/whatsapp/plan.md). */
+  WHATSAPP_DOCUMENT_FILENAME: flag.default(false),
+  /** Set by Vercel: production, preview or development. Only `production` may message numbers outside the allowlist. */
+  VERCEL_ENV: z.enum(['production', 'preview', 'development']).optional(),
   /**
    * B3: Cloudinary (D-237, D-378). Product images are public (`upload` type, Cloudinary's CDN);
    * raw uploads (`tmp/`), booking photos, ID proofs and invoice PDFs are `authenticated`, read only

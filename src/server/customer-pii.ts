@@ -10,7 +10,8 @@ import { blindIndex, blindIndexes, decrypt, encrypt } from './crypto';
  * values leave only through GET /api/customers/[id]/contact (customers:read_pii, audited).
  */
 
-export type ContactField = 'phone' | 'email' | 'address';
+/** whatsapp_phone: a WhatsApp number other than the phone (docs/whatsapp/plan.md §7). */
+export type ContactField = 'phone' | 'email' | 'address' | 'whatsapp_phone';
 
 const context = (customerId: string, field: string) => `customer:${customerId}:${field}`;
 
@@ -19,6 +20,10 @@ export const sealField = (customerId: string, field: ContactField, value: string
 export function openField(customerId: string, field: ContactField, sealed: string | null | undefined): string | undefined {
   return sealed ? decrypt(sealed, context(customerId, field)) : undefined;
 }
+
+/** A WhatsApp reply's text (WhatsAppInbound.textEnc), bound to the customer and the message. */
+export const sealReply = (customerId: string, waMessageId: string, text: string) => encrypt(text, context(customerId, `reply:${waMessageId}`));
+export const openReply = (customerId: string, waMessageId: string, sealed: string) => decrypt(sealed, context(customerId, `reply:${waMessageId}`));
 
 export const sealProofKey = (customerId: string, proofId: string, key: string) => encrypt(key, context(customerId, `id_proof:${proofId}`));
 export const openProofKey = (customerId: string, proofId: string, sealed: string) => decrypt(sealed, context(customerId, `id_proof:${proofId}`));
@@ -77,5 +82,5 @@ export function sealContact(customerId: string, input: { phone?: string; email?:
   return { set, unset };
 }
 
-/** Every plaintext or index field a customer can hold, for erasure and merges. */
-export const PII_FIELDS = ['phoneEnc', 'phoneIndex', 'legacyPhoneIndex', 'emailEnc', 'emailIndex', 'addressEnc'] as const;
+/** Every plaintext or index field a customer can hold, for erasure and merges (WhatsApp consent goes with them). */
+export const PII_FIELDS = ['phoneEnc', 'phoneIndex', 'legacyPhoneIndex', 'emailEnc', 'emailIndex', 'addressEnc', 'notifications'] as const;

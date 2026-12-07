@@ -15,6 +15,7 @@ import { bookingDetail, orderDto, orderPayments } from './booking-views';
 import { withTransaction } from './db';
 import { ApiFailure, failures } from './errors';
 import { checkMethod, lockOrder, opKeyOf, postPayments, refreshOrderStatus } from './ledger';
+import { dedupeKeys, enqueue } from './notifications/outbox';
 import { getStoreSettings } from './settings';
 
 /*
@@ -74,6 +75,10 @@ export async function addOrderPayment(id: string, data: z.output<typeof orderPay
       { actorId: ctx.actor.id, settings, today, session, audit: ctx.audit }
     );
     await refreshOrderStatus(order._id, session);
+    // "Payment received" on WhatsApp for a booking's payment (docs/whatsapp), sent after the response.
+    if (b && posted.ids[0]) {
+      await enqueue([{ type: 'payment_received', dedupeKey: dedupeKeys.payment(posted.ids[0]), paymentId: posted.ids[0], orderId: order._id, bookingId: b._id, customerId: order.customerId }], { session });
+    }
     return { replayed: false as const, paymentId: posted.ids[0], receiptId: posted.receiptId, bookingId: b?._id };
   });
 
@@ -137,6 +142,7 @@ export async function voidOrder(id: string, data: z.output<typeof voidSchema>, c
       b.cancellation = { at: new Date(), by: me, reason: 'store_error', note: `Bill void: ${data.reason}` };
       await b.save({ session });
       await ctx.audit({ action: 'booking.cancel', entity: 'booking', entityId: String(b._id), before: { status: 'reserved' }, after: { status: 'cancelled' }, reason: `Bill void: ${data.reason}` }, { session });
+      await enqueue([{ type: 'booking_cancelled', dedupeKey: dedupeKeys.cancelled(b._id), bookingId: b._id, orderId: order._id, customerId: b.customerId }], { session });
     }
     await Order.updateOne({ _id: order._id }, { $set: { status: 'void', void: { at: new Date(), by: me, reason: data.reason } } }, { session });
     const paid = await Payment.countDocuments({ orderId: order._id }).session(session);

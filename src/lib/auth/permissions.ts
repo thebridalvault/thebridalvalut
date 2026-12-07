@@ -68,12 +68,18 @@ export const PERMISSIONS = [
   'kiosk:wishlist_create',
   'kiosk:exit',
   'cron:run',
+  // Customer WhatsApp (docs/whatsapp): the message log and booking timeline, a resend, the admin's test message.
+  'notifications:read',
+  'notifications:resend',
+  'notifications:test',
+  // Meta's webhook, proven by its X-Hub-Signature-256 (apiRoute auth: 'webhook').
+  'webhooks:whatsapp',
 ] as const;
 
 export type Permission = (typeof PERMISSIONS)[number];
 
 /** Who can hold permissions. `anonymous` holds only `public`. */
-export type Principal = 'admin' | 'staff' | 'device' | 'cron' | 'anonymous';
+export type Principal = 'admin' | 'staff' | 'device' | 'cron' | 'webhook' | 'anonymous';
 
 const STAFF: Permission[] = [
   'session:self',
@@ -106,6 +112,8 @@ const STAFF: Permission[] = [
   'bookings:edit_dates',
   'dashboard:read',
   'wishlists:handle',
+  'notifications:read',
+  'notifications:resend',
 ];
 
 const ADMIN_ONLY: Permission[] = [
@@ -134,6 +142,7 @@ const ADMIN_ONLY: Permission[] = [
   'dashboard:read_money',
   'reports:read',
   'emails:test',
+  'notifications:test',
   'audit:read',
   'devices:manage',
   // Admin previews the kiosk (screen-inventory §0); kiosk:wishlist_create stays device-only.
@@ -146,6 +155,7 @@ const MATRIX: Record<Principal, ReadonlySet<Permission>> = {
   staff: new Set<Permission>(['public', ...STAFF]),
   device: new Set<Permission>(['public', 'kiosk:read', 'kiosk:wishlist_create', 'kiosk:exit']),
   cron: new Set<Permission>(['public', 'cron:run']),
+  webhook: new Set<Permission>(['public', 'webhooks:whatsapp']),
   anonymous: new Set<Permission>(['public']),
 };
 

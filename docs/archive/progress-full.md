@@ -1311,3 +1311,85 @@ Owner's brief: every page showed its skeleton for a long time. Measured first, o
 **Results (+72 ms db / in region):** dashboard content 1820 → 678 / 685 → 332 ms; inventory 985 → 353 / 671 → 307; product 1386 → 647 / 680 → 319; bookings 1025 → 659 / 632 → 347; customer 1176 → 668 / 625 → 398; POS 879 → 661 / 618 → 591; kiosk 857 → 453 / 612 → 309. Lighthouse: dashboard desktop 95 → 98, mobile 85 → 100 (CLS 0.253 → 0), inventory 97 → 98, kiosk real slow 4G 70 → 97, simulated 100 → 81 (LCP is now a photo, not the search box). API p95 in region ≤ 37 ms; at +72 ms the dashboard is 633 ms. Function size 18.6 → 13.4 MB. /admin first-load JS 465 → 427 KB.
 
 **Kept on purpose:** nonce CSP and dynamic rendering everywhere; the register's held-cart skeleton; no shared cache for the dashboard; LazyMotion not done; full scans of the small catalogue collections (categories, facets, product count).
+
+## Phase WhatsApp: customer messages on WhatsApp (2026-12-04, owner)
+
+**Plan:** `docs/whatsapp/plan.md`. **Owner decisions in planning:** stay on Vercel Hobby with an external scheduler (D-384); remove the thank-you email completely (D-383).
+
+**Meta API checked against the official documentation on 2026-12-04:**
+- **Versions:** Graph v27.0, released 2026-11-04. The message send and media upload endpoints were checked.
+- **Templates:** template creation with a DOCUMENT `header_handle` (resumable upload); UTILITY re-categorisation rules; supported language codes.
+- **Webhooks:** the webhook payloads (statuses with `biz_opaque_callback_data` and pricing; inbound text, button and interactive; `message_template_status_update`), the X-Hub-Signature-256 check, and retries for up to 7 days.
+- **Rules and errors:** the error codes; per-message pricing (utility billed inside the service window since 2026-10-01); opt-in policy.
+- **Not verified, to confirm on staging:** the document `filename` in a template header; `biz_opaque_callback_data` on template sends; the exact limits on parameter values.
+
+**Built:**
+- **Amounts:** `src/lib/billing.ts` (`computeLateFee`, `computeBookingTotals`, `computeOrderTotals`, `formatMoney`, `formatDate`), a façade over `invoiceTotals` and `rental-fees.ts`. Late-fee callers now import it.
+- **Phones:** `src/lib/phone.ts` (libphonenumber-js, E.164 with the store country).
+- **Notifications library** (`src/lib/notifications/`):
+  - constants, the 8 templates, the Meta error classes with plain words, and the scheduling maths.
+- **Notifications server** (`src/server/notifications/`):
+  - providers: Meta, console, and a test fake;
+  - the allowlist;
+  - the outbox: `enqueue` in the event transaction, unique dedupe keys;
+  - the worker: atomic claim, `preparing`/`calling` phases, unknown-outcome hold (D-385), backoff 1/5/15/60 min × 5;
+  - the message builder, using billing.ts over the PDF's own records;
+  - PDF upload with media reuse;
+  - consent, email fallback, webhook, and staff views.
+- **Models:** `Notification`, `WhatsAppInbound` (sealed replies, TTL 365 days), `WhatsAppTemplate`; `Customer.notifications.whatsapp`; `StoreSettings.whatsapp`.
+- **Event hooks**, inside the existing transactions:
+  - checkout (bills, POS consent);
+  - payment;
+  - pickup (one message per receipt);
+  - the final return (final bill);
+  - cancel and void.
+  Each route sends after the response (`afterResponse` → `sendDueFor`).
+- **Reminders:** `reminders.ts` rewritten (`createDueReminders`; `runDaily` keeps T7a and runs both WhatsApp jobs as a safety net).
+- **Routes:** new routes as in the table row, plus `apiRoute` auth `webhook` (HMAC over the raw body) and the `webhook` principal. Four new permissions: `notifications:read`, `notifications:resend`, `notifications:test`, `webhooks:whatsapp`.
+- **UI:**
+  - the POS consent checkbox at checkout;
+  - live WhatsApp status with Resend on the POS confirmation;
+  - Email buttons shown only while the fallback is on (POS, invoice page);
+  - booking WhatsApp timeline (amounts sent, plain-words failures, Resend, customer replies);
+  - customer WhatsApp card;
+  - Settings › WhatsApp tab (switches, reminders, quiet hours, cadence, opt-out words, template names, Meta template status, test message);
+  - Admin › Messages page (monthly counts by type, including billable; filters);
+  - dashboard "Messages that failed";
+  - booking history entries.
+- **Removed:**
+  - customer email sends (booking confirmation, cancellation, the daily email reminders);
+  - the thank-you email, its template, sample, tests and `emailSender.reviewUrl`;
+  - `SCHEDULED_EMAIL_KINDS`.
+  Staff emails are unchanged.
+- **Scripts and checks:** `npm run whatsapp:templates` (dry run, submit with a sample PDF through the Resumable Upload API, status); `go-live:check` gains WhatsApp rows.
+- **Docs:**
+  - new: `docs/whatsapp/{plan,templates,setup-guide}.md`;
+  - updated backend docs: api-contract, permissions, data-model, email, deployment §5, monitoring (A12–A14), security §26, go-live O12, key-rotation, runbooks;
+  - regenerated: route-matrix (117 handlers);
+  - updated: `.env.example`, `.env.production.example`.
+
+**Verification:**
+- `npm run typecheck` and `npm run lint` clean.
+- `npm test`: 205 pass. New: billing, phone, templates, meta-errors and schedule tests.
+- `npm run test:server`: 445 pass, including 20 in `notifications.server-test.ts`. They cover:
+  - bill amounts equal the invoice;
+  - mixed checkout and a replayed checkout;
+  - provider down: checkout still fast, the bill sent after recovery;
+  - permanent errors and an unreachable number;
+  - parallel drains send once;
+  - a timeout is not resent, and a webhook adopts it;
+  - Resend double click (one message, then 409);
+  - consent and the email fallback;
+  - POS consent with a separate number;
+  - the consent endpoint;
+  - STOP cancels queued messages;
+  - the allowlist;
+  - payment and pickup messages, and the final bill;
+  - reminders at 10:00 store time, once;
+  - quiet hours;
+  - the overdue cadence and stale drops;
+  - webhook signature, forward-only statuses and the handshake;
+  - permissions.
+- `npm run e2e`: 18 pass. The rental flow now ticks consent and sees "Sent on WhatsApp to the number ending …".
+- The matrix diff was reviewed: 13 new handlers only.
+

@@ -43,7 +43,9 @@ const storeSettingsSchema = new Schema(
       receiptPrefix: { type: String, required: true },
     },
     terms: { version: { type: Number, default: 1 }, text: { type: String, default: '' }, refundPolicy: String },
-    emailSender: { fromName: String, fromAddress: String, reviewUrl: String },
+    emailSender: { fromName: String, fromAddress: String },
+    /** Customer WhatsApp (docs/whatsapp/plan.md §9); validated by whatsappSettingsSchema, stored whole. */
+    whatsapp: Schema.Types.Mixed,
     wishlistTtlHours: { type: Number, default: 2 },
     inviteExpiryHours: { type: Number, default: 72 },
     staffMaxDiscountPercent: { type: Number, default: 0 },

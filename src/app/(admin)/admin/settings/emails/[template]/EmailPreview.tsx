@@ -43,7 +43,7 @@ export function EmailPreview({ templateKey }: { templateKey: EmailTemplateKey })
   const email: RenderedEmail | null = useMemo(() => {
     const s = q.data;
     if (!s || !today) return null;
-    const data = sampleEmailData(today, { lateFee: s.rental.lateFee, reviewUrl: s.emailSender.reviewUrl, origin: typeof window === 'undefined' ? '' : window.location.origin });
+    const data = sampleEmailData(today, { lateFee: s.rental.lateFee, origin: typeof window === 'undefined' ? '' : window.location.origin });
     return renderEmail(templateKey, data[templateKey] as never, {
       store: { storeName: s.storeName, address: s.address, phone: s.phone, email: s.email },
       currency: s.currency,

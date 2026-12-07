@@ -24,7 +24,7 @@ export function usePosSettings() {
  */
 export function afterBookingChange(res: BookingDetailResponse) {
   void setQueryData(bookingKey(res.booking.id), res);
-  for (const prefix of ['bookings', 'booking-counts', 'calendar', 'bookings-range', 'dashboard', 'recent-bookings', 'availability', `customer:${res.booking.customer.id}`, 'customers', 'products']) void invalidate(prefix);
+  for (const prefix of ['bookings', 'booking-counts', 'calendar', 'bookings-range', 'dashboard', 'recent-bookings', 'availability', `customer:${res.booking.customer.id}`, 'customers', 'products', `wa:booking:${res.booking.id}`]) void invalidate(prefix);
 }
 
 /**

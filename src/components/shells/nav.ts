@@ -1,5 +1,5 @@
 import type { LucideIcon } from 'lucide-react';
-import { CalendarCheck, CalendarDays, ChartColumn, LayoutDashboard, MonitorSmartphone, Package, Receipt, ScanBarcode, Settings, UserRound, Users } from 'lucide-react';
+import { CalendarCheck, CalendarDays, ChartColumn, LayoutDashboard, MessageCircle, MonitorSmartphone, Package, Receipt, ScanBarcode, Settings, UserRound, Users } from 'lucide-react';
 import type { Role } from '@/lib/auth/types';
 
 export interface NavItem {
@@ -27,6 +27,7 @@ export const ADMIN_NAV: NavGroup[] = [
     { href: '/admin/inventory', label: 'Inventory', icon: Package, roles: ['admin'] },
     { href: '/admin/bookings', label: 'Bookings', icon: CalendarCheck },
     { href: '/admin/customers', label: 'Customers', icon: UserRound },
+    { href: '/admin/notifications', label: 'Messages', icon: MessageCircle, roles: ['admin'] },
     { href: '/admin/reports', label: 'Reports', icon: ChartColumn, roles: ['admin'] },
   ] },
   { label: 'Administration', items: [

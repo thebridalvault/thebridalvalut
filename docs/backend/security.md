@@ -209,7 +209,7 @@ Order of steps:
 
 Every response carries `Cache-Control: no-store` and `x-request-id`.
 
-- **CSRF (D-263):** every non-GET, except cron:
+- **CSRF (D-263):** every non-GET, except cron and Meta's webhook (both server to server: the cron secret and the HMAC signature prove the caller):
   - the browser's `Sec-Fetch-Site`, when sent, must be `same-origin`;
   - `Origin` must be present and equal `APP_URL`. Outside production, the origin the request arrived on is also accepted (for a LAN tablet in dev).
   - There is no Referer fallback.
@@ -426,3 +426,26 @@ Rules added (decisions D-347–D-365):
   - no `console` in server code (lint).
 - **API answers:** `Content-Disposition: attachment; filename="api.json"` on every JSON answer.
 - **Dev routes:** 404 on a Vercel production deployment.
+
+## 26. Customer WhatsApp (docs/whatsapp)
+
+- **Webhook auth (`apiRoute` auth `webhook`):**
+  - `POST /api/webhooks/whatsapp` reads the raw body and checks `X-Hub-Signature-256`: HMAC-SHA256 with `WHATSAPP_APP_SECRET`, compared in constant time.
+  - The check runs before the body is parsed, so a forged body is never parsed or acted on.
+  - A missing or wrong signature gets `401` and logs `webhook.invalid_signature`.
+  - The caller is a `webhook` principal that holds only `webhooks:whatsapp`, and the route skips the Origin check.
+  - `GET` (Meta's subscription handshake) answers the challenge only when `hub.verify_token` equals `WHATSAPP_WEBHOOK_VERIFY_TOKEN` (constant time), else `403`. It is rate-limited per IP.
+  - Meta redelivers for up to 7 days, so handling is idempotent: unique message ids, statuses that only move forward.
+- **Consent:**
+  - Only customers who opted in are messaged. Consent records when, how (POS, admin, kiosk) and by whom, and is audited (`customer.whatsapp.opt_in` / `opt_out`) with the number's last four digits only.
+  - A reply that is an opt-out word opts the customer out at once and cancels their queued messages.
+  - Erasing a customer drops their consent, cancels their queued messages and deletes their replies.
+- **Personal data:**
+  - The number is decrypted only in the worker, for the one send.
+  - The outbox stores `phoneLast4`, never the number.
+  - A different WhatsApp number is a sealed field (`customer:<id>:whatsapp_phone`) with its own blind index.
+  - Replies are sealed per customer and message (`customer:<id>:reply:<waMessageId>`) and kept 365 days (TTL).
+  - Key rotation covers both.
+  - Logs carry `toLast4` at most; provider errors are scrubbed (`scrubText`). The access token is only ever an `Authorization` header and is never logged.
+- **No real customers outside production:** with the Meta provider, any deployment that isn't Vercel production (`VERCEL_ENV`) sends only to `WHATSAPP_TEST_ALLOWLIST`. The console provider sends nothing.
+- **PDFs go by media upload, never a public link.** Meta keeps uploaded media for 30 days. If links are ever used instead, they must be the signed `/api/documents/[token]` with a short life.

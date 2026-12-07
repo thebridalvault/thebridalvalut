@@ -1,7 +1,9 @@
 import 'server-only';
+import { cleanParam } from '@/lib/notifications/templates';
 import { whatsappDigits } from '@/lib/whatsapp';
 import { env } from './env';
 import { log, scrubText } from './log';
+import { isConfigured, metaCloudProvider } from './notifications/meta-provider';
 
 /*
  * Outgoing WhatsApp through Meta's WhatsApp Business Cloud API (D-320). A message the business
@@ -24,22 +26,11 @@ export type WhatsAppTransport = (msg: OutgoingWhatsApp) => Promise<{ id?: string
 /** sent: Meta accepted it; failed: it was tried and refused; off: not configured or no number. */
 export type WhatsAppResult = 'sent' | 'failed' | 'off';
 
+/** Meta's Cloud API through the same provider as customer messages (src/server/notifications), E.164 with the plus. */
 const cloudApi: WhatsAppTransport = async (msg) => {
-  const e = env();
-  const res = await fetch(`https://graph.facebook.com/${e.WHATSAPP_API_VERSION}/${e.WHATSAPP_PHONE_NUMBER_ID}/messages`, {
-    method: 'POST',
-    headers: { authorization: `Bearer ${e.WHATSAPP_ACCESS_TOKEN}`, 'content-type': 'application/json' },
-    body: JSON.stringify({
-      messaging_product: 'whatsapp',
-      to: msg.to,
-      type: 'template',
-      template: { name: msg.template, language: { code: msg.language }, components: [{ type: 'body', parameters: msg.params.map((text) => ({ type: 'text', text })) }] },
-    }),
-    signal: AbortSignal.timeout(8_000),
-  });
-  if (!res.ok) throw new Error(`whatsapp_${res.status}`);
-  const body = (await res.json().catch(() => ({}))) as { messages?: { id?: string }[] };
-  return { id: body.messages?.[0]?.id };
+  const res = await metaCloudProvider().sendTemplate({ to: `+${msg.to}`, template: msg.template, language: msg.language, bodyParams: msg.params });
+  if (!res.ok) throw new Error(`whatsapp_${res.code}`);
+  return { id: res.id };
 };
 
 let transport: WhatsAppTransport | null = null;
@@ -49,10 +40,10 @@ export function setWhatsAppTransport(t: WhatsAppTransport | null) {
   transport = t;
 }
 
-const configured = () => Boolean(env().WHATSAPP_PHONE_NUMBER_ID && env().WHATSAPP_ACCESS_TOKEN);
+const configured = isConfigured;
 
-/** Template values can't hold line breaks, tabs or runs of spaces (Meta rejects them). */
-const clean = (v: string) => v.replace(/[\r\n\t]+/g, ' ').replace(/ {2,}/g, ' ').trim();
+/** Template values can't hold line breaks, tabs or runs of spaces (Meta rejects them); not cut short, the link must stay whole. */
+const clean = (v: string) => cleanParam(v, 2_000);
 
 /** Sends the staff invite template to `phone`. */
 export async function sendInviteWhatsApp(phone: string | null | undefined, values: { name: string; storeName: string; url: string }): Promise<WhatsAppResult> {

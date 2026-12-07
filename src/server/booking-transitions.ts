@@ -5,7 +5,7 @@ import { DEPOSIT_OFFSET_METHOD } from '@/lib/booking-constants';
 import type { BookingStatus } from '@/lib/constants';
 import { addDays, dateToDay, dayToDate, diffDays, toStoreDay, type IsoDay } from '@/lib/dates';
 import { allocate } from '@/lib/money';
-import { extensionFeeFor, lateFeeFor, settleReturn, suggestDepositRefund } from '@/lib/rental-fees';
+import { extensionFeeFor, lateFeeFor, settleReturn, suggestDepositRefund } from '@/lib/billing';
 import { Booking, type BookingDoc } from '@/models/Booking';
 import { Product } from '@/models/Product';
 import { ReturnRecord } from '@/models/ReturnRecord';
@@ -21,6 +21,7 @@ import { bookingDetail } from './booking-views';
 import { withTransaction } from './db';
 import { ApiFailure, failures } from './errors';
 import { checkMethod, lockOrder, opKeyOf, postPayments, refreshOrderStatus, type PaymentLine } from './ledger';
+import { dedupeKeys, enqueue } from './notifications/outbox';
 import type { Permission } from './permissions';
 import { loadBlockingBookings } from './product-availability';
 import { getStoreSettings, type StoredSettings } from './settings';
@@ -202,6 +203,8 @@ export async function pickupBooking(id: string, data: PickupData, ctx: Ctx): Pro
     await b.save({ session });
     await refreshOrderStatus(b.orderId, session);
     await ctx.audit({ action: 'booking.pickup', entity: 'booking', entityId: id, before: { status: 'reserved' }, after: { status: 'picked_up', balanceLeft, depositLeft, early: today < start, photos: photoKeys.length }, reason: short ? data.overrideReason : data.note }, { session });
+    // Money taken at pickup: one "payment received" on WhatsApp for the receipt (docs/whatsapp).
+    if (posted.ids[0]) await enqueue([{ type: 'payment_received', dedupeKey: dedupeKeys.payment(posted.ids[0]), paymentId: posted.ids[0], bookingId: b._id, orderId: b.orderId, customerId: b.customerId }], { session });
     return posted.receiptId;
   });
   return bookingDetail(id, receipt ? { receiptId: receipt } : {});
@@ -345,6 +348,8 @@ export async function returnBooking(id: string, data: ReturnData, ctx: Ctx): Pro
       { action: 'booking.return', entity: 'booking', entityId: id, before: { status: before }, after: { status: b.status, returnDate: data.returnDate, lines: data.lines.map((l) => ({ lineIndex: l.lineIndex, condition: l.condition })), lateFees: quote.lateFees, damageCharges: quote.damageCharges, depositRefund: refund }, reason: reason || undefined },
       { session }
     );
+    // Everything back: "return completed" with the final bill on WhatsApp (docs/whatsapp).
+    if (b.status === 'returned') await enqueue([{ type: 'return_completed', dedupeKey: dedupeKeys.returned(b._id), bookingId: b._id, orderId: b.orderId, customerId: b.customerId, document: 'invoice' }], { session });
     return { quote, receiptId: taken.receiptId };
   });
   const detail = await bookingDetail(id, done?.receiptId ? { receiptId: done.receiptId } : {});
@@ -493,6 +498,7 @@ export async function cancelBooking(id: string, data: CancelData, ctx: Ctx): Pro
     await b.save({ session });
     await refreshOrderStatus(b.orderId, session);
     await ctx.audit({ action: 'booking.cancel', entity: 'booking', entityId: id, before: { status: 'reserved' }, after: { status: 'cancelled', refunded: total('refund'), depositRefunded: total('deposit_refund') }, reason: data.note ? `${data.reason}: ${data.note}` : data.reason }, { session });
+    await enqueue([{ type: 'booking_cancelled', dedupeKey: dedupeKeys.cancelled(b._id), bookingId: b._id, orderId: b.orderId, customerId: b.customerId }], { session });
   });
   return bookingDetail(id);
 }

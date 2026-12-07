@@ -49,7 +49,21 @@ export const SETTINGS_DEFAULTS: StoredSettings = {
   },
   invoice: { prefix: 'TBV', nextNumber: 1, resetsYearly: true, bookingPrefix: 'BK', receiptPrefix: 'RCP' },
   terms: { version: 1, text: '', refundPolicy: '' },
-  emailSender: { fromName: 'The Bridal Vault', fromAddress: '', reviewUrl: '' },
+  emailSender: { fromName: 'The Bridal Vault', fromAddress: '' },
+  whatsapp: {
+    enabled: false,
+    defaultCountry: 'IN',
+    languages: ['en'],
+    defaultLanguage: 'en',
+    pickupReminder: { daysBefore: 1, at: '10:00' },
+    returnReminder: { daysBefore: 1, at: '10:00' },
+    overdue: { dailyFor: 7, thenEvery: 3, max: 10 },
+    quietHours: { start: '21:00', end: '09:00' },
+    supportPhone: '',
+    templateNames: {},
+    optOutWords: ['STOP', 'UNSUBSCRIBE', 'STOP ALL'],
+    emailFallback: false,
+  },
   wishlistTtlHours: 2,
   inviteExpiryHours: 72,
   staffMaxDiscountPercent: 0,
@@ -166,6 +180,7 @@ export const posSettingsDto = (s: StoredSettings): PosSettings => ({
   staffMaxDiscountPercent: s.staffMaxDiscountPercent,
   invoicePrefix: s.invoice.prefix,
   terms: s.terms,
+  whatsapp: { enabled: s.whatsapp.enabled, emailFallback: s.whatsapp.emailFallback, defaultCountry: s.whatsapp.defaultCountry },
 });
 
 type Audit = (entry: AuditEntry, opts?: { session?: ClientSession; critical?: boolean }) => Promise<void>;

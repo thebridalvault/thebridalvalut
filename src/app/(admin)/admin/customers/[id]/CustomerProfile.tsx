@@ -10,6 +10,7 @@ import { CustomerProfileSkeleton } from '@/components/admin/PageSkeletons';
 import { OverdueBadge, PaymentStatus } from '@/components/bookings/shared';
 import { DuplicatesCard } from '@/components/customers/DuplicatesCard';
 import { ContactCard, CustomerNotesCard, IdProofsCard, MeasurementsCard } from '@/components/customers/ProfileCards';
+import { WhatsAppCard } from '@/components/customers/WhatsAppCard';
 import { customerKey } from '@/components/customers/shared';
 import { StoreMoney, useStore } from '@/components/settings/StoreProvider';
 import { Button, ButtonLink } from '@/components/ui/Button';
@@ -162,6 +163,7 @@ export function CustomerProfile({ id }: { id: string }) {
 
         <aside className="flex flex-col gap-6" aria-label="Customer details">
           <ContactCard key={`contact-${c.name}-${c.phone}-${c.email}`} profile={p} />
+          <WhatsAppCard profile={p} />
           {today && <MeasurementsCard profile={p} today={today} />}
           <IdProofsCard profile={p} />
           <CustomerNotesCard profile={p} />

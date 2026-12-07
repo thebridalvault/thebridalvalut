@@ -40,6 +40,7 @@ const TaxCurrencyTab = lazyComponent(() => import('./TaxCurrencyTab').then((m) =
 const InvoiceTab = lazyComponent(() => import('./InvoiceTab').then((m) => m.InvoiceTab), TabSkeleton);
 const CategoriesTab = lazyComponent(() => import('./CategoriesTab').then((m) => m.CategoriesTab), TabSkeleton);
 const KioskTab = lazyComponent(() => import('./KioskTab').then((m) => m.KioskTab), TabSkeleton);
+const WhatsAppTab = lazyComponent(() => import('./WhatsAppTab').then((m) => m.WhatsAppTab), TabSkeleton);
 const EmailTemplatesTab = lazyComponent(() => import('./EmailTemplatesTab').then((m) => m.EmailTemplatesTab), TabSkeleton);
 
 const TAB_CODE: Record<SettingsTab, { preload: () => Promise<unknown> }> = {
@@ -49,6 +50,7 @@ const TAB_CODE: Record<SettingsTab, { preload: () => Promise<unknown> }> = {
   invoice: InvoiceTab,
   categories: CategoriesTab,
   kiosk: KioskTab,
+  whatsapp: WhatsAppTab,
   emails: EmailTemplatesTab,
 };
 
@@ -146,6 +148,7 @@ export function Settings({ initialTab }: { initialTab: SettingsTab }) {
       invoice: <InvoiceTab key={`invoice-${settings.version}`} {...props} />,
       categories: <CategoriesTab online={online} />,
       kiosk: <KioskTab key={`kiosk-${settings.version}`} {...props} />,
+      whatsapp: <WhatsAppTab key={`whatsapp-${settings.version}`} {...props} />,
       emails: <EmailTemplatesTab key={`emails-${settings.version}`} {...props} />,
     };
     body = (

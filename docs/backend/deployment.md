@@ -43,7 +43,9 @@ Required columns: **R** = required, **O** = optional, **—** = don't set.
 | `TRUST_PROXY` | `false` | `true` | `true` | Vercel overwrites `X-Forwarded-For`, so per-IP limits work. On Vercel the app refuses to start without it (D-374) |
 | `RESEND_API_KEY`, `EMAIL_FROM_DOMAIN` | — | R | R | email.md §3. Sending-only API key |
 | `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | — | R | R | §6. Unset in development means the local store. The secret is **Sensitive** |
-| `WHATSAPP_*` | — | O | O | Staff invites on WhatsApp (D-320) |
+| `WHATSAPP_*` | — | O | R | Customer bills and reminders, staff invites (docs/whatsapp/setup-guide.md §5). Production: `WHATSAPP_ACCESS_TOKEN`, `_PHONE_NUMBER_ID`, `_APP_SECRET`, `_WEBHOOK_VERIFY_TOKEN`; `WHATSAPP_BUSINESS_ACCOUNT_ID` and `_APP_ID` for the template script. Unset, customer messages fail with "not set up", visible in Messages |
+| `NOTIFICATIONS_PROVIDER` | console | console | meta | `console` logs a masked preview and sends nothing |
+| `WHATSAPP_TEST_ALLOWLIST` | — | R on Preview | — | Outside Vercel production, real sends reach only these E.164 numbers |
 | `MAINTENANCE_MODE` | — | O | O | `1` = every page and API answers 503 (§7) |
 | `MONGODB_SHARED_TIER` | — | O | O | `true` only on an Atlas free/Flex cluster: SCRAM-SHA-1 and a `readWrite@<db>` user allowed (D-380). Remove after moving to M10+ with `bv_app` |
 | `SLOW_QUERY_MS` | — | O | O | Default 500 (monitoring.md A5) |
@@ -99,10 +101,25 @@ The B5 validators follow the same rule: loosen first, tighten later. When an ind
 
 ## 5. Cron
 
-- **Schedule:** `vercel.json` schedules `GET /api/cron/daily` at `0 4 * * *` (04:00 UTC = 09:30 India, D-367). The handler acts once per store day, from 09:00 store time. It sends the reminders, overdue notices and thank-yous, closes T7a, and runs the double-booking scan (email.md §2).
-- **Auth:** Vercel Cron runs on **Production deployments only** and sends `Authorization: Bearer $CRON_SECRET` when `CRON_SECRET` is set. Any other caller gets 401 (`go-live:check` checks this).
-- **Manual run:** `curl -X POST -H "Authorization: Bearer $CRON_SECRET" https://pos.<domain>/api/cron/daily`.
-- **Missed run:** monitoring.md A6 alerts on a failed run, and on no run for 26 hours.
+- **Vercel Cron (daily):** `vercel.json` schedules `GET /api/cron/daily` at `0 4 * * *` (04:00 UTC = 09:30 India, D-367).
+  - Once per store day, from 09:00 store time, it closes T7a and runs the double-booking scan.
+  - On every run it also creates the WhatsApp reminders and sends what is due. This is the safety net (email.md §2).
+- **External scheduler (D-384):** the project stays on Vercel Hobby, which allows one cron a day. **cron-job.org** calls the two WhatsApp jobs with `Authorization: Bearer $CRON_SECRET`:
+
+  | Job | Method and URL | Schedule | What it does |
+  |---|---|---|---|
+  | Send messages | `POST https://pos.<domain>/api/cron/notifications` | every 5 minutes (`*/5 * * * *`) | Sends due messages, retries and messages after quiet hours, within a 45-second budget |
+  | Reminders | `POST https://pos.<domain>/api/cron/reminders` | hourly, at minute 0 (`0 * * * *`) | Queues pickup, return and overdue reminders at their store-local time |
+
+  - Both jobs are idempotent: a late, repeated or overlapping call sends nothing twice.
+  - Turn on cron-job.org's failure email.
+  - Step by step: docs/whatsapp/setup-guide.md §7.
+  - To move to Vercel Pro later, add these two schedules to `vercel.json` and turn off the cron-job.org jobs.
+- **Auth:** Vercel Cron runs on **Production deployments only** and sends `Authorization: Bearer $CRON_SECRET` when `CRON_SECRET` is set. Any other caller gets 401 on all three routes (`go-live:check` checks this).
+- **Manual run:** `curl -X POST -H "Authorization: Bearer $CRON_SECRET" https://pos.<domain>/api/cron/daily`, and the same for `/api/cron/notifications` and `/api/cron/reminders`.
+- **Missed run:**
+  - monitoring.md A6 alerts on a failed run, and on no daily run for 26 hours.
+  - A12 alerts when the message job hasn't run for 30 minutes.
 
 ## 6. Object storage (Cloudinary)
 

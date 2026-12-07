@@ -1,5 +1,6 @@
 import 'server-only';
 import type { Types } from 'mongoose';
+import { computeBookingTotals } from '@/lib/billing';
 import { balanceDueWhen } from '@/lib/booking-constants';
 import { PAYMENT_KIND_LABEL } from '@/lib/invoice-text';
 import type { EmailTemplateKey } from '@/lib/email-templates';
@@ -16,16 +17,18 @@ import { pepperHash } from './crypto';
 import { storeToday } from './product-availability';
 import { openField } from './customer-pii';
 import { DOCUMENT_LINK_TTL_MS, documentLinkToken, resolveDocument, storeDocument, type DocumentRequest } from './documents';
-import { afterResponse, sendEmail, sendTemplate } from './email';
+import { afterResponse, sendEmail, sendTemplate, type SendOutcome } from './email';
 import { env } from './env';
 import { ApiFailure } from './errors';
 import { getStoreSettings } from './settings';
 
 /*
- * Emails that follow an event (D-200): the booking confirmation after checkout, the cancellation
- * notice, a document a member of staff emails from the POS, and the new-device sign-in alert.
- * Customer addresses are decrypted here and nowhere else, used for the send and dropped: they
- * never reach a log, an audit row or a response (the response says only "queued").
+ * Emails to customers and staff (D-200). Customer messages now go on WhatsApp (docs/whatsapp); the
+ * customer emails here are the fallback Settings › WhatsApp can turn on (off by default), sent once
+ * per WhatsApp message (`fallback:<notificationId>`), plus a document staff email by hand while the
+ * fallback is on. Staff emails (new-device alert, test sends) are unchanged. Customer addresses are
+ * decrypted here and nowhere else, used for the send and dropped: they never reach a log, an audit
+ * row or a response (the response says only "queued").
  */
 
 type Audit = (entry: AuditEntry, opts?: { critical?: boolean }) => Promise<void>;
@@ -43,15 +46,17 @@ const items = (b: BookingDTO): EmailItem[] => b.lines.map((l) => ({ name: l.name
 /** The app origin for links in emails (APP_URL; required in production). */
 const origin = (fallback?: string) => env().APP_URL ?? fallback ?? 'http://localhost:3000';
 
-/* ---------- booking confirmation (after checkout) ---------- */
+/** What a fallback email came to: sent, already sent, failed, or no address on file. */
+export type FallbackOutcome = SendOutcome | 'no_address';
 
-/** Once per booking (`booking-confirmation:<id>`), so a retried checkout never sends twice. */
-export async function sendBookingConfirmation(bookingId: string): Promise<void> {
+/* ---------- booking confirmation ---------- */
+
+export async function sendBookingConfirmation(bookingId: string, dedupeKey = `booking-confirmation:${bookingId}`): Promise<FallbackOutcome> {
   const { booking: b } = await bookingDetail(bookingId);
   const to = await customerAddress(b.customer.id);
-  if (!to?.email) return;
+  if (!to?.email) return 'no_address';
   const [settings, order] = await Promise.all([getStoreSettings(), Order.findById(b.orderId, { termsVersion: 1 }).lean<{ termsVersion?: number }>()]);
-  await sendEmail(
+  return sendEmail(
     'booking-confirmation',
     to.email,
     {
@@ -67,28 +72,66 @@ export async function sendBookingConfirmation(bookingId: string): Promise<void> 
       termsVersion: order?.termsVersion ?? settings.terms.version,
     },
     settings,
-    { bookingId, orderId: b.orderId, dedupeKey: `booking-confirmation:${bookingId}` }
+    { bookingId, orderId: b.orderId, dedupeKey }
   );
 }
 
 /* ---------- cancellation ---------- */
 
-export async function sendCancellationEmail(bookingId: string): Promise<void> {
+export async function sendCancellationEmail(bookingId: string, dedupeKey = `booking-cancellation:${bookingId}`): Promise<FallbackOutcome> {
   const { booking: b, payments } = await bookingDetail(bookingId);
-  if (b.status !== 'cancelled') return;
+  if (b.status !== 'cancelled') return 'failed';
   const to = await customerAddress(b.customer.id);
-  if (!to?.email) return;
+  if (!to?.email) return 'no_address';
   const settings = await getStoreSettings();
   // The refunds posted with the cancellation: money out in the same transaction, just before it.
   const since = b.cancellation ? Date.parse(b.cancellation.at) - 10_000 : Infinity;
   const refunds = payments
     .filter((p) => p.direction === 'out' && Date.parse(p.at) >= since)
     .map((p) => ({ label: PAYMENT_KIND_LABEL[p.kind], amount: p.amount, method: p.method }));
-  await sendEmail('booking-cancellation', to.email, { customerName: to.name, bookingNumber: b.bookingNumber, items: items(b), refunds }, settings, {
+  return sendEmail('booking-cancellation', to.email, { customerName: to.name, bookingNumber: b.bookingNumber, items: items(b), refunds }, settings, {
     bookingId,
     orderId: b.orderId,
-    dedupeKey: `booking-cancellation:${bookingId}`,
+    dedupeKey,
   });
+}
+
+/* ---------- reminders (fallback for the WhatsApp reminders) ---------- */
+
+export async function sendReminderEmail(kind: 'pickup-reminder' | 'return-reminder' | 'overdue-notice', bookingId: string, dedupeKey: string, now = new Date()): Promise<FallbackOutcome> {
+  const detail = await bookingDetail(bookingId);
+  const b = detail.booking;
+  const to = await customerAddress(b.customer.id);
+  if (!to?.email) return 'no_address';
+  const settings = await getStoreSettings();
+  const t = computeBookingTotals({ booking: b, payments: detail.payments, returns: detail.returns, settings, asOf: now });
+  const meta = { bookingId, orderId: b.orderId, dedupeKey };
+  const rule = settings.rental.lateFee;
+  if (kind === 'pickup-reminder') {
+    const pickupDate = b.lines.reduce((m, l) => (l.startDate < m ? l.startDate : m), b.lines[0]!.startDate);
+    return sendEmail(kind, to.email, { customerName: to.name, bookingNumber: b.bookingNumber, pickupDate, items: items(b), balanceDue: t.balanceDue, balanceWhen: balanceDueWhen(settings.rental.requireFullPaymentAtPickup), depositDue: Math.max(0, t.depositDue - t.invoice.depositTaken) }, settings, meta);
+  }
+  if (!t.dueDate) return 'failed';
+  if (kind === 'return-reminder') return sendEmail(kind, to.email, { customerName: to.name, bookingNumber: b.bookingNumber, returnDate: t.dueDate, items: items(b), lateFee: rule }, settings, meta);
+  return sendEmail(kind, to.email, { customerName: to.name, bookingNumber: b.bookingNumber, returnDate: t.dueDate, daysLate: t.lateDays, items: items(b), lateFeeSoFar: t.lateFeesAccrued, lateFee: rule }, settings, meta);
+}
+
+/* ---------- a document as a link (fallback for bills, receipts and the final bill) ---------- */
+
+export async function emailDocumentFallback(orderId: string, req: DocumentRequest, dedupeKey: string): Promise<FallbackOutcome> {
+  const doc = await resolveDocument(orderId, req);
+  const customer = await customerAddress(doc.order.customer?.id);
+  if (!customer?.email) return 'no_address';
+  const { key } = await storeDocument(doc, req, { emailed: true });
+  const link = documentLinkToken(key, doc.filename);
+  const settings = await getStoreSettings();
+  return sendEmail(
+    'invoice',
+    customer.email,
+    { customerName: customer.name, documentTitle: doc.title, number: doc.number, issuedAt: doc.summary.issuedAt, total: doc.summary.total, paid: doc.summary.paid, balanceDue: doc.summary.balanceDue, depositHeld: doc.summary.depositHeld, url: `${origin()}/api/documents/${link.token}`, linkExpiresAt: link.expiresAt },
+    settings,
+    { orderId, bookingId: doc.bookingId, dedupeKey }
+  );
 }
 
 /* ---------- POST /api/orders/[id]/email ---------- */
@@ -105,6 +148,10 @@ export async function emailOrderDocument(
 ): Promise<{ queued: true; to: string }> {
   const req: DocumentRequest = { format: 'a4', receiptId: input.receiptId, document: input.document ?? 'default' };
   const doc = await resolveDocument(orderId, req);
+  // Customer emails are the WhatsApp fallback now (docs/whatsapp): a manual one only while it is on.
+  if (!(await getStoreSettings()).whatsapp.emailFallback) {
+    throw new ApiFailure('INVALID_TRANSITION', 'Customer emails are off: bills go on WhatsApp. Turn on the email fallback in Settings › WhatsApp to email one.', { from: 'whatsapp', action: 'email' });
+  }
   const customer = await customerAddress(doc.order.customer?.id);
   const to = input.to ?? customer?.email;
   if (!to) {
@@ -170,7 +217,7 @@ export async function noteSignInDevice(userId: string, userAgent: string | undef
 /** The template with sample data and the store's own settings, "[Test]" in the subject (D-200). */
 export async function sendTestEmail(template: EmailTemplateKey, to: string, ctx: { audit: Audit; req: Request }): Promise<{ queued: true; to: string }> {
   const [settings, today] = await Promise.all([getStoreSettings(), storeToday()]);
-  const samples = sampleEmailData(today, { lateFee: settings.rental.lateFee, reviewUrl: settings.emailSender.reviewUrl, origin: origin(new URL(ctx.req.url).origin) });
+  const samples = sampleEmailData(today, { lateFee: settings.rental.lateFee, origin: origin(new URL(ctx.req.url).origin) });
   const sent = await sendTemplate(template, to, samples[template] as EmailData[typeof template], settings, { test: true });
   await ctx.audit({ action: 'email.test', entity: 'email_template', entityId: template, outcome: sent ? 'success' : 'failure', meta: { toHash: pepperHash(to) } });
   if (!sent) throw new ApiFailure('SERVICE_UNAVAILABLE', 'The test email couldn’t be sent. Check the email settings, then try again.', { retryAfterSec: 60 });

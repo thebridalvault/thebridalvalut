@@ -111,7 +111,7 @@ function matrixDoc(cases: RouteCase[]): string {
   return [
     '# Route permission matrix (generated)',
     '',
-    'Generated from every `src/app/api/**/route.ts` by `src/server/b8-matrix.server-test.ts`, which also calls each route as each caller and checks the answer. Do not edit by hand: `UPDATE_ROUTE_MATRIX=1 npm run test:server`, then review the diff. ✓ = past the guard (the handler decides), 401 = not signed in / not a paired kiosk / not the cron secret, 403 = `FORBIDDEN` for that permission. Staff and Admin need `PASSWORD_CHANGE_REQUIRED` cleared first on every route but `session:self` ones; "always" step-up routes answer `401 STEP_UP_REQUIRED` without a password re-entry in the last 5 minutes, "sometimes" ones only for some bodies (permissions.md §3). The dev-only `/api/dev/storage` route (the local Cloudinary stand-in, 404 in production) is excluded.',
+    'Generated from every `src/app/api/**/route.ts` by `src/server/b8-matrix.server-test.ts`, which also calls each route as each caller and checks the answer. Do not edit by hand: `UPDATE_ROUTE_MATRIX=1 npm run test:server`, then review the diff. ✓ = past the guard (the handler decides), 401 = not signed in / not a paired kiosk / not the cron secret, 403 = `FORBIDDEN` for that permission. Staff and Admin need `PASSWORD_CHANGE_REQUIRED` cleared first on every route but `session:self` ones; "always" step-up routes answer `401 STEP_UP_REQUIRED` without a password re-entry in the last 5 minutes, "sometimes" ones only for some bodies (permissions.md §3). `webhook` routes are Meta’s WhatsApp webhook: only a request signed with the app secret (X-Hub-Signature-256) gets past the guard, so every caller here is 401. The dev-only `/api/dev/storage` route (the local Cloudinary stand-in, 404 in production) is excluded.',
     '',
     `${cases.length} handlers.`,
     '',
@@ -237,10 +237,13 @@ describe('generated permission matrix: every route × every caller', () => {
   test('right role, GET without path params: a real 2xx answer', async () => {
     // Reads that need a query (dates, a search term) answer 400 for an empty one; that is the contract.
     const NEEDS_QUERY = new Set(['GET /api/products/labels']);
+    // Meta's webhook handshake refuses a request without the right verify token (docs/whatsapp).
+    const HANDSHAKE = new Set(['GET /api/webhooks/whatsapp']);
     for (const r of routes.filter((x) => x.method === 'GET' && !Object.keys(x.params).length && x.handler.auth !== 'cron')) {
       const who: Caller = r.handler.auth === 'device' ? 'device' : can('staff', r.handler.permission!) ? 'staff' : r.handler.auth === 'public' ? 'anonymous' : 'admin';
       const res = await call(r, who);
       if (NEEDS_QUERY.has(r.name)) assert.equal(res.status, 400, r.name);
+      else if (HANDSHAKE.has(r.name)) assert.equal(res.status, 403, r.name);
       else assert.ok(res.status >= 200 && res.status < 300, `${r.name} as ${who}: ${res.status} ${JSON.stringify(res.body).slice(0, 200)}`);
     }
   });

@@ -4,11 +4,14 @@ import { BLOCKING_STATUSES } from '@/lib/constants';
 import { dateToDay, dayToDate, type IsoDay } from '@/lib/dates';
 import { Booking } from '@/models/Booking';
 import { Customer, NAME_COLLATION } from '@/models/Customer';
+import { Notification } from '@/models/Notification';
 import { Order } from '@/models/Order';
 import { User } from '@/models/User';
+import { WhatsAppInbound } from '@/models/WhatsAppInbound';
 import { Wishlist } from '@/models/Wishlist';
 import type { BookingSummary, CustomerContact, CustomerDTO, CustomerListItem, CustomerProfile, DuplicateSuggestion, IdProofDTO, MeasurementEntry, Paged } from '@/services/types';
 import type { CustomerCreateData, CustomerListParams, CustomerUpdateData, Measurements } from '@/validators/customer';
+import type { ConsentSource, OptOutReason } from '@/lib/notifications/constants';
 import type { Actor } from './actor';
 import type { AuditEntry } from './audit';
 import { bookingSummary, loadLedger, moneyBook, orderSummary, type BookingRow, type Ledger } from './booking-money';
@@ -58,6 +61,7 @@ export interface CustomerRow {
   anonymisedAt?: Date | null;
   retainUntil?: Date | null;
   mergedInto?: Types.ObjectId | null;
+  notifications?: { whatsapp?: { optIn?: boolean; optInAt?: Date; optInSource?: ConsentSource; optOutAt?: Date; optOutReason?: OptOutReason; status?: 'ok' | 'unreachable'; phoneEnc?: string } } | null;
   createdAt: Date;
 }
 
@@ -93,9 +97,32 @@ function masked(c: CustomerRow, field: 'phone' | 'email'): string | undefined {
   }
 }
 
+/** WhatsApp consent as staff see it: on or off, since when, how, and the last four digits of the number it is for. */
+function whatsappDto(c: CustomerRow): CustomerDTO['whatsapp'] {
+  const wa = c.notifications?.whatsapp;
+  if (!wa) return undefined;
+  let number: string | undefined;
+  try {
+    number = wa.phoneEnc ? openField(String(c._id), 'whatsapp_phone', wa.phoneEnc) : openField(String(c._id), 'phone', c.phoneEnc);
+  } catch {
+    log('error', 'pii.decrypt_failed', { entity: 'customer', customerId: String(c._id), field: 'whatsapp_phone' });
+  }
+  return {
+    optIn: Boolean(wa.optIn),
+    status: wa.status ?? 'ok',
+    separateNumber: Boolean(wa.phoneEnc),
+    ...(number ? { last4: number.replace(/\D/g, '').slice(-4) } : {}),
+    ...(wa.optInAt ? { optInAt: wa.optInAt.toISOString() } : {}),
+    ...(wa.optInSource ? { optInSource: wa.optInSource } : {}),
+    ...(wa.optOutAt ? { optOutAt: wa.optOutAt.toISOString() } : {}),
+    ...(wa.optOutReason ? { optOutReason: wa.optOutReason } : {}),
+  };
+}
+
 export function customerDto(c: CustomerRow): CustomerDTO {
   const phone = masked(c, 'phone');
   const email = masked(c, 'email');
+  const whatsapp = whatsappDto(c);
   return {
     id: String(c._id),
     name: c.name,
@@ -105,6 +132,7 @@ export function customerDto(c: CustomerRow): CustomerDTO {
     ...(c.measurements && Object.keys(c.measurements).length ? { measurements: c.measurements } : {}),
     ...(c.measuredOn ? { measuredOn: dateToDay(c.measuredOn) } : {}),
     ...(phone || email ? { contactMasked: true } : {}),
+    ...(whatsapp ? { whatsapp } : {}),
   };
 }
 
@@ -365,7 +393,7 @@ export async function updateCustomer(id: string, input: CustomerUpdateData, acto
     changed.push('name');
   }
 
-  const current = (field: ContactField) => openField(id, field, c[`${field}Enc`]) ?? '';
+  const current = (field: Exclude<ContactField, 'whatsapp_phone'>) => openField(id, field, c[`${field}Enc`]) ?? '';
   let phoneForClash: string | undefined;
   if (input.phone !== undefined && input.phone !== current('phone')) {
     if (phoneIndexOf(input.phone) === (c.phoneIndex ?? c.legacyPhoneIndex)) {
@@ -472,6 +500,9 @@ export async function eraseCustomer(id: string, audit: Audit): Promise<null> {
     // ID details written at pickup describe the person, not the money.
     await Booking.updateMany({ customerId: id, 'pickup.idNote': { $exists: true } }, { $unset: { 'pickup.idNote': 1 } }, { session });
     if (phone) await Wishlist.updateMany({ phoneIndex: { $in: phoneIndexesOf(phone) } }, { $set: { customerName: ERASED_NAME }, $unset: { phoneEnc: 1, phoneIndex: 1 } }, { session });
+    // WhatsApp (docs/whatsapp/plan.md §7): nothing more goes out, and the replies they sent go.
+    await Notification.updateMany({ customerId: id, status: 'queued' }, { $set: { status: 'cancelled', lastError: { code: 'erased', title: 'Customer details deleted' } } }, { session });
+    await WhatsAppInbound.deleteMany({ customerId: id }, { session });
     await audit({ action: 'customer.delete', entity: 'customer', entityId: id, meta: { idProofs: proofKeys.length, retainUntil: retainUntil.toISOString(), bookingsKept: ledger.bookings.length, ordersKept: ledger.orders.length } }, { session });
   });
 

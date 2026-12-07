@@ -21,7 +21,7 @@ import { RETURN_CONDITION_LABEL, RETURN_CONDITIONS, type ReturnCondition } from 
 import { cn } from '@/lib/cn';
 import { diffDays, toStoreDay } from '@/lib/day';
 import { allocate } from '@/lib/pricing';
-import { lateFeeFor, suggestDepositRefund } from '@/lib/rental-fees';
+import { lateFeeFor, suggestDepositRefund } from '@/lib/billing';
 import { api, errorMessage, isApiError, type BookingCollision } from '@/services';
 import { MethodField, PhotoPicker, StoreMoneyField } from './fields';
 import type { FlowDialogProps } from './PickupDialog';

@@ -50,6 +50,8 @@ test('rental checkout, keyboard and scanner only', async ({ page, context }) => 
 
   // Totals are announced (aria-live) and the deposit is shown apart from the rent.
   await expect(page.getByText('Security deposit')).toBeVisible();
+  // WhatsApp consent at the till (docs/whatsapp): the customer agreed, so the bill goes on WhatsApp.
+  await page.getByRole('checkbox', { name: 'Send bill and reminders on WhatsApp' }).check();
   await expect(page.locator('button[aria-keyshortcuts="F4"]')).toBeEnabled();
   await page.keyboard.press('F4');
 
@@ -57,6 +59,8 @@ test('rental checkout, keyboard and scanner only', async ({ page, context }) => 
   await expect(page.getByText(/BK-\d{4}-\d{6}/).first()).toBeVisible();
   await expect(page.getByText(/RCP-\d{4}-\d{6}/).first()).toBeVisible();
   await expect(page.getByRole('button', { name: /New sale/ })).toBeFocused();
+  // The bill's live WhatsApp status (the console provider in tests: sent, never delivered for real).
+  await expect(page.getByText(/Sent on WhatsApp to the number ending \d{4}\./)).toBeVisible({ timeout: 20_000 });
 
   // A scan on the confirmation starts the next sale with that item (D-137).
   await scan(page, SEED.barcodes.potliSale);

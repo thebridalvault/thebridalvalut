@@ -3,7 +3,7 @@ import type { PipelineStage, Types } from 'mongoose';
 import { DEPOSIT_OFFSET_METHOD } from '@/lib/booking-constants';
 import { BLOCKING_STATUSES } from '@/lib/constants';
 import { addDays, dateToDay, dayToDate, diffDays, eachDay, storeDayStart, type IsoDay } from '@/lib/dates';
-import { lateFeeFor } from '@/lib/rental-fees';
+import { lateFeeFor } from '@/lib/billing';
 import { byClosing, closerStats, comparePeriod, groupRows, NO_CLOSINGS, periodDays, resolveRange, utilisationBp, type CompareMode, type Period, type ReportRange, type RevenueGroup } from '@/lib/reports';
 import { balancesCsv, csvFilename, itemsCsv, overdueCsv, revenueCsv, staffCsv } from '@/lib/report-csv';
 import { Booking } from '@/models/Booking';

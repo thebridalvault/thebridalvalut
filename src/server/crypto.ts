@@ -59,6 +59,16 @@ export function safeEqual(a: string, b: string): boolean {
   return timingSafeEqual(x, y);
 }
 
+/**
+ * Meta's webhook signature (docs/whatsapp/plan.md §8): `X-Hub-Signature-256: sha256=<hex>`, the
+ * HMAC-SHA256 of the raw body keyed with the app secret. Compared in constant time.
+ */
+export function verifyMetaSignature(rawBody: string, header: string | null, appSecret: string): boolean {
+  if (!header?.startsWith('sha256=')) return false;
+  const expected = createHmac('sha256', appSecret).update(rawBody, 'utf8').digest('hex');
+  return safeEqual(header.slice('sha256='.length).toLowerCase(), expected);
+}
+
 /* ---------- keys: HKDF subkeys of DATA_ENCRYPTION_KEY, one per purpose and key version ---------- */
 
 /*

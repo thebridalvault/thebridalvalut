@@ -19,6 +19,8 @@ import { bookingDetail, orderDto, orderPayments } from './booking-views';
 import { withTransaction } from './db';
 import { ApiFailure, failures } from './errors';
 import { checkMethod, issueInvoiceNumber, issueNumber, postPayments, refreshOrderStatus } from './ledger';
+import { setWhatsAppConsent } from './notifications/consent';
+import { dedupeKeys, enqueue } from './notifications/outbox';
 import { loadBlockingBookings } from './product-availability';
 import { getStoreSettings, type StoredSettings } from './settings';
 
@@ -326,6 +328,19 @@ export async function createOrder(data: BookingCreateData, ctx: Ctx & { idempote
 
     if (wishlistId) {
       await Wishlist.updateOne({ _id: wishlistId }, { $set: { status: 'claimed', claimedBy: actorId, claimedAt: now, orderId: rental?.orderId ?? saleId } }, { session });
+    }
+
+    // 4. The bills on WhatsApp (docs/whatsapp): consent given at the till, and one outbox row per
+    //    bill in this transaction; the route sends them after the response, so checkout never waits.
+    if (data.customerId) {
+      if (data.whatsapp) await setWhatsAppConsent(data.customerId, { ...data.whatsapp, source: 'pos' }, { actorId, audit: ctx.audit, settings: p.settings, session, now });
+      await enqueue(
+        [
+          ...(saleId ? [{ type: 'sale_bill' as const, dedupeKey: dedupeKeys.bill(saleId), orderId: saleId, customerId: data.customerId }] : []),
+          ...(rental ? [{ type: 'rental_bill' as const, dedupeKey: dedupeKeys.bill(rental.orderId), orderId: rental.orderId, bookingId: rental.bookingId, customerId: data.customerId, document: 'invoice' as const }] : []),
+        ],
+        { session, now }
+      );
     }
     return { sale: saleId, rental };
   });

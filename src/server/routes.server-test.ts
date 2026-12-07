@@ -90,6 +90,7 @@ describe('permission matrix (docs/backend/permissions.md §2)', () => {
     const who = (p: (typeof PERMISSIONS)[number]) => (['admin', 'staff', 'device', 'cron', 'anonymous'] as Principal[]).filter((x) => can(x, p));
     assert.deepEqual(who('kiosk:wishlist_create'), ['device']);
     assert.deepEqual(who('cron:run'), ['cron']);
+    assert.deepEqual((['admin', 'staff', 'device', 'cron', 'webhook', 'anonymous'] as Principal[]).filter((x) => can(x, 'webhooks:whatsapp')), ['webhook']);
   });
 
   test('anonymous holds only public', () => {
@@ -97,6 +98,6 @@ describe('permission matrix (docs/backend/permissions.md §2)', () => {
   });
 
   test('every permission is held by someone', () => {
-    for (const p of PERMISSIONS) assert.ok((['admin', 'staff', 'device', 'cron', 'anonymous'] as Principal[]).some((x) => can(x, p)), p);
+    for (const p of PERMISSIONS) assert.ok((['admin', 'staff', 'device', 'cron', 'webhook', 'anonymous'] as Principal[]).some((x) => can(x, p)), p);
   });
 });

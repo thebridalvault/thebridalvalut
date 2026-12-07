@@ -7,7 +7,9 @@
 /** Cache key for one page of a list. Prefetching (src/components/admin/prefetch.ts) builds the same key. */
 export const pagedKey = (name: string, filters: object, page: number, pageSize: number) => `${name}:${JSON.stringify(filters)}:${page}:${pageSize}`;
 
-export const LIST_PAGE_SIZE = { products: 24, bookings: 20, customers: 15, orders: 20, users: 10, recentBookings: 8 } as const;
+export const LIST_PAGE_SIZE = { products: 24, bookings: 20, customers: 15, orders: 20, users: 10, recentBookings: 8, notifications: 20 } as const;
+/** This month's WhatsApp message counts (the Messages page and the dashboard's failed panel). */
+export const NOTIFICATION_STATS_KEY = 'wa:stats';
 export const DEFAULT_REVENUE_RANGE = '30';
 export const revenueKey = (range: string) => `revenue:${range}`;
 export const recentBookingsKey = (page: number) => `recent-bookings:${page}`;

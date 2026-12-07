@@ -1,9 +1,10 @@
 import 'server-only';
 import type { Collection, Document } from 'mongodb';
 import { Customer } from '@/models/Customer';
+import { WhatsAppInbound } from '@/models/WhatsAppInbound';
 import { Wishlist } from '@/models/Wishlist';
 import { ciphertextVersion, currentKeyVersion, decrypt, encrypt } from './crypto';
-import { emailIndexOf, openField, openProofKey, phoneIndexOf, sealField, sealProofKey } from './customer-pii';
+import { emailIndexOf, openField, openProofKey, openReply, phoneIndexOf, sealField, sealProofKey, sealReply } from './customer-pii';
 import { phoneContext } from './wishlists';
 
 /*
@@ -62,6 +63,20 @@ function customerChange(doc: Document, version: number): Change | null {
     }
   }
 
+  // A WhatsApp number other than the phone (docs/whatsapp/plan.md §7).
+  const wa = doc.notifications?.whatsapp as Document | undefined;
+  if (wa && isString(wa.phoneEnc)) {
+    const plain = openField(id, 'whatsapp_phone', wa.phoneEnc)!;
+    if (ciphertextVersion(wa.phoneEnc) !== version) {
+      filter['notifications.whatsapp.phoneEnc'] = wa.phoneEnc;
+      set['notifications.whatsapp.phoneEnc'] = sealField(id, 'whatsapp_phone', plain);
+    }
+    if (isString(wa.phoneIndex) && wa.phoneIndex !== phoneIndexOf(plain)) {
+      filter['notifications.whatsapp.phoneIndex'] = wa.phoneIndex;
+      set['notifications.whatsapp.phoneIndex'] = phoneIndexOf(plain);
+    }
+  }
+
   const proofs: Document[] = Array.isArray(doc.idProofs) ? doc.idProofs : [];
   if (proofs.some((p) => isString(p.storageKeyEnc) && ciphertextVersion(p.storageKeyEnc) !== version)) {
     filter.idProofs = proofs;
@@ -90,18 +105,30 @@ function wishlistChange(doc: Document, version: number): Change | null {
   return Object.keys(set).length ? { filter, set } : null;
 }
 
-const SEALED_CUSTOMER: Document = { $or: [{ phoneEnc: { $type: 'string' } }, { emailEnc: { $type: 'string' } }, { addressEnc: { $type: 'string' } }, { 'idProofs.storageKeyEnc': { $type: 'string' } }] };
+function replyChange(doc: Document, version: number): Change | null {
+  if (!isString(doc.textEnc) || !doc.customerId || ciphertextVersion(doc.textEnc) === version) return null;
+  const customerId = String(doc.customerId);
+  return { filter: { _id: doc._id, textEnc: doc.textEnc }, set: { textEnc: sealReply(customerId, doc.waMessageId, openReply(customerId, doc.waMessageId, doc.textEnc)) } };
+}
+
+const SEALED_CUSTOMER: Document = {
+  $or: [{ phoneEnc: { $type: 'string' } }, { emailEnc: { $type: 'string' } }, { addressEnc: { $type: 'string' } }, { 'idProofs.storageKeyEnc': { $type: 'string' } }, { 'notifications.whatsapp.phoneEnc': { $type: 'string' } }],
+};
 const SEALED_WISHLIST: Document = { phoneEnc: { $type: 'string' } };
+const SEALED_REPLY: Document = { textEnc: { $type: 'string' } };
 
 const stale = (version: number) => ({ $type: 'string', $not: new RegExp(`^v${version}\\.`) });
-const STALE_CUSTOMER = (v: number): Document => ({ $or: [{ phoneEnc: stale(v) }, { emailEnc: stale(v) }, { addressEnc: stale(v) }, { idProofs: { $elemMatch: { storageKeyEnc: stale(v) } } }] });
+const STALE_CUSTOMER = (v: number): Document => ({
+  $or: [{ phoneEnc: stale(v) }, { emailEnc: stale(v) }, { addressEnc: stale(v) }, { idProofs: { $elemMatch: { storageKeyEnc: stale(v) } } }, { 'notifications.whatsapp.phoneEnc': stale(v) }],
+});
 const STALE_WISHLIST = (v: number): Document => ({ phoneEnc: stale(v) });
+const STALE_REPLY = (v: number): Document => ({ textEnc: stale(v) });
 
 /** Records holding a value not yet on the current key, across every collection that holds them. */
 export async function staleRecordCount(): Promise<number> {
   const v = currentKeyVersion();
-  const [c, w] = await Promise.all([Customer.collection.countDocuments(STALE_CUSTOMER(v)), Wishlist.collection.countDocuments(STALE_WISHLIST(v))]);
-  return c + w;
+  const [c, w, r] = await Promise.all([Customer.collection.countDocuments(STALE_CUSTOMER(v)), Wishlist.collection.countDocuments(STALE_WISHLIST(v)), WhatsAppInbound.collection.countDocuments(STALE_REPLY(v))]);
+  return c + w + r;
 }
 
 async function rotateCollection(
@@ -138,6 +165,7 @@ export async function rotateDataKey(opts: { dryRun?: boolean; limit?: number; ba
   const report: RotationReport = { keyVersion: currentKeyVersion(), scanned: 0, rotated: 0, changedMeanwhile: 0, failed: 0, remaining: 0 };
   await rotateCollection(Customer.collection, SEALED_CUSTOMER, customerChange, report, opts);
   await rotateCollection(Wishlist.collection, SEALED_WISHLIST, wishlistChange, report, opts);
+  await rotateCollection(WhatsAppInbound.collection, SEALED_REPLY, replyChange, report, opts);
   report.remaining = await staleRecordCount();
   return report;
 }

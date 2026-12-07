@@ -50,6 +50,15 @@ async function http(base: string) {
 
   const cron = await fetch(url('/api/cron/daily'), { method: 'POST' });
   note('Cron refuses a call without CRON_SECRET', cron.status === 401 ? 'PASS' : 'FAIL', String(cron.status));
+  // Customer WhatsApp (docs/whatsapp): the external scheduler's routes and Meta's webhook.
+  for (const path of ['/api/cron/notifications', '/api/cron/reminders']) {
+    const r = await fetch(url(path), { method: 'POST' });
+    note(`${path} refuses a call without CRON_SECRET`, r.status === 401 ? 'PASS' : 'FAIL', String(r.status));
+  }
+  const unsigned = await fetch(url('/api/webhooks/whatsapp'), { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{"entry":[]}' });
+  note('The WhatsApp webhook refuses an unsigned POST', unsigned.status === 401 ? 'PASS' : 'FAIL', String(unsigned.status));
+  const verify = await fetch(url('/api/webhooks/whatsapp?hub.mode=subscribe&hub.verify_token=wrong&hub.challenge=1'));
+  note('The WhatsApp webhook refuses a wrong verify token', verify.status === 403 ? 'PASS' : 'FAIL', String(verify.status));
 
   const csrf = await fetch(url('/api/auth/login'), { method: 'POST', headers: { 'content-type': 'application/json', origin: 'https://evil.example' }, body: JSON.stringify({ email: 'nobody@example.invalid', password: 'x' }) });
   note('A cross-site POST is refused (CSRF)', csrf.status === 403 ? 'PASS' : 'FAIL', String(csrf.status));

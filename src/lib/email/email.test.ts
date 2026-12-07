@@ -16,7 +16,7 @@ const ctx: EmailContext = {
   timezone: 'Asia/Kolkata',
 };
 const lateFee = { type: 'per_day_flat' as const, value: 100_000, graceDays: 0 };
-const samples = sampleEmailData('2026-11-11', { lateFee, reviewUrl: 'https://example.com/review', origin: 'https://pos.example.com' });
+const samples = sampleEmailData('2026-11-11', { lateFee, origin: 'https://pos.example.com' });
 
 describe('email colours', () => {
   it('every literal is a copy of its token in tokens.css', () => {
@@ -51,7 +51,7 @@ describe('templates', () => {
   }
 
   it('escapes names and links', () => {
-    const e = renderEmail('thank-you', { customerName: '<img src=x onerror=alert(1)> Ana', reference: 'BK-1 & "2"', kind: 'sale', reviewUrl: 'https://example.com/?a=1&b="2"' }, ctx);
+    const e = renderEmail('invoice', { ...samples.invoice, customerName: '<img src=x onerror=alert(1)> Ana', number: 'BK-1 & "2"', url: 'https://example.com/?a=1&b="2"' }, ctx);
     assert.ok(!e.html.includes('<img'));
     assert.ok(e.html.includes('&lt;img'));
     assert.ok(e.html.includes('BK-1 &amp; &quot;2&quot;'));
@@ -62,11 +62,5 @@ describe('templates', () => {
     const e = renderEmail('booking-confirmation', samples['booking-confirmation'], { ...ctx, currency: 'USD', locale: 'en-US' });
     assert.ok(e.html.includes('$52,500.00'));
     assert.ok(!e.html.includes('₹'));
-  });
-
-  it('the thank-you email asks for a reply when there is no review link', () => {
-    const e = renderEmail('thank-you', { ...samples['thank-you'], reviewUrl: undefined }, ctx);
-    assert.ok(!e.html.includes('Write a review'));
-    assert.ok(e.text.includes('reply'));
   });
 });

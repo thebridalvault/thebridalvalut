@@ -6,6 +6,7 @@ export const SETTINGS_TABS = [
   { value: 'invoice', label: 'Invoice' },
   { value: 'categories', label: 'Categories' },
   { value: 'kiosk', label: 'Kiosk' },
+  { value: 'whatsapp', label: 'WhatsApp' },
   { value: 'emails', label: 'Email templates' },
 ] as const;
 export type SettingsTab = (typeof SETTINGS_TABS)[number]['value'];

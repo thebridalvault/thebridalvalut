@@ -22,6 +22,7 @@ import { PaymentBlock, firstTender, resolveTenders, type TenderState } from './P
 import { usePos } from './PosContext';
 import { BillTabs, billIds, type BillKind, type BillTab } from './BillTabs';
 import { SalesStaffField } from './SalesStaffField';
+import { WhatsAppConsentField, whatsappChoiceFor, type WhatsAppChoice } from './WhatsAppConsentField';
 import type { LineAvailability } from './useCart';
 
 export interface CheckoutPanelHandle {
@@ -99,6 +100,9 @@ export const CheckoutPanel = forwardRef<CheckoutPanelHandle, CheckoutPanelProps>
   const [announce, setAnnounce] = useState('');
   /* The bill on screen: chosen by staff (a tab, a fix, or focus inside it), else the first that needs work. */
   const [chosenBill, setChosenBill] = useState<BillKind | null>(null);
+  // "Send bill and reminders on WhatsApp" (docs/whatsapp): starts from the customer's consent, reset when the customer changes.
+  const [wa, setWa] = useState<WhatsAppChoice & { customerId?: string }>(() => ({ ...whatsappChoiceFor(customer), customerId: customer?.id }));
+  const waChoice = wa.customerId === customer?.id ? wa : { ...whatsappChoiceFor(customer), customerId: customer?.id };
   const [allBlockers, setAllBlockers] = useState(false);
   const failureRef = useRef<HTMLDivElement>(null);
 
@@ -202,6 +206,8 @@ export const CheckoutPanel = forwardRef<CheckoutPanelHandle, CheckoutPanelProps>
       termsVersion: hasRental ? settings.terms.version : undefined,
       discountReason: discount?.reason || undefined,
       salesStaffId: salesStaff?.id,
+      // Sent only when staff changed it: recorded with the order as consent given at the till.
+      ...(customer && settings.whatsapp.enabled && waChoice.touched ? { whatsapp: { optIn: waChoice.optIn, ...(waChoice.optIn && waChoice.other && waChoice.phone.trim() ? { phone: waChoice.phone.trim() } : {}) } } : {}),
     };
     // Same schema the handler parses with, before anything leaves the terminal.
     const parsed = (await loadCheckoutSchema()).safeParse(payload);
@@ -442,6 +448,12 @@ export const CheckoutPanel = forwardRef<CheckoutPanelHandle, CheckoutPanelProps>
             {hasSale && saleBill}
             {hasRental && <div className="flex flex-col gap-3">{rentalBill}</div>}
           </>
+        )}
+
+        {customer && settings.whatsapp.enabled && lines.length > 0 && (
+          <div className="border-t border-line pt-3">
+            <WhatsAppConsentField customer={customer} storeName={settings.storeName} value={waChoice} onChange={(v) => setWa({ ...v, customerId: customer.id })} />
+          </div>
         )}
 
         {/* Who closed the sale, for staff sales (D-207). Optional, never a blocker. */}

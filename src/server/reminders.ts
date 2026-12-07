@@ -1,53 +1,120 @@
 import 'server-only';
 import type { Types } from 'mongoose';
-import { balanceDueWhen } from '@/lib/booking-constants';
-import { addDays, dateToDay, dayToDate, diffDays, storeDayStart, toStoreDay, type IsoDay } from '@/lib/dates';
-import type { EmailItem } from '@/lib/email/templates';
-import { lateFeeFor } from '@/lib/rental-fees';
+import { addDays, dateToDay, dayToDate, diffDays, toStoreDay, type IsoDay } from '@/lib/dates';
+import { atStoreTime, overdueDueOn, reminderAt } from '@/lib/notifications/schedule';
 import { Booking } from '@/models/Booking';
-import { Customer } from '@/models/Customer';
-import { Order } from '@/models/Order';
-import type { EmailTemplateKey } from '@/lib/email-templates';
-import { loadOrderLedger, moneyBook, type BookingRow } from './booking-money';
+import { Notification } from '@/models/Notification';
 import { completeFinishedCleaning } from './booking-transitions';
 import { claimOnce } from './counters';
-import { openField } from './customer-pii';
-import { sendEmail, type SendOutcome } from './email';
-import { getStoreSettings, type StoredSettings } from './settings';
+import { dedupeKeys, enqueue, type EnqueueInput } from './notifications/outbox';
+import { drainQueue, type DrainResult } from './notifications/worker';
+import { getStoreSettings } from './settings';
 
 /*
- * The daily job (D-200, D-236, D-339): GET or POST /api/cron/daily with the CRON_SECRET bearer.
- * Vercel Cron calls it once a day at 04:00 UTC (09:30 India, D-367); it acts once per store day,
- * from 09:00 store time (`Counter cron:daily:<day>`), so an early or repeated call does nothing.
- *   pickup reminder   reserved bookings whose first pickup is tomorrow or the day after
- *   return reminder   items out that are due back tomorrow (or today, if yesterday's run was missed)
- *   overdue notice    items still out after their return date
- *   thank you         rentals returned in the last week, and sales made in the last week (not today)
- * Each email goes at most once per booking (or sale) and kind: the EmailLog row is claimed before
- * the send, so a repeat run, a second instance or a manual trigger can't send it again. Customers
- * with no email on file are skipped. T7a (cleaning over → completed) runs first.
+ * Scheduled customer messages (docs/whatsapp/plan.md §6). POST /api/cron/reminders (hourly, from
+ * the external scheduler) puts the day's WhatsApp reminders in the outbox; the worker sends each at
+ * its time, outside quiet hours, after checking the booking still needs it.
+ *   pickup reminder   reserved bookings, `pickupReminder.daysBefore` days before the first pickup day
+ *   return reminder   items out, `returnReminder.daysBefore` days before the day they are due back
+ *   overdue reminder  items still out after the due day: daily for `overdue.dailyFor` days, then every
+ *                     `overdue.thenEvery` days, at most `overdue.max` in all; the amounts are worked
+ *                     out again on the day each one goes
+ * Times are store-local. Each reminder has a dedupe key with its day, so a second run (or the daily
+ * safety net) adds nothing, and a new pickup or return day makes a new reminder (the old one is
+ * dropped by the worker as stale).
+ *
+ * The daily job (D-339, GET or POST /api/cron/daily from Vercel Cron) ends finished cleaning (T7a)
+ * once per store day from 09:00 and, as a safety net for a stopped external scheduler, also makes
+ * the reminders and sends what is due.
  */
 
 export const DAILY_HOUR = 9;
-/** Thank-you emails reach back this far, so a missed day still sends them (and a new deploy doesn't mail the whole history). */
-const THANK_YOU_DAYS = 7;
 const BATCH = 500;
+/** Reminders are queued up to this far ahead of their time, so an hourly run never misses one. */
+const LOOKAHEAD_MS = 26 * 3_600_000;
 
-type Kind = Extract<EmailTemplateKey, 'pickup-reminder' | 'return-reminder' | 'overdue-notice' | 'thank-you'>;
+interface BookingRow {
+  _id: Types.ObjectId;
+  orderId: Types.ObjectId;
+  customerId?: Types.ObjectId;
+  lines: { startDate: Date; endDate: Date; returnedAt?: Date | null }[];
+}
+
+export interface ReminderResult {
+  /** No reminders while WhatsApp (and the email fallback) is off. */
+  off?: boolean;
+  today: IsoDay;
+  queued: { pickup: number; return: number; overdue: number };
+}
+
+const firstStart = (b: BookingRow) => b.lines.reduce((m, l) => (dateToDay(l.startDate) < m ? dateToDay(l.startDate) : m), dateToDay(b.lines[0]!.startDate));
+/** The latest end among the lines still out. */
+const openEnd = (b: BookingRow) => b.lines.filter((l) => !l.returnedAt).reduce((m, l) => (dateToDay(l.endDate) > m ? dateToDay(l.endDate) : m), '0000-01-01');
+
+export async function createDueReminders(now = new Date()): Promise<ReminderResult> {
+  const s = await getStoreSettings({ fresh: true });
+  const today = toStoreDay(now, s.timezone);
+  const result: ReminderResult = { today, queued: { pickup: 0, return: 0, overdue: 0 } };
+  const wa = s.whatsapp;
+  if (!wa.enabled && !wa.emailFallback) return { ...result, off: true };
+  const horizon = now.getTime() + LOOKAHEAD_MS;
+  const t = (n: number) => dayToDate(addDays(today, n));
+  const fields = { orderId: 1, customerId: 1, 'lines.startDate': 1, 'lines.endDate': 1, 'lines.returnedAt': 1 };
+
+  const [pickups, out] = await Promise.all([
+    Booking.find({ status: 'reserved', 'lines.startDate': { $gte: t(0), $lte: t(wa.pickupReminder.daysBefore + 1) } }, fields).limit(BATCH).lean<BookingRow[]>(),
+    Booking.find({ status: 'picked_up', lines: { $elemMatch: { returnedAt: null, endDate: { $lte: t(wa.returnReminder.daysBefore + 1) } } } }, fields).limit(BATCH).lean<BookingRow[]>(),
+  ]);
+
+  const items: (EnqueueInput & { kind: keyof ReminderResult['queued'] })[] = [];
+  for (const b of pickups) {
+    const day = firstStart(b);
+    const at = reminderAt(day, wa.pickupReminder.daysBefore, wa.pickupReminder.at, s.timezone);
+    // Another line may start earlier than the window (it is today or past): then it's no reminder.
+    if (day < today || at.getTime() > horizon) continue;
+    items.push({ kind: 'pickup', type: 'pickup_reminder', dedupeKey: dedupeKeys.pickup(b._id, day), bookingId: b._id, orderId: b.orderId, customerId: b.customerId, at });
+  }
+
+  const overdue: { b: BookingRow; due: IsoDay }[] = [];
+  for (const b of out) {
+    const due = openEnd(b);
+    if (due < today) {
+      overdue.push({ b, due });
+      continue;
+    }
+    const at = reminderAt(due, wa.returnReminder.daysBefore, wa.returnReminder.at, s.timezone);
+    if (at.getTime() > horizon) continue;
+    items.push({ kind: 'return', type: 'return_reminder', dedupeKey: dedupeKeys.return(b._id, due), bookingId: b._id, orderId: b.orderId, customerId: b.customerId, at });
+  }
+
+  if (overdue.length) {
+    // How many overdue reminders each booking has had, not counting today's or ones dropped as stale.
+    const counts = await Notification.aggregate<{ _id: Types.ObjectId; n: number }>([
+      { $match: { type: 'overdue_reminder', bookingId: { $in: overdue.map((o) => o.b._id) }, status: { $ne: 'cancelled' }, dedupeKey: { $not: new RegExp(`:${today}$`) } } },
+      { $group: { _id: '$bookingId', n: { $sum: 1 } } },
+    ]);
+    const sent = new Map(counts.map((c) => [String(c._id), c.n]));
+    const at = atStoreTime(today, wa.returnReminder.at, s.timezone);
+    for (const { b, due } of overdue) {
+      if (!overdueDueOn(diffDays(due, today), sent.get(String(b._id)) ?? 0, wa.overdue)) continue;
+      items.push({ kind: 'overdue', type: 'overdue_reminder', dedupeKey: dedupeKeys.overdue(b._id, today), bookingId: b._id, orderId: b.orderId, customerId: b.customerId, at });
+    }
+  }
+
+  const made = new Set((await enqueue(items, { now })).map((r) => r.dedupeKey));
+  for (const i of items) if (made.has(i.dedupeKey)) result.queued[i.kind] += 1;
+  return result;
+}
 
 export interface DailyResult {
   ran: boolean;
-  /** Why it didn't run: before 09:00 store time, or today's run already happened. */
+  /** Why the once-a-day part didn't run: before 09:00 store time, or today's run already happened. */
   reason?: 'before_hour' | 'already_ran';
   today: IsoDay;
-  sent: Record<Kind, number>;
-  /** Already sent (or being sent) by an earlier run. */
-  duplicate: number;
-  /** No email on file, or the customer was erased. */
-  noAddress: number;
-  failed: number;
   /** Bookings whose cleaning ended (T7a). */
   completed: number;
+  reminders: ReminderResult;
+  queue: DrainResult;
 }
 
 /** The hour on the store's clock (0–23). */
@@ -55,107 +122,20 @@ export function storeHour(at: Date, timeZone: string): number {
   return Number(new Intl.DateTimeFormat('en-GB', { timeZone, hour: '2-digit', hourCycle: 'h23' }).format(at));
 }
 
-const firstStart = (b: BookingRow) => b.lines.reduce((m, l) => (dateToDay(l.startDate) < m ? dateToDay(l.startDate) : m), dateToDay(b.lines[0]!.startDate));
-const openLines = (b: BookingRow) => b.lines.filter((l) => !l.returnedAt);
-/** The latest end among the lines still out. */
-const openEnd = (b: BookingRow) => openLines(b).reduce((m, l) => (dateToDay(l.endDate) > m ? dateToDay(l.endDate) : m), '0000-01-01');
-const items = (b: BookingRow): EmailItem[] => b.lines.map((l) => ({ name: l.nameSnapshot, qty: l.qty, mode: 'rent', startDate: dateToDay(l.startDate), endDate: dateToDay(l.endDate) }));
-
-async function addresses(ids: (Types.ObjectId | string | null | undefined)[]): Promise<Map<string, { name: string; email: string }>> {
-  const list = [...new Set(ids.filter(Boolean).map(String))];
-  if (!list.length) return new Map();
-  const rows = await Customer.find({ _id: { $in: list }, anonymisedAt: { $exists: false }, mergedInto: { $exists: false }, emailEnc: { $type: 'string' } }, { name: 1, emailEnc: 1 }).lean<{ _id: Types.ObjectId; name: string; emailEnc: string }[]>();
-  const out = new Map<string, { name: string; email: string }>();
-  for (const c of rows) {
-    const email = openField(String(c._id), 'email', c.emailEnc);
-    if (email) out.set(String(c._id), { name: c.name, email });
-  }
-  return out;
-}
-
 export async function runDaily(now = new Date(), opts: { force?: boolean } = {}): Promise<DailyResult> {
   const settings = await getStoreSettings({ fresh: true });
   const today = toStoreDay(now, settings.timezone);
-  const result: DailyResult = { ran: false, today, sent: { 'pickup-reminder': 0, 'return-reminder': 0, 'overdue-notice': 0, 'thank-you': 0 }, duplicate: 0, noAddress: 0, failed: 0, completed: 0 };
-  if (!opts.force && storeHour(now, settings.timezone) < DAILY_HOUR) return { ...result, reason: 'before_hour' };
-  if (!opts.force && !(await claimOnce(`cron:daily:${today}`))) return { ...result, reason: 'already_ran' };
-  result.ran = true;
-
-  result.completed = await completeFinishedCleaning({ force: true });
-
-  const tally = (kind: Kind, outcome: SendOutcome | 'no_address') => {
-    if (outcome === 'sent') result.sent[kind] += 1;
-    else if (outcome === 'duplicate') result.duplicate += 1;
-    else if (outcome === 'failed') result.failed += 1;
-    else result.noAddress += 1;
-  };
-
-  await bookingReminders(today, settings, tally);
-  await saleThankYous(today, settings, tally);
-  return result;
-}
-
-type Tally = (kind: Kind, outcome: SendOutcome | 'no_address') => void;
-
-async function bookingReminders(today: IsoDay, s: StoredSettings, tally: Tally) {
-  const t = (n: number) => dayToDate(addDays(today, n));
-  const [pickups, out, returned] = await Promise.all([
-    Booking.find({ status: 'reserved', 'lines.startDate': { $gte: t(1), $lte: t(2) } }).limit(BATCH).lean<BookingRow[]>(),
-    Booking.find({ status: 'picked_up', lines: { $elemMatch: { returnedAt: null, endDate: { $lte: t(1) } } } }).limit(BATCH).lean<BookingRow[]>(),
-    Booking.find({ status: { $in: ['returned', 'completed'] }, 'lines.returnedOn': { $gte: t(-THANK_YOU_DAYS), $lte: t(-1) } }).limit(BATCH).lean<BookingRow[]>(),
-  ]);
-  const all = [...pickups, ...out, ...returned];
-  if (!all.length) return;
-  const [ledger, to] = await Promise.all([loadOrderLedger([...new Set(all.map((b) => String(b.orderId)))]), addresses(all.map((b) => b.customerId))]);
-  const money = moneyBook(ledger);
-  const rule = s.rental.lateFee;
-
-  const send = async <K extends Kind>(kind: K, b: BookingRow, data: (name: string) => Parameters<typeof sendEmail<K>>[2]) => {
-    const who = to.get(String(b.customerId));
-    if (!who) return tally(kind, 'no_address');
-    const id = String(b._id);
-    tally(kind, await sendEmail(kind, who.email, data(who.name), s, { bookingId: id, orderId: String(b.orderId), dedupeKey: `${kind}:${id}` }));
-  };
-
-  for (const b of pickups) {
-    const start = firstStart(b);
-    // Another line may start earlier (today or before): then the booking isn't "two days away".
-    if (start < addDays(today, 1) || start > addDays(today, 2)) continue;
-    const m = money.booking(b);
-    await send('pickup-reminder', b, (customerName) => ({ customerName, bookingNumber: b.bookingNumber, pickupDate: start, items: items(b), balanceDue: m.balanceDue, balanceWhen: balanceDueWhen(s.rental.requireFullPaymentAtPickup), depositDue: Math.max(0, m.depositDue - m.depositTaken) }));
+  let ran = false;
+  let reason: DailyResult['reason'];
+  let completed = 0;
+  if (!opts.force && storeHour(now, settings.timezone) < DAILY_HOUR) reason = 'before_hour';
+  else if (!opts.force && !(await claimOnce(`cron:daily:${today}`))) reason = 'already_ran';
+  else {
+    ran = true;
+    completed = await completeFinishedCleaning({ force: true });
   }
-
-  for (const b of out) {
-    const due = openEnd(b);
-    if (due < today) {
-      const lateFeeSoFar = openLines(b).reduce((n, l) => n + lateFeeFor({ unitPrice: l.unitPrice, qty: l.qty, endDate: dateToDay(l.endDate) }, today, rule).fee, 0);
-      await send('overdue-notice', b, (customerName) => ({ customerName, bookingNumber: b.bookingNumber, returnDate: due, daysLate: diffDays(due, today), items: items(b), lateFeeSoFar, lateFee: rule }));
-    } else if (due <= addDays(today, 1)) {
-      await send('return-reminder', b, (customerName) => ({ customerName, bookingNumber: b.bookingNumber, returnDate: due, items: items(b), lateFee: rule }));
-    }
-  }
-
-  for (const b of returned) {
-    // Thank you once everything is back; a booking with a line still out isn't here (status returned = all back).
-    await send('thank-you', b, (customerName) => ({ customerName, reference: b.bookingNumber, kind: 'rental', reviewUrl: s.emailSender.reviewUrl || undefined }));
-  }
-}
-
-async function saleThankYous(today: IsoDay, s: StoredSettings, tally: Tally) {
-  const from = storeDayStart(addDays(today, -THANK_YOU_DAYS), s.timezone);
-  const until = storeDayStart(today, s.timezone);
-  const sales = await Order.find({ kind: 'sale', status: { $ne: 'void' }, customerId: { $exists: true, $ne: null }, createdAt: { $gte: from, $lt: until } }, { number: 1, customerId: 1 })
-    .limit(BATCH)
-    .lean<{ _id: Types.ObjectId; number: string; customerId: Types.ObjectId }[]>();
-  if (!sales.length) return;
-  const to = await addresses(sales.map((o) => o.customerId));
-  for (const o of sales) {
-    const who = to.get(String(o.customerId));
-    if (!who) {
-      tally('thank-you', 'no_address');
-      continue;
-    }
-    const id = String(o._id);
-    tally('thank-you', await sendEmail('thank-you', who.email, { customerName: who.name, reference: o.number, kind: 'sale', reviewUrl: s.emailSender.reviewUrl || undefined }, s, { orderId: id, dedupeKey: `thank-you:${id}` }));
-  }
+  // Safety net for the external scheduler: both are idempotent, so running them here too is harmless.
+  const reminders = await createDueReminders(now);
+  const queue = await drainQueue(now);
+  return { ran, ...(reason ? { reason } : {}), today, completed, reminders, queue };
 }

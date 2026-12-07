@@ -74,6 +74,17 @@ export const customerUpdateSchema = z.object({
     .optional(),
 });
 
+/**
+ * WhatsApp consent (docs/whatsapp/plan.md §7): POST /api/customers/[id]/whatsapp and the `whatsapp`
+ * part of a checkout. `phone` is a WhatsApp number other than the customer's phone; empty uses the
+ * phone. The server turns it into E.164 with the store's default country and refuses an invalid one.
+ */
+export const whatsappConsentSchema = z.object({
+  optIn: z.boolean(),
+  phone: z.union([z.literal(''), phone]).optional(),
+});
+export type WhatsAppConsentInput = z.infer<typeof whatsappConsentSchema>;
+
 /* ---------- B4 (api-contract §3 B4) ---------- */
 
 export const CUSTOMER_LIST_FILTERS = ['upcoming', 'out', 'balance_due', 'deposit_held', 'no_bookings'] as const;

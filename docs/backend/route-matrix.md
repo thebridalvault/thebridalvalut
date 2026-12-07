@@ -1,8 +1,8 @@
 # Route permission matrix (generated)
 
-Generated from every `src/app/api/**/route.ts` by `src/server/b8-matrix.server-test.ts`, which also calls each route as each caller and checks the answer. Do not edit by hand: `UPDATE_ROUTE_MATRIX=1 npm run test:server`, then review the diff. ✓ = past the guard (the handler decides), 401 = not signed in / not a paired kiosk / not the cron secret, 403 = `FORBIDDEN` for that permission. Staff and Admin need `PASSWORD_CHANGE_REQUIRED` cleared first on every route but `session:self` ones; "always" step-up routes answer `401 STEP_UP_REQUIRED` without a password re-entry in the last 5 minutes, "sometimes" ones only for some bodies (permissions.md §3). The dev-only `/api/dev/storage` route (the local Cloudinary stand-in, 404 in production) is excluded.
+Generated from every `src/app/api/**/route.ts` by `src/server/b8-matrix.server-test.ts`, which also calls each route as each caller and checks the answer. Do not edit by hand: `UPDATE_ROUTE_MATRIX=1 npm run test:server`, then review the diff. ✓ = past the guard (the handler decides), 401 = not signed in / not a paired kiosk / not the cron secret, 403 = `FORBIDDEN` for that permission. Staff and Admin need `PASSWORD_CHANGE_REQUIRED` cleared first on every route but `session:self` ones; "always" step-up routes answer `401 STEP_UP_REQUIRED` without a password re-entry in the last 5 minutes, "sometimes" ones only for some bodies (permissions.md §3). `webhook` routes are Meta’s WhatsApp webhook: only a request signed with the app secret (X-Hub-Signature-256) gets past the guard, so every caller here is 401. The dev-only `/api/dev/storage` route (the local Cloudinary stand-in, 404 in production) is excluded.
 
-104 handlers.
+117 handlers.
 
 | Method | Route | Auth | Permission | Step-up | Signed out | Staff | Admin | Kiosk | Cron |
 |---|---|---|---|---|---|---|---|---|---|
@@ -21,6 +21,7 @@ Generated from every `src/app/api/**/route.ts` by `src/server/b8-matrix.server-t
 | POST | `/api/bookings/[id]/complete` | session | `bookings:complete` |  | 401 | ✓ | ✓ | 401 | 401 |
 | PATCH | `/api/bookings/[id]/dates` | session | `bookings:edit_dates` |  | 401 | ✓ | ✓ | 401 | 401 |
 | POST | `/api/bookings/[id]/extend` | session | `bookings:extend` |  | 401 | ✓ | ✓ | 401 | 401 |
+| GET | `/api/bookings/[id]/messages` | session | `notifications:read` |  | 401 | ✓ | ✓ | 401 | 401 |
 | POST | `/api/bookings/[id]/pickup` | session | `bookings:pickup` |  | 401 | ✓ | ✓ | 401 | 401 |
 | POST | `/api/bookings/[id]/return` | session | `bookings:return` |  | 401 | ✓ | ✓ | 401 | 401 |
 | GET | `/api/bookings/counts` | session | `bookings:read` |  | 401 | ✓ | ✓ | 401 | 401 |
@@ -30,6 +31,10 @@ Generated from every `src/app/api/**/route.ts` by `src/server/b8-matrix.server-t
 | PATCH | `/api/categories/[id]` | session | `categories:write` |  | 401 | 403 | ✓ | 401 | 401 |
 | GET | `/api/cron/daily` | cron | `cron:run` |  | 401 | 401 | 401 | 401 | ✓ |
 | POST | `/api/cron/daily` | cron | `cron:run` |  | 401 | 401 | 401 | 401 | ✓ |
+| GET | `/api/cron/notifications` | cron | `cron:run` |  | 401 | 401 | 401 | 401 | ✓ |
+| POST | `/api/cron/notifications` | cron | `cron:run` |  | 401 | 401 | 401 | 401 | ✓ |
+| GET | `/api/cron/reminders` | cron | `cron:run` |  | 401 | 401 | 401 | 401 | ✓ |
+| POST | `/api/cron/reminders` | cron | `cron:run` |  | 401 | 401 | 401 | 401 | ✓ |
 | GET | `/api/customers` | session | `customers:read` |  | 401 | ✓ | ✓ | 401 | 401 |
 | POST | `/api/customers` | session | `customers:write` |  | 401 | ✓ | ✓ | 401 | 401 |
 | DELETE | `/api/customers/[id]` | session | `customers:delete` | always | 401 | 403 | ✓ | 401 | 401 |
@@ -43,6 +48,7 @@ Generated from every `src/app/api/**/route.ts` by `src/server/b8-matrix.server-t
 | GET | `/api/customers/[id]/id-proofs/[proofId]` | session | `customers:id_proof_view` |  | 401 | ✓ | ✓ | 401 | 401 |
 | POST | `/api/customers/[id]/id-proofs/presign` | session | `customers:id_proof_upload` |  | 401 | ✓ | ✓ | 401 | 401 |
 | POST | `/api/customers/[id]/merge` | session | `customers:merge` | always | 401 | 403 | ✓ | 401 | 401 |
+| POST | `/api/customers/[id]/whatsapp` | session | `customers:write` |  | 401 | ✓ | ✓ | 401 | 401 |
 | POST | `/api/customers/search` | session | `customers:read` |  | 401 | ✓ | ✓ | 401 | 401 |
 | GET | `/api/dashboard` | session | `dashboard:read` |  | 401 | ✓ | ✓ | 401 | 401 |
 | GET | `/api/devices` | session | `devices:manage` |  | 401 | 403 | ✓ | 401 | 401 |
@@ -68,6 +74,11 @@ Generated from every `src/app/api/**/route.ts` by `src/server/b8-matrix.server-t
 | GET | `/api/me/sessions` | session | `session:self` |  | 401 | ✓ | ✓ | 401 | 401 |
 | DELETE | `/api/me/sessions/[sid]` | session | `session:self` |  | 401 | ✓ | ✓ | 401 | 401 |
 | POST | `/api/me/sessions/revoke-others` | session | `session:self` |  | 401 | ✓ | ✓ | 401 | 401 |
+| GET | `/api/notifications` | session | `notifications:read` |  | 401 | ✓ | ✓ | 401 | 401 |
+| POST | `/api/notifications/[id]/resend` | session | `notifications:resend` |  | 401 | ✓ | ✓ | 401 | 401 |
+| GET | `/api/notifications/stats` | session | `notifications:read` |  | 401 | ✓ | ✓ | 401 | 401 |
+| GET | `/api/notifications/templates` | session | `settings:read` |  | 401 | 403 | ✓ | 401 | 401 |
+| POST | `/api/notifications/test` | session | `notifications:test` | always | 401 | 403 | ✓ | 401 | 401 |
 | GET | `/api/orders` | session | `orders:read` |  | 401 | ✓ | ✓ | 401 | 401 |
 | POST | `/api/orders` | session | `orders:create` |  | 401 | ✓ | ✓ | 401 | 401 |
 | GET | `/api/orders/[id]` | session | `orders:read` |  | 401 | ✓ | ✓ | 401 | 401 |
@@ -106,6 +117,8 @@ Generated from every `src/app/api/**/route.ts` by `src/server/b8-matrix.server-t
 | POST | `/api/users/[id]/sign-out` | session | `users:manage` |  | 401 | 403 | ✓ | 401 | 401 |
 | POST | `/api/users/[id]/unlock` | session | `users:manage` |  | 401 | 403 | ✓ | 401 | 401 |
 | GET | `/api/users/directory` | session | `users:read_directory` |  | 401 | ✓ | ✓ | 401 | 401 |
+| GET | `/api/webhooks/whatsapp` | public | `public` |  | ✓ | ✓ | ✓ | ✓ | ✓ |
+| POST | `/api/webhooks/whatsapp` | webhook | `webhooks:whatsapp` |  | 401 | 401 | 401 | 401 | 401 |
 | GET | `/api/wishlists` | session | `wishlists:handle` |  | 401 | ✓ | ✓ | 401 | 401 |
 | GET | `/api/wishlists/[code]` | session | `wishlists:handle` |  | 401 | ✓ | ✓ | 401 | 401 |
 | POST | `/api/wishlists/[code]/claim` | session | `wishlists:handle` |  | 401 | ✓ | ✓ | 401 | 401 |

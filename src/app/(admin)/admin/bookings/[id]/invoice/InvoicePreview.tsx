@@ -119,15 +119,18 @@ export function InvoicePreview({ id }: { id: string }) {
           <Button variant="outline" leftIcon={<Download className="size-4" />} onClick={downloadPdf}>
             Download PDF
           </Button>
-          <Button
-            variant="outline"
-            leftIcon={<Mail className="size-4" />}
-            disabled={!online}
-            disabledReason="You’re offline. Printing still works."
-            onClick={() => setEmail({ orderId: b.orderId, document: 'invoice', title: `Email ${title.toLowerCase()} ${model.number}`, address: b.customer.email })}
-          >
-            Email
-          </Button>
+          {/* Customer emails are the WhatsApp fallback (docs/whatsapp): shown only while it is on. */}
+          {settings.whatsapp.emailFallback && (
+            <Button
+              variant="outline"
+              leftIcon={<Mail className="size-4" />}
+              disabled={!online}
+              disabledReason="You’re offline. Printing still works."
+              onClick={() => setEmail({ orderId: b.orderId, document: 'invoice', title: `Email ${title.toLowerCase()} ${model.number}`, address: b.customer.email })}
+            >
+              Email
+            </Button>
+          )}
         </div>
       </header>
 

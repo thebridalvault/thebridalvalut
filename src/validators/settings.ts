@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { NOTIFICATION_TYPES, WHATSAPP_LANGUAGES } from '@/lib/notifications/constants';
 import { BasisPoints, Money } from './common';
 
 /*
@@ -106,14 +107,62 @@ export const invoiceSettingsSchema = z
   .refine((v) => new Set([v.invoice.prefix, v.invoice.bookingPrefix, v.invoice.receiptPrefix]).size === 3, { message: 'Use a different prefix for invoices, bookings and receipts.', path: ['invoice', 'receiptPrefix'] });
 
 export const emailSettingsSchema = z.object({
-  /** Sender for customer emails (OQ-35). */
+  /** Sender for emails (OQ-35): staff emails, and customer emails only as the WhatsApp fallback. */
   emailSender: z.object({
     fromName: text(60, 'Enter the sender name customers see.'),
     fromAddress: z.string().trim().toLowerCase().pipe(z.email('Enter an email like hello@example.com.')),
-    /** D-202: where the thank-you email asks for a review. Empty = the email asks for a reply instead. */
-    reviewUrl: z.string().trim().pipe(z.url({ protocol: /^https$/, message: 'Enter a link that starts with https://' })).optional().or(z.literal('')),
   }),
 });
+
+const clock = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'Use a 24-hour time like 10:00.');
+const reminder = z.object({
+  /** Days before the pickup or return day (0 = the morning of the day). */
+  daysBefore: z.number().int('Use whole days.').min(0, 'Can’t be negative.').max(7, 'Use 7 days or fewer.'),
+  /** Store-local time it goes out. */
+  at: clock,
+});
+/** Meta template names: lowercase letters, digits and underscores. */
+const templateName = z.string().trim().regex(/^[a-z0-9_]{1,512}$/, 'Use lowercase letters, digits and underscores, as in Meta’s template list.');
+
+/**
+ * Customer WhatsApp messages (docs/whatsapp/plan.md §9). Off until the owner turns it on after
+ * Meta approves the templates. Reminder times, quiet hours and the overdue cadence are store-local
+ * and decide how many paid messages go out (§11).
+ */
+export const whatsappSettingsBase = z.object({
+  enabled: z.boolean(),
+  /** ISO 3166 country for numbers typed without a country code (IN: 98201 23456 → +91 98201 23456). */
+  defaultCountry: z.string().regex(/^[A-Z]{2}$/, 'Choose a country.'),
+  /** Languages with approved templates; customers get `defaultLanguage` unless their own is one of these. */
+  languages: z.array(z.enum(WHATSAPP_LANGUAGES)).min(1, 'Choose at least one language.').max(WHATSAPP_LANGUAGES.length),
+  defaultLanguage: z.enum(WHATSAPP_LANGUAGES),
+  pickupReminder: reminder,
+  returnReminder: reminder,
+  overdue: z.object({
+    /** One a day for this many days after the due day… */
+    dailyFor: z.number().int('Use whole days.').min(0).max(30, 'Use 30 days or fewer.'),
+    /** …then one every this many days… */
+    thenEvery: z.number().int('Use whole days.').min(1, 'Use 1 day or more.').max(30, 'Use 30 days or fewer.'),
+    /** …and never more than this many in all (0 sends none). */
+    max: z.number().int('Use a whole number.').min(0).max(30, 'Use 30 or fewer.'),
+  }),
+  /** Nothing goes out from `start` until `end` (store time; may wrap midnight). Equal times mean no quiet hours. */
+  quietHours: z.object({ start: clock, end: clock }),
+  /** The number customers are told to call; empty uses the store phone. */
+  supportPhone: z.string().trim().max(30, 'Use 30 characters or fewer.').optional().or(z.literal('')),
+  /** Meta template name per message type, when a template was submitted under another name. */
+  templateNames: z.partialRecord(z.enum(NOTIFICATION_TYPES), templateName).optional(),
+  /** A customer message that is exactly one of these (any case) opts them out. */
+  optOutWords: z
+    .array(z.string().trim().min(1).max(30))
+    .min(1, 'Keep at least one opt-out word.')
+    .max(20),
+  /** Send the matching email when WhatsApp can't be used (no consent, no number, failed). Off by default. */
+  emailFallback: z.boolean(),
+});
+/** The default language must be one of the chosen ones. */
+export const defaultLanguageChosen = (v: { languages: string[]; defaultLanguage: string }) => v.languages.includes(v.defaultLanguage);
+export const whatsappSettingsSchema = whatsappSettingsBase.refine(defaultLanguageChosen, { message: 'The default language must be one of the chosen languages.', path: ['defaultLanguage'] });
 
 /** PIN staff type to leave kiosk mode (D-170). */
 export const KIOSK_PIN_PATTERN = /^\d{4,8}$/;
@@ -153,6 +202,7 @@ export const storeSettingsSchema = storeProfileSchema
     invoice: invoiceSettingsSchema.shape.invoice,
     terms: invoiceSettingsSchema.shape.terms,
     emailSender: emailSettingsSchema.shape.emailSender,
+    whatsapp: whatsappSettingsSchema,
     wishlistTtlHours: z.number().int(),
     inviteExpiryHours: z.number().int(),
     staffMaxDiscountPercent: z.number().int(),
@@ -186,4 +236,5 @@ export type TaxCurrencyInput = z.infer<typeof taxCurrencySchema>;
 export type InvoiceSettingsInput = z.infer<typeof invoiceSettingsSchema>;
 export type KioskSettingsInput = z.infer<typeof kioskSettingsSchema>;
 export type EmailSettingsInput = z.infer<typeof emailSettingsSchema>;
+export type WhatsAppSettings = z.infer<typeof whatsappSettingsSchema>;
 export type TaxRate = z.infer<typeof taxRateSchema>;

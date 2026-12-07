@@ -4,13 +4,12 @@ import { defineModel, ref } from './_shared';
 
 /*
  * Every email sent (D-200). The recipient is stored hashed, never in the clear.
- * Emails that must go once (the scheduled reminders, the booking confirmation) carry a
- * `dedupeKey` such as `pickup-reminder:<bookingId>`: the sender inserts the row as `queued`
+ * Emails that must go once (the WhatsApp fallback emails, docs/whatsapp) carry a
+ * `dedupeKey` such as `fallback:<notificationId>`: the sender inserts the row as `queued`
  * BEFORE calling the provider, and the unique index lets exactly one caller win, so parallel or
  * repeated cron runs never send twice (D-339). A failed send is retried by a later run, up to
  * MAX_EMAIL_ATTEMPTS.
  */
-export const SCHEDULED_EMAIL_KINDS = ['pickup-reminder', 'return-reminder', 'overdue-notice', 'thank-you'] as const;
 export const MAX_EMAIL_ATTEMPTS = 3;
 
 const emailLogSchema = new Schema({

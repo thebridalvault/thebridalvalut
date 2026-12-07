@@ -7,6 +7,7 @@ import { KpiCard } from '@/components/admin/KpiCard';
 import { PageHeader } from '@/components/admin/PageHeader';
 import { RevenueCard } from '@/components/admin/RevenueCard';
 import { RoleGate } from '@/components/auth/RoleGate';
+import { FailedMessagesCard } from '@/components/notifications/FailedMessagesCard';
 import { StoreMoney, useStore } from '@/components/settings/StoreProvider';
 import { Alert } from '@/components/ui/Alert';
 import { Button } from '@/components/ui/Button';
@@ -125,6 +126,10 @@ export function Dashboard() {
             <AttentionCard data={data} loading={loading} error={sectionError} onOpenBooking={openBooking} />
           </div>
         </div>
+
+        <RoleGate roles={['admin']} optimistic>
+          <FailedMessagesCard onOpenBooking={openBooking} />
+        </RoleGate>
 
         <RoleGate roles={['admin']} optimistic>
           <RevenueCard />

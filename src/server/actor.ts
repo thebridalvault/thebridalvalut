@@ -28,11 +28,16 @@ export interface CronActor {
   type: 'cron';
 }
 
+/** Meta's WhatsApp webhook, after its signature checked out (apiRoute auth: 'webhook'). */
+export interface WebhookActor {
+  type: 'webhook';
+}
+
 export interface AnonymousActor {
   type: 'anonymous';
 }
 
-export type Actor = UserActor | DeviceActor | CronActor | AnonymousActor;
+export type Actor = UserActor | DeviceActor | CronActor | WebhookActor | AnonymousActor;
 
 export const ANONYMOUS: AnonymousActor = { type: 'anonymous' };
 
@@ -44,6 +49,8 @@ export function principalOf(actor: Actor): Principal {
       return 'device';
     case 'cron':
       return 'cron';
+    case 'webhook':
+      return 'webhook';
     default:
       return 'anonymous';
   }

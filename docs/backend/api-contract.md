@@ -446,6 +446,35 @@ No new endpoints. Penetration-style tests over every route (auth, IDOR, mass ass
   - there is no admin two-factor (D-343, D-376).
 - Deployment: [deployment.md](deployment.md). Launch: [go-live.md](go-live.md).
 
+### WhatsApp: customer messages (2026-12-04, docs/whatsapp)
+Customer emails move to WhatsApp; staff emails stay on email (D-382). Permissions are in [permissions.md](permissions.md).
+
+**Endpoints:**
+
+| Endpoint | Permission | What it does |
+|---|---|---|
+| `GET /api/notifications` | `notifications:read` | Customer messages, newest first. Query: `status` (a status, `skipped` or `problem`), `type`, `bookingId`, `orderId`, `customerId`, `from`/`to` (store days), page. Answers `Paged<NotificationDTO>`. |
+| `GET /api/notifications/stats?month=YYYY-MM` | `notifications:read` | Counts by type for the month: total, delivered, read, failed, skipped, billable. `recentFailed` covers the last 7 days. |
+| `GET /api/bookings/[id]/messages` | `notifications:read` | `{ notifications, replies }`. Opening it marks the replies seen. |
+| `POST /api/notifications/[id]/resend` | `notifications:resend` | A new message keyed `resend:<id>:<Idempotency-Key>`. The same key replays it; a resend while one is still waiting is `409 CONFLICT { reason: 'already_queued' }`. Answers `201 NotificationDTO`. Audited `notification.resend`. |
+| `POST /api/notifications/test` | `notifications:test`, step-up always, 10 an hour | Sends the sample payment-received template to the caller's own `User.phone`. Answers `TestMessageResult`. Audited `notification.test`. |
+| `GET /api/notifications/templates` | `settings:read` | Meta's last status per template, from the webhook. |
+| `POST /api/customers/[id]/whatsapp` | `customers:write` | Body `{ optIn, phone? }`. Records consent (source `admin`) or a staff opt-out. `400 VALIDATION_FAILED` on `whatsapp.phone` for a number WhatsApp can't use. Answers the profile. Audited `customer.whatsapp.opt_in` / `opt_out`. |
+| `POST /api/cron/notifications` | `cron:run` | Sends what is due in the outbox. GET and POST both work. |
+| `POST /api/cron/reminders` | `cron:run` | Queues pickup, return and overdue reminders. GET and POST both work. |
+| `GET /api/webhooks/whatsapp` | `public` | Meta's handshake: answers `hub.challenge` as text when `hub.verify_token` matches, else `403`. |
+| `POST /api/webhooks/whatsapp` | `webhook` | Needs a valid `X-Hub-Signature-256` (else `401`); body up to 3 MB. Handles statuses, replies (STOP opts out) and template status. Answers `{ statuses, messages, optOuts, templates, ignored }`. |
+
+**Changes to existing endpoints:**
+- `POST /api/orders` takes an optional `whatsapp: { optIn, phone? }`. It needs `customerId`, and is recorded as POS consent in the checkout transaction.
+- Checkout, payments, pickup, the final return, cancel and void queue the matching message in their own transaction and send it after the response.
+- `POST /api/orders/[id]/email` answers `409 INVALID_TRANSITION` while the email fallback is off.
+- `CustomerDTO.whatsapp` is new: `{ optIn, status, separateNumber, last4?, optInAt?, optInSource?, optOutAt?, optOutReason? }`.
+- `PosSettings.whatsapp` is new: `{ enabled, emailFallback, defaultCountry }`.
+- `StoreSettings.whatsapp` is a new section (data-model.md).
+- `emailSender.reviewUrl` is removed (D-383).
+- `/api/cron/daily` now answers `{ ran, reason?, today, completed, reminders, queue }`.
+
 ---
 
 ## 4. Auth flows checklist (task 4)

@@ -13,6 +13,7 @@ import type { Measurements } from '@/validators/customer';
 import type { CancelReason, ReturnCondition } from '@/lib/booking-constants';
 import type { IdProofKind } from '@/lib/customer-constants';
 import type { RevenueGroup } from '@/lib/reports';
+import type { ConsentSource, NotificationStatus, NotificationType, OptOutReason } from '@/lib/notifications/constants';
 
 export type { StoreSettings };
 export type { ProductStatus };
@@ -191,6 +192,21 @@ export interface CustomerDTO {
    * come from customers.contact(), which needs customers:read_pii and is audited.
    */
   contactMasked?: boolean;
+  /** WhatsApp consent (docs/whatsapp/plan.md §7); absent when never asked. */
+  whatsapp?: WhatsAppConsentDTO;
+}
+
+export interface WhatsAppConsentDTO {
+  optIn: boolean;
+  /** unreachable: Meta said the number can't get WhatsApp; staff must confirm it. */
+  status: 'ok' | 'unreachable';
+  /** The WhatsApp number differs from the phone. */
+  separateNumber: boolean;
+  last4?: string;
+  optInAt?: string;
+  optInSource?: ConsentSource;
+  optOutAt?: string;
+  optOutReason?: OptOutReason;
 }
 
 /** GET /api/customers/[id]/contact (B4): the full values. Audited on every call. */
@@ -805,6 +821,8 @@ export interface PosSettings {
   staffMaxDiscountPercent: number;
   invoicePrefix: string;
   terms: StoreSettings['terms'];
+  /** Customer WhatsApp at the till (docs/whatsapp): on or off, the email fallback, and the country for local numbers. */
+  whatsapp: { enabled: boolean; emailFallback: boolean; defaultCountry: string };
 }
 
 /** POST /api/orders (D-191): a mixed cart makes both, in one transaction. */
@@ -979,3 +997,97 @@ export interface DevicePairingCode {
   pairingCode: string;
   expiresAt: string;
 }
+
+/* ---------- customer WhatsApp messages (docs/whatsapp) ---------- */
+
+/** One customer message in the outbox, as staff see it (never the number, only its last four digits). */
+export interface NotificationDTO {
+  id: string;
+  type: NotificationType;
+  status: NotificationStatus;
+  bookingId?: string;
+  bookingNumber?: string;
+  orderId?: string;
+  customerId?: string;
+  customerName?: string;
+  templateName?: string;
+  language?: string;
+  phoneLast4?: string;
+  /** The values as sent ({{1}}…), and the same amounts in minor units. */
+  params?: { key: string; value: string }[];
+  amounts?: Record<string, number>;
+  filename?: string;
+  attempts: number;
+  scheduledFor: string;
+  /** Queued: when it may go next (a retry, or the end of quiet hours). */
+  nextAttemptAt?: string;
+  sentAt?: string;
+  deliveredAt?: string;
+  readAt?: string;
+  failedAt?: string;
+  /** Meta's code and our plain-words explanation for staff. */
+  error?: { code: string; title?: string; text: string };
+  /** Meta says it may bill this one (from the status webhook). */
+  billable?: boolean;
+  resendOf?: string;
+  emailFallback?: { status: 'sent' | 'failed' | 'no_email'; at: string };
+  createdBy?: { id: string; name: string };
+  createdAt: string;
+}
+
+/** A customer's reply on WhatsApp (docs/whatsapp/plan.md §8). */
+export interface CustomerReplyDTO {
+  id: string;
+  at: string;
+  type: string;
+  text?: string;
+  /** It was an opt-out word: the customer was opted out. */
+  optOut: boolean;
+  seen: boolean;
+}
+
+/** GET /api/bookings/[id]/messages: the booking's WhatsApp timeline and replies. */
+export interface BookingMessages {
+  notifications: NotificationDTO[];
+  replies: CustomerReplyDTO[];
+}
+
+export interface NotificationListParams {
+  page?: number;
+  pageSize?: number;
+  status?: NotificationStatus | 'skipped' | 'problem';
+  type?: NotificationType;
+  bookingId?: string;
+  orderId?: string;
+  customerId?: string;
+  from?: IsoDay;
+  to?: IsoDay;
+}
+
+/** GET /api/notifications/stats: one month's messages by type (cost control, plan §11). */
+export interface NotificationStats {
+  month: string;
+  rows: { type: NotificationType; total: number; delivered: number; read: number; failed: number; skipped: number; billable: number }[];
+  totals: { total: number; delivered: number; read: number; failed: number; skipped: number; billable: number };
+  /** Failed in the last 7 days (the dashboard panel). */
+  recentFailed: number;
+}
+
+/** POST /api/notifications/test: what happened to the test message. */
+export interface TestMessageResult {
+  status: 'sent' | 'failed' | 'skipped_not_allowed' | 'no_phone';
+  phoneLast4?: string;
+  error?: { code: string; text: string };
+}
+
+/** Meta's last word on a template (Settings › WhatsApp). */
+export interface WhatsAppTemplateStatusDTO {
+  name: string;
+  language: string;
+  status: string;
+  category?: string;
+  reason?: string;
+  updatedAt: string;
+}
+
+export type { ConsentSource, OptOutReason };

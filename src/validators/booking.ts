@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { CANCEL_REASONS, RETURN_CONDITIONS } from '@/lib/booking-constants';
 import { WISHLIST_CODE_PATTERN } from '@/lib/kiosk-constants';
 import { DateOnly, Money, ObjectId, Page } from './common';
+import { whatsappConsentSchema } from './customer';
 
 /*
  * Checkout and availability (api-contract.md §3.4, §3.6, §4). The Phase 1 booking validator
@@ -76,10 +77,13 @@ export const bookingCreateSchema = z
     note: z.string().trim().max(500).optional(),
     /** Who closed the sale, for staff sales (D-207). Optional; an active team member. */
     salesStaffId: ObjectId.optional(),
+    /** "Send bill and reminders on WhatsApp" at the till: recorded as POS consent with the order (docs/whatsapp). */
+    whatsapp: whatsappConsentSchema.optional(),
   })
   .superRefine((input, ctx) => {
     const hasRental = input.lines.some((l) => l.type === 'rental');
     if (hasRental && !input.customerId) ctx.addIssue({ code: 'custom', path: ['customerId'], message: 'Rentals need a customer. Add or choose one.' });
+    if (input.whatsapp && !input.customerId) ctx.addIssue({ code: 'custom', path: ['whatsapp'], message: 'Choose a customer to send the bill on WhatsApp.' });
     if (hasRental && !input.termsAccepted) ctx.addIssue({ code: 'custom', path: ['termsAccepted'], message: 'The customer must accept the rental terms.' });
     const kinds = new Set(input.payments.map((p) => p.kind));
     if (!hasRental && (kinds.has('rental') || kinds.has('deposit'))) ctx.addIssue({ code: 'custom', path: ['payments'], message: 'Rental and deposit payments need a rental line.' });

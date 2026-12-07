@@ -53,7 +53,7 @@ export function EmailTemplatesTab({ settings, save, onDirtyChange, online }: Sec
   return (
     <div className="flex flex-col gap-6">
       <form noValidate onSubmit={onSubmit} className="flex flex-col gap-6">
-        <FieldGroup title="Sender" description="Customers see this name and address on every email.">
+        <FieldGroup title="Sender" description="People see this name and address on every email: staff emails, and customer emails when the WhatsApp email fallback is on.">
           <div className="grid gap-4 sm:grid-cols-2">
             <FormField label="From name" error={errors.emailSender?.fromName?.message} required>
               <Input {...register('emailSender.fromName')} />
@@ -62,14 +62,11 @@ export function EmailTemplatesTab({ settings, save, onDirtyChange, online }: Sec
               <Input type="email" inputMode="email" {...register('emailSender.fromAddress')} />
             </FormField>
           </div>
-          <FormField label="Review link" hint="Where the thank-you email asks customers to leave a review (D-202). Leave it empty to ask for a reply instead." error={errors.emailSender?.reviewUrl?.message}>
-            <Input type="url" inputMode="url" placeholder="https://" {...register('emailSender.reviewUrl')} />
-          </FormField>
         </FieldGroup>
         <SaveBar dirty={isDirty} saving={isSubmitting} online={online} saveLabel="Save sender" onDiscard={() => reset({ emailSender: { ...settings.emailSender } })} />
       </form>
 
-      <FieldGroup title="Templates" description="Preview each email with sample data at desktop and phone widths, and send yourself a test. Reminders go out automatically each morning, store time.">
+      <FieldGroup title="Templates" description="Preview each email with sample data at desktop and phone widths, and send yourself a test. Customer messages go on WhatsApp; the customer emails here go only when the email fallback is on in the WhatsApp tab.">
         <DataTable caption="Email templates" columns={columns} rows={[...EMAIL_TEMPLATES]} getRowId={(t) => t.key} pageSize={12} />
       </FieldGroup>
     </div>

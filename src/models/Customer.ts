@@ -1,6 +1,7 @@
 import 'server-only';
 import { Schema, type InferSchemaType } from 'mongoose';
 import { ID_PROOF_KINDS } from '@/lib/customer-constants';
+import { CONSENT_SOURCES, OPT_OUT_REASONS } from '@/lib/notifications/constants';
 import { day, defineModel, ref } from './_shared';
 
 /*
@@ -22,6 +23,28 @@ const idProofSchema = new Schema({
   uploadedBy: { ...ref('User'), required: true },
   uploadedAt: { type: Date, required: true },
 });
+
+/**
+ * WhatsApp consent (docs/whatsapp/plan.md §7; WhatsApp policy: message only people who opted in).
+ * When, how and by whom it was given, and when and why it ended. A STOP reply ends it at once.
+ * `phoneEnc`/`phoneIndex` only when the customer chose a WhatsApp number other than their phone.
+ */
+const whatsappConsentSchema = new Schema(
+  {
+    optIn: { type: Boolean, default: false },
+    optInAt: Date,
+    optInSource: { type: String, enum: CONSENT_SOURCES },
+    optInBy: ref('User'),
+    optOutAt: Date,
+    optOutReason: { type: String, enum: OPT_OUT_REASONS },
+    /** unreachable: Meta said the number isn't on WhatsApp (131026); staff must confirm the number. */
+    status: { type: String, enum: ['ok', 'unreachable'], default: 'ok' },
+    language: String,
+    phoneEnc: String,
+    phoneIndex: String,
+  },
+  { _id: false }
+);
 
 /* Booking history is never embedded (unbounded): query bookings by customerId. */
 const customerSchema = new Schema(
@@ -48,6 +71,7 @@ const customerSchema = new Schema(
     retainUntil: Date,
     /** Merged into another record (POST /api/customers/[id]/merge); its orders and bookings moved there. */
     mergedInto: ref('Customer'),
+    notifications: { whatsapp: { type: whatsappConsentSchema, default: undefined } },
   },
   { timestamps: true }
 );
@@ -58,6 +82,8 @@ export const NAME_COLLATION = { locale: 'en', strength: 2 } as const;
 customerSchema.index({ phoneIndex: 1 }, { unique: true, partialFilterExpression: { phoneIndex: { $type: 'string' } } });
 customerSchema.index({ legacyPhoneIndex: 1 }, { sparse: true });
 customerSchema.index({ emailIndex: 1 }, { sparse: true });
+/** Inbound WhatsApp replies are matched to the customer by the number they wrote from. */
+customerSchema.index({ 'notifications.whatsapp.phoneIndex': 1 }, { sparse: true });
 customerSchema.index({ name: 1 }, { collation: NAME_COLLATION });
 customerSchema.index({ createdAt: -1 });
 

@@ -4,7 +4,7 @@ import mongoose, { type ClientSession } from 'mongoose';
 import { z } from 'zod';
 import { ANONYMOUS, principalOf, type Actor } from './actor';
 import { writeAudit, type AuditEntry } from './audit';
-import { safeEqual } from './crypto';
+import { safeEqual, verifyMetaSignature } from './crypto';
 import { connectDb } from './db';
 import { env, EnvError } from './env';
 import { ApiFailure, failures, isApiFailure } from './errors';
@@ -23,7 +23,12 @@ import { resolveDevice, resolveSession, readCookie, DEVICE_COOKIE } from './sess
  * src/server/routes.server-test.ts.
  */
 
-export type AuthKind = 'session' | 'device' | 'session_or_device' | 'public' | 'cron';
+/**
+ * `webhook`: Meta's WhatsApp webhook. The caller is proven by X-Hub-Signature-256, an HMAC of the
+ * exact bytes sent keyed with WHATSAPP_APP_SECRET, checked before the body is parsed; like cron it
+ * is server to server, so the browser Origin check doesn't apply (docs/whatsapp/plan.md §8).
+ */
+export type AuthKind = 'session' | 'device' | 'session_or_device' | 'public' | 'cron' | 'webhook';
 
 type Schema = z.ZodType;
 type Out<S> = S extends z.ZodType ? z.output<S> : undefined;
@@ -120,11 +125,15 @@ function checkOrigin(req: Request, url: URL) {
 const POISON_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 const safeJsonParse = (text: string): unknown => JSON.parse(text, (k, v: unknown) => (POISON_KEYS.has(k) ? undefined : v));
 
-async function readBody(req: Request, max: number): Promise<unknown> {
+async function readText(req: Request, max: number): Promise<string> {
   const declared = Number(req.headers.get('content-length') ?? '0');
   if (declared > max) throw failures.tooLarge(max);
   const text = await req.text();
   if (Buffer.byteLength(text) > max) throw failures.tooLarge(max);
+  return text;
+}
+
+function parseBody(req: Request, text: string): unknown {
   if (!text) return undefined;
   const type = req.headers.get('content-type')?.split(';')[0]?.trim().toLowerCase();
   if (type !== 'application/json') {
@@ -137,7 +146,7 @@ async function readBody(req: Request, max: number): Promise<unknown> {
   }
 }
 
-async function authenticate(req: Request, kind: AuthKind): Promise<Actor> {
+async function authenticate(req: Request, kind: AuthKind, rawText?: string): Promise<Actor> {
   switch (kind) {
     case 'public':
       return ANONYMOUS;
@@ -165,6 +174,14 @@ async function authenticate(req: Request, kind: AuthKind): Promise<Actor> {
       const header = req.headers.get('authorization') ?? '';
       if (!secret || !safeEqual(header, `Bearer ${secret}`)) throw failures.unauthenticated();
       return { type: 'cron' };
+    }
+    case 'webhook': {
+      const secret = env().WHATSAPP_APP_SECRET;
+      if (!secret || !verifyMetaSignature(rawText ?? '', req.headers.get('x-hub-signature-256'), secret)) {
+        log('warn', 'webhook.invalid_signature', { configured: Boolean(secret) });
+        throw failures.unauthenticated();
+      }
+      return { type: 'webhook' };
     }
   }
 }
@@ -242,12 +259,15 @@ export function apiRoute<B extends Schema | undefined = undefined, Q extends Sch
     try {
       rawParams = nextCtx?.params ? await nextCtx.params : {};
       if (process.env.MAINTENANCE_MODE === '1' && url.pathname !== '/api/health') throw failures.unavailable(300);
-      if (!SAFE_METHODS.has(req.method) && opts.auth !== 'cron') checkOrigin(req, url);
-      const rawBody = SAFE_METHODS.has(req.method) ? undefined : await readBody(req, opts.maxBodyBytes ?? DEFAULT_MAX_BODY);
+      if (!SAFE_METHODS.has(req.method) && opts.auth !== 'cron' && opts.auth !== 'webhook') checkOrigin(req, url);
+      const rawText = SAFE_METHODS.has(req.method) ? undefined : await readText(req, opts.maxBodyBytes ?? DEFAULT_MAX_BODY);
+      // A webhook's signature covers the bytes as sent, so its body is parsed only after the check.
+      let rawBody = rawText === undefined || opts.auth === 'webhook' ? undefined : parseBody(req, rawText);
 
       await connectDb();
       const authStarted = performance.now();
-      actor = await authenticate(req, opts.auth);
+      actor = await authenticate(req, opts.auth, rawText);
+      if (opts.auth === 'webhook' && rawText !== undefined) rawBody = parseBody(req, rawText);
       authMs = performance.now() - authStarted;
 
       if (actor.type === 'user' && actor.mustChangePassword && !PASSWORD_CHANGE_EXEMPT.has(opts.permission)) throw failures.passwordChangeRequired();

@@ -9,11 +9,11 @@ export const dynamic = 'force-dynamic';
 export const maxDuration = 300;
 
 /*
- * The daily job (B7, D-339): reminders, overdue notices, thank-yous and the end of cleaning (T7a).
- * `Authorization: Bearer ${CRON_SECRET}`, compared in constant time (apiRoute auth 'cron');
- * anything else is 401. Vercel Cron calls GET once a day at 04:00 UTC (vercel.json, D-367) and
- * the job acts once per store day from 09:00; POST is the same job for a manual or external
- * trigger (the B7 prompt's POST /api/cron/reminders). A repeat never sends an email twice. Every
+ * The daily job (B7, D-339): the end of cleaning (T7a) once per store day from 09:00, and, as a
+ * safety net for the external scheduler, the WhatsApp reminders and the outbox (docs/whatsapp;
+ * both idempotent, so a repeat sends nothing twice). `Authorization: Bearer ${CRON_SECRET}`,
+ * compared in constant time (apiRoute auth 'cron'); anything else is 401. Vercel Cron calls GET
+ * once a day at 04:00 UTC (vercel.json, D-367); POST is the same job for a manual trigger. Every
  * run logs cron.completed or cron.failed (B8: the failed-run alert, docs/backend/monitoring.md),
  * and checks the whole database for double-bookings: any product booked beyond its stock logs
  * booking.overbooked, the one alert that pages at once (runbooks.md §4). It also sweeps storage

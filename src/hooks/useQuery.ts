@@ -4,9 +4,9 @@ import { use, useCallback, useLayoutEffect } from 'react';
 import useSWR, { mutate, useSWRConfig } from 'swr';
 import { useSeed, useSeedHold } from '@/components/QuerySeed';
 
-export interface QueryOptions {
-  /** Poll while the tab is visible (paused when hidden). */
-  refreshInterval?: number;
+export interface QueryOptions<T = unknown> {
+  /** Poll while the tab is visible (paused when hidden); a function decides from the latest data (0 stops). */
+  refreshInterval?: number | ((latest: T | undefined) => number);
   /** Refresh when the tab regains focus. Default true. */
   revalidateOnFocus?: boolean;
 }
@@ -31,7 +31,7 @@ export interface QueryState<T> {
  * request and must change whenever its arguments do; pass null to skip. Results are shared
  * by every component using the same key and reused on revisits while refreshed in the background.
  */
-export function useQuery<T>(key: string | null, fetcher: () => Promise<T>, options: QueryOptions = {}): QueryState<T> {
+export function useQuery<T>(key: string | null, fetcher: () => Promise<T>, options: QueryOptions<T> = {}): QueryState<T> {
   // Only pass what's set: an undefined option would override the DataProvider default.
   const config = Object.fromEntries(Object.entries(options).filter(([, v]) => v !== undefined));
   // In a Seeded fallback the screen only shows its loading state: no request (the seeded copy has the data).

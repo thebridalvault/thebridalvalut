@@ -93,7 +93,8 @@ The shape is `storeSettingsSchema` (`src/validators/settings.ts`). Fields:
 | Money | `currency`, `currencyMinorDigits`, `tax { mode, rates[{ id, label, percentBp }], defaultRateId }`, `paymentMethods[]` |
 | Rental | `rental { defaultBufferDays, depositRule, lateFee, requireFullPaymentAtPickup, minAdvanceBp?, earlyPickupDays? }` |
 | Numbering and terms | `invoice { prefix, nextNumber, resetsYearly, bookingPrefix, receiptPrefix }`, `terms { version, text, refundPolicy? }` |
-| Email | `emailSender { fromName, fromAddress, reviewUrl? }` |
+| Email | `emailSender { fromName, fromAddress }` (`reviewUrl` removed with the thank-you email, D-383) |
+| WhatsApp | `whatsapp { enabled, defaultCountry, languages[], defaultLanguage, pickupReminder { daysBefore, at }, returnReminder { daysBefore, at }, overdue { dailyFor, thenEvery, max }, quietHours { start, end }, supportPhone?, templateNames?, optOutWords[], emailFallback }` (docs/whatsapp/plan.md §9) |
 | Limits | `wishlistTtlHours`, `inviteExpiryHours`, `staffMaxDiscountPercent` |
 | Kiosk | `kiosk { showPrices, idleSeconds, exitPinHash? }` |
 | Versioning | `version` |
@@ -157,8 +158,9 @@ Encrypted in B4 (D-291, `src/server/customer-pii.ts`): `*Enc` fields are AES-256
 | `idProofs[]` | `{ _id, kind, fileName, contentType, size, storageKeyEnc, uploadedBy, uploadedAt }` | Files in **private** storage, Cloudinary `authenticated` (`id-proofs/<32 hex>.webp\|pdf`); the key is sealed and never leaves the server |
 | `anonymisedAt?`, `retainUntil?` | Date | Erasure (D-295): personal fields removed; orders and payments kept until `retainUntil` |
 | `mergedInto?` | ObjectId → Customer | Merge tombstone (D-297): 404 everywhere |
+| `notifications.whatsapp?` | `{ optIn, optInAt, optInSource: pos\|admin\|kiosk, optInBy, optOutAt, optOutReason: customer_stop\|staff\|unreachable, status: ok\|unreachable, language?, phoneEnc?, phoneIndex? }` | WhatsApp consent (docs/whatsapp §7). `phoneEnc`/`phoneIndex` only when the WhatsApp number differs from the phone (AAD `customer:<id>:whatsapp_phone`). Removed on erasure |
 
-Indexes: `{ phoneIndex: 1 }` unique partial (queries repeat `$type: 'string'` so it can be used) · `{ legacyPhoneIndex: 1 }` sparse · `{ emailIndex: 1 }` sparse · `{ name: 1 }` (collation en/2, list sort) · `{ createdAt: -1 }`. Removed in B4: the plaintext `phone`, `email`, `address`, `phoneKey`, `idProofs.storageKey` and the text index (`npm run db:encrypt-customers`, D-296).
+Indexes: `{ phoneIndex: 1 }` unique partial (queries repeat `$type: 'string'` so it can be used) · `{ legacyPhoneIndex: 1 }` sparse · `{ emailIndex: 1 }` sparse · `{ 'notifications.whatsapp.phoneIndex': 1 }` sparse (inbound replies) · `{ name: 1 }` (collation en/2, list sort) · `{ createdAt: -1 }`. Removed in B4: the plaintext `phone`, `email`, `address`, `phoneKey`, `idProofs.storageKey` and the text index (`npm run db:encrypt-customers`, D-296).
 
 ### Orders, bookings and money
 
@@ -288,9 +290,41 @@ The handler inserts `in_progress` first (a duplicate key means a replay or a req
 `before`, `after` and `meta` are **redacted** (§4), including any key that reads like a secret. Hooks refuse every Mongoose update or delete path, including document `updateOne/deleteOne` and `bulkWrite` (security.md §8). Indexes: `{ entity: 1, entityId: 1, at: -1 }` · `{ actorId: 1, at: -1 }` · `{ action: 1, at: -1 }`. There is no TTL: the audit log is kept indefinitely (open question OQ-B6).
 
 #### `emaillogs`: EmailLog
-`{ kind, dedupeKey?, bookingId?, orderId?, userId?, toHash, sentAt, providerId?, status: queued | sent | failed, attempts, error? }`. The address is hashed, so the log holds no PII. B7 (D-339): an email that must go once (reminders, thank-yous, booking confirmation and cancellation) carries `dedupeKey` = `<kind>:<bookingId|orderId>`, inserted as `queued` **before** the provider is called; a `failed` row is retried by a later run up to 3 attempts; a `queued` row left by a crash is never re-sent (at most once). Test sends log as `test:<template>`.
+`{ kind, dedupeKey?, bookingId?, orderId?, userId?, toHash, sentAt, providerId?, status: queued | sent | failed, attempts, error? }`. The address is hashed, so the log holds no PII. B7 (D-339): an email that must go once carries a `dedupeKey`. Since the WhatsApp change (D-382) only the fallback emails do, keyed `fallback:<notificationId>`. The row is inserted as `queued` **before** the provider is called; a `failed` row is retried by a later run up to 3 attempts; a `queued` row left by a crash is never re-sent (at most once). Test sends log as `test:<template>`.
 
 Index: `{ dedupeKey: 1 }` unique partial (string keys only) · `{ sentAt: -1 }` · `{ bookingId: 1, kind: 1 }`. (B7 replaced the old `{ kind, bookingId }` unique index, which refused a second sale thank-you; `npm run db:indexes` drops it.)
+
+#### `notifications`: Notification (customer WhatsApp outbox, docs/whatsapp §5)
+`{ type, dedupeKey, bookingId?, orderId?, paymentId?, receiptId?, customerId?, document?, templateName?, language?, params[{ key, value }]?, amounts?, filename?, mediaId?, mediaUploadedAt?, phoneLast4?, status, phase?: preparing|calling, unknownOutcomeUntil?, providerMessageId?, attempts, nextAttemptAt, scheduledFor, lockedUntil?, lastError?{ code, title }, sentAt?, deliveredAt?, readAt?, failedAt?, pricing?{ category, type, model, billable }, resendOf?, emailFallback?{ status, at }, createdBy? }`.
+
+- **Status:** `queued | sending | sent | delivered | read | failed | skipped_no_consent | skipped_no_phone | skipped_not_allowed | skipped_disabled | cancelled`.
+- **Written with its event**, in the same transaction.
+- **Sending once:**
+  - `dedupeKey` is unique, so a message is created once.
+  - A message is claimed atomically from `queued` to `sending`.
+  - A send during `calling` is never retried blindly.
+- **Stored data:** the number is never stored, only its last four digits. `params` and `amounts` are what the customer was told.
+- **Indexes:**
+  - `{ dedupeKey: 1 }` unique
+  - `{ status: 1, nextAttemptAt: 1 }`
+  - `{ providerMessageId: 1 }` unique partial
+  - `{ bookingId: 1, createdAt: -1 }`, `{ orderId: 1, createdAt: -1 }`, `{ customerId: 1, createdAt: -1 }`
+  - `{ createdAt: -1 }`, `{ type: 1, createdAt: -1 }`
+
+#### `whatsappinbounds`: WhatsAppInbound
+`{ waMessageId, customerId?, bookingId?, notificationId?, type, textEnc?, optOut, receivedAt, seenAt?, seenBy? }`.
+
+- **What it holds:** customer replies.
+- **The text:** sealed with AAD `customer:<id>:reply:<waMessageId>`. A reply from an unknown number keeps no text.
+- **Indexes:**
+  - `{ waMessageId: 1 }` unique (Meta redelivers)
+  - `{ bookingId: 1, receivedAt: -1 }`
+  - `{ customerId: 1, receivedAt: -1 }`
+  - TTL 365 days on `receivedAt`
+- **Erasure:** the customer's replies are deleted.
+
+#### `whatsapptemplates`: WhatsAppTemplate
+`{ name, language, status, category?, reason?, metaTemplateId? }`. Meta's last template status, from the `message_template_status_update` webhook (Settings › WhatsApp). Index: `{ name: 1, language: 1 }` unique.
 
 ## 2. Relationships
 ```
@@ -308,6 +342,7 @@ Deletes:
 | Collection | TTL |
 |---|---|
 | `idempotencyrecords` | 24 h after `createdAt` |
+| `whatsappinbounds` | 365 days after `receivedAt` |
 | `wishlists` | 30 days after `expiresAt` (`purgeAt`) |
 | `ratelimits` | at the end of the window |
 | `uploads` | 1 h; storage `tmp/` after 1 day (daily cron) |
